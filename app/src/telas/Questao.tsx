@@ -18,6 +18,8 @@ import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte,
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
+import { SegundaChance } from '../ui/SegundaChance';
+import { dicaServe } from '../logica/segundaChance';
 import { urlPrint } from '../dados/conteudo';
 import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
 import type { Tentativa } from '../estado/tipos';
@@ -91,6 +93,8 @@ export function QuestaoTela() {
   const res = useResolucoes(m, q?.sub);
   const [escolha, setEscolha] = useState<Letra | null>(null);
   const [revelado, setRevelado] = useState(false);
+  // "Errou? Tente mais uma vez": a letra do primeiro erro, enquanto o aluno tenta de novo e, depois, na correção
+  const [errou, setErrou] = useState<Letra | null>(null);
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
@@ -135,7 +139,7 @@ export function QuestaoTela() {
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
   useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
+    setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null);
     { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
@@ -160,12 +164,23 @@ export function QuestaoTela() {
   const avancaParte = useRef<(() => void) | null>(null);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
-    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
-    marcaRespondida(q.id, escolha);
-    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
+    // só a primeira resposta é guardada: o erro volta na revisão mesmo quando a segunda acerta
+    if (!errou) {
+      registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+      marcaRespondida(q.id, escolha);
+      if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
+    }
     reveladoEm.current = Date.now();
-    setRevelado(true);
     setAba('res');
+    if (!errou && q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista)) {
+      setErrou(escolha); setEscolha(null);
+      requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'center' })); // numa coluna só, ela fica no meio do cartão
+      return;
+    }
+    corrige();
+  };
+  const corrige = () => {
+    setRevelado(true);
     requestAnimationFrame(() => {
       mostraPainel(true);
       // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até as duas
@@ -180,6 +195,8 @@ export function QuestaoTela() {
       }
     });
   };
+  /** "Ver a resposta": sem a segunda tentativa, a correção é a de hoje, da letra que ele marcou */
+  const verResposta = () => { if (!errou || revelado) return; setEscolha(errou); reveladoEm.current = Date.now(); setAba('res'); corrige(); };
   // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
   const emTexto = !!q && questaoEmTexto(q, urlPrint(m, q.id));
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
@@ -205,7 +222,8 @@ export function QuestaoTela() {
       if (e.key === 'Enter' && alvo?.closest('button:not([role="radio"]):not([role="tab"][aria-selected="true"]), a, summary, [role="button"]')) return;
       const l0 = letraDaTecla(e.key);
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
-      if (l && !revelado) {
+      if (l && !revelado && l === errou) e.preventDefault(); // a letra que já foi não responde
+      else if (l && !revelado) {
         e.preventDefault();
         const voltou = dupla && aba !== 'res' && emTexto; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
         if (voltou) setAba('res');
@@ -221,14 +239,14 @@ export function QuestaoTela() {
         if (e.repeat) return; // tecla segurada: um toque, um passo
         // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026)
         if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
-        if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); }
+        if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else if (!errou || Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) confirma(); }
         else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
           if (aba !== 'res') setAba('res');
           else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
         }
       }
-      else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
+      else if (k === 'H' && !revelado && !errou) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
       else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
@@ -288,7 +306,7 @@ export function QuestaoTela() {
   const r = res?.[q.id];
   const textoPista = q.pista || r?.pista;
   const eq = s.q[q.id];
-  const anteriores = respostas(eq).length - (revelado ? 1 : 0);
+  const anteriores = respostas(eq).length - (revelado || errou ? 1 : 0);
   const f = filaDe(eq, agendaDe(pegaEstado()));
 
   const nomeMat = infoMateria(m)?.nome || '';
@@ -307,14 +325,16 @@ export function QuestaoTela() {
     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
   );
   const dicaAberta = pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>;
+  // entre o erro e a correção: no painel (em cima das alternativas em texto, ou no lugar da resolução) ou, numa coluna só, no cartão
+  const parada = errou && !revelado && textoPista && <SegundaChance id={q.id} letra={errou} dica={textoPista} />;
   const resposta = (
     <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
       aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
-      mostrarTexto={altTexto} noPainel={respNoPainel}
-      antes={respNoPainel ? <>{jaRespondida}{perguntaAoLado && <PerguntaNoPainel q={q} />}</> : undefined} depois={respNoPainel ? dicaAberta : undefined}>
+      mostrarTexto={altTexto} noPainel={respNoPainel} jaFoi={escolha !== errou ? errou : null} topo={respNoPainel ? parada : undefined}
+      antes={respNoPainel ? <>{!errou && jaRespondida}{perguntaAoLado && <PerguntaNoPainel q={q} />}</> : undefined} depois={respNoPainel && !errou ? dicaAberta : undefined}>
       {!revelado ? (
         <>
-          {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
+          {errou ? <button key="ver" className="q-dica" onClick={verResposta}>Ver a resposta</button> : textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
           {/* key: "Próxima questão" é outro botão; sem ela o foco de quem clicou aqui ficava nele, e o Enter seguinte pulava a correção */}
           <button key="confirma" className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
         </>
@@ -366,6 +386,7 @@ export function QuestaoTela() {
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
               depois={<>{revelado && sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+            {!dupla && parada}
             {!respNoPainel && resposta}
             {altTexto && <LinhaFonte q={q} />}
           </article>
@@ -376,19 +397,19 @@ export function QuestaoTela() {
               {/* respondida, a correção não sai da tela quando o aluno abre a Teoria ou a Fonte: só fica escondida. Antes ela voltava à
                   parte 1, com a animação do zero (30/12/2026) */}
               {revelado && !respNoPainel && (dupla ? (
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} oculta={aba !== 'res'} partes={{
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} oculta={aba !== 'res'} partes={{
                     avanca: avancaParte,
                     fim: <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} oculta={aba !== 'res'} />
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} oculta={aba !== 'res'} />
                   <div className="q-lado-fim" hidden={aba !== 'res'}>
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
                     <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               )}
-              {aba === 'res' && (respNoPainel ? resposta : !revelado && (
+              {aba === 'res' && (respNoPainel ? resposta : dupla && parada ? parada : !revelado && (
                 <>
                   {jaRespondida}
                   <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div></div>

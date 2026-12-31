@@ -166,10 +166,11 @@ function RespostaCerta({ s }: { s: string }) {
   );
 }
 
-export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta, segunda }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
   partes?: { fim: ReactNode; inicio?: ReactNode; /** o botão de avançar pelo teclado (ui/Paginas.tsx) */ avanca?: AvancaParte };
+  /** a letra é a da segunda tentativa: o acerto diz "Agora sim: é a C." */ segunda?: boolean;
   /** outra aba do painel está aberta: a correção fica guardada onde o aluno parou, e a animação espera */ oculta?: boolean;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
@@ -248,7 +249,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta }
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? <><span className="res-voce">Você marcou {marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? (segunda ? `Agora sim: é a ${q.gab}.` : 'Você acertou') : marcada ? <><span className="res-voce">Você marcou {marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}
