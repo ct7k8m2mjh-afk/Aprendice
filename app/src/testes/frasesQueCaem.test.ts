@@ -16,7 +16,7 @@ const ler = (p: string) => JSON.parse(readFileSync(p, 'utf-8'));
 type Justificativa = { frase: string; questoes?: string[]; porque?: string; fonte?: string; nao_cai?: string };
 
 /** Matérias com todas as frases lidas: nelas não se aceita frase da lista antiga. */
-const PRONTAS = ['bio', 'ing', 'fis', 'his', 'geo'];
+const PRONTAS = ['bio', 'ing', 'fis', 'his', 'geo', 'fs'];
 /** Conteúdo que também aceita questão de outro do mesmo tema: o tipo de frase (simple, complex) só cai em I03.10 (coordenação, 31/12/2026). */
 const TAMBEM: Record<string, string> = { 'I03.7': 'I03.10' };
 const frases = frasesPedidas(PASTA);
