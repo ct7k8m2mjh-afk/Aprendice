@@ -468,3 +468,8 @@ há "fora do livro" ponham a fonte de verdade (lei, obra ou página consultada).
   `dica-suspeita` no `checa.py`. Falta ler as dicas das questões sem itens (cerca de 23 mil), depois de 05/01; ver `VARREDURAS.md`.
 - `converte.py`: 115 dicas já revisadas de questões antigas não apareciam, porque a tela dá preferência à dica do banco. Teste novo: `dicaRevisada.test.ts`.
 - `confere.sh` completo com OK antes da junção com os lotes de Português (153 arquivos, 2.907 testes); depois dela, conversão e testes ligados às dicas.
+
+**Coordenação geral às super revisões (31/12/2026, 05h25): slides em que o título já diz a resposta da frase.** Troquem o título ou a frase quando passarem
+pela matéria (lista do Ateliê): Física F06.1/2, F07.5/5, F09.6/3, F10.7/4, F11.3/4, F11.4/2, F11.8/2, F12.1/3, F12.4/2; Filosofia e Sociologia L01.2/2,
+L01.4/2, L03.2/4, L06.2/4, L08.2/3, L08.2/4, L08.5/4, S06.3/4; História H01.2/4, H03.3/5; Inglês I01.11/4, I02.5/2, I03.3/5, I04.4/4, I04.5/5.
+E cinco frases que cobram número difícil de guardar ou só se entendem com o texto ao lado: F07.4/6, F09.7/2, S04.4/4, H02.3/3 e B02.2/2.
