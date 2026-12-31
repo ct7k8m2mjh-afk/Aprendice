@@ -207,6 +207,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - Pd233a30a (Acafe 2026 Inverno q9, P03.3, oficial D; SR-3, 31/12): os dois professores marcaram C, a única que trata dos movimentos, como o comando pede.
 - Pd8730ba0 (Unicamp 2020 1ª fase q67, P03.3, oficial B, confirmada em resoluções publicadas; SR-3, 31/12): os dois professores marcaram D e A; o "mesmo sendo" da B não opõe as ideias, e a A também se apoia no texto.
 - P6eec4f23 (UFSM 2026 q32, P03.3, oficial A; SR-3, 31/12): os dois professores marcaram C (I e III); a III, sobre "relação implícita de conclusão", é ambígua.
+- Pcca988f3 (PUC Minas 2024/1 Medicina q5, P03.3, oficial A; SR-3, 31/12): os dois professores marcaram B (I, II e IV); a III e a IV são discutíveis. O gabarito foi mantido como está no `prova.json` (o PDF da PUC não abre daqui para reler).
 - Confirmadas, não anuladas (31/12): P7dffd0b2 (PUC Minas Medicina 2022/2 q12, oficial B; a A é defensável para quem aceita "este" na retomada) e P28e29367 (Acafe 2025 Verão q2, oficial A): os dois professores às cegas chegaram à oficial; a ressalva está num campo visível.
 - Confirmada, não anulada: Pe96d3de9 (Fuvest 2027 q8, oficial D): os dois professores às cegas marcaram D com certeza alta.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
@@ -247,3 +248,6 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P9efb2f59 (UFT 2024/2 q12, D), Pa04f1e0d (UFSM 2024 q115, D), Pe5678a5c (UNIRG 2024/1 q14, B) e P3dcf698d (Fatec 2025/1 q25, A): os dois professores chegaram à oficial (SR-3, 30/12); em P9efb2f59 a A ("campo de fartura") também força o poema, e em Pa04f1e0d a 1ª afirmativa é discutível; a resolução explica a leitura da banca.
 - P6fc623d9 (PUC Minas q2, D) e Paf8093b5 (PUC Minas q9, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica a leitura da banca.
 - Pd2b080d9 (Unitins q33, B), Pf0dda522 (Unitins q39, D) e P1c5b534d (PUC Minas q8, A): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em Pf0dda522 a IV fala de "sobrenome dos seus ancestrais africanos", que o texto não traz; a resolução explica a leitura da banca. P56418163 (Unespar 2024 q5, C) e P6b791c1d (UEMA 2024 q2, E): os dois professores chegaram à oficial, com certeza média; a resolução explica a leitura da banca. P1c5b534d não é texto-base-d12: o print traz o artigo citado.
+
+
+Varredura "última frase" (31/12, SR-3): citação chamada de "última frase" comparada por programa com o fim do texto da prova; 48 conferidas, 3 erradas (P3e6070cb e P2e08b381 corrigidas; P39a9875a no lote P03.3-6). "×" entre palavras ("EUA × URSS") é uso normal de "contra" e fica.
