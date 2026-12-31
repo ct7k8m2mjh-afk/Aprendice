@@ -166,10 +166,26 @@ export function useResumos(m: MateriaId | null | undefined): Record<string, Resu
 }
 
 /**
- * As fontes do slide, uma por item: separa no ";" que está fora de parênteses e de colchetes, e tira o que é anotação de quem produziu ("fonte externa:",
- * "fora do livro, conferido na lente A:", "sem base nas fichas"), que não é fonte.
+ * "O que as provas cobram" e "Avisos e pegadinhas" são seções das nossas fichas de leitura, não do livro: o aluno não as encontra lá. Saem da
+ * fonte à vista, com o "(data conferida)"; o livro, a página e a prova citada ficam (31/12/2026).
  */
-export function partesFonte(fonte: string): string[] {
+const SECAO = '(?:O que as provas cobram|Avisos(?: e pegadinhas)?)';
+const TIRA_SECAO: [RegExp, string][] = [
+  [new RegExp(`\\(${SECAO}(?:\\s*(?:[:;,]|\\be)\\s*${SECAO})*(?: sobre [^()]*)?\\)`, 'gi'), ''],
+  [new RegExp(`\\(${SECAO}\\s*(?:[:;,]|\\be)\\s*`, 'gi'), '('],
+  [new RegExp(`\\s*(?:[;,]|\\be)\\s*${SECAO}(?=\\))`, 'gi'), ''],
+  [new RegExp(`\\s*(?:,|\\be)?\\s+${SECAO}(?=\\s*(?:\\(|;|$))`, 'gi'), ''],
+  [/\((?:datas?(?: e nomes)? )?conferid[oa]s?\)/gi, ''],
+  [/\s+(?=;|$)/g, ''],
+];
+const semSecaoDaFicha = (fonte: string) => TIRA_SECAO.reduce((t, [r, por]) => t.replace(r, por), fonte);
+
+/**
+ * As fontes do slide, uma por item: separa no ";" que está fora de parênteses e de colchetes, e tira o que é anotação de quem produziu ("fonte externa:",
+ * "fora do livro, conferido na lente A:", "sem base nas fichas", "o livro diz 38%"), que não é fonte.
+ */
+export function partesFonte(bruta: string): string[] {
+  const fonte = semSecaoDaFicha(bruta);
   const partes: string[] = [];
   let nivel = 0, atual = '';
   for (const c of fonte) {
@@ -178,8 +194,8 @@ export function partesFonte(fonte: string): string[] {
   }
   // parêntese que ninguém fechou: vale o corte simples, para não juntar tudo numa fonte só
   const l = nivel ? fonte.split(';') : [...partes, atual];
-  const NOTA = /^(?:fontes? externas?|externa|(?:conferid[oa]s? )?fora dos? livros?(?:,? conferid[oa]s?(?: na lente \w)?)?(?: \([^)]*\))?)\s*:\s*/i;
-  return l.map((x) => { const t = x.trim(), f = t.replace(NOTA, ''); return f === t ? t : f.charAt(0).toUpperCase() + f.slice(1); }).filter((x) => x && !/^(?:sem base n[ao]s .*|fontes? externas?|fora dos? livros?(?: \(ver pendências\))?)$/i.test(x));
+  const NOTA = /^(?:fontes? externas?|externa|(?:conferid[oa]s? )?fora dos? livros?(?:,? conferid[oa]s?(?: na lente \w)?)?(?: \([^)]*\))?)\s*:\s*|^conferid[oa]s?(?: em|:)\s+/i;
+  return l.map((x) => { const t = x.trim(), f = t.replace(NOTA, ''); return f === t ? t : f.charAt(0).toUpperCase() + f.slice(1); }).filter((x) => x && !/^(?:sem base n[ao]s .*|fontes? externas?|fora dos? livros?(?: \(ver pendências\))?|o (?:quadro do )?livro (?:diz|dá|fala|traz|imprime) .*|[^()]{0,40}\bconferid[oa]s? \(o livro [^)]*\)|'recursos' saiu .*)$/i.test(x));
 }
 
 /** "L1-F1-C02 p. 24" → "PV Física (Poliedro), livro 1, frente 1, cap. 2, p. 24"; "FIL-L1-F1-C01 p. 11" → "PV Filosofia
