@@ -13,6 +13,7 @@ import { desempenhoPorNivel, pontosFracos } from '../logica/nivel';
 import { atividadeRecente, questoesVencidas, respostasPorDia, resumoMateria } from '../logica/estatisticas';
 import { desempenhoPeriodo } from '../logica/inicio';
 import { emNDias } from '../logica/revisao';
+import { guardaSessao } from '../logica/revisaoDoDia';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -148,6 +149,19 @@ describe('uma tentativa a mais, só uma', () => {
     relogio += 1500; t.tecla('C'); await espera();
     expect(tent()).toMatchObject([{ letra: 'A', ok: false }]);
     expect(tent()).toHaveLength(1);
+  });
+  it('a Revisão de hoje e a da matéria são a mesma revisão: respondida numa, abre corrigida na outra', async () => {
+    guardaSessao([{ m: 'mat', id: 'PQ1' }, { m: 'mat', id: 'PQ2' }]);
+    const hoje = '?ctx=revisao&seguir=', materia = '?ctx=revisao', troca = async (ctx: string) => { act(() => raiz?.unmount()); document.body.innerHTML = ''; return abre(ctx); };
+    let t = await abre(materia);
+    t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500; t.tecla('B'); t.tecla('Enter'); await espera();
+    t = await troca(hoje); expect([vivas(t.el), titulo(t.el)]).toEqual([[], 'Agora sim: é a B.']);
+    // e no outro sentido, no dia seguinte
+    relogio += 86400000; guardaSessao([{ m: 'mat', id: 'PQ1' }]);
+    t = await troca(hoje); expect(vivas(t.el)).toHaveLength(5);
+    t.tecla('C'); t.tecla('Enter'); await espera();
+    t = await troca(materia); expect([vivas(t.el), titulo(t.el)]).toEqual([[], 'Você marcou C. A resposta correta é B.']);
+    expect(tent()!.map((x) => x.letra)).toEqual(['A', 'C']);
   });
   it('quem acerta de primeira não vê nada disso', async () => {
     const t = await abre();

@@ -148,7 +148,8 @@ export function QuestaoTela() {
     setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res'); setChegando(false);
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
-    const dada = (ctx !== 'revisao' ? respostaDaVisita(id) : doDia ? doDia.find((x) => x.m === m && x.id === id) : respostaNaRevisao(m, id)) as { letra?: Letra; chance?: boolean; seg?: Letra } | null | undefined;
+    // (a da Revisão de hoje e a da matéria são a mesma revisão: a resposta dada hoje numa vale na outra)
+    const dada = (ctx !== 'revisao' ? respostaDaVisita(id) : doDia?.find((x) => x.m === m && x.id === id && x.letra) || respostaNaRevisao(m, id)) as { letra?: Letra; chance?: boolean; seg?: Letra } | null | undefined;
     setEscolha(dada?.seg || dada?.letra || null); setRevelado(!!dada?.letra); setErrou((dada?.chance && dada.letra) || null);
   }
   useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
@@ -175,7 +176,8 @@ export function QuestaoTela() {
     // a visita guarda as duas letras: quem recarrega ou volta encontra a mesma correção, e nunca outra tentativa
     const letra = errou || escolha, mais = errou ? { chance: true, seg: escolha } : chance ? { chance } : undefined;
     marcaRespondida(q.id, letra, mais);
-    if (doDia) anotaResposta(m, q.id, letra, mais); else if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra, ...mais });
+    if (doDia) anotaResposta(m, q.id, letra, mais);
+    if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra, ...mais });
     reveladoEm.current = Date.now();
     setAba('res');
     if (chance) {
@@ -183,7 +185,11 @@ export function QuestaoTela() {
       // numa coluna só, ela entra em cima das letras: a tela desce o mínimo para as duas aparecerem (scroll-margin em segunda-chance.css)
       // de novo quando a letra da dica chega: com ela a dica pode passar de uma para duas linhas, e a segunda ficava atrás das letras
       const desce = () => requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      desce(); requestAnimationFrame(() => document.fonts?.ready.then(desce));
+      desce();
+      // quem já rolou a tela para reler não é puxado de volta
+      const gestos = ['wheel', 'pointerdown', 'keydown'] as const, para = new AbortController();
+      gestos.forEach((g) => addEventListener(g, () => para.abort(), { signal: para.signal, passive: true }));
+      requestAnimationFrame(() => document.fonts?.ready.then(() => { if (!para.signal.aborted) desce(); para.abort(); }));
       return;
     }
     corrige();
