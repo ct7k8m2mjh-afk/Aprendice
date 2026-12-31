@@ -73,8 +73,10 @@ function letras(v: string, d: Pos): string {
 }
 function pedaco(v: string, d: Pos): string {
   const poe = (x: string) => (d.o.toks?.length && !d.o.mao ? realca(x, d.o.toks).map((r) => (r.marca ? `<mark>${esc(r.t)}</mark>` : letras(r.t, d))).join('') : letras(x, d));
+  // a vírgula fica com o número: ela caía sozinha no começo da outra linha ("1 000 / , e 10 000")
+  const pontua = (m: RegExpMatchArray) => /^[.,;:!?)]+(?=\s|$)/.exec(v.slice(m.index! + m[0].length))?.[0] ?? '';
   let out = '', i = 0;
-  for (const m of v.matchAll(MILHAR)) { out += poe(v.slice(i, m.index)) + `<span class="fo-nw">${m[1].replace(/\s/g, '\u2009')}${m[2] ? letras(m[2], d) : ''}</span>`; i = m.index! + m[0].length; }
+  for (const m of v.matchAll(MILHAR)) { out += poe(v.slice(i, m.index)) + `<span class="fo-nw">${m[1].replace(/\s/g, '\u2009')}${m[2] ? letras(m[2], d) : ''}${pontua(m)}</span>`; i = m.index! + m[0].length + pontua(m).length; }
   return out + poe(v.slice(i));
 }
 function texto(v: string, d: Pos): string {
@@ -103,7 +105,7 @@ function mat(ns: NoMat[], d: Pos): string {
     switch (n.t) {
       case 'txt': return texto(n.v, d);
       case 'frac': return inteira(n, d, (c) => `<span class="fo-fr${/[gpqyj]/.test(puraMat(n.n)) ? ' fo-perna' : ''}${c}"><i>${mat(n.n, d)}</i>${oculto(' sobre ', d)}<i>${mat(n.d, d)}</i></span>`);
-      case 'raiz': return inteira(n, d, (c) => `<span class="fo-rz${c}">${oculto('raiz de ', d)}${mat(n.v, d)}</span>`);
+      case 'raiz': return inteira(n, d, (c) => `<span class="fo-rz${/[²³]$/.test(puraMat(n.v)) ? ' fo-rz-x' : ''}${c}">${oculto('raiz de ', d)}${mat(n.v, d)}</span>`);
       case 'sup': return `<sup>${mat(n.v, d)}</sup>`;
       case 'sub': return `<sub>${mat(n.v, d)}</sub>`;
       case 'esp': return texto(n.w === 1 ? '\u2009' : ' ', d);

@@ -462,12 +462,15 @@
    Os ajustes estão nos arquivos (docs/revisao/mat/cenas/referencias/letra/faz_letras.py) e na altura (size-adjust): o "x" tem a mesma altura de antes */
 @font-face{font-family:'Livro Escolar';font-weight:400 500;font-display:swap;size-adjust:97%;ascent-override:105.7%;descent-override:23.2%;line-gap-override:0%;src:url('../assets/fontes/livro-escolar-comum.woff2') format('woff2')}
 @font-face{font-family:'Livro Escolar';font-weight:600 900;font-display:swap;size-adjust:97%;ascent-override:105.7%;descent-override:23.2%;line-gap-override:0%;src:url('../assets/fontes/livro-escolar-forte.woff2') format('woff2')}
+/* a mesma letra, só para o expoente que já vem pronto nela (x²), um pouco maior no nome do desenho, na tabela e na fração do texto, que são pequenos */
+@font-face{font-family:'Livro Expoente';font-weight:400 500;font-display:swap;size-adjust:111%;ascent-override:92.4%;descent-override:20.3%;line-gap-override:0%;unicode-range:U+B2,U+B3,U+B9,U+2070-208E;src:url('../assets/fontes/livro-escolar-comum.woff2') format('woff2')}
+@font-face{font-family:'Livro Expoente';font-weight:600 900;font-display:swap;size-adjust:111%;ascent-override:92.4%;descent-override:20.3%;line-gap-override:0%;unicode-range:U+B2,U+B3,U+B9,U+2070-208E;src:url('../assets/fontes/livro-escolar-forte.woff2') format('woff2')}
 .lv .fo-prio{--letra:'Livro Escolar'}
 .lv .fo-prio{--fonte:var(--letra),'Inter Tight Grego','Inter Tight Sinais','Noto Sinais',serif;font-family:var(--fonte)}
 .lv .fo-prio .fo-regra .fo-n,.lv .fo-prio thead th,.lv .fo-prio .fo-bt-2,.lv .fo-prio .fo-toc .fo-toc-tudo,.lv .fo-prio .fo-vl,.lv .fo-prio .fo-vesp a,.lv .fo-prio .fo-grade>.fo-e-outra .fo-conta{color:var(--tinta)}
 .lv .fo-prio .fo-figura .f-t.t-l,.lv .fo-prio .fo-figura .f-mao.t-l{fill:var(--tinta)}
 .lv .fo-prio .fo-figura text{--lapis:var(--tinta)}
-.lv .fo-prio .fo-figura .f-t.t-m{font-family:var(--fonte)}
+.lv .fo-prio .fo-figura .f-t,.lv .fo-prio .fo-figura .f-t.t-m,.lv .fo-prio .fo-txt tbody td,.lv .fo-prio .fo-tab tbody tr th,.lv .fo-prio thead th,.lv .fo-prio .fo-cena-pe,.lv .fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr{font-family:'Livro Expoente',var(--fonte)}
 .lv .fo-prio .fo-bt-2{font-weight:400}
 .lv .fo-prio{--p1:54px;--p2m:35px;--p2:26px;--p3:35px;--p4:21px;--p5:max(16px,calc(13px/var(--k)))}
 .lv .fo-prio{left:calc(32px/var(--m));top:calc(28px/var(--m))}
@@ -563,8 +566,27 @@
 /* o nome da linha é do apoio: a mesma letra; a conta não encosta na borda da caixa */
 .lv .fo-prio .fo-tab tbody th{font:600 19px/29px var(--fonte)}
 .lv .fo-prio .fo-regra.fo-quadro tbody td:last-child{padding-right:14px}
+/* LETRA MIÚDA (31/12/2026): em Matemática o expoente e o índice costumam ser a resposta. 70% do texto, nunca menos que isto na tela, já com o zoom:
+   --pi para expoente, índice e fração dentro de fração; --pf para o número da fração e o nome do desenho */
+.lv .fo-prio{--pi:11px;--pf:12px}
+.lv .fo-prio.fo-curta{--pi:10px;--pf:11px}
+.lv .fo-mesa .fo-prio sup,.lv .fo-mesa .fo-prio sub{font-size:max(.7em,calc(var(--pi)/var(--k)))}
+.lv .fo-prio .fo-fr>i{font-size:max(.78em,calc(var(--pf)/var(--k)))}
+.lv .fo-prio .fo-grade>button>i,.lv .fo-prio .fo-vesp a>i{font-size:max(14px,calc(var(--pf)/var(--k)))}
+.lv .fo-prio :is(.fo-fr,sup,sub) .fo-fr>i{font-size:max(.78em,calc(var(--pi)/var(--k)))}
+/* maiores, eles precisam de ar: o índice não encosta no parêntese nem no traço da fração, e o expoente não encosta no traço nem na linha de cima */
+.lv .fo-mesa .fo-prio sub{margin-right:.07em}
+.lv .fo-prio .fo-regra .fo-conta sub,.lv .fo-prio .fo-regra .fo-g sub,.lv .fo-prio .fo-regra tbody td sub{margin-right:.13em}
+.lv .fo-prio .fo-fr>i:first-child:has(sub){padding-bottom:.24em}
+.lv .fo-prio .fo-fr>i:first-child:has(sup){padding-top:.16em}
+.lv .fo-prio .fo-fr>i:last-child:has(sup){padding-top:.2em}
+.lv .fo-prio tbody td .fo-fr>i:first-child:has(sup){padding-top:0}
+.lv .fo-prio .fo-rz-x{padding-right:.2em}
+.lv .fo-prio .fo-rz:has(sup){padding-top:.2em}
+.lv .fo-prio :is(p,.fo-q,li>span,.fo-cuid) .fo-rz:has(sup){margin-top:-.14em}
+.lv .fo-prio .fo-figura .f-t tspan:is([font-size],[style*="font-size"]):not([style*="1.32em"]){font-size:max(.7em,calc(var(--pi)*var(--ff)))!important}
 /* 5. os nomes do desenho: o mesmo tamanho na tela, seja qual for a figura */
-.lv .fo-prio .fo-figura .f-t{font-size:min(18px,calc(13.2px*var(--ff)))}
+.lv .fo-prio .fo-figura .f-t{font-size:max(min(18px,calc(13.2px*var(--ff))),calc(var(--pf)*var(--ff)))}
 .lv .fo-prio .fo-figura .f-t.t-m{font-size:min(21px,calc(17px*var(--ff)))}
 /* conta com raiz desenhada: a letra fica do tamanho em que a raiz foi medida; e o índice não apaga a letra ao lado */
 .lv .fo-prio .fo-figura .f-t.t-raiz{font-size:18px}
