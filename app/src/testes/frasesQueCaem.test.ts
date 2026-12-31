@@ -35,10 +35,13 @@ describe('frase pedida nos slides: só entra com questão real que a justifique'
       }).map((f) => `${f.id}: ${f.frase}`);
       expect(faltam).toEqual([]);
     });
-  it.skipIf(!existsSync(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')))(`${m}: a questão citada está no ar e é do mesmo conteúdo`, () => {
+  it.skipIf(!existsSync(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')))(`${m}: a questão citada está no ar e é do mesmo conteúdo (ou do tema, se o conteúdo tem poucas)`, () => {
       const banco = new Map((ler(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')) as { id: string; sub: string; pendente?: string; retirada?: unknown }[]).map((q) => [q.id, q]));
+      // conteúdo com menos de 10 questões no ar aceita questão do mesmo tema (I01.10 tem uma só)
+      const noAr = [...banco.values()].filter((q) => !q.pendente && !q.retirada), n = (sub: string) => noAr.filter((q) => q.sub === sub).length;
+      const vale = (q: string, sub: string) => { const x = noAr.find((y) => y.id === q); return !!x && (x.sub === sub || (n(sub) < 10 && x.sub.split('.')[0] === sub.split('.')[0])); };
       // questão pode sair do ar depois (anulada): basta uma das citadas continuar valendo
-      const ruins = Object.entries(just[m]).flatMap(([sub, l]) => l.filter((j) => !j.nao_cai && !j.questoes!.some((q) => { const x = banco.get(q); return x && !x.pendente && !x.retirada && x.sub === sub; })).map((j) => `${sub}: ${j.frase}`));
+      const ruins = Object.entries(just[m]).flatMap(([sub, l]) => l.filter((j) => !j.nao_cai && !j.questoes!.some((q) => vale(q, sub))).map((j) => `${sub}: ${j.frase}`));
       expect(ruins).toEqual([]);
     });
   }
