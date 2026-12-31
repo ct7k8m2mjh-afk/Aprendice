@@ -194,6 +194,9 @@ p { margin: 0; text-wrap: pretty; }
 /* relação curta que não quebra no meio ("q < 0"; revisão de 21/11/2026, 4ª passada T4) */
 .nq { white-space: nowrap; }
 
+/* Dia/Noite: a cor troca de uma vez, sem um pedaço da tela ficar claro por mais um instante (Casca.tsx, usaTema) */
+html.trocando-tema *, html.trocando-tema *::before, html.trocando-tema *::after { transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
