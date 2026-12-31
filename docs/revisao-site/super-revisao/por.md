@@ -278,5 +278,5 @@ Preconceito do personagem dito como fato (Pf23d181b, `erradas.A`, corrigida): bu
 ## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
 
 7 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
-(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 5. Anuladas 3: `P9efb2f59`, `P9e46b252`, `P035e3f0`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 5. Anuladas 2: `P9efb2f59`, `P9e46b252`. Fora do ar até o print ser refeito: `P035e3f0`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
 vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
