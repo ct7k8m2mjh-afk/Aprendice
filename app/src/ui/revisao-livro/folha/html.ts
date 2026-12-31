@@ -48,8 +48,8 @@ export interface OpHtml {
 interface Pos { p: number; o: OpHtml }
 
 /** o traço em cima do algarismo que se repete na dízima: a letra da página não tem lugar para o sinal combinado, que saía de lado */
-const TRACO = /(\d)\u0305/g;
-const comTraco = (h: string) => h.replace(TRACO, '<span class="fo-ov">$1</span>');
+const TRACO = /([\dA-Za-z])([\u0304\u0305])/g;
+const comTraco = (h: string) => h.replace(TRACO, (_, c: string, t: string) => `<span class="fo-ov">${c}${/\d/.test(c) ? '' : `<span class="sr">${t}</span>`}</span>`);
 /** o que não se separa no fim da linha: palavra de uma letra ("a", "x"), sinal e os números dele ("b + d", "= 15"), número e unidade ("50 mg").
  *  Troca o espaço por um que não quebra: o texto tem as mesmas letras, na mesma posição */
 const UNE: [RegExp, string][] = [[/(^|[\s(“])([A-Za-zÀ-ú]) (?=\S)/g, '$1$2\u00A0'], [/ (?=[=≈≠≤≥<>·+−×÷] )/g, '\u00A0'], [/([·+−×÷]) (?=\S)/g, '$1\u00A0'], [/(\d) (?=(?:m|cm|mm|km|dm|L|mL|kg|g|mg|h|min|s|km\/h|m\/s|mg\/mL|g\/cm³|m[²³]|cm[²³]|km²)(?![A-Za-zÀ-ú]))/g, '$1\u00A0']];
@@ -99,7 +99,7 @@ function mat(ns: NoMat[], d: Pos): string {
   return ns.map((n): string => {
     switch (n.t) {
       case 'txt': return texto(n.v, d);
-      case 'frac': return inteira(n, d, (c) => `<span class="fo-fr${c}"><i>${mat(n.n, d)}</i>${oculto(' sobre ', d)}<i>${mat(n.d, d)}</i></span>`);
+      case 'frac': return inteira(n, d, (c) => `<span class="fo-fr${/[gpqyj]/.test(puraMat(n.n)) ? ' fo-perna' : ''}${c}"><i>${mat(n.n, d)}</i>${oculto(' sobre ', d)}<i>${mat(n.d, d)}</i></span>`);
       case 'raiz': return inteira(n, d, (c) => `<span class="fo-rz${c}">${oculto('raiz de ', d)}${mat(n.v, d)}</span>`);
       case 'sup': return `<sup>${mat(n.v, d)}</sup>`;
       case 'sub': return `<sub>${mat(n.v, d)}</sub>`;
@@ -108,7 +108,7 @@ function mat(ns: NoMat[], d: Pos): string {
     }
   }).join('');
 }
-/** o parêntese que abre e a pontuação que fecha ficam na mesma linha da conta que não quebra */
+/** o parêntese que abre, o sinal de menos e a pontuação que fecha ficam na mesma linha da conta que não quebra */
 type NoColado = NoFolha | { t: 'cola'; f: NoFolha[] };
 function cola(ns: NoFolha[]): NoColado[] {
   const inteiro = (n: NoFolha | undefined) => !!n && (n.t === 'mat' || (n.t === 'marca' && n.m === 'n'));
@@ -118,8 +118,8 @@ function cola(ns: NoFolha[]): NoColado[] {
     const n = ns[i];
     if (!inteiro(n)) { out.push(n); continue; }
     const f: NoFolha[] = [n], ant = out[out.length - 1], dep = ns[i + 1];
-    const a = ant?.t === 'txt' ? /[(“"]$/.exec(ant.v) : null, b = dep?.t === 'txt' ? /^[.,;:!?)”"]+/.exec(dep.v) : null;
-    if (a && ant?.t === 'txt') { out[out.length - 1] = { t: 'txt', v: ant.v.slice(0, -1) }; f.unshift({ t: 'txt', v: a[0] }); }
+    const a = ant?.t === 'txt' ? /(?:[(“"][−±]?|[−±])$/.exec(ant.v) : null, b = dep?.t === 'txt' ? /^[.,;:!?)”"]+/.exec(dep.v) : null;
+    if (a && ant?.t === 'txt') { out[out.length - 1] = { t: 'txt', v: ant.v.slice(0, -a[0].length) }; f.unshift({ t: 'txt', v: a[0] }); }
     if (b && dep?.t === 'txt') { ns = [...ns.slice(0, i + 1), { t: 'txt', v: dep.v.slice(b[0].length) }, ...ns.slice(i + 2)]; f.push({ t: 'txt', v: b[0] }); }
     out.push(f.length > 1 ? { t: 'cola', f } : n);
   }

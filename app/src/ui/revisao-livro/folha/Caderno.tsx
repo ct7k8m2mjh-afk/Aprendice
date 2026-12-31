@@ -30,6 +30,14 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
 /** o apoio: 0,8 do texto de hoje, sem passar de 14,8 px na tela para baixo */
 const miudo = (k0: number) => Math.min(1, Math.max(0.8, 14.8 / (21 * k0)));
 
+/** onde a conta acaba na tela, sem o texto que só o leitor de tela ouve (" sobre ", "raiz de "): ele é mais largo que a fração e fazia a resposta encolher à toa */
+const direita = (c: HTMLElement) => {
+  let x = 0; const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), r = document.createRange();
+  for (let n: Node | null; (n = w.nextNode());) if (!n.parentElement!.closest('.sr')) { r.selectNodeContents(n); x = Math.max(x, r.getBoundingClientRect().right); }
+  c.querySelectorAll('svg').forEach((e) => { x = Math.max(x, e.getBoundingClientRect().right); });
+  return x;
+};
+
 /* ---------- a mesa ---------- */
 const TOPO = 56, MARGEM = 28, PE = 30, LADO = 32, ABAS = 62, FOLHA_W = 668, FOLHA_H = 700, ZOOM_MAX = 1.25;
 export interface Mesa { k: number; /** quanto a pauta encolheu dentro da mesma moldura (1 = nada) */ m: number; Wf: number; Hf: number; vez: number }
@@ -96,13 +104,14 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       d.querySelectorAll<HTMLElement>('li[data-justo]').forEach((l) => { l.style.height = l.dataset.justo!; l.removeAttribute('data-justo'); });
       d.classList.remove('fo-cheia');
       const passa = () => Math.ceil((d.scrollHeight - d.clientHeight - 1) / 30) * 30;
-      const cede = (falta: number) => {
-        const lis = [...d.querySelectorAll<HTMLElement>('.fo-ex li')].map((l) => { const h = l.offsetHeight; return { l, h, sobra: Math.max(0, h - Math.max(48, (l.children[1] as HTMLElement).offsetHeight + 2, (l.children[2] as HTMLElement).offsetHeight + 2)) }; });
+      const cede = (falta: number, folga: number) => {
+        const lis = [...d.querySelectorAll<HTMLElement>('.fo-ex li')].map((l) => { const h = l.offsetHeight; return { l, h, sobra: Math.max(0, h - Math.max(48, (l.children[1] as HTMLElement).offsetHeight + 2, (l.children[2] as HTMLElement).offsetHeight + folga)) }; });
         const total = lis.reduce((a, x) => a + x.sobra, 0), tira = Math.min(falta, Math.floor(total / 30) * 30);
         if (tira > 0) lis.forEach(({ l, h, sobra }) => { l.dataset.justo ??= l.style.height; l.style.height = h - tira * sobra / total + 'px'; });
       };
-      if (passa() > 0) cede(passa());
-      if (passa() > 0) { d.classList.add('fo-cheia'); cede(passa()); }
+      if (passa() > 0) cede(passa(), 6); // primeiro com um respiro em volta da fração
+      if (passa() > 0) cede(passa(), 2);
+      if (passa() > 0) { d.classList.add('fo-cheia'); cede(passa(), 2); }
     });
     // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
     raiz.current?.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
@@ -234,8 +243,8 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
       // a resposta é a maior letra, mas cabe na caixa
       const fim = (cx.current?.clientWidth || 0) - 12;
       ref.current?.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => {
-        u.style.fontSize = ''; const c = u.closest<HTMLElement>('.fo-conta')!, r = document.createRange(); r.selectNodeContents(c);
-        for (let t = parseFloat(getComputedStyle(u).fontSize) - 4; t >= 32 && (r.getBoundingClientRect().right - cx.current!.getBoundingClientRect().left) / M.k > fim; t -= 4) u.style.fontSize = t + 'px';
+        u.style.fontSize = ''; const c = u.closest<HTMLElement>('.fo-conta')!, dir = () => direita(c);
+        for (let t = parseFloat(getComputedStyle(u).fontSize) - 4; t >= 32 && (dir() - cx.current!.getBoundingClientRect().left) / M.k > fim; t -= 4) u.style.fontSize = t + 'px';
       });
     }
     if (q) { q.style.height = ''; q.style.height = Math.max(1, Math.round((q.offsetHeight - 15) / 30 + .3)) * 30 + 15 + 'px'; }

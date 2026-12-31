@@ -28,10 +28,16 @@ for (const { e } of textos) {
   for (const w of t.match(new RegExp(`(?<![-${L}])[${L}]+(?![-${L}])`, 'g')) || []) inteira.set(w, (inteira.get(w) || 0) + 1);
 }
 const nums = (t: string) => t.match(/\d+/g) || [];
+// sobras do caderno que saem de propósito (semSobrasDaPagina, 31/12/2026): AA, R A S C U N H O, "V"/"VI" antes de "Questão 46" e as
+// pernas das letras da linha cortada no pé; os números que saem com elas ("{67}", "10 / 27") aparecem na conta das numerações
+const semSobras = (t: string, m: string) => {
+  const r = t.replace(/ ?\n ?/g, '\n').replace(/^(?:AA|R A S C U N H O)$/gm, '').replace(/^VI? (?=Questão \d{1,3}$)/gm, '').trim();
+  return /^(mat|fis|qui)$/.test(m) ? r : r.replace(/\n[jpqçgy ,\n]{3,}$/, '');
+};
 const MARCA = /^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm;
 for (const { m, q, e } of textos) {
   const novo = textoDoPrint(e, { numero: q.n, materia: m }), sim = textoDoPrint(e, { numero: q.n, materia: m, comNumero: true });
-  const id = `${m}/${q.id} ${q.escola} ${q.ano} nº ${q.n}`, cru = e.replace(/[ \t\u00a0]+/g, ' ').replace(MARCA, '');
+  const id = `${m}/${q.id} ${q.escola} ${q.ano} nº ${q.n}`, cru = semSobras(e.replace(/[ \t\u00a0]+/g, ' ').replace(MARCA, ''), m);
   // 1. letras: nenhuma some nem muda (fora a palavra "questão" do cabeçalho)
   const so = (t: string) => t.toLowerCase().replace(new RegExp(`[^${L}]`, 'g'), '');
   if (so(cru) !== so(sim)) soma('LETRA mudou', id);

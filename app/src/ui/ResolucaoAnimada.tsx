@@ -268,7 +268,7 @@ export function ResolucaoAnimada({ r, materia, encaixada, oculta }: { r: Resoluc
     const f = (e: globalThis.KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const alvo = e.target as HTMLElement | null;
-      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable)) return;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable || alvo.getAttribute('role') === 'slider')) return; // no controle das partes, as setas são dele
       const dentro = !!(alvo && secao.current?.contains(alvo));
       if (!ativa && !dentro) return;
       // fora da resolução, com outra coisa focada (um botão da tela), o espaço é desse botão

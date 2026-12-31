@@ -77,6 +77,19 @@ function semPalavraPorLinha(ls: string[]): string[] {
   return out;
 }
 
+/** Sobras do caderno e da fonte do PDF (varredura de 31/12/2026, perto de 400 questões): a âncora "{67}" da Fuvest, o "AA" e o
+ *  "10 / 27" da UEL, o "R A S C U N H O" do pé, o quadradinho lido como "V" ou "VI" antes de "Questão 46", as pernas das letras da
+ *  linha cortada embaixo ("q q p ,") e as aspas que a fonte Symbol trocou ("―caimbé‖", "‗indústria cultural‘"). Só o par completo
+ *  vira aspas: "―" sozinho pode ser o travessão da fala. */
+function semSobrasDaPagina(t: string, comNumero: boolean, materia?: string): string {
+  let r = t.replace(/^\{(\d{1,3})\}$\n?/gm, (_, n: string) => (comNumero ? n + '.\n' : ''))
+    .replace(/^(?:AA|\d{1,2} \/ \d{2}|R A S C U N H O)$\n?/gm, '')
+    .replace(/^VI? (?=Questão \d{1,3}$)/gm, '')
+    .replace(/―([^―‖]*)‖/g, '“$1”').replace(/‗([^‗‘]*)‘/g, '‘$1’');
+  if (!/^(mat|fis|qui)$/.test(materia || '')) r = r.replace(/\n[jpqçgy ,\n]{3,}$/, '');
+  return r.replace(/\n{3,}/g, '\n\n').trim();
+}
+
 /** a frase de cima pede um número ("responda às questões 13 e" / "14.", "para responder a QUESTÃO" / "21."): ele fica */
 const PEDE_NUMERO = /(?:^|[\s(])(?:e|a|ao|à|às|and|to|de|n[º°o]\.?|quest(?:ão|ões|oes|ao)|questions?|itens|item|textos?)$/i;
 
@@ -84,6 +97,7 @@ export function textoDoPrint(bruto: string, { numero, comNumero = false, materia
   let t = bruto.replace(/\r/g, '').replace(/[\u000e\u0010]/g, '–').replace(/[\u0000-\u0008\u000b\u000c\u000f\u0011-\u001f\u0080-\u009f]/g, ' ')   // travessão e marcas invisíveis da prova
     .replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   t = t.replace(/^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm, '').trim();   // marca d'água da página
+  t = semSobrasDaPagina(t, comNumero, materia);
   t = semNumeracao(t, materia)
     .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^(?:wifi|bfi|safi|molefi|sci-?fi|hi-?fi)$/i.test(b) ? m : a + b))   // "confi ssão"
     .replace(/(?<!\bm)([aiu]çã) o(?![a-zà-ÿ])/g, '$1o');                           // "consolidaçã o"
