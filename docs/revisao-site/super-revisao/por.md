@@ -201,6 +201,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - Pd6c6e867 (UEG 2026/2 q5, oficial C; SR-3, 30/12): os dois professores às cegas marcaram D (expositiva); o texto expõe estudos e hipóteses de pesquisadores.
 - Pee47b572 (UFSM 2026 q90, P10.2; SR-3, 30/12): duas certas, A e C; os dois professores às cegas concordam.
 - Pb36032ab (Unimontes 2024 q5, P03.2, oficial A; SR-3, 31/12): nenhuma alternativa inteiramente certa, segundo os dois professores às cegas (um marcou D, o outro A com certeza baixa).
+- Confirmadas, não anuladas (31/12): P7dffd0b2 (PUC Minas Medicina 2022/2 q12, oficial B; a A é defensável para quem aceita "este" na retomada) e P28e29367 (Acafe 2025 Verão q2, oficial A): os dois professores às cegas chegaram à oficial; a ressalva está num campo visível.
 - Confirmada, não anulada: Pe96d3de9 (Fuvest 2027 q8, oficial D): os dois professores às cegas marcaram D com certeza alta.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
 - P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
