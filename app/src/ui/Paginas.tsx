@@ -16,6 +16,9 @@ export interface Peca {
   cheia?: boolean;
   /** cola na peça de antes, sem o espaço entre blocos (passo seguinte da mesma lista) */
   junto?: boolean;
+  /** só se separa da peça de antes quando as duas não cabem numa parte (a pegadinha, embaixo da resposta). O número é a altura que elas
+   *  economizam juntas: um bloco só, sem os respiros do meio */
+  comAntes?: number;
 }
 
 const VAO = 16;
@@ -25,6 +28,7 @@ const VAO = 16;
 export function rotuloParte(id: string | undefined): string {
   if (!id) return 'Continuar';
   if (id === 'resposta') return 'Ver a resposta';
+  if (id === 'pegadinha') return 'Ver a pegadinha';
   if (id === 'animada' || id === 'passo-0') return 'Ver a resolução';
   return 'Continuar';
 }
@@ -34,9 +38,10 @@ export function reparte(pecas: Peca[], alt: Map<string, number>, H: number): num
   let cur: number[] = [], h = 0;
   pecas.forEach((p, i) => {
     if (p.cheia) { if (cur.length) pags.push(cur); pags.push([i]); cur = []; h = 0; return; }
-    const a = alt.get(p.id) || 0;
+    const a = (alt.get(p.id) || 0) - (cur.length ? p.comAntes || 0 : 0);
     const v = cur.length && !p.junto ? VAO : 0;
-    if (cur.length && h + v + a > H) { pags.push(cur); cur = [i]; h = a; } else { cur.push(i); h += v + a; }
+    const de = pecas[i + 1]?.comAntes, par = de ? a + (alt.get(pecas[i + 1].id) || 0) - de : 0;   // com a de baixo, se as duas couberem juntas
+    if (cur.length && !(p.comAntes && H <= 0) && h + v + (par <= H ? Math.max(a, par) : a) > H) { pags.push(cur); cur = [i]; h = a; } else { cur.push(i); h += v + a; }
   });
   if (cur.length) pags.push(cur);
   return pags.length ? pags : [[]];
@@ -68,6 +73,7 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
     const c = corpo.current, m = mede.current;
     if (!c || !m) return;
     const calcula = () => {
+      if (c.closest('[hidden]')) return;   // escondida (o aluno abriu a Teoria): as partes ficam como estavam
       const alt = new Map<string, number>();
       m.querySelectorAll<HTMLElement>(':scope > [data-peca]').forEach((e) => alt.set(e.dataset.peca!, e.getBoundingClientRect().height));
       const v = reparte(pecas, alt, c.clientHeight - 8); // folga: a peça que abre a parte recupera a borda de cima
