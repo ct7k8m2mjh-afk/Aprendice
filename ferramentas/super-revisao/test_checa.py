@@ -70,6 +70,20 @@ def test_dica_letra():
         assert 'dica-letra' not in tipos(res(pista=bom), q), bom
 
 
+def test_fim_vazio():
+    for ruim in ({'faz': 'Conclua', 'conta': 'alternativa D', 'porque': 'É a correta.'}, {'faz': 'Conclua', 'conta': '→ B', 'porque': 'A alternativa B é a correta.'},
+                 {'faz': 'Conclua', 'conta': '', 'porque': 'É a alternativa C.'}):
+        assert 'fim-vazio' in tipos(res(passos=[ruim])), ruim
+    for bom in ({'faz': 'Conclua', 'conta': '2/4 = 50%: alternativa C', 'porque': 'É a metade.'}, {'faz': 'Conclua', 'conta': 'alternativa B', 'porque': 'Só o rato tem as duas marcas.'}):
+        assert 'fim-vazio' not in tipos(res(passos=[bom])), bom
+
+
+def test_marca_crua():
+    assert 'marca-crua' in tipos(res(armadilha='O gênero ~~Aedes~~ transmite a dengue.'))
+    assert 'marca-crua' in tipos(res(armadilha='"é **INCORRETO** afirmar"'))
+    assert 'marca-crua' not in tipos(res(armadilha='O verbo cabe na lacuna: ____.'))
+
+
 def test_campo_oculto():
     assert 'campo-oculto' in tipos(res(armadilha='A E é discutível (veja o alerta).'))
     assert 'campo-oculto' not in tipos(res(armadilha='Confira a pista do limoneno.'))
