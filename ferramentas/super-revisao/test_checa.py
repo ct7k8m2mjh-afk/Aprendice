@@ -62,6 +62,14 @@ def test_passo_raso():
     assert 'passo-raso' not in tipos(res(passos=bom))
 
 
+def test_dica_letra():
+    q = dict(Q, gab='B')
+    for ruim in ('Na B, complete o quadrado.', 'Comece pela B e veja o expoente.', 'Compare as duas quase iguais, B e C.', 'Depois confira a alternativa B.', 'Leia de novo os pares de B.'):
+        assert 'dica-letra' in tipos(res(pista=ruim), q), ruim
+    for bom in ('Complete o quadrado e olhe o vértice.', 'Na C, conte os lados.', 'Calcule f(x) = Ax + B antes.', 'Pense em quem bebe e em que hora.'):
+        assert 'dica-letra' not in tipos(res(pista=bom), q), bom
+
+
 def test_campo_oculto():
     assert 'campo-oculto' in tipos(res(armadilha='A E é discutível (veja o alerta).'))
     assert 'campo-oculto' not in tipos(res(armadilha='Confira a pista do limoneno.'))
