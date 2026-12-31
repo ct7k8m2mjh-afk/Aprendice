@@ -18,6 +18,7 @@ import { materiaDaArea } from '../dados/provasCompletas';
 import { ORDEM_PARTES, PARTES_ENEM, temPartes, tituloDaBarra, type ParteEnem } from './simulados';
 import { acaoDaParte, andamentoDaEdicao, comRomanos, horasMinutos, questoesDaParte, sidDaParte, situacaoDaProva, tempoDaProva } from './simuladoConvite';
 import { chaveAndamento } from './simuladosAndamento';
+import { semRodadas } from './refazer';
 
 /** Os dois atalhos para as páginas do catálogo, que a proposta do mapa não tinha: "Sobre a prova" (/provas/<id>), no
  *  cartão da prova, e "Todas as N faculdades" (/provas), embaixo do mapa. Ligados, pequenos, para essas páginas não
@@ -501,7 +502,8 @@ export function linhasDosSimulados(andamentos: SimuladoAndamento[], feitos: Simu
   const linhas: LinhaSimulado[] = andamentos.map((s) => ({
     chave: 'and:' + chaveAndamento(s), nome: tituloDaBarra(s), situacao: `${Object.keys(s.resp || {}).length} de ${s.itens.length} respondidas`, acao: 'continuar', andamento: chaveAndamento(s),
   }));
-  for (const f of [...feitos].sort((a, b) => b.ts - a.ts))
+  // as rodadas de "refazer" ficam no resultado de onde saíram (logica/refazer.ts)
+  for (const f of semRodadas(feitos).sort((a, b) => b.ts - a.ts))
     linhas.push({ chave: 'res:' + f.ts, nome: tituloDaBarra(f), situacao: `${pctDe(f)}% de acertos`, acao: 'resultado', ts: f.ts });
   return linhas;
 }
@@ -526,7 +528,7 @@ export const MAX_INGRESSOS = 3;
  * mais novo (0 quando não subiu).
  */
 export function ingressos(feitos: SimuladoFeito[], max = MAX_INGRESSOS): { lista: Ingresso[]; subiu: number } {
-  const todos = [...feitos].sort((a, b) => b.ts - a.ts), tres = todos.slice(0, max);
+  const todos = semRodadas(feitos).sort((a, b) => b.ts - a.ts), tres = todos.slice(0, max);
   const top = Math.max(...tres.map(pctDe)), iTop = tres.findIndex((f) => pctDe(f) === top);
   const lista = tres.map((f, k) => ({ ts: f.ts, nome: nomeCurto(f), tipo: tipoDoSimulado(f.sid), dia: diaCurto(f.ts), tempo: tempoGasto(f.seg), pct: pctDe(f), melhor: tres.length > 1 && k === iTop }));
   // desde o primeiro simulado de todos, a mesma conta da pista do Início (logica/inicio.ts, resultadosDaPista)

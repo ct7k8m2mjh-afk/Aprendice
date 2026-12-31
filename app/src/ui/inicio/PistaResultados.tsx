@@ -7,12 +7,13 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Estado } from '../../estado/tipos';
 import { resultadosDaPista } from '../../logica/inicio';
+import { semRodadas } from '../../logica/refazer';
 import { IcSeta } from './pecas';
 import { montaPista } from './pista';
 
 export function PistaResultados({ e, prova }: { e: Estado; prova: string | null }) {
   const vai = useNavigate();
-  const { bandeiras, dif, total } = resultadosDaPista(e.simuladosFeitos || []);
+  const { bandeiras, dif, total } = resultadosDaPista(semRodadas(e.simuladosFeitos || []));
   const janela = useRef<HTMLDivElement>(null), palco = useRef<HTMLDivElement>(null);
   // a pista só é remontada quando os resultados (ou a prova da chegada) mudam
   const chave = JSON.stringify([bandeiras, prova]);

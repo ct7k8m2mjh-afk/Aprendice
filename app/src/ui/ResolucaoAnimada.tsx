@@ -6,7 +6,7 @@ import { diagrama, montaRoteiro, pedacoEhFormula, quebrasConta, tokensProsa, typ
 import { textoCorrecao } from '../logica/aspas';
 import type { Punnett } from '../logica/punnett';
 import { animaPasso, type Controle } from './motorAnima';
-import { comFracoes, Fracao, MateriaDoTexto } from './Fracao';
+import { comFracoes, Fracao, FracoesDaResposta, MateriaDoTexto } from './Fracao';
 import { Icone } from './Icone';
 
 /**
@@ -111,7 +111,7 @@ function paginasDaFolha(f: HTMLElement): Folhas {
   alt.forEach((a, k) => { if (k > 0 && h + a > H) { ini.push(k); h = a; } else h += a; });
   return { ini, justo, rola };
 }
-export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; materia?: string;
+export function ResolucaoAnimada({ r, materia, encaixada, oculta }: { r: Resolucao; materia?: string; /** a correção está guardada atrás de outra aba: pausa, e as teclas são da tela */ oculta?: boolean;
   /** painel do computador: a folha ocupa a altura que sobra e os passos viram folhas (sem rolagem) */ encaixada?: boolean }) {
   const rt = useMemo(() => montaRoteiro(r, materia), [r, materia]);
   const n = rt.passos.length;
@@ -132,6 +132,8 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   // mais de uma folha, só a última aparecia e não havia como ver os outros passos; 30/12/2026)
   const porFolha = menos && !!encaixada;
 
+  useEffect(() => { if (oculta) setTocando(false); }, [oculta]);
+
   // nova resolução (outra questão): volta ao começo
   useEffect(() => { if (!porFolha) setAtual(menos ? n : -1); setTocando(false); }, [rt]); // eslint-disable-line react-hooks/exhaustive-deps
   // a letra à mão já fica carregada: sem ela, o primeiro voo dos termos saía medido na letra errada
@@ -150,7 +152,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   useLayoutEffect(() => {
     const f = folha.current;
     if (!encaixada || !f || atual < 0) return;
-    const mede = () => { const v = paginasDaFolha(f); setFolhas((x) => (JSON.stringify(x) === JSON.stringify(v) ? x : v)); };
+    const mede = () => { if (f.closest('[hidden]')) return; const v = paginasDaFolha(f); setFolhas((x) => (JSON.stringify(x) === JSON.stringify(v) ? x : v)); };
     mede();
     if (typeof ResizeObserver === 'undefined') return;
     let w = f.clientWidth, h = f.clientHeight;
@@ -173,7 +175,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     ajustaContas(f);
     if (typeof ResizeObserver === 'undefined') return;
     let larg = f.clientWidth;
-    const ro = new ResizeObserver(() => { if (f.clientWidth !== larg) { larg = f.clientWidth; ajustaContas(f); } });
+    const ro = new ResizeObserver(() => { if (f.clientWidth && f.clientWidth !== larg) { larg = f.clientWidth; ajustaContas(f); } });
     ro.observe(f);
     return () => ro.disconnect();
   }, [atual, rt, arranjo]);
@@ -259,7 +261,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
 
   // teclado: enquanto a resolução toca (de 0 ao último passo) ou o foco está nela, ←, → e espaço são dela
   // (folha a folha: enquanto houver folha para aquele lado; na última, → volta a ser da questão, como no fim da animação)
-  const ativa = porFolha ? varias : atual >= 0 && atual < n;
+  const ativa = !oculta && (porFolha ? varias : atual >= 0 && atual < n);
   const acoes = useRef({ alterna, anterior, proximo, temAntes, temDepois });
   acoes.current = { alterna, anterior, proximo, temAntes, temDepois };
   useEffect(() => {
@@ -365,12 +367,12 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
                   <div key={l} className="ra-lin">
                     {rt.linhas[l].pre && <PreContas pre={rt.linhas[l].pre!} l={l} />}
                     <Linha L={rt.linhas[l]} l={l} riscos={riscos} ate={atual >= n ? n : visivel} />
-                    {rt.linhas[l].nota && <span className="ra-nota" data-nota={l}>{comFracoes(vis(rt.linhas[l].nota!))}</span>}
+                    {rt.linhas[l].nota && <span className="ra-nota" data-nota={l}><FracoesDaResposta texto={vis(rt.linhas[l].nota!)} frase /></span>}
                     {rt.linhas[l].cruza && <QuadroPunnett q={rt.linhas[l].cruza!} l={l} />}
                     {rt.linhas[l].reacao && <ReacaoExtra s={rt.linhas[l].reacao!} l={l} />}
                   </div>
                 ))}
-                {p.porque && <p className="ra-porque">{comFracoes(vis(p.porque))}</p>}
+                {p.porque && <p className="ra-porque"><FracoesDaResposta texto={vis(p.porque)} frase /></p>}
               </div>
             </li>
           ))}

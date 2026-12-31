@@ -53,7 +53,7 @@ async function abre() {
     const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, repeat });
     if (alvo.dispatchEvent(ev) && key === 'Enter' && alvo.isConnected && alvo.tagName === 'BUTTON') alvo.click();
   });
-  const parte = () => el.querySelector('.pg-pontos .sr')?.textContent ?? '';
+  const parte = () => el.querySelector('.resolucao:not([hidden]) .pg-pontos .sr')?.textContent ?? '';
   const botao = () => [...el.querySelectorAll<HTMLElement>('.pg-pe .btn')].pop()?.textContent?.trim();
   return { el, tecla, parte, botao };
 }
@@ -78,6 +78,20 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     t.tecla('Enter');
     expect(onde).toBe('/m/mat/q/PQ2');
     expect(pegaEstado().materias.mat!.q.PQ1.tent.length).toBe(1);
+  });
+  it('ir à Teoria e voltar não recomeça a correção: ela fica na parte em que estava (30/12/2026)', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    relogio += 1500;
+    t.tecla('Enter'); t.tecla('Enter');
+    expect(t.parte()).toBe('Parte 3 de 4');
+    const animada = t.el.querySelector('.ra');
+    const aba = (n: string) => act(() => { [...t.el.querySelectorAll<HTMLElement>('[role="tab"]')].find((x) => x.textContent === n)!.click(); });
+    aba('Teoria');
+    expect(t.el.querySelector('.resolucao')!.hasAttribute('hidden')).toBe(true);
+    aba('Resolução');
+    expect([t.parte(), t.el.querySelector('.resolucao')!.hasAttribute('hidden')]).toEqual(['Parte 3 de 4', false]);
+    expect(t.el.querySelector('.ra')).toBe(animada); // a mesma animação, não outra do zero
   });
   it('confirmando com o mouse, o foco não fica em "Próxima questão" e o Enter mostra a resolução', async () => {
     const t = await abre();
@@ -113,6 +127,20 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     act(() => { aba.click(); aba.focus(); });
     t.tecla('Enter');
     expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
+  });
+  it('fechada a Teoria com Enter, o Enter seguinte segue em frente, em vez de abrir a Teoria de novo', async () => {
+    const t = await abre(), quadro = () => act(() => new Promise<void>((r) => { requestAnimationFrame(() => r()); }));
+    const teoria = () => [...t.el.querySelectorAll<HTMLElement>('.q-lado [role="tab"]')].find((b) => b.textContent?.trim() === 'Teoria')!;
+    t.tecla('B');
+    act(() => { teoria().click(); teoria().focus(); });
+    t.tecla('Enter'); await quadro(); t.tecla('Enter'); await espera(); await quadro();
+    expect(pegaEstado().materias.mat!.q.PQ1.tent.at(-1)!.letra).toBe('B'); // antes, a resposta nunca era confirmada
+    relogio += 1500;
+    act(() => { teoria().click(); teoria().focus(); });
+    t.tecla('Enter'); await quadro();
+    expect(t.parte()).toMatch(/^Parte 1/);
+    t.tecla('Enter');
+    expect([teoria().getAttribute('aria-selected'), t.parte()]).toEqual(['false', expect.stringMatching(/^Parte 2/)]);
   });
   it('clique duplo em "Confirmar" não pula a correção: o segundo clique cai no botão que nasce no mesmo lugar', async () => {
     const t = await abre();

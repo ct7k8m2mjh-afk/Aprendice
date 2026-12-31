@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import type { SimuladoFeito } from '../../estado/tipos';
 import { barrasDoResultado, enderecoDaCorrecao, enderecoDeRefazer, ingressos } from '../../logica/mapaProvas';
+import { faltamRefazer, POR_VEZ } from '../../logica/refazer';
 import { Icone } from '../Icone';
 import { setasDoGrupo } from './setas';
 
@@ -25,7 +26,8 @@ export function MeusResultados({ feitos, aberto, aoAbrir }: { feitos: SimuladoFe
     </section>
   );
 
-  const erradas = f.total - f.acertos;
+  // o que ainda falta acertar; com mais de seis, o botão abre as seis mais fáceis (logica/refazer.ts)
+  const erradas = faltamRefazer(f, feitos);
   const oQue = det.porConteudo ? 'conteúdo' : 'matéria';
   return (
     <section className="sbr-b4" id="meus-resultados" aria-labelledby="sbr-tit-res" tabIndex={-1} data-gt-livre="">
@@ -51,7 +53,7 @@ export function MeusResultados({ feitos, aberto, aoAbrir }: { feitos: SimuladoFe
           <div className="sbr-r-acoes">
             {erradas > 0 && (
               <Link className="sbr-tecla lima sbr-r-ir" to={enderecoDeRefazer(f.ts)}>
-                {erradas === 1 ? 'Refazer a errada' : `Refazer as ${erradas} erradas`}<span className="sbr-seta" aria-hidden="true"><Icone nome="seta" tam={18} /></span>
+                {erradas === 1 ? 'Refazer a errada' : erradas > POR_VEZ ? 'Refazer erradas' : `Refazer as ${erradas} erradas`}<span className="sbr-seta" aria-hidden="true"><Icone nome="seta" tam={18} /></span>
               </Link>
             )}
             <Link className="sbr-liso" to={enderecoDaCorrecao(f.ts)}>Ver correção</Link>

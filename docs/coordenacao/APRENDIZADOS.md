@@ -140,6 +140,7 @@ também colhe da página de aprovação as respostas com porquê. A lição que 
 - No computador, letra de leitura fica perto de 16 px e cada papel (título, conta, texto, rótulo) tem um tamanho que se distingue do vizinho; antes de propor uma tela, liste os tamanhos medidos. Porque: a página da Revisão tinha sete papéis entre 18 e 22 px, e tudo parecia igual. Dono: "continua com o ERRO de TAMANHOS DE TEXTOS MUITO GRANDES E IGUAIS" (rev-desenho-mover-2, 30/12/2026) · erro
 - Texto pequeno que explica nunca é cinza nem em letra de aplicativo (sem serifa, fina): fica menos importante pelo tamanho, com a mesma tinta do texto principal. Porque: é a marca mais comum de tela feita por IA, e estragou uma página que já estava com a ordem certa. Dono: "Esta esta com cara de ia e esta estragando tudo. Digo os textos pequenos explicativos cinza. Horriveis" (rev-prioridade-caderno, 30/12/2026) · erro
 - Quando uma peça do site muda (cartão, folha, botão), procure todas as miniaturas e amostras dela e mude junto; a miniatura é a própria peça encolhida, nunca um desenho à parte. Porque: o cartão do flashcard mudou em 22/12, e os botões da matéria e do Início continuaram com o modelo branco antigo. Dono: "O flahs card Precisa ser igual como realmente é no botao" (30/12/2026) · erro
+- Cor que quer dizer alguma coisa não aparece no meio de uma troca entre outras duas: o camaleão ia de azul a laranja passando pelo verde, que na cena quer dizer "o total". Troque direto. Revisor: commit d1d6389b1 (30/12/2026) · 1 caso
 
 ## Simulados
 
