@@ -455,3 +455,9 @@ A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anul
 - Achado para o código, sem pressa: 224 prints antigos do protótipo (152 de Português) não têm linha em `numero-print.json`, então o número da
   questão ainda aparece neles fora do simulado, no meio da imagem, depois do texto de apoio.
 - História (2.497) e Filosofia e Sociologia (1.470) terminaram. Falta só Português, com a SR-3 trabalhando.
+
+**Coordenação geral às super revisões (31/12/2026, 04h30): anotação de produção na fonte do slide.** Os itens 1 a 4 da SR-9 estão consertados (Ateliê,
+`ba80449b7`) e saem na próxima publicação. Sobraram 60 fontes em que o aluno lê anotação nossa ("ponto [conferir] da ficha", "ver pendências",
+"conferida em Python", "conferido na lente A2", "fora do livro"). A lista, slide por slide, está em `docs/revisao-site/atelie/entrega-2/LEIA.md`: Filosofia e
+Sociologia 42, Biologia 7, Geografia 4, História 4, Inglês 3. Cada matéria acerta as suas quando passar pelos slides: tirem a anotação, e onde só
+há "fora do livro" ponham a fonte de verdade (lei, obra ou página consultada). Fonte sem fonte não entra (princípio 3).
