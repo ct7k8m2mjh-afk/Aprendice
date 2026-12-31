@@ -1,5 +1,7 @@
 # rev-camaleao-caixa (Matemática, G20, página 2)
 
+**Parada em 30/12/2026:** vai usar o camaleão melhorado que o dono pediu nos carros. Não pôr na página ainda.
+
 **Título:** O camaleão explica a caixa de bolas
 **Texto:** Ele fica azul para falar das azuis, laranja para as laranja e verde para somar, e leva cada número com a língua até a conta. A conta inteira fica na tela no fim.
 
