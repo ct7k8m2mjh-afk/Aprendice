@@ -40,9 +40,7 @@ Letra à mão num parágrafo inteiro é reconhecida como fonte pronta; por isso 
 - Licenças: Schola, GUST Font License (`fonts-texgyre`); Alegreya Sans, SIL OFL 1.1 (`@fontsource/alegreya-sans`).
 - `fontes.cjs` tem os ajustes de cada letra; os programas rodavam na pasta de trabalho da sessão e os caminhos precisam ser acertados.
 
-## Preparado para as duas letras (30/12/2026, à espera da escolha)
-- **A escolha é uma linha:** `--letra` em `app/src/estilo/folha.css`. Os ajustes de cada letra estão dentro dos arquivos dela (`faz_letras.py`).
-- **Para ver:** no site de desenvolvimento, `localStorage['fo-prio'] = 1`; com `localStorage['fo-letra'] = 2`, a segunda letra. Fora do desenvolvimento nada muda.
-- **Para medir:** `PRIO=1 LETRA=1|2 node app/scripts/confere_folhas.cjs`. Agora ele também acusa letra cinza, pela cor na tela.
-- **Quando ele escolher:** trocar `--letra`, apagar os arquivos e o teste da outra letra e tornar `PRIO` permanente (`Caderno.tsx`, `html.ts`, `figuras/M02.2.mjs`).
-- **Não juntar este ramo ao site antes disso:** os textos da M02.2 já estão na arrumação nova e, com os tamanhos de hoje, passam da folha em 1366 x 657.
+## A escolha (dono, 30/12/2026, 23h41)
+- **Aprovo, "Livro escolar"** (TeX Gyre Schola), com o comentário: "esta, porem procure outras fontes para os titulos maiores". Os títulos são outra proposta (`rev-letra-titulos`).
+- O teste da segunda letra saiu do código, com os arquivos dela. `faz_letras.py` faz só a escolhida; a versão com as duas está no commit 28931b109.
+- Para medir: `node app/scripts/confere_folhas.cjs`, que também acusa letra cinza pela cor na tela.

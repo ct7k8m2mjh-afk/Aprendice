@@ -51,9 +51,9 @@ interface Pos { p: number; o: OpHtml }
 const TRACO = /(\d)\u0305/g;
 const comTraco = (h: string) => h.replace(TRACO, '<span class="fo-ov">$1</span>');
 /** o que não se separa no fim da linha: palavra de uma letra ("a", "x"), sinal e os números dele ("b + d", "= 15"), número e unidade ("50 mg").
- *  Entra com os tamanhos por importância (Caderno.tsx, PRIO). Troca o espaço por um que não quebra: o texto tem as mesmas letras, na mesma posição */
+ *  Troca o espaço por um que não quebra: o texto tem as mesmas letras, na mesma posição */
 const UNE: [RegExp, string][] = [[/(^|[\s(“])([A-Za-zÀ-ú]) (?=\S)/g, '$1$2\u00A0'], [/ (?=[=≈≠≤≥<>·+−×÷] )/g, '\u00A0'], [/([·+−×÷]) (?=\S)/g, '$1\u00A0'], [/(\d) (?=(?:m|cm|mm|km|dm|L|mL|kg|g|mg|h|min|s|km\/h|m\/s|mg\/mL|g\/cm³|m[²³]|cm[²³]|km²)(?![A-Za-zÀ-ú]))/g, '$1\u00A0']];
-const juntaLetra = (v: string) => ((globalThis as { __foPrio?: boolean }).__foPrio ? UNE.reduce((a, [r, t]) => a.replace(r, t), v) : v);
+const juntaLetra = (v: string) => UNE.reduce((a, [r, t]) => a.replace(r, t), v);
 function letras(v: string, d: Pos): string {
   if (!d.o.mao) return comTraco(esc(juntaLetra(v)));
   let out = '';
