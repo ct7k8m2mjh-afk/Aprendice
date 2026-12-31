@@ -47,6 +47,9 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   entraram ou ficaram de fora: leve o motivo do passo para a letra, com outras palavras) e `passo-raso` (porquê que só dá o veredito).
 - O aluno não vê `alerta`, `checagem`, `antes`, `pista` nem `essencial`: nunca "veja o alerta"; a ressalva que ele precisa ler vai no passo,
   na `resposta`, na `armadilha` ou na `erradas`.
+- " · " só em `conta`, separando trechos ou itens curtos; em `porque`, `erradas`, `armadilha` e `resposta` vira ponto ou vírgula.
+- Questão repetida em outro caderno da mesma prova (UEA, UnirG, Unitins, UPE, UFT, UECE): revise uma e leve a mesma resolução às outras,
+  com as letras ajustadas à ordem das alternativas de cada uma.
 - Erro que pode estar em outras questões já publicadas (dono, 30/12): diga no resumo a questão, o erro e como procurar os iguais.
 - Resumo final em 3 linhas, com os números e o que a sessão precisa decidir.
 
