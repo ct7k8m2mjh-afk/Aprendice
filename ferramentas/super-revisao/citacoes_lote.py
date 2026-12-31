@@ -38,6 +38,7 @@ def uma(e):
         t.append(C.le_print(os.path.join(raiz, e['print'])))
         f = [x for x in C.faltam(r, t) if x[2][0] < .97]
     q = {'id': e['id'], 'sub': str(e.get('conteudo') or '').split(' ')[0], 'gab': e.get('gabarito_oficial'), 'enun': e.get('texto_da_prova') or '',
+         'texto': (e.get('texto_da_prova') or '') + ''.join(f'\n{L}) {t}' for L, t in (e.get('alternativas') if isinstance(e.get('alternativas'), dict) else {}).items()),
          'alts': e.get('alternativas') if isinstance(e.get('alternativas'), dict) else {}, 'dif': e.get('nivel') or 0}
     return e['id'], f, checa.checa(q, r)[0]
 

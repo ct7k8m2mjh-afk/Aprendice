@@ -2,7 +2,7 @@ import { ret, seg, ponto, caminho } from './ferramentas.mjs';
 export const desc = 'Quatro gráficos pequenos: barras separadas para comparar times, histograma com colunas coladas para faixas de idade, setores para as partes de um total e linhas para a mudança mês a mês.';
 export const alturas = [390, 330, 300];
 export const desenho = (H) => {
-  const cel = H / 2, h = cel - 78, p = (s, x, y, a = 'middle') => `<text class="f-t t-l" style="font-size:15.5px" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+  const cel = H / 2, h = cel - 78, p = (s, x, y, a = 'middle') => `<text class="f-t t-l" style="font-size:max(15.5px,calc(var(--pf)*1.01*var(--ff)))" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
   const caixa = (cx, y0, nome, f) => { const b = y0 + 8 + h; return f(cx, b) + `<text class="f-t t-m t-p" x="${cx}" y="${b + 47}" text-anchor="middle">${nome}</text>`; };
   const u = h / 8, eixo = (cx, b) => seg(cx - 118, b, cx + 118, b, 'f-ax');
   const barras = (cx, b) => [5, 7.5, 3, 6].map((v, i) => { const x = cx - 104 + i * 56; return ret(x, b - v * u, 40, v * u, 'f-b1', 3) + p('ABCD'[i], x + 20, b + 20); }).join('') + eixo(cx, b);

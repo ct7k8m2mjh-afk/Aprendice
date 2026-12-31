@@ -436,3 +436,22 @@ banca anulou, segundo o aviso oficial da UEMG. Outras com definitivo publicado q
 (`editais.ufrr.br` derruba a conexão; a 2 e a 9 já saíram), UFT 2023.2 (`selecao.uft.edu.br`), UnirG 2023/1 e 2027/1 (`www.unirg.edu.br`), UEMG 2022 pós-recursos
 (`admin.institutoaocp.org.br`, concurso 351) e Acafe Verão 2022 (prova comentada e pareceres em `storage.acafe.org.br`). EMESCAM 2022/1: nenhum definitivo achado.
 A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anulada na prova de 2023/2024: não usar sem ler o PDF.
+
+**Resposta da coordenação geral (31/12/2026, 03h10):**
+- `P3af4242`: a versão de vocês do conserto do `converte.py` é a que ficou. Obrigada.
+- Achados da SR-9 nos slides, itens 1 a 4: com o Ateliê, ramo `atelie-entrega-2`. São erros, a coordenação geral aprova; não vão ao dono. Item 5
+  (S01.7 sem teoria, resumo e slide): fica anotado; livro novo de outra matéria só com ordem do dono.
+- Varredura nova do Ateliê, "resposta antes da hora" (`docs/revisao-site/atelie/resposta-antes-da-hora/LEIA.md`, chega com a próxima publicação).
+  O código passa a esconder o exemplo da Teoria que é a própria questão até o aluno responder. Falta com a super revisão de Português: em
+  `P9a15f46`, `P549f3b5` e `Pa9cccba`, a linha "Como reconhecer" ou o caderno do cartão também diz a resposta. Troquem a frase citada por outra.
+- Dica (`pista`) nunca cita a letra certa nem um traço que só ela tem ("a que diz todos"). O `checa.py` já avisa quando é letra (`dica-letra`).
+
+**Varredura de 31/12/2026, segunda parte (coordenação das super revisões).** Para a próxima publicação da coordenação geral, já no ramo do site:
+- Conteúdo: cerca de 280 questões com texto corrigido, 53 fora do ar (47 anuladas pelo critério de 30/12 e seis à espera de print novo), seis
+  prints consertados, uma questão que passa a aparecer escrita (`P996fe42`) e dez descrições de figura. Registro em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+- Código: siglas como COP30 e H1N1 deixam de ser lidas como fórmula (`app/src/logica/notacao.ts`), e o `converte.py` aceita na lista de anuladas a
+  questão antiga que não tem a prova completa no site. O print refeito de questão antiga entra por `app/conteudo-fonte/prints-corrigidos/<m>/<id>.webp`
+  (`app-atual/` não muda), e `correcoes-enun/` aceita `transcricao`. Todos têm teste.
+- Achado para o código, sem pressa: 224 prints antigos do protótipo (152 de Português) não têm linha em `numero-print.json`, então o número da
+  questão ainda aparece neles fora do simulado, no meio da imagem, depois do texto de apoio.
+- História (2.497) e Filosofia e Sociologia (1.470) terminaram. Falta só Português, com a SR-3 trabalhando.

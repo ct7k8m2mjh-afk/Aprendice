@@ -53,6 +53,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   inteira); "aonde = verbo de movimento" (decide a preposição "a" que o verbo pede: ir, chegar; jogar não); descarte "pediria/viria com tal conectivo".
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
+- Questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` diz que a afirmação é falsa e por quê; nunca só repete a frase da alternativa
+  (o aluno a lê como verdade). O `checa.py` avisa (`resp-falsa`): zere, como o `sem-motivo`.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
 - CORRETOR e AUDITOR rodam também `python3 ferramentas/super-revisao/citacoes_lote.py <lote>` (compara cada citação com a prova e
   com o print) e olham aviso por aviso no print: citação entre aspas é igual à da prova; corte leva `[...]`; reescrita que a
