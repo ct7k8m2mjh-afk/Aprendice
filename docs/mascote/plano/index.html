@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camaleão no site: plano e ideias</title>
+<meta name="claude:search" content="Plano de presença do mascote camaleão em um site de estudos. Mostra, com imagens das telas, onde o camaleão aparece hoje, como ele explicaria a função de cada aba e o conteúdo da Revisão, as regras de convivência, a ordem de construção e as decisões em aberto. Página de leitura, em português, clara e escura, com botões para ver cada imagem de perto ou a tela inteira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: uma coluna larga de leitura; cada ideia é uma imagem da tela real com uma frase; o verde-limão do site marca só o que é decisão. */
+:root {
+  --papel: #F7F4EC;
+  --cartao: #FFFFFF;
+  --tinta: #17181C;
+  --tinta-2: #45433D;
+  --linha: #DFD9CA;
+  --lima: #CDEE3F;
+  --marca-texto: #17181C;
+  --azul: #1F3FA6;
+  --aviso: #A3271F;
+  --sombra: 0 1px 0 rgba(23, 24, 28, .06), 0 10px 28px -18px rgba(23, 24, 28, .35);
+  --fonte: 'Familjen Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #141518; --cartao: #1D1F24; --tinta: #F2EFE7; --tinta-2: #C3BFB4; --linha: #33363E;
+    --lima: #CDEE3F; --marca-texto: #141518; --azul: #9DB2FF; --aviso: #FF9C92;
+    --sombra: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .9);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #141518; --cartao: #1D1F24; --tinta: #F2EFE7; --tinta-2: #C3BFB4; --linha: #33363E;
+  --lima: #CDEE3F; --marca-texto: #141518; --azul: #9DB2FF; --aviso: #FF9C92;
+  --sombra: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 17px/1.5 var(--fonte); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+a { color: var(--azul); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 6px; }
+.miolo { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.topo { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
+.topo nav { display: flex; gap: 4px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.topo nav::-webkit-scrollbar { display: none; }
+.topo a { flex: none; padding: 6px 12px; border-radius: 999px; color: var(--tinta); text-decoration: none; font-weight: 500; font-size: 15px; }
+.topo a:hover { background: var(--cartao); }
+
+header.capa { padding: 56px 0 36px; }
+.data { font-weight: 600; font-size: 15px; color: var(--tinta-2); margin: 0 0 14px; }
+h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 18px; text-wrap: balance; }
+.marca { background: var(--lima); color: var(--marca-texto); padding: 0 .14em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.abre { font-size: clamp(19px, 2.1vw, 23px); line-height: 1.4; max-width: 34em; margin: 0; }
+.tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 34px; padding: 0; list-style: none; }
+.tres li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 18px 20px 20px; box-shadow: var(--sombra); }
+.tres b { display: block; font-size: 21px; letter-spacing: -.01em; margin-bottom: 4px; }
+
+section { padding: 54px 0; border-top: 1px solid var(--linha); }
+h2 { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; display: flex; gap: 14px; align-items: baseline; }
+h2 .n { flex: none; font-size: .58em; font-weight: 700; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--tinta); color: var(--papel); display: inline-grid; place-items: center; transform: translateY(-.18em); font-variant-numeric: tabular-nums; }
+h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 42em; }
+.guia { font-size: 19px; max-width: 40em; margin-bottom: 26px; }
+ul.lista, ol.lista { margin: 0 0 12px; padding-left: 1.15em; max-width: 42em; }
+ul.lista li, ol.lista li { margin-bottom: 7px; }
+
+figure { margin: 0; }
+.fig { position: relative; }
+.fig img { width: 100%; border-radius: 14px; border: 1px solid var(--linha); background: #fff; box-shadow: var(--sombra); }
+.fig figcaption { font-weight: 600; margin-top: 10px; }
+.alterna { margin-top: 8px; padding: 6px 0; border: 0; background: none; color: var(--azul); font: 600 15px var(--fonte); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.hoje { display: grid; grid-template-columns: 1.7fr 1.15fr 1.8fr; gap: 16px; margin-bottom: 26px; }
+.hoje .larga { grid-column: 1 / -1; }
+@media (max-width: 760px) { .hoje { grid-template-columns: 1fr; } }
+.duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px 28px; align-items: start; }
+.tempos { counter-reset: t; }
+.tempos .fig figcaption::before, .tempos .fim b::before { counter-increment: t; content: counter(t); display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: .5em; border-radius: 50%; background: var(--lima); color: var(--marca-texto); font-weight: 700; font-size: .9em; }
+.fim { margin-top: 22px; }
+
+.aba { background: var(--cartao); border: 1px solid var(--linha); border-radius: 18px; padding: 20px; box-shadow: var(--sombra); display: grid; gap: 14px; align-content: start; }
+.aba .fig img { box-shadow: none; }
+.fala { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0; }
+.fala::before { content: '“'; } .fala::after { content: '”'; }
+.sai { margin: 0; color: var(--tinta-2); }
+.sai b { color: var(--tinta); }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .par { grid-template-columns: 1fr; } }
+
+.aba.larga { grid-column: 1 / -1; }
+.aba.lado { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.aba.lado .texto { display: grid; gap: 12px; }
+.aba .par { gap: 22px; }
+.aba .par .sai { margin-top: 4px; }
+@media (max-width: 760px) { .aba.lado { grid-template-columns: 1fr; } }
+.poses { margin: 18px 0 26px; }
+.poses ol { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 0; padding: 0; text-align: center; font-size: 15px; line-height: 1.3; }
+.poses ol b { display: block; font-size: 17px; }
+@media (max-width: 760px) { .poses ol { grid-template-columns: repeat(2, 1fr); text-align: left; } }
+.rola { overflow-x: auto; margin-top: 30px; border: 1px solid var(--linha); border-radius: 14px; background: var(--cartao); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 16px; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+th { font-size: 14px; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.regras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
+.regras li { border-left: 4px solid var(--lima); padding: 2px 0 2px 16px; }
+.regras b { display: block; }
+
+.passos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: p; max-width: 46em; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 2.4em 1fr; gap: 6px 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; }
+.passos li::before { content: counter(p); font-weight: 700; font-size: 26px; line-height: 1; }
+.passos b { display: block; font-size: 19px; }
+
+.decide { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; max-width: 50em; }
+.decide li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; }
+.decide b { display: block; font-size: 19px; margin-bottom: 4px; }
+.rec { display: inline; background: var(--lima); color: var(--marca-texto); font-weight: 700; padding: 1px 8px; border-radius: 6px; margin-right: 6px; }
+.nota { margin-top: 26px; padding: 16px 18px; border: 1px dashed var(--linha); border-radius: 14px; max-width: 50em; }
+footer { padding: 30px 0 60px; border-top: 1px solid var(--linha); color: var(--tinta-2); }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="miolo"><nav aria-label="Partes do plano">
+  <a href="#hoje">Como está hoje</a>
+  <a href="#funcao">Como ele explica</a>
+  <a href="#abas">Aba por aba</a>
+  <a href="#revisao">Na Revisão</a>
+  <a href="#regras">Regras</a>
+  <a href="#ideias">Mais ideias</a>
+  <a href="#ordem">Ordem</a>
+  <a href="#decisoes">Suas decisões</a>
+</nav></div></div>
+
+<header class="capa"><div class="miolo">
+  <p class="data">Plano de presença do mascote, 31/12/2026</p>
+  <h1>O camaleão passa a <span class="marca">explicar o site</span></h1>
+  <p class="abre">Hoje ele aparece em quatro lugares e só enfeita. A proposta é ele virar a voz do Aprendice: explica o que cada aba faz e explica o conteúdo na Revisão.</p>
+  <ul class="tres">
+    <li><b>Um personagem só</b>Hoje são quatro corpos e três jeitos de falar. Passa a ser um, com uma regra simples de onde vale cada desenho.</li>
+    <li><b>Fala no lugar do texto pequeno</b>Cada frase miúda que hoje explica uma função vira fala dele, uma vez. A tela fica mais limpa.</li>
+    <li><b>Olho primeiro</b>Ele fica camuflado, só o olho se mexendo. Aparece, fala uma frase, aponta e volta a ser olho.</li>
+  </ul>
+</div></header>
+
+<main>
+
+<section id="hoje"><div class="miolo">
+  <h2><span class="n">1</span>Como ele está hoje</h2>
+  <p class="guia">Percorri o site inteiro como aluno. O camaleão já está em quatro lugares, e em cada um ele é diferente.</p>
+  <div class="hoje">
+    <figure class="fig larga"><img src="img/hoje-inicio.webp" width="1134" height="203" alt="Faixa de boas-vindas do Início com o camaleão acenando"><figcaption>Início, boas-vindas: vídeo dele acenando</figcaption></figure>
+    <figure class="fig"><img src="img/hoje-pista.webp" width="700" height="412" alt="Pista de corrida de Meus resultados com o camaleão pequeno na largada e o balão Bora correr?" loading="lazy"><figcaption>Início, pista: modelo 3D pequeno</figcaption></figure>
+    <figure class="fig"><img src="img/hoje-simulados.webp" width="412" height="358" alt="Cartão Seus simulados vazio, com o retrato do camaleão e um bilhete verde-limão" loading="lazy"><figcaption>Simulados: retrato grande</figcaption></figure>
+    <figure class="fig"><img src="img/hoje-caixa.webp" width="650" height="360" alt="Cena da caixa de bolas na Revisão de Matemática, com o camaleão desenhado no galho" loading="lazy"><figcaption>Revisão: desenho no caderno</figcaption></figure>
+  </div>
+  <div class="duas">
+    <div>
+      <h3>O problema</h3>
+      <ul class="lista">
+        <li>Quatro corpos: vídeo, modelo 3D, retrato e desenho.</li>
+        <li>Três jeitos de falar: balão branco, bilhete verde-limão e letra à mão.</li>
+        <li>Existe ainda uma proposta de passeio guiado em 16 etapas, com outro modelo dele, parada à espera do seu Sim.</li>
+        <li>Em nenhum desses lugares ele explica uma função do site.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>O que proponho</h3>
+      <ul class="lista">
+        <li><b>No site</b> (menu, Início, matérias, simulados, flashcards) vale o camaleão de verdade, o do laboratório, com balão branco na letra do site.</li>
+        <li><b>Dentro do caderno da Revisão</b> ele vira desenho, no mesmo traço das figuras, e fala com letra à mão. Ele entra no caderno e vira desenho.</li>
+        <li>Mesma personalidade, mesmos gestos e mesmas regras nos dois.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="funcao"><div class="miolo">
+  <h2><span class="n">2</span>Como ele explica uma função</h2>
+  <p class="guia">Sem tutorial que trava a tela. Ele espera no lugar da função e explica na hora em que o aluno chega nela.</p>
+  <div class="duas tempos">
+    <figure class="fig">
+      <img class="perto" src="img/flash-olho-perto.webp" width="874" height="437" alt="Aba Flashcards: só o olho do camaleão aparece em cima do cartão, camuflado no fundo" loading="lazy">
+      <img class="tela" src="img/flash-olho-tela.webp" width="1600" height="999" alt="Aba Flashcards inteira, com o olho do camaleão em cima do cartão" loading="lazy" hidden>
+      <figcaption>Só o olho, camuflado na cor do fundo</figcaption>
+      <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+    </figure>
+    <figure class="fig">
+      <img class="perto" src="img/flash-perto.webp" width="874" height="437" alt="Aba Flashcards: o camaleão em cima do cartão diz: Responda com uma palavra. Eu confiro na hora." loading="lazy">
+      <img class="tela" src="img/flash-tela.webp" width="1600" height="999" alt="Aba Flashcards inteira, com o camaleão em cima do cartão e o balão" loading="lazy" hidden>
+      <figcaption>Aparece, fala uma frase e aponta</figcaption>
+      <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+    </figure>
+    <div class="fim" style="grid-column: 1 / -1">
+      <p><b>Volta a ser só o olho.</b> Tocar no olho repete a explicação. Quem não quiser, desliga em Configurações.</p>
+      <ul class="lista">
+        <li>Uma frase de professor, com no máximo 12 palavras.</li>
+        <li>Uma vez por função. Depois ele só repete se o aluno pedir.</li>
+        <li>Parado enquanto o aluno lê. Ele se mexe quando chega e quando o aluno toca nele.</li>
+        <li>Pequeno: de 120 a 190 pixels de largura, sempre menor que a arte da tela.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="abas"><div class="miolo">
+  <h2><span class="n">3</span>Aba por aba</h2>
+  <p class="guia">O camaleão do laboratório, no tamanho real, em cima de fotos de hoje do site. Em cada aba: o que ele diz e o texto que sai da tela.</p>
+  <div class="duas">
+
+    <article class="aba">
+      <h3>Simulados</h3>
+      <figure class="fig">
+        <img class="perto" src="img/simulados-perto.webp" width="1158" height="579" alt="Mapa do Brasil da aba Simulados com o camaleão no canto e o balão: Toque no seu estado. Eu mostro as provas de lá." loading="lazy">
+        <img class="tela" src="img/simulados-tela.webp" width="1600" height="999" alt="Aba Simulados inteira com o camaleão no mapa" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="fala">Toque no seu estado. Eu mostro as provas de lá.</p>
+      <p class="sai"><b>Sai da tela:</b> a pastilha “Toque num estado para chegar mais perto.”</p>
+    </article>
+
+    <article class="aba">
+      <h3>Matéria</h3>
+      <figure class="fig">
+        <img class="perto" src="img/materia-perto.webp" width="1467" height="734" alt="Capa de Matemática com o camaleão azul e o balão: Escolha um tema. Ou treine o que mais cai." loading="lazy">
+        <img class="tela" src="img/materia-tela.webp" width="1600" height="999" alt="Tela de Matemática inteira com o camaleão na capa" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="fala">Escolha um tema. Ou treine o que mais cai.</p>
+      <p class="sai"><b>Detalhe:</b> ele toma a cor da matéria. Em Matemática, azul.</p>
+    </article>
+
+    <article class="aba">
+      <h3>Tema</h3>
+      <figure class="fig">
+        <img class="perto" src="img/tema-perto.webp" width="1139" height="570" alt="Cartão do tema Funções afim e quadrática com o camaleão azul e o balão: Comece no básico. As questões sobem de nível com você." loading="lazy">
+        <img class="tela" src="img/tema-tela.webp" width="1600" height="999" alt="Tela do tema inteira com o camaleão no cartão" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="fala">Comece no básico. As questões sobem de nível com você.</p>
+      <p class="sai"><b>Sai da tela:</b> o texto “Do mais fácil ao mais difícil” ao lado do botão Começar.</p>
+    </article>
+
+    <article class="aba">
+      <h3>Revisão, na entrada</h3>
+      <figure class="fig">
+        <img class="perto" src="img/revisao-perto.webp" width="878" height="440" alt="Entrada da Revisão com o camaleão magenta em cima de uma capa e o balão: Aqui eu explico a matéria, página por página." loading="lazy">
+        <img class="tela" src="img/revisao-tela.webp" width="1600" height="999" alt="Entrada da Revisão inteira com o camaleão" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="fala">Aqui eu explico a matéria, página por página.</p>
+      <p class="sai"><b>Detalhe:</b> ele anda por cima das capas e muda de cor em cada uma.</p>
+    </article>
+
+    <article class="aba larga">
+      <h3>Questão</h3>
+      <div class="par">
+        <figure class="fig"><img src="img/questao-antes-perto.webp" width="1158" height="579" alt="Painel ao lado da questão, vazio, só com o olho do camaleão" loading="lazy"><figcaption>Antes de responder</figcaption>
+          <p class="sai">Só o olho, sem fala. Ele nunca fala enquanto o aluno lê a questão, nem durante o simulado.</p></figure>
+        <figure class="fig"><img src="img/questao-depois-perto.webp" width="1158" height="579" alt="Depois da resposta, o camaleão no pé do painel aponta com a língua o bloco da pegadinha" loading="lazy"><figcaption>Depois de responder</figcaption>
+          <p class="sai">Aparece e aponta a pegadinha com a língua. O texto da correção continua sendo o da correção.</p></figure>
+      </div>
+    </article>
+
+    <article class="aba larga lado">
+      <figure class="fig">
+        <img class="perto" src="img/menu-perto.webp" width="1236" height="696" alt="Pé do menu lateral com o camaleão pequeno e o balão: Dúvida nesta tela? Me chame." loading="lazy">
+        <img class="tela" src="img/menu-tela.webp" width="1600" height="999" alt="Tela Matérias inteira com o camaleão no pé do menu" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <div class="texto">
+        <h3>O cantinho dele no menu</h3>
+        <p class="fala">Dúvida nesta tela? Me chame.</p>
+        <p class="sai">Ele mora no espaço vazio do menu, como só o olho. Um toque e ele explica a tela em que o aluno está. É também onde o aluno pede o passeio pelo site.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="rola">
+    <table>
+      <thead><tr><th>Aba</th><th>O que ele explica</th><th>A fala</th><th>Largura</th></tr></thead>
+      <tbody>
+        <tr><td>Início</td><td>Boas-vindas, como já é hoje</td><td>Só acena</td><td class="num">160 px</td></tr>
+        <tr><td>Matéria</td><td>Por onde começar</td><td>Escolha um tema. Ou treine o que mais cai.</td><td class="num">190 px</td></tr>
+        <tr><td>Tema</td><td>Os níveis</td><td>Comece no básico. As questões sobem de nível com você.</td><td class="num">160 px</td></tr>
+        <tr><td>Treino geral</td><td>O que vem em cada rodada</td><td>São 15 de cada vez: questão, frase e cartão.</td><td class="num">140 px</td></tr>
+        <tr><td>Questão</td><td>A pegadinha, depois da resposta</td><td>Sem fala; aponta</td><td class="num">140 px</td></tr>
+        <tr><td>Flashcards</td><td>Como responder</td><td>Responda com uma palavra. Eu confiro na hora.</td><td class="num">130 px</td></tr>
+        <tr><td>Simulados</td><td>O mapa</td><td>Toque no seu estado. Eu mostro as provas de lá.</td><td class="num">160 px</td></tr>
+        <tr><td>Revisão</td><td>O que é a Revisão</td><td>Aqui eu explico a matéria, página por página.</td><td class="num">130 px</td></tr>
+        <tr><td>Configurações</td><td>Responder pelo teclado</td><td>Dá para responder pelo teclado, de A a E.</td><td class="num">120 px</td></tr>
+        <tr><td>Menu</td><td>A tela em que o aluno está</td><td>Dúvida nesta tela? Me chame.</td><td class="num">120 px</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="revisao"><div class="miolo">
+  <h2><span class="n">4</span>Na Revisão, ele explica o conteúdo</h2>
+  <p class="guia">Aqui ele é o desenho que já existe no caderno. O que muda é quanto ele se mexe e onde ele aparece.</p>
+
+  <h3>Mais vida no camaleão das cenas</h3>
+  <p>Seu pedido de 31/12 foi: boca falando cada palavra, olhar mais para o aluno, cabeça mexendo mais. Cabe no boneco que já está no site. As seis poses abaixo usam as mesmas peças do desenho, sem arte nova.</p>
+  <figure class="fig poses"><img src="img/poses.webp" width="3120" height="600" alt="Seis poses do camaleão desenhado, no galho" loading="lazy">
+    <ol>
+      <li><b>Olha para você</b>no começo e no fim de cada ideia</li>
+      <li><b>Fala</b>a boca abre em cada sílaba</li>
+      <li><b>Pergunta</b>cabeça inclinada, um olho no número</li>
+      <li><b>Aponta</b>a cabeça vira para o que importa</li>
+      <li><b>Leva o número</b>o bote da língua</li>
+      <li><b>Fecha a conta</b>acena e olha para você</li>
+    </ol>
+  </figure>
+  <div class="duas" style="margin-bottom: 40px">
+    <ul class="lista">
+      <li><b>Boca:</b> abre e fecha no ritmo das sílabas da frase que está sendo escrita.</li>
+      <li><b>Olhar:</b> em você no começo e no fim de cada ideia; no número enquanto o número anda.</li>
+      <li><b>Cabeça:</b> inclina na pergunta, vira para o que importa, acena quando a conta fecha.</li>
+      <li><b>Corpo:</b> o balanço lento de camaleão de verdade, o tempo todo, e a cauda que enrola e solta.</li>
+    </ul>
+    <div>
+      <p><b>A aula em quatro batidas</b></p>
+      <ol class="lista">
+        <li>Ele faz a pergunta e ele mesmo responde. O aluno não precisa responder nada.</li>
+        <li>Mostra no desenho.</li>
+        <li>Leva o número até a conta, com a língua.</li>
+        <li>Fecha com a regra em uma frase, olhando para você.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="duas">
+    <article class="aba">
+      <h3>Na margem do caderno</h3>
+      <figure class="fig">
+        <img class="perto" src="img/margem-perto.webp" width="1440" height="660" alt="Página Frações e decimais da Revisão: o camaleão desenhado, no galho, ao lado do bloco Cuidado, com a fala à mão Não some os denominadores!" loading="lazy">
+        <img class="tela" src="img/margem-tela.webp" width="1600" height="1000" alt="Página da Revisão inteira com o camaleão na margem" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="sai">Achei 8 cenas animadas para 113 tópicos de Matemática. Nas páginas sem cena, ele fica na margem e diz em voz alta o aviso da própria página. A fala repete o texto já revisado, sem conteúdo novo.</p>
+    </article>
+    <article class="aba">
+      <h3>No tabuleiro, a peça é ele</h3>
+      <figure class="fig">
+        <img class="perto" src="img/tabuleiro-perto.webp" width="1040" height="480" alt="Tabuleiro A matéria inteira: o camaleão no lugar do peão, na casa 1" loading="lazy">
+        <img class="tela" src="img/tabuleiro-tela.webp" width="1600" height="1000" alt="Tabuleiro inteiro com o camaleão na casa 1" loading="lazy" hidden>
+        <button type="button" class="alterna" aria-pressed="false">Ver a tela inteira</button>
+      </figure>
+      <p class="sai">O peão amarelo que marca onde o aluno está vira o camaleão. Quando o aluno avança, ele anda até a casa seguinte.</p>
+    </article>
+  </div>
+
+  <div class="duas" style="margin-top: 34px">
+    <div>
+      <h3>Outros dois gestos</h3>
+      <ul class="lista">
+        <li><b>Levar para a véspera:</b> ele pega a página com a língua e guarda. O aluno entende o botão sem ler nada.</li>
+        <li><b>Assistir o exemplo:</b> ele acompanha cada passo com o olhar e para no passo em que a conta muda.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>O que não muda</h3>
+      <ul class="lista">
+        <li>A Revisão continua sem questões e sem perguntar se o aluno entendeu.</li>
+        <li>Sem som. Com “reduzir movimento” ligado, aparece o quadro final.</li>
+        <li>Uma revisão de cada vez: Matemática primeiro.</li>
+        <li>Tudo que ele disser de conteúdo sai do texto já revisado ou passa pelas duas lentes.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="regras"><div class="miolo">
+  <h2><span class="n">5</span>Regras de convivência</h2>
+  <p class="guia">Mascote que atrapalha vira aquele clipe de papel que todo mundo desligava. Estas regras evitam isso.</p>
+  <ul class="regras">
+    <li><b>Nunca enquanto o aluno lê</b>Calado na questão e no simulado. Só o olho.</li>
+    <li><b>Nunca por cima do conteúdo</b>Não cobre enunciado, alternativa, figura, botão nem título.</li>
+    <li><b>Uma vez por função</b>Explicou, não repete sozinho. O aluno chama quando quiser.</li>
+    <li><b>Sempre menor que a arte</b>No máximo dois terços da altura da ilustração da tela.</li>
+    <li><b>Dá para desligar</b>Em Configurações: mostrar, só o olho ou não mostrar.</li>
+    <li><b>Sem som e sem susto</b>Com “reduzir movimento”, imagem parada e a frase.</li>
+    <li><b>Ícones continuam parados</b>Quem se mexe é ele, nunca os ícones.</li>
+    <li><b>Cor com significado</b>Ele troca direto para a cor da matéria, sem passar por outra.</li>
+  </ul>
+</div></section>
+
+<section id="ideias"><div class="miolo">
+  <h2><span class="n">6</span>Mais ideias</h2>
+  <ol class="lista" style="max-width: 48em">
+    <li><b>Passeio opcional.</b> O tutorial de 16 etapas vira um passeio que o aluno pede no cantinho do menu, em vez de abrir sozinho na primeira visita.</li>
+    <li><b>Telas vazias.</b> O que já existe em “Seus simulados” vale para toda lista vazia: revisão em dia, nenhum cartão salvo, busca sem resultado.</li>
+    <li><b>Busca.</b> Enquanto o aluno digita, o olho acompanha as letras. Sem resultado, ele olha para os dois lados ao mesmo tempo, um olho para cada.</li>
+    <li><b>Volta ao site.</b> Depois de dias fora, ele acorda e mostra onde o aluno parou. Sem cobrança e sem culpa.</li>
+    <li><b>Meta da semana batida.</b> A única hora em que ele aparece grande, uma vez, e comemora.</li>
+    <li><b>Véspera da prova.</b> Ele fica calmo, de olho meio fechado, e fala menos.</li>
+    <li><b>Camuflado na página.</b> Em cada matéria ele se esconde num lugar diferente da tela. Achar o olho vira brincadeira, sem pontuação.</li>
+    <li><b>Resultado do simulado.</b> Na pista de “Meus resultados” ele já corre. Ao terminar um simulado, ele leva a bandeira nova até o lugar dela.</li>
+  </ol>
+</div></section>
+
+<section id="ordem"><div class="miolo">
+  <h2><span class="n">7</span>Ordem que recomendo</h2>
+  <ol class="passos">
+    <li><div><b>Revisão de Matemática</b>É onde você está trabalhando agora. Mais movimento nas cenas (boca, olhar, cabeça) e ele na margem das páginas sem cena.</div></li>
+    <li><div><b>O cantinho no menu e três abas</b>Flashcards, Simulados e Tema. Uma proposta por aba na página de aprovação.</div></li>
+    <li><div><b>A correção da questão</b>Só o olho antes, o apontar depois.</div></li>
+    <li><div><b>O resto</b>Telas vazias, busca, passeio opcional e as comemorações.</div></li>
+  </ol>
+</div></section>
+
+<section id="decisoes"><div class="miolo">
+  <h2><span class="n">8</span>O que depende de você</h2>
+  <ul class="decide">
+    <li><b>O texto pequeno sai quando ele passa a falar?</b><span class="rec">Recomendo</span>Sim. A fala dele substitui a frase; as duas juntas repetem a mesma coisa.</li>
+    <li><b>Qual corpo vale no site, fora da Revisão?</b><span class="rec">Recomendo</span>O do laboratório, que tem a textura de que você gostou. O modelo 3D fica onde ele precisa correr, na pista. Os dois ainda não são idênticos.</li>
+    <li><b>O passeio de 16 etapas abre sozinho ou só quando o aluno pede?</b><span class="rec">Recomendo</span>Só quando pede. Tutorial que abre sozinho costuma ser pulado e esquecido.</li>
+    <li><b>Por onde começar?</b><span class="rec">Recomendo</span>Pela Revisão de Matemática.</li>
+    <li><b>Gerar de novo a imagem e os dois vídeos dele?</b>Custa cerca de 190 créditos e restam 108,5 dos 300 combinados. Sem a sua resposta, não gero. Este plano não gastou nada.</li>
+  </ul>
+  <p class="nota">As imagens desta página são montagens: o camaleão do laboratório e o desenho do caderno colocados sobre fotos reais do site, no tamanho em que apareceriam. Nada foi alterado no site. Quando uma aba ganhar o camaleão de verdade, a mudança vai para a página de aprovação, uma proposta por vez.</p>
+</div></section>
+
+</main>
+
+<footer><div class="miolo">
+  <p><b>De onde vieram as ideias</b></p>
+  <ul class="lista">
+    <li><a href="https://www.nngroup.com/articles/onboarding-tutorials/">Nielsen Norman Group, tutoriais de entrada e ajuda no contexto</a>: ajuda no lugar e na hora funciona melhor que tutorial; precisa ser fácil de dispensar e de chamar de novo.</li>
+    <li><a href="https://educationaltechnologyjournal.springeropen.com/articles/10.1186/s41239-021-00256-z">Pesquisa sobre personagens que ensinam</a>: o gesto de apontar é o que mais ajuda; gesto decorativo não ajuda.</li>
+    <li><a href="https://21st.dev/@shadcnspace/components/product-tour-popover">Componentes de passeio guiado da 21st</a>: serviram de contraste. Cartão com “Pular” e “Próximo” não combina com frase de professor.</li>
+    <li>As três pesquisas próprias sobre mascotes, guardadas no repositório, em <code>docs/mascote/pesquisa/reports/</code>.</li>
+  </ul>
+</div></footer>
+
+<script>
+document.querySelectorAll('.alterna').forEach(function (botao) {
+  botao.addEventListener('click', function () {
+    var fig = botao.closest('.fig'), perto = fig.querySelector('.perto'), tela = fig.querySelector('.tela');
+    var inteira = tela.hidden;
+    tela.hidden = !inteira; perto.hidden = inteira;
+    botao.setAttribute('aria-pressed', String(inteira));
+    botao.textContent = inteira ? 'Ver de perto' : 'Ver a tela inteira';
+  });
+});
+</script>
+</body>
+</html>

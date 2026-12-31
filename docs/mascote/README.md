@@ -279,6 +279,21 @@ No topo da página há quatro ajustes: tema (claro e escuro), movimento (complet
 - **Ainda sem gesto novo de corpo.** Comemoração de lado com o corpo achatado, pose de descanso com as quatro patas e dormir enrolado pedem vídeo novo (ideia 8). A língua é desenhada por programa.
 - **Três ideias sem tela.** Fim de sessão, resultado do simulado e sequência de dias (ideias 6, 7 e 9) esperam essas telas existirem no site.
 
+## O camaleão explica o site: plano de presença (31/12/2026)
+
+Pedido do dono (31/12/2026): antes de continuar, planejar e trazer ideias de como o mascote vai se apresentar no site, presente em várias abas, explicando as funções do site e o conteúdo na Revisão.
+
+O plano está em `plano-de-presenca.md` (texto) e em `plano/index.html` (a página para olhar, com as imagens). Resumo:
+
+- **Como está hoje.** O camaleão já aparece em quatro lugares do site, com quatro corpos (vídeo no Início, modelo 3D na pista de resultados, retrato em "Seus simulados", desenho na Revisão de Matemática) e três jeitos de falar. Existe ainda a proposta de passeio guiado em 16 etapas, parada. Em nenhum deles ele explica uma função.
+- **A proposta.** Um personagem só: no site vale o camaleão do laboratório, com balão branco; dentro do caderno da Revisão ele vira desenho e fala com letra à mão.
+- **Como ele explica uma função.** Só o olho no lugar da função; na primeira vez ele aparece, diz uma frase de até 12 palavras e aponta; volta a ser olho; tocar no olho repete. A fala entra no lugar do texto pequeno que hoje explica a função.
+- **Aba por aba.** Fala, tamanho e lugar para Início, Matéria, Tema, Treino geral, Questão, Flashcards, Simulados, Revisão, Configurações e o cantinho dele no menu.
+- **Na Revisão.** Mais movimento no boneco que já existe (boca por sílaba, olhar no aluno, cabeça), a aula em quatro batidas, ele na margem das páginas sem cena e como peça do tabuleiro. É sugestão para a sessão da Revisão, pela coordenação.
+- **Regras de convivência**, mais oito ideias, a ordem recomendada e o que depende do dono.
+
+As imagens são montagens sobre fotos reais do site, feitas com o motor do laboratório e com o boneco em 2D da Revisão (programas em `plano/ferramentas/`). Nada foi alterado no site e nada foi gerado por serviço pago.
+
 ## O que é final e o que é estudo (versão filhote, pranchas 1 a 4)
 
 | Padrão final do personagem | Estudo de direção (mostra a ideia; será refeito) |
@@ -402,6 +417,7 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 | Pasta | Conteúdo |
 |---|---|
 | `animacao/` | Os dois laços no chão, com fundo transparente (`parado` e `andar`, em `.webm` e `.webp`), `parado.png` (o primeiro quadro do laço parado), as três prévias sobre papel (`previa-*.mp4`) e `medidas.json`. Ver "No chão e animado". Desde 22/12/2026, também os laços a 60 quadros por segundo (`parado-60.webm` e `andar-60.webm`) e `previa-suave.mp4` (antes e depois). |
+| `plano-de-presenca.md`, `plano/` | O plano de presença (31/12/2026): o texto, a página com as imagens (`plano/index.html`, `plano/img/`) e os programas que montaram as imagens (`plano/ferramentas/`). |
 | `laboratorio/` | O laboratório de aparições: a página (`index.html`, `laboratorio.css`, `cenas.js`), o motor (`mascote.js`), o que o motor lê (`midia/`) e as fotos das telas do site (`telas/`). Ver "Mais suave, mais cor e o laboratório de aparições". |
 | `pesquisa/` | A pesquisa sobre como mascotes aparecem em sites e aplicativos de estudo: o relatório (`reports/`) e as notas (`research_notes/`). |
 | `pranchas/` | As seis pranchas de apresentação (PNG, 2000 px de largura). Todas anteriores à decisão de tirar o lápis. |
