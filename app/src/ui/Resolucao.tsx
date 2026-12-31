@@ -7,6 +7,7 @@ import { ResolucaoAnimada } from './ResolucaoAnimada';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { textoCorrecao } from '../logica/aspas';
 import { itensDaConta } from '../logica/motorConta';
+import { erroEPegadinha } from '../logica/pegadinhaRepetida';
 
 /** texto da correção: aspas curvas, ordinal certo e frações empilhadas (o texto dos dados não muda) */
 const txt = (s: string) => comFracoes(textoCorrecao(s));
@@ -17,6 +18,7 @@ import { materiaDaArea } from '../dados/provasCompletas';
  * Correção da questão (decisão do dono, 05/11/2026): só 4 blocos, nesta ordem —
  * 1. Por que eu errei (res.erradas[letra marcada]; some quando acerta) · 2. Resposta correta + a pegadinha
  * (res.resposta + res.armadilha) · 3. Resolução animada · 4. Por que as outras estão erradas (fechado).
+ * Se a letra marcada é a da pegadinha e os dois textos contam o mesmo erro, ele aparece uma vez só, no bloco 1 (30/12/2026).
  * Os demais campos (antes, checagem, essencial, alerta, pista, caminhos) continuam nos dados e não ocupam a correção.
  */
 /** Resolução animada (vídeo) só em Biologia, Química, Matemática e Física (dono, 09/11/2026);
@@ -134,6 +136,36 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
 }
 
+/** "Alternativa B — 3/10" vira a letra num quadro e a resposta ao lado, em letra maior quanto mais curta ela é: é o que o aluno
+ *  precisa guardar (dono, 30/12/2026, "O que importa é maior"). Texto fora desse formato ("Alternativa C (a incorreta): …") fica
+ *  inteiro, como está nos dados. */
+export function partesDaResposta(s: string): { letra: Letra | null; resto: string; porte: 'curta' | 'media' | 'longa' } {
+  const m = /^\s*(?:Alternativa|Letra)\s+([A-E])\s*(?:[—–:.-]\s*|$)([\s\S]*)$/.exec(s);
+  const resto = (m ? m[2] : s).trim();
+  return { letra: m ? (m[1] as Letra) : null, resto, porte: resto.length <= 18 ? 'curta' : resto.length <= 60 ? 'media' : 'longa' };
+}
+/** Fração comprida não quebra linha: a resposta vai para baixo do quadro da letra, na largura toda ("(4 · cos 85°)/(…)", mat/P41b3cb88). */
+const FRACAO_LARGA = /\((?:[^()]|\([^()]*\)){22,}\)\s*\/|\/\s*\((?:[^()]|\([^()]*\)){22,}\)/;
+/** A resposta fica sozinha ao lado do quadrado, sem o "Alternativa C:" que vinha antes: começa com maiúscula, a não ser que comece por
+ *  fórmula, unidade ou função ("x = 8", "f(x) = …", "sen x", "mol/L"). */
+const PALAVRA_CURTA = /^(?:[ao]s?|e|é|à|às|aos?|uma?s?|uns|n[ao]s?|d[ao]s?|n[ue]m|em|de|se|só|há|já|ou|eu|me|lá|ir|to|in|of|on|it|is|he|by|an|at|we|if|no|so|as|do|up|be|or) (?=["“‘'«]|\p{Lu}|\p{L}{2,}|[eéaoà] \p{L}{2,}|\d)/u;
+const PALAVRA = /^(?!(?:sen|cos|tan|tg|cotg|sec|arc|arcsen|log|ln|lim|det|mol|mdc|mmc|máx|mín|min|cal|atm|bar|rad|kcal|mmHg)(?!\p{L}))\p{Ll}{3,}(?:-\p{L}+)*(?=[\s.,;:)”"'’!?—–/]|$)/u;
+/** fórmula escrita com letras: "xyz = x − y − z", "glu – cys – gly"; ali a minúscula tem sentido */
+const FORMULA = /^\p{Ll}{1,3}\s*[=<>≤≥≠]|^\p{Ll}{3} [–-] \p{Ll}{3}(?:\s|$)/u;
+export const comecaResposta = (t: string) => (!FORMULA.test(t) && (PALAVRA_CURTA.test(t) || PALAVRA.test(t)) ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+/** O número não se separa da unidade na quebra de linha ("1,97 × 10⁸ m/s"). */
+const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
+function RespostaCerta({ s }: { s: string }) {
+  const { letra, resto, porte } = partesDaResposta(s);
+  if (!letra) return <p className="cor-resp">{txt(s)}</p>;
+  return (
+    <p className={`cor-resp com-letra ${porte}` + (FRACAO_LARGA.test(resto) ? ' larga' : '')}>
+      <span className="cor-letra"><span className="sr">Alternativa </span>{letra}</span>
+      {resto && <span className="cor-valor">{txt(colaUnidade(comecaResposta(resto)))}</span>}
+    </p>
+  );
+}
+
 export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
@@ -154,20 +186,23 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
   useEffect(() => setAbertas(false), [q.id, marcada]);
   const animada = ANIMADAS.has(mat || '');
   const temPassos = !!r && ((r.passos && r.passos.length > 0) || (r.quadro && r.quadro.length > 0));
+  // marcou justamente a letra da pegadinha: o mesmo erro não é contado duas vezes (logica/pegadinhaRepetida.ts)
+  const caiu = erroEPegadinha(r, q.gab, marcada);
+  const pegadinha = caiu ? null : r?.armadilha;
   const blErrei = erradaTxt && (
     <div className="cor-bloco cor-errei">
-      <h3 className="cor-tit">Por que eu errei</h3>
-      <p className="cor-expl">{txt(erradaTxt)}</p>
+      <div className="cor-tit-l"><h3 className="cor-tit">Por que eu errei</h3>{caiu && <span className="etq aviso">Você caiu na pegadinha</span>}</div>
+      <p className="cor-expl">{txt(caiu ? comecoDeFrase(caiu) : erradaTxt)}</p>
     </div>
   );
-  const blResposta = r && (r.resposta || r.armadilha) && (
+  const blResposta = r && (r.resposta || pegadinha) && (
     <div className="cor-bloco cor-resposta">
       <h3 className="cor-tit">Resposta correta</h3>
-      {r.resposta && <p className="cor-resp">{txt(r.resposta)}</p>}
-      {r.armadilha && (
+      {r.resposta && <RespostaCerta s={r.resposta} />}
+      {pegadinha && (
         <div className="cor-pegadinha">
           <b>A pegadinha</b>
-          <p className="cor-expl">{txt(comecoDeFrase(r.armadilha))}</p>
+          <p className="cor-expl">{txt(comecoDeFrase(pegadinha))}</p>
         </div>
       )}
     </div>
@@ -209,7 +244,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? <><span className="res-voce">Você marcou {marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}

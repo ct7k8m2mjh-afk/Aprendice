@@ -16,6 +16,7 @@ import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, adiantaPrintMedido, m
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { feita } from '../logica/respostas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
 import { casasDoBanco, gravaTentativas, tentativasDoSimulado, type Irmas } from '../logica/tentativasSimulado';
 import { useIrmas } from '../dados/irmas';
 import { defineTelaCheia } from '../ui/telaCheia';
@@ -49,7 +50,8 @@ export function nomeConteudoDoItem(it: { m?: MateriaId } | undefined, sub: strin
 
 /** Topo da questão no simulado de prova inteira (dono, 27/11/2026, "forma A"): número num quadradinho; ao lado, em
  *  cima, "Matéria · tema" e, embaixo, o conteúdo (subtema) em destaque. Substitui as etiquetas de número e de fonte (a
- *  fonte já está no título do simulado e no pé do print). */
+ *  fonte já está no título do simulado e no pé do print). Enquanto o aluno responde, só a matéria (`nome` nulo): tema e conteúdo podem ser a
+ *  própria resposta ("Romantismo", "Mitose") e aparecem com a correção e no resultado (30/12/2026; proposta `questao-conteudo-depois`). */
 export function CabQuestaoSim({ n, grupo, nome }: { n: number; grupo: string; nome: { tema: string; conteudo: string } | null }) {
   return (
     <div className="q-cab-sim">
@@ -275,6 +277,8 @@ export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prov
 // "Resolução após cada resposta": verde/vermelho na hora; "Como na prova": cinza até entregar, e as cores aparecem no
 // resultado (dono, 27/11/2026)
 const FOLHA_CORRIGE = (modo: 'prova' | 'treino') => modo === 'treino';
+/** a resposta já foi confirmada? Nos simulados começados antes de a confirmação ser guardada (30/12/2026, 23h UTC), toda resposta conta como confirmada */
+export const viuCorrecao = (s: Pick<SimuladoAndamento, 'iniciadoEm'>, r?: SimuladoAndamento['resp'][string]) => !!r && (r.vista ?? s.iniciadoEm < Date.UTC(2026, 11, 30, 23));
 
 export function SimuladoExec() {
   const e = useEstado();
@@ -283,7 +287,7 @@ export function SimuladoExec() {
   const nav = useNavigate();
   const [escolha, setEscolha] = useState<Letra | null>(null);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
-  const [revelado, setRevelado] = useState(false);
+  const [revelado, setRevelado] = useState(false), reveladoEm = useRef(0);
   const [res, setRes] = useState<Record<string, Resolucao> | null>(null);
   const [confirmaFim, setConfirmaFim] = useState(false);
   const tQ = useRef(Date.now());
@@ -301,7 +305,7 @@ export function SimuladoExec() {
     if (!sim || !it) return;
     const r = sim.resp[it.id];
     setEscolha(r?.letra || null); setRiscadas(new Set());
-    setRevelado(sim.modo === 'treino' && !!r);
+    setRevelado(sim.modo === 'treino' && viuCorrecao(sim, r));
     tQ.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sim?.i, sim?.sid]);
@@ -344,6 +348,12 @@ export function SimuladoExec() {
     });
     tQ.current = Date.now();
   };
+  /** só com a confirmação a questão está respondida de verdade: é ela que abre a correção e pinta a folha de respostas (30/12/2026) */
+  const confirmaItem = () => {
+    if (!sim || !it || !escolha || revelado) return;
+    atualiza((x) => { const r = x.simulado?.resp[it.id]; return x.simulado && r ? { ...x, simulado: { ...x.simulado, resp: { ...x.simulado.resp, [it.id]: { ...r, vista: true } } } } : x; });
+    reveladoEm.current = Date.now(); setRevelado(true);
+  };
   const vai = (i: number) => atualiza((x) => (x.simulado ? { ...x, simulado: { ...x.simulado, i: Math.max(0, Math.min(x.simulado.itens.length - 1, i)) } } : x));
   const pausa = (p: boolean) => atualiza((x) => (x.simulado ? { ...x, simulado: { ...x.simulado, pausado: p } } : x));
   const marca = () => atualiza((x) => { if (!x.simulado || !it) return x; const mk = x.simulado.marcadas.includes(it.id) ? x.simulado.marcadas.filter((y) => y !== it.id) : [...x.simulado.marcadas, it.id]; return { ...x, simulado: { ...x.simulado, marcadas: mk } }; });
@@ -355,11 +365,12 @@ export function SimuladoExec() {
       if (confirmaFim) { if (ev.key === 'Escape') { ev.preventDefault(); setConfirmaFim(false); } return; }
       if ((ev.target as HTMLElement)?.tagName === 'INPUT') return;
       if (sim.pausado) { if (ev.key.toUpperCase() === 'P') pausa(false); return; }
-      const k = ev.key.toUpperCase();
-      if ('ABCDE'.includes(k) && k.length === 1 && !revelado && (!q || q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(k as Letra) ? n.delete(k as Letra) : n.add(k as Letra); return n; }); else grava(k as Letra); }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const k = ev.key.toUpperCase(), l = letraDaTecla(ev.key);
+      if (l && !revelado && (!q || q.alts[l] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else grava(l); }
       else if (ev.key === 'ArrowRight') vai(sim.i + 1);
       else if (ev.key === 'ArrowLeft') vai(sim.i - 1);
-      else if (ev.key === 'Enter') { ev.preventDefault(); if (sim.modo === 'treino' && escolha && !revelado) setRevelado(true); else if (sim.i < sim.itens.length - 1) vai(sim.i + 1); else setConfirmaFim(true); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); if (ev.repeat) return; if (sim.modo === 'treino' && escolha && !revelado) confirmaItem(); else if (revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) return; else if (sim.i < sim.itens.length - 1) vai(sim.i + 1); else setConfirmaFim(true); }
       else if (k === 'P') pausa(true);
       else if (ev.key === 'Escape') defineTelaCheia(false);
     };
@@ -407,18 +418,19 @@ export function SimuladoExec() {
         // e no "refazer erradas" dele o print aparecia com o número da prova original ("QUESTÃO 92" na questão 2 de 6)
         <NumeroDaProva.Provider value={!!it.p}>
         <div className={'q-corpo' + (it.m ? ` m-${it.m}` : '')}>
-          <div className={'q-grade' + (revelado ? ' respondida' : '')}>
+          <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) { ev.stopPropagation(); ev.preventDefault(); } }}
+            className={'q-grade' + (revelado ? ' respondida' : '')}>
             {/* computador: resposta numa coluna ao lado do print, para a questão inteira caber na tela (dono, 27/11/2026, forma 2);
                 com alternativas em texto ela continua embaixo */}
             <article className={'folha q-cartao' + (!questaoEmTexto(q, qq?.print) ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
-                antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
+                antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={revelado ? nomeConteudoDoItem(it, q.sub, todas) : null} />}
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={questaoEmTexto(q, qq?.print)}>
                 {escolha && !revelado && sim.modo === 'prova' && <button className="btn fantasma" onClick={() => grava(null)}>Apagar resposta</button>}
                 {sim.modo === 'treino' && !revelado ? (
-                  <button className="btn btn-conf" disabled={!escolha} onClick={() => setRevelado(true)}>Confirmar e ver resolução</button>
+                  <button className="btn btn-conf" disabled={!escolha} onClick={confirmaItem}>Confirmar e ver resolução</button>
                 ) : (
                   <>
                     <button className="q-ant" onClick={() => vai(sim.i - 1)} disabled={sim.i === 0} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>
@@ -440,7 +452,7 @@ export function SimuladoExec() {
                       const i = c.i, x = sim.itens[i];
                       const r = sim.resp[x.id];
                       // respondida: verde se acertou, vermelho se errou; nunca a cor da matéria (dono, 27/11/2026)
-                      const gab = r && FOLHA_CORRIGE(sim.modo) ? questaoDoItem(x, prova, todas)?.q.gab : undefined;
+                      const gab = r && FOLHA_CORRIGE(sim.modo) && viuCorrecao(sim, r) ? questaoDoItem(x, prova, todas)?.q.gab : undefined;
                       const est = !r ? '' : !gab ? ' resp' : r.letra === gab ? ' resp ok' : ' resp err';
                       return (
                         <button key={x.id} className={'fr-q' + (i === sim.i ? ' atual' : '') + est + (sim.marcadas.includes(x.id) ? ' marc' : '')} onClick={() => vai(i)}

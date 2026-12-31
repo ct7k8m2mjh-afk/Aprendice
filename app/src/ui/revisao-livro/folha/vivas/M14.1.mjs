@@ -146,8 +146,7 @@ export const desenho = (H, E = linha.fim) => {
 };
 
 /** a frase à mão, ao lado do que muda, com a seta (nota.mjs) */
-export const frase = 'lado';
-export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
+export const nota = (H, { k, pedacos }, { z = 1 } = {}) => {
   const { y0, r, U } = medidas(H), t = nota2(z), { L1 } = linhas(H), alto = y0 - 158 * r, la = (x, y, c, seta) => aoLado(pedacos, { x, y, cor: c, seta, ...t }), fim = t.salta + 9;
   if (k === 0) return la(60, 26, '');
   if (k === 1) return la(60, 26, 'cos', [[116, 26 + fim - 2], [108, 26 + fim + 8], [110, y0 - 126 * r]]);

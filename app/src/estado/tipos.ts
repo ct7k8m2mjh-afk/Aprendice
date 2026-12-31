@@ -100,7 +100,7 @@ export interface SimuladoAndamento {
   titulo: string;
   modo: 'prova' | 'treino'; // prova: resultado no fim; treino: resolução após cada resposta
   itens: ItemSimulado[];
-  resp: Record<string, { letra: Letra; seg: number; conf?: Tentativa['conf']; ts?: number }>;
+  resp: Record<string, { letra: Letra; seg: number; conf?: Tentativa['conf']; ts?: number; /** com "Resolução após cada resposta": o aluno confirmou e viu a correção */ vista?: true }>;
   marcadas: string[];
   i: number;
   limiteSeg: number | null;

@@ -1,0 +1,8 @@
+import type { Letra } from '../dados/tipos';
+/** a alternativa da tecla: A a E, ou 1 a 5; o mesmo na questão, no Treino geral e no simulado */
+export const letraDaTecla = (key: string): Letra | undefined => {
+  const k = key.toUpperCase(); if (k.length !== 1) return undefined;
+  const i = '12345'.indexOf(k); return i >= 0 ? ('ABCDE'[i] as Letra) : 'ABCDE'.includes(k) ? (k as Letra) : undefined;
+};
+/** depois de confirmar, quanto tempo o Enter e o clique esperam: "Próxima" nasce no lugar de "Confirmar", e o segundo toque não pode pular a correção */
+export const ESPERA_DEPOIS_DE_CONFIRMAR = 900;
