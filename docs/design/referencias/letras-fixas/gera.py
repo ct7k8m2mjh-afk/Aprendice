@@ -11,7 +11,7 @@ BLO='.sec-tit,.tp-h,.vazio h3,.mp-tit,.sbr-b3 .sbr-tt,.cor-tit,.ra-faz,.cor-tril
 TEX='.cor-valor,.cor-valor *,.res-certa,.cartao-teoria h3'
 EXP='.cor-expl,.ra-porque,.cartao-teoria p,.resumo-mod,.rg-p,.rs-p,.es-pegadinha,.cuidado,.cuidado span,li.texto .cad-ponto,.ra-linha .dg-txt,.miolo'
 ENU='.tr-e,.tr-c,.tr-d,.alt-t,.alt-t span'
-CAD='.lv .fo-folha h1{font-size:calc(32px/var(--k))!important}.lv .fo-prio .fo-folha h2,.lv .fo-folha h2{font-size:calc(18px/var(--k))!important}'
+CAD='.lv .fo-prio .fo-folha h2,.lv .fo-folha h2{font-size:calc(18px/var(--k))!important}'
 def op(k):
     enu=LE if k=='B' else "'Familjen Grotesk',sans-serif"
     tex=LE if k=='C' else IT
@@ -31,4 +31,4 @@ def op(k):
     if k=='C': s+=f".lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{{{I(font_family=LE,font_weight=700,letter_spacing='-.01em')}}}.cor-valor[data-longo],.cor-valor[data-longo] *{{font-size:21px!important}}"
     s+='@media (max-height:760px){.cor-valor,.cor-valor *{font-size:22px!important}.cor-valor[data-longo],.cor-valor[data-longo] *{font-size:18px!important}.cor-tit,.ra-faz,.cor-trilha-faz,.cor-pegadinha>b{font-size:16px!important}.cor-expl,.ra-porque{font-size:16px!important;line-height:1.5!important}}'
     open(f'op{k}.css','w').write(s)
-for k in 'ABC': op(k)
+for k in "AB": op(k)
