@@ -84,6 +84,11 @@ describe.each(CENAS)('%s', (_, C) => {
     for (let i = 1; i < ts.length; i++) if (!lendo(ts[i])) { total++; if (svg(H0, ts[i]) === svg(H0, ts[i - 1])) parados++; }
     expect(parados / total, 'parte do tempo com o desenho parado').toBeLessThanOrEqual(0.5);
   });
+  it('a frase dentro do desenho cresce quando a folha encolhe a figura: `nota(H, e, { z, extra })`, como a página chama (FiguraCena)', () => {
+    const nota = (C as unknown as { nota?: (H: number, e: unknown, t: { z: number; extra: number }) => string }).nota; if (!nota) return;
+    const maior = (z: number) => Math.max(...[...nota(Math.min(...C.alturas), T.estado(L, L.M[0].fim - 0.01), { z, extra: 0 }).matchAll(/<text[^>]*font-size:([\d.]+)px/g)].map((m) => +m[1]));
+    expect(maior(0.776)).toBeGreaterThan(maior(1) * 1.1);
+  });
   it('o último quadro é a figura pronta, em todas as alturas, e o mesmo instante dá sempre o mesmo desenho', () => {
     for (const H of C.alturas) { expect(H % 30).toBe(0); expect(svg(H, L.dur) === C.desenho(H), `altura ${H}`).toBe(true); const t = L.dur * 0.37, a = svg(H, t); svg(H, L.dur * 0.8); expect(svg(H, t) === a).toBe(true); }
   });

@@ -114,6 +114,20 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     t.tecla('Enter');
     expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
   });
+  it('fechada a Teoria com Enter, o Enter seguinte segue em frente, em vez de abrir a Teoria de novo', async () => {
+    const t = await abre(), quadro = () => act(() => new Promise<void>((r) => { requestAnimationFrame(() => r()); }));
+    const teoria = () => [...t.el.querySelectorAll<HTMLElement>('.q-lado [role="tab"]')].find((b) => b.textContent?.trim() === 'Teoria')!;
+    t.tecla('B');
+    act(() => { teoria().click(); teoria().focus(); });
+    t.tecla('Enter'); await quadro(); t.tecla('Enter'); await espera(); await quadro();
+    expect(pegaEstado().materias.mat!.q.PQ1.tent.at(-1)!.letra).toBe('B'); // antes, a resposta nunca era confirmada
+    relogio += 1500;
+    act(() => { teoria().click(); teoria().focus(); });
+    t.tecla('Enter'); await quadro();
+    expect(t.parte()).toMatch(/^Parte 1/);
+    t.tecla('Enter');
+    expect([teoria().getAttribute('aria-selected'), t.parte()]).toEqual(['false', expect.stringMatching(/^Parte 2/)]);
+  });
   it('clique duplo em "Confirmar" não pula a correção: o segundo clique cai no botão que nasce no mesmo lugar', async () => {
     const t = await abre();
     act(() => { (t.el.querySelectorAll('[role="radio"]')[0] as HTMLElement).click(); });

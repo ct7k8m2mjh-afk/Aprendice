@@ -150,7 +150,9 @@ const FRACAO_LARGA = /\((?:[^()]|\([^()]*\)){22,}\)\s*\/|\/\s*\((?:[^()]|\([^()]
  *  fórmula, unidade ou função ("x = 8", "f(x) = …", "sen x", "mol/L"). */
 const PALAVRA_CURTA = /^(?:[ao]s?|e|é|à|às|aos?|uma?s?|uns|n[ao]s?|d[ao]s?|n[ue]m|em|de|se|só|há|já|ou|eu|me|lá|ir|to|in|of|on|it|is|he|by|an|at|we|if|no|so|as|do|up|be|or) (?=["“‘'«]|\p{Lu}|\p{L}{2,}|[eéaoà] \p{L}{2,}|\d)/u;
 const PALAVRA = /^(?!(?:sen|cos|tan|tg|cotg|sec|arc|arcsen|log|ln|lim|det|mol|mdc|mmc|máx|mín|min|cal|atm|bar|rad|kcal|mmHg)(?!\p{L}))\p{Ll}{3,}(?:-\p{L}+)*(?=[\s.,;:)”"'’!?—–/]|$)/u;
-export const comecaResposta = (t: string) => (PALAVRA_CURTA.test(t) || PALAVRA.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+/** fórmula escrita com letras: "xyz = x − y − z", "glu – cys – gly"; ali a minúscula tem sentido */
+const FORMULA = /^\p{Ll}{1,3}\s*[=<>≤≥≠]|^\p{Ll}{3} [–-] \p{Ll}{3}(?:\s|$)/u;
+export const comecaResposta = (t: string) => (!FORMULA.test(t) && (PALAVRA_CURTA.test(t) || PALAVRA.test(t)) ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 /** O número não se separa da unidade na quebra de linha ("1,97 × 10⁸ m/s"). */
 const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
 function RespostaCerta({ s }: { s: string }) {

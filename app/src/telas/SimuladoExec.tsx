@@ -18,6 +18,7 @@ import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, adiantaPrintMedido, m
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { feita } from '../logica/respostas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
 import { casasDoBanco, gravaTentativas, tentativasDoSimulado, type Irmas } from '../logica/tentativasSimulado';
 import { useIrmas } from '../dados/irmas';
 import { defineTelaCheia } from '../ui/telaCheia';
@@ -285,6 +286,22 @@ export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prov
 // "Resolução após cada resposta": verde/vermelho na hora; "Como na prova": cinza até entregar, e as cores aparecem no
 // resultado (dono, 27/11/2026)
 const FOLHA_CORRIGE = (modo: 'prova' | 'treino') => modo === 'treino';
+/** a resposta já foi confirmada? Nos simulados começados antes de a confirmação ser guardada (30/12/2026, 23h UTC), toda resposta conta como confirmada */
+export const viuCorrecao = (s: Pick<SimuladoAndamento, 'iniciadoEm'>, r?: SimuladoAndamento['resp'][string]) => !!r && (r.vista ?? s.iniciadoEm < Date.UTC(2026, 11, 30, 23));
+
+/** Depois de confirmar, o começo da correção fica à vista. Ao lado do print (quem rolou uma questão comprida para ler as alternativas
+ *  caía no meio dela), a página sobe até as letras. Embaixo de uma questão em texto (só na rodada de "refazer"), a página desce até o
+ *  começo dela aparecer, com a marcada e a certa ainda à vista. */
+function mostraCorrecao(desce: boolean) {
+  const cx = (x: Element) => x.getBoundingClientRect(), visivel = (x: Element | null): x is Element => !!x?.getClientRects().length;
+  const lado = document.querySelector('.q-correcao-lado'), baixo = document.querySelector('.q-correcao-baixo'), barra = document.querySelector('.q-barra');
+  const letras = [...document.querySelectorAll('.alt.certa, .alt.errada')], alto = Math.min(...(letras.length ? letras : [lado || baixo!]).map((x) => cx(x).top));
+  const alturaBarra = barra ? cx(barra).height : 52; let falta = 0;
+  // ao subir, o topo do site volta, e a barra desce junto com ele
+  if (visivel(lado)) { if (alto < (barra ? cx(barra).bottom : 52)) falta = alto - alturaBarra - (document.querySelector<HTMLElement>('.topo')?.offsetHeight || 0) - 12; }
+  else if (desce && visivel(baixo)) falta = Math.max(0, Math.min(cx(baixo).top - innerHeight * 0.52, alto - alturaBarra - 12));
+  if (falta) scrollBy({ top: falta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
 
 export function SimuladoExec() {
   const e = useEstado();
@@ -293,7 +310,7 @@ export function SimuladoExec() {
   const nav = useNavigate();
   const [escolha, setEscolha] = useState<Letra | null>(null);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
-  const [revelado, setRevelado] = useState(false);
+  const [revelado, setRevelado] = useState(false), reveladoEm = useRef(0);
   const [res, setRes] = useState<Record<string, Resolucao> | null>(null);
   const [confirmaFim, setConfirmaFim] = useState(false);
   const tQ = useRef(Date.now());
@@ -320,7 +337,7 @@ export function SimuladoExec() {
     if (!sim || !it) return;
     const r = sim.resp[it.id];
     setEscolha(r?.letra || null); setRiscadas(new Set());
-    setRevelado(sim.modo === 'treino' && !!r);
+    setRevelado(sim.modo === 'treino' && viuCorrecao(sim, r));
     tQ.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sim?.i, sim?.sid]);
@@ -353,24 +370,15 @@ export function SimuladoExec() {
     atualiza((x) => ({ ...x, simulado: null, ...(vazia ? {} : { simuladosFeitos: [...x.simuladosFeitos, f] }) }));
     if (origem) voltaAoResultado(); else nav(`/simulado/resultado/${f.ts}`, { replace: true });
   };
-  const reveladoEm = useRef(0);
   /** rodada de "refazer": a letra só vale depois de confirmada; até lá, dá para trocar, sair e voltar */
   const escolhe = (l: Letra) => { if (direta) setEscolha(l); else grava(l); };
+  /** só com a confirmação a questão está respondida de verdade: é ela que abre a correção e pinta a folha de respostas (30/12/2026) */
   const confirma = () => {
-    if (direta) { if (!escolha || !q) return; grava(escolha); }
-    reveladoEm.current = Date.now();
-    setRevelado(true);
-    // rodada de "refazer": a correção de uma questão em texto nasce abaixo da dobra; a página desce até o começo dela aparecer,
-    // com as alternativas ainda à vista
-    if (direta) requestAnimationFrame(() => requestAnimationFrame(() => {
-      const c = document.querySelector('.q-correcao-baixo');
-      if (!c || !c.getClientRects().length) return;
-      // a marcada e a certa não somem embaixo da barra
-      const alto = Math.min(...[...document.querySelectorAll('.alt.certa, .alt.errada')].map((x) => x.getBoundingClientRect().top));
-      const barra = document.querySelector('.q-barra')?.getBoundingClientRect().height || 52;
-      const falta = Math.min(c.getBoundingClientRect().top - innerHeight * 0.52, alto - barra - 12);
-      if (falta > 0) scrollBy({ top: falta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }));
+    if (!sim || !it || !q || !escolha || revelado) return;
+    if (direta) grava(escolha);
+    atualiza((x) => { const r = x.simulado?.resp[it.id]; return x.simulado && r ? { ...x, simulado: { ...x.simulado, resp: { ...x.simulado.resp, [it.id]: { ...r, vista: true } } } } : x; });
+    reveladoEm.current = Date.now(); setRevelado(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => mostraCorrecao(direta)));
   };
   /** rodada de "refazer": a próxima ainda sem resposta; com todas respondidas, volta ao resultado */
   const existe = (x: ItemSimulado) => !!questaoDoItem(x, prova, todas);
@@ -405,8 +413,9 @@ export function SimuladoExec() {
       if (confirmaFim) { if (ev.key === 'Escape') { ev.preventDefault(); setConfirmaFim(false); } return; }
       if ((ev.target as HTMLElement)?.tagName === 'INPUT') return;
       if (pausado) { if (ev.key.toUpperCase() === 'P') pausa(false); return; }
-      const k = ev.key.toUpperCase();
-      if ('ABCDE'.includes(k) && k.length === 1 && !revelado && (!q || q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(k as Letra) ? n.delete(k as Letra) : n.add(k as Letra); return n; }); else escolhe(k as Letra); }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const k = ev.key.toUpperCase(), l = letraDaTecla(ev.key);
+      if (l && !revelado && (!q || q.alts[l] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else escolhe(l); }
       else if (ev.key === 'ArrowRight') vai(sim.i + 1);
       else if (ev.key === 'ArrowLeft') vai(sim.i - 1);
       else if (ev.key === 'Enter' && direta) {
@@ -414,9 +423,9 @@ export function SimuladoExec() {
         if ((ev.target as HTMLElement)?.closest('button:not([role="radio"]):not(.btn-conf), a, summary')) return;
         ev.preventDefault();
         if (ev.repeat) return;
-        if (!revelado) { if (escolha) confirma(); } else if (Date.now() - reveladoEm.current > 900) segueRodada();
+        if (!revelado) { if (escolha) confirma(); } else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) segueRodada();
       }
-      else if (ev.key === 'Enter') { ev.preventDefault(); if (sim.modo === 'treino' && escolha && !revelado) setRevelado(true); else if (sim.i < sim.itens.length - 1) vai(sim.i + 1); else setConfirmaFim(true); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); if (ev.repeat) return; if (sim.modo === 'treino' && escolha && !revelado) confirma(); else if (revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) return; else if (sim.i < sim.itens.length - 1) vai(sim.i + 1); else setConfirmaFim(true); }
       else if (k === 'P' && !direta) pausa(true);
       else if (ev.key === 'Escape') defineTelaCheia(false);
     };
@@ -471,7 +480,8 @@ export function SimuladoExec() {
         // e no "refazer erradas" dele o print aparecia com o número da prova original ("QUESTÃO 92" na questão 2 de 6)
         <NumeroDaProva.Provider value={!!it.p}>
         <div className={'q-corpo' + (it.m ? ` m-${it.m}` : '')}>
-          <div className={'q-grade' + (revelado ? ' respondida' : '')}>
+          <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) { ev.stopPropagation(); ev.preventDefault(); } }}
+            className={'q-grade' + (revelado ? ' respondida' : '')}>
             {/* computador: resposta numa coluna ao lado do print, para a questão inteira caber na tela (dono, 27/11/2026, forma 2);
                 com alternativas em texto ela continua embaixo */}
             <article className={'folha q-cartao' + (!questaoEmTexto(q, qq?.print) ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
@@ -505,7 +515,7 @@ export function SimuladoExec() {
                       const i = c.i, x = sim.itens[i];
                       const r = sim.resp[x.id];
                       // respondida: verde se acertou, vermelho se errou; nunca a cor da matéria (dono, 27/11/2026)
-                      const gab = r && FOLHA_CORRIGE(sim.modo) ? questaoDoItem(x, prova, todas)?.q.gab : undefined;
+                      const gab = r && FOLHA_CORRIGE(sim.modo) && viuCorrecao(sim, r) ? questaoDoItem(x, prova, todas)?.q.gab : undefined;
                       const est = !r ? '' : !gab ? ' resp' : r.letra === gab ? ' resp ok' : ' resp err';
                       return (
                         <button key={x.id} className={'fr-q' + (i === sim.i ? ' atual' : '') + est + (sim.marcadas.includes(x.id) ? ' marc' : '')} onClick={() => vai(i)}

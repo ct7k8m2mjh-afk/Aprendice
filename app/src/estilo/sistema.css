@@ -179,7 +179,10 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
   /* com a correção aberta (modo com resolução): a coluna da direita alarga e a correção vem logo abaixo das letras; o
      print fica preso no alto enquanto a correção rola (dono, 27/11/2026) */
   .q-cartao.q-lado-a-lado.com-correcao { --q-col: 460px; }
-  .q-lado-a-lado.com-correcao > .q-enun { position: sticky; top: calc(var(--topo, 61px) + 64px); }
+  /* ao rolar, a linha do topo (matéria · tema · conteúdo) sobe para trás da barra e só o print fica preso: ela ocupa as duas
+     colunas, e o fim do nome passava por cima da correção (30/12/2026) */
+  .q-lado-a-lado.com-correcao > .q-enun { position: sticky; top: calc(var(--topo, 61px) + 14px); transition: top .28s cubic-bezier(.2,.7,.2,1); }
+  .topo-escondido .q-lado-a-lado.com-correcao > .q-enun { top: 14px; } /* junto com a barra, quando o topo do site sobe */
   .q-lado-a-lado.com-correcao > .q-resp { position: static; }
   .q-lado-a-lado > .q-correcao-lado { grid-column: 2; grid-row: 2; min-width: 0; margin: 4px 0 16px; }
   .q-corpo:has(.q-lado-a-lado) > .q-correcao-baixo { display: none; }
