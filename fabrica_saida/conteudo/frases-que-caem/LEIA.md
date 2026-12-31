@@ -27,7 +27,7 @@ frase sem ler. Em Filosofia e Sociologia ele é severo demais (o leitor achou qu
 e 17 não caem. São 16 por matéria: dá a ordem de grandeza, não o número exato.
 Os leitores das amostras viram o que cada questão mede e a alternativa certa, não as erradas, e até 60 questões por conteúdo.
 
-`medida.json` é a do programa depois da troca (Biologia era 129 / 48 / 14 e passou a 165 / 21 / 5).
+`medida.json` é a do programa depois da troca (Biologia era 129 / 48 / 14 e passou a 166 / 20 / 5).
 
 ## Achado ao lado, não mexido
 Em 346 das 1.167 frases de conceito, pelo menos 60% das palavras da lacuna já estão no texto do próprio slide, que fica à vista em cima dela.
