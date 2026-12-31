@@ -9,7 +9,7 @@ const EST = JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname, '../revis
 const ls = (d) => fs.readdirSync(path.join(DOCS, d)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)), ler = (d, id) => JSON.parse(fs.readFileSync(path.join(DOCS, d, id + '.json')));
 const L = []; for (const id of ls('licoes')) for (const q of ['', ...ler('licoes', id).blocos.map((_, i) => 's' + (i + 1)), 'confira', 'vespera']) L.push([id, q]);
 for (const id of ls('folhas')) ler('folhas', id).folhas.forEach((_, i) => L.push([id, String(i + 1)]));
-const mede = (fora) => { const o = [], w = document.createTreeWalker(document.querySelector('.fo-fich'), 4); for (let k; (k = w.nextNode());) { const e = k.parentElement, t = k.data.trim(); if (!t || e.closest('.sr,title,desc,style')) continue; const m = e instanceof SVGElement ? e.getScreenCTM() : null; o.push([t.slice(0, 24), Math.round(parseFloat(getComputedStyle(e).fontSize) * (m ? Math.hypot(m.a, m.b) : e.currentCSSZoom || 1) * 10) / 10, !!e.closest(fora)]); } return o; };
+const mede = (fora) => { const o = [], w = document.createTreeWalker(document.querySelector('.fo-fich'), 4); for (let k; (k = w.nextNode());) { const e = k.parentElement, t = k.data.replace(/\u00A0/g, ' ').trim(); if (!t || e.closest('.sr,title,desc,style')) continue; const m = e instanceof SVGElement ? e.getScreenCTM() : null; o.push([t.slice(0, 24), Math.round(parseFloat(getComputedStyle(e).fontSize) * (m ? Math.hypot(m.a, m.b) : e.currentCSSZoom || 1) * 10) / 10, !!e.closest(fora)]); } return o; };
 (async () => {
   const b = await chromium.launch(), N = L.length, dif = [], tit = []; let textos = 0;
   await Promise.all([1, 2, 3].map(async () => {

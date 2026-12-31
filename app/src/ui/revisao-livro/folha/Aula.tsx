@@ -48,13 +48,20 @@ export interface PropsAula {
   /** marca-texto do aluno, por parágrafo (na ordem de `paragrafosDaFolha`) */ faixas?: (i: number) => [number, number][] | undefined;
   /** botões do pé */ pe: ReactNode;
 }
+/** título em duas linhas: nem palavra sozinha embaixo ("Contas com / números complexos") nem preposição no fim da de cima ("Reflexão em reta / e em ponto") */
+const LIGA = "[a-zà]|d[aeo]s?|aos?|em|com|por|pel[ao]s?|entre|dois|duas|três";
+const cortaBem = (t: string) => {
+  const par = new RegExp(`[ \\u00A0](?!(?:${LIGA})[ \\u00A0])([^ \\u00A0]+) ([^ \\u00A0]+)$`).exec(t), fim = par ? par.index : t.length;
+  const antes = t.slice(0, fim).replace(new RegExp(`(^|[ \\u00A0])(d[aeo]s?|em|com|por|pel[ao]s?) (?=\\S)`, 'g'), '$1$2\u00A0');
+  return antes + (par ? t[fim] + par[1] + '\u00A0' + par[2] : '');
+};
 /** as duas folhas de uma aula */
 export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; dir: ReactNode } {
   const nPq = f.porque?.txt.length || 0, i0 = f.ideia.length, iMais = i0 + nPq, iCuid = iMais + (f.mais?.length || 0);
   const par = (t: string, i: number) => <T key={i} tag="p" t={t} toks={toks} faixas={faixas?.(i)} data-i={i} />;
   const esq = (
     <>
-      <h1 className={kf(`gz${gizDaPagina(f.titulo)}`)}><T t={f.titulo} toks={toks} /></h1>
+      <h1 className={kf(`gz${gizDaPagina(f.titulo)}`)}><T t={cortaBem(f.titulo)} toks={toks} /></h1>
       <div className="fo-ideia">{f.ideia.map((x, i) => par(x, i))}</div>
       <Regra r={f.regra} toks={toks} />
       <Figura f={f.fig} M={M} />

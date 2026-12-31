@@ -87,7 +87,7 @@ function medeRisco(h: HTMLElement) {
 /**
  * O título cresce e nada mais muda (dono, 31/12/2026: "Eu pedi para mudar o tamanho da fonte apenas em REGRA SIMPLES DE TRES. Os outros NAO!").
  * Ele começa ocupando as duas pautas de antes; ganha uma pauta de ar, ou a segunda linha se for comprido, só enquanto `igual()` disser que o
- * resto da folha continua como estava. Comprido: diminui até 49; daí em diante, duas linhas. Na folha baixa, diminui até caber.
+ * resto da folha continua como estava. Comprido: duas linhas no tamanho cheio; só diminui se elas não couberem. Na folha baixa, diminui até caber.
  */
 function acertaTitulo(h: HTMLElement, Hf: number, igual: () => boolean) {
   h.style.fontSize = ''; h.classList.remove('fo-duas-l', 'fo-justo');
@@ -96,7 +96,7 @@ function acertaTitulo(h: HTMLElement, Hf: number, igual: () => boolean) {
   poe(false, Hf >= 810);
   if (Hf < 810) return;
   igual(); // a medida de partida
-  for (const [duas, justo] of z && z < 49 ? [[true, false], [true, true], [false, false]] : [[false, false]]) { poe(duas, justo); if (igual()) return; }
+  for (const [duas, justo] of z ? [[true, false], [true, true], [false, false]] : [[false, false]]) { poe(duas, justo); if (igual()) return; }
   poe(false, true);
 }
 
@@ -195,13 +195,13 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
         g.style.height = ''; const G = g.getBoundingClientRect(), xs = [...g.querySelectorAll('.fo-fr,.fo-mz')].map((e) => e.getBoundingClientRect());
         if (xs.length) { const alto = Math.max(...xs.map((r) => r.bottom), G.top) - Math.min(...xs.map((r) => r.top), G.bottom), falta = alto / M.k + 14 - g.offsetHeight; if (falta > 0) { const h = g.offsetHeight + Math.ceil(falta / 15) * 15; g.style.height = g.style.lineHeight = h + 'px'; } else g.style.lineHeight = ''; }
       }
-      fe.style.marginTop = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30;
-      if (d > 1.6 && d < 28.4 && !fe.classList.contains('fo-topo0')) fe.style.marginTop = (d <= 10 ? 30 - d : 60 - d) + 'px';
     }
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const larga = fe.clientWidth;
     const mede = () => {
+      fe.style.marginTop = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30;
+      if (d > 1.6 && d < 28.4 && !fe.classList.contains('fo-topo0')) fe.style.marginTop = (d <= 10 ? 30 - d : 60 - d) + 'px';
       const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe;
       let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
       if (M.m < 1) { // a pauta encolheu, o desenho não: na tela ele fica do tamanho de sempre, ou o maior que couber
