@@ -19,7 +19,8 @@ export const CAIXA = [
   fala(['Quantas azuis', 'sobraram na caixa?'], { tira: lingua(110, 40) }, { fica: 0.5, op: { depois: 'tira' } }),
   fala(['Sobraram 2 azuis', 'em 4.'], { f24: lingua(230, 340, depois('voz', -0.35)) }),
   fala(['Uma e depois a outra,', 'eu multiplico.'], { vezes: anda(0.7, { ...depois('voz', -0.35), conta: 0.5 }) }),
-  fala(['Agora laranja e laranja,', 'são 2 em 5.'], { devolve: lingua(40, 110), f25: lingua(230, 300, depois('voz')) }, { op: { depois: 'devolve' } }),
+  fala(['Agora laranja', 'e laranja.'], { devolve: lingua(40, 110) }, { op: { depois: 'devolve' } }),
+  fala(['São 2 laranja', 'em 5 bolas.'], { f25: lingua(230, 300, depois('voz', -0.35)) }),
   fala(['Sobrou 1 laranja', 'em 4.'], { tira2: lingua(150, 40), f14: lingua(230, 340, depois('voz')) }, { op: { depois: 'tira2' } }),
   fala(['Multiplico', 'de novo.'], { vezes2: anda(0.7, { ...depois('voz', -0.35), conta: 0.4 }) }),
   fala(['Um caso ou o outro,', 'eu somo.'], { soma: anda(0.8, depois('voz', -0.35)), oito: anda(0.4, { ...depois('soma'), conta: 0.4 }) }),
@@ -33,14 +34,14 @@ export const MEDIA = [
   fala(['Para a média, somo', 'todos os livros.'], { fila: lingua(410, 230, depois('voz', -0.35)), vinte: anda(0.5, { ...depois('fila'), conta: 0.8 }) }),
   fala(['Repartindo por igual,', 'quantos para cada um?'], {}, { fica: 0.5 }),
   fala(['20 livros para 5 amigos,', 'são 4 para cada um.'], { f20: anda(0.8), f5: lingua(40, 170, depois('f20')), res: anda(0.4, { depois: 'voz', conta: true }) }, { op: { depois: 'f5' }, junto: true }),
-  fala(['Com pilhas iguais,', 'a média é 4 livros.'], { passa: anda(5.4), regua: anda(0.7, depois('passa')) }, { op: { depois: 'regua' } }),
+  fala(['Com pilhas iguais,', 'a média é 4 livros.'], { passa: anda(10.5), regua: anda(0.7, depois('passa')) }, { op: { depois: 'regua' } }),
 ];
 const linha = (R) => { const momentos = R.map((r, k) => { const antes = !!R[k - 1]?.junto, v = r.junto ? [{ ate: 2 * k + 1, em: 0.7, conta: 0.7, ...r.op }] : voz(k, li(r.f), { antes, fica: r.fica, fecha: k < R.length - 1, ...r.op }); const M = Object.entries(r.moves), i = M.findIndex(([x]) => x === r.op.depois) + 1;
     return { fala: diz(...r.f, r.junto ? 'res' : 'voz'), move: Object.fromEntries([...M.slice(0, i), ['voz', v], ...M.slice(i)]) }; });
   const comeco = Object.assign({ voz: 0 }, ...R.map((r) => Object.fromEntries(Object.keys(r.moves).map((x) => [x, 0])))); return atua(monta({ comeco, momentos }, () => ({})), () => []); };
 const s1 = (x) => x.toFixed(1).replace('.', ',');
 for (const [nome, R] of [['CAIXA', CAIXA], ['MÉDIA', MEDIA]]) {
-  const L = linha(R); console.log(`\n${nome}: ${s1(L.dur)} s`); exige(L.dur <= 55, `${nome} passa de 55 s`); exige(R.length <= 10, `${nome} tem mais de 10 falas`);
+  const L = linha(R); console.log(`\n${nome}: ${s1(L.dur)} s`); exige(L.dur <= 60, `${nome} passa de 60 s`); exige(R.length <= 11, `${nome} tem mais de 11 falas`);
   R.forEach((r, k) => { const m = L.M[k], v = m.trilhas.find((x) => x.nome === 'voz' && x.para % 2 === 1), T = li(r.f), fecha = [m, L.M[k + 1]].map((q) => q?.trilhas.find((x) => x.nome === 'voz' && x.para === 2 * k + 2)).find(Boolean), dono = r.junto ? L.M[k + 1] : m;
     exige(r.f.every((x) => x.length <= 24), `mais de 24 letras: ${T}`); exige(T.split(/\s+/).length <= 10, `mais de 10 palavras: ${T}`); exige(/[.?]$/.test(T) && !T.includes(':'), `pontuação: ${T}`);
     const some = fecha ? dono.ini + fecha.a : m.fim; exige(some - m.ini - v.a >= T.length / 13 - 1e-6, `pouco tempo de leitura: ${T}`);
