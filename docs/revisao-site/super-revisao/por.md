@@ -314,3 +314,4 @@ Varredura "o único verso/trecho" na `pista` e "perde a graça" na `checagem` (3
 Varredura "o mais forte vem depois do mas / não X, mas Y" (31/12, SR-3): P7db3120c (P01.2, `armadilha`) corrigida; Peb6dcebb no lote 2 de P05.3.
 - Pda4203d8 (ENEM 2020 q19, C): dois de três professores às cegas chegaram à oficial (o segundo marcou B) (SR-3, 31/12); letra conferida em Descomplica e Anglo; fica com ressalva no `alerta`. P8406d77f (ENEM 2020 q9, A) e P20003939 (ENEM 2024 q11, E): os dois professores chegaram à oficial.
 - P94f4e26a (Acafe 2025 q6, B): os dois professores chegaram à oficial, com certeza média e baixa (SR-3, 31/12), por causa da A; fica com ressalva no `alerta`. P34790f42 (UPE SSA3 2026 q2, E): os dois chegaram à oficial.
+- Pa2679eb4 (Acafe 2025 inverno q6, C) e P73feb951 (UnirG 2020/1 q6, A): os dois professores chegaram à oficial (SR-3, 31/12); a primeira com certeza média e ressalva no `alerta`.
