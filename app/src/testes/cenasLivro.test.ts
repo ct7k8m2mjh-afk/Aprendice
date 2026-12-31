@@ -41,9 +41,11 @@ describe.each(CENAS)('%s', (_, C) => {
   const sinal = (x: number[] | string | number) => (Array.isArray(x) ? x : typeof x === 'number' ? [x] : numerosDe(x).map((v) => v[0]));
   const lidos = new Map<string, Quadro>(), le = (H: number, t: number) => { const s = svg(H, t); let q = lidos.get(s); if (!q) { if (lidos.size > 400) lidos.clear(); q = leQuadro(s); lidos.set(s, q); } return q; };
 
-  it('tamanho: de 4 a 8 momentos, até 50 s, frase de uma linha com até 38 letras', () => {
-    expect(L.M.length).toBeGreaterThanOrEqual(T.MOMENTOS[0]); expect(L.M.length).toBeLessThanOrEqual(T.MOMENTOS[1]);
-    expect(L.dur).toBeLessThanOrEqual(T.CENA);
+  it('tamanho: de 4 a 8 momentos, até 50 s, frase de uma linha com até 38 letras; com o camaleão novo, até 10 momentos, 55 s e 10 palavras em duas linhas (Rodada 7)', () => {
+    const conversa = (C as unknown as { camaleao?: boolean }).camaleao;
+    expect(L.M.length).toBeGreaterThanOrEqual(T.MOMENTOS[0]); expect(L.M.length).toBeLessThanOrEqual(conversa ? 10 : T.MOMENTOS[1]);
+    expect(L.dur).toBeLessThanOrEqual(conversa ? 55 : T.CENA);
+    if (conversa) { for (const m of L.M) { const linhas = m.partes.map((p) => T.limpa(p.t).trim()).filter(Boolean); expect(linhas, m.fala).toHaveLength(2); expect(m.fala.split(/\s+/).length, `"${m.fala}"`).toBeLessThanOrEqual(10); for (const s of linhas) expect(s.length, `"${s}"`).toBeLessThanOrEqual(24); expect(m.fala).toMatch(/[.?!]$/); expect(m.fala, 'sem dois-pontos').not.toContain(':'); } return; }
     for (const m of L.M) {
       expect(m.fala.length, `"${m.fala}"`).toBeLessThanOrEqual(T.LETRAS);
       expect(m.fala, 'a frase termina com ponto').toMatch(/[.?!]$/);

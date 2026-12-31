@@ -72,6 +72,8 @@ describe('a figura que se mexe', () => {
     expect(com({ cena: 'X' })).toContain('4 a 8 frases');
     expect(com({ cena: 'X', falas: [...f4, 'Uma frase com bem mais de trinta e oito letras.'] })).toContain('38 letras');
     expect(com({ cena: 'X', falas: [...f4, 'O **meio**.'] })).toContain('marca');
+    const f10 = [...f4, ...f4, 'Da saída ao encontro, chamo o tempo de t.', 'Dez.'];
+    expect(com({ cena: 'X', falas: f10 })).toContain('4 a 8 frases'); expect(com({ cena: 'X', camaleao: true, falas: f10 })).toBe(''); expect(com({ cena: 'X', camaleao: true, falas: [...f10, 'Onze.'] })).toContain('4 a 10 frases');
   });
 });
 

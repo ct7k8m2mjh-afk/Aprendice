@@ -26,7 +26,7 @@ export interface RegraFolha {
 /** figura desenhada pelo site a partir de poucos dados (folha/figura.ts) */
 export interface FigViva { tipo: string; ang?: number; [k: string]: unknown }
 /** figura pronta, em um ou mais tamanhos: entra a maior que couber na folha */
-export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; /** a cena escreve a frase dentro do desenho */ nota?: boolean; desc: string; svgs: { alt: number; svg: string }[] }
+export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; /** a cena escreve a frase dentro do desenho */ nota?: boolean; /** quem explica é o camaleão: até 10 falas, de duas linhas (Rodada 7) */ camaleao?: boolean; desc: string; svgs: { alt: number; svg: string }[] }
 export type FigFolha = FigViva | FigPronta;
 export interface ExemploFolha { p: string; passos: { faz: string; conta: string }[] }
 export interface Folha {
@@ -184,8 +184,8 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
     const p = g as FigPronta;
     if (!txtOk(p.desc)) er.push(`${onde}: figura sem descrição`);
     if (p.cena !== undefined || p.falas !== undefined) {
-      if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > 8 || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a 8 frases`);
-      else for (const x of p.falas) if (x.length > 38 || /\*\*|[{}]|\[(?:sen|cos):/.test(x)) er.push(`${onde}: frase da cena com mais de 38 letras ou com marca ("${x}")`);
+      if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > (p.camaleao ? 10 : 8) || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a ${p.camaleao ? 10 : 8} frases`);
+      else for (const x of p.falas) if (x.length > (p.camaleao ? 48 : 38) || /\*\*|[{}]|\[(?:sen|cos):/.test(x)) er.push(`${onde}: frase da cena com mais de ${p.camaleao ? 48 : 38} letras ou com marca ("${x}")`);
     }
     /* a peça ilustrada (figuras/ilustra.mjs) é a única imagem que entra: um arquivo de ilustracoes/cenas, com ou sem a janelinha do recorte */
     const soDesenho = (x: string) => x.replace(/<image class="f-img" href="ilustracoes\/cenas\/[\w-]+\/[\w-]+\.webp" /g, '<rect ').replace(/<svg (?=[^>]*overflow="hidden")/g, '<g ').replace(/<\/svg>/g, '</g>');
