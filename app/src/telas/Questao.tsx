@@ -95,6 +95,9 @@ export function QuestaoTela() {
   const [revelado, setRevelado] = useState(false);
   // "Errou? Tente mais uma vez": a letra do primeiro erro, enquanto o aluno tenta de novo e, depois, na correção
   const [errou, setErrou] = useState<Letra | null>(null);
+  // a entrada da segunda chance toca uma vez só: quem foi à Teoria, à Fonte ou à pausa e voltou encontra tudo parado no lugar
+  const [chegando, setChegando] = useState(false);
+  useEffect(() => { if (!chegando) return; const t = setTimeout(() => setChegando(false), 3000); return () => clearTimeout(t); }, [chegando]);
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
@@ -173,8 +176,9 @@ export function QuestaoTela() {
     reveladoEm.current = Date.now();
     setAba('res');
     if (!errou && q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista)) {
-      setErrou(escolha); setEscolha(null);
-      requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'center' })); // numa coluna só, ela fica no meio do cartão
+      setErrou(escolha); setEscolha(null); setChegando(true);
+      // numa coluna só, ela entra em cima das letras: a tela desce o mínimo para as duas aparecerem (scroll-margin em segunda-chance.css)
+      requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       return;
     }
     corrige();
@@ -350,7 +354,7 @@ export function QuestaoTela() {
   // Os dois aparecem com a correção (30/12/2026; proposta `questao-conteudo-depois`)
 
   return (
-    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '') + (chegando ? ' sc-chega' : '')}>
       {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
       <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {lista.length}</h1>
       <div className="q-barra">
@@ -411,9 +415,11 @@ export function QuestaoTela() {
               )}
               {aba === 'res' && (respNoPainel ? resposta : dupla && parada ? parada : !revelado && (
                 <>
-                  {jaRespondida}
-                  <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div></div>
-                  {dicaAberta}
+                  {!errou && jaRespondida}
+                  <div className="q-trava"><Icone nome="lampada" />{errou
+                    ? <div><b>A resolução aparece depois da segunda resposta</b><p>Marque outra letra e confirme, ou escolha “Ver a resposta”.</p></div>
+                    : <div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div>}</div>
+                  {!errou && dicaAberta}
                 </>
               ))}
               {aba === 'teo' && (

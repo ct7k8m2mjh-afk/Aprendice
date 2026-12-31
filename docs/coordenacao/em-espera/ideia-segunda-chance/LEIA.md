@@ -14,7 +14,8 @@ Linha pronta do `const P`:
 - **Na folha**, a conta está certa e fica inteira, a lápis azul, com os dois 11 circulados pelo aluno. O vermelho aparece uma vez só: a onda da caneta embaixo da fila fora de ordem, que é o erro.
 - **Questão em texto:** título e dica no alto do painel, sem rolar; as alternativas embaixo, com a que ele errou riscada. **Com imagem:** título, folha e dica no painel; as letras continuam embaixo da imagem.
 - O conteúdo da questão continua escondido na segunda tentativa. Só a primeira resposta é guardada; o erro volta na revisão mesmo quando a segunda acerta. Nada muda no simulado, no treino nem no formato do progresso.
-- Alcance: 27.114 das 27.537 questões com gabarito têm dica que serve. Sem dica, ou com dica que cita a letra de uma alternativa, a correção abre direto, como hoje.
+- Alcance: 26.312 das 27.537 questões com gabarito têm dica que serve. Nas outras (377 sem dica, 848 com dica que traz uma letra de A a E solta) a correção abre direto, como hoje: a dica não pode entregar nem descartar resposta.
 - Folha: só a da questão 148 do ENEM 2021, letra A. As outras dependem de especialista.
+- Revisor independente: pode ir ao dono. Acertado depois dele: a dica com letra solta; em tela de 1280 × 720, o painel de baixo não repete “peça uma dica” e a tela desce o mínimo, com a folha, a dica e as letras à vista; a entrada não toca de novo na volta da Teoria, da Fonte ou da pausa. Nenhuma imagem deste pacote mudou com isso.
 - Referências: a prova devolvida com a marca do professor (Edutopia) e a pesquisa de Attali (2015), nos links do roteiro. No 21st não havia nada de "tente de novo" em questão.
 - Código: ramo `atelie-segunda-chance`, com teste. Só vai ao site com o Aprovo; aí atualizo "A correção da questão" no DESIGN.md, e o CLAUDE.md precisa da frase dele.

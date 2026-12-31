@@ -9,10 +9,10 @@
 /* no painel da questão em texto: em cima das alternativas, sem rolar com elas */
 .q-resp.no-painel > .sc { padding: 18px 20px 14px; border-bottom: 1px solid var(--linha); }
 /* numa coluna só: dentro do cartão, entre a questão e as letras */
-.q-cartao > .sc { margin: 20px 0 6px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.q-cartao > .sc { margin: 20px 0 6px; padding-top: 18px; border-top: 1px solid var(--linha); scroll-margin: 70px 0 150px; }
 
 /* a folha: papel do caderno, torta como prova devolvida na mesa */
-.sc-folha { position: relative; padding: 24px 18px 20px 40px; background: var(--cad-papel); border: 1px solid var(--cad-borda); border-radius: 4px; color: var(--cad-tinta); font: 500 23px/1.2 var(--mao);
+.sc-folha { position: relative; max-width: 480px; padding: 24px 18px 20px 40px; background: var(--cad-papel); border: 1px solid var(--cad-borda); border-radius: 4px; color: var(--cad-tinta); font: 500 23px/1.2 var(--mao);
   box-shadow: 0 12px 26px -16px rgba(20, 24, 50, .45); transform: rotate(-.6deg); }
 .sc-folha::before { content: ''; position: absolute; inset: 0 auto 0 27px; width: 1px; background: color-mix(in srgb, var(--cad-caneta) 38%, transparent); }
 .sc-fila { position: relative; display: flex; justify-content: space-between; padding-bottom: 12px; }
@@ -35,14 +35,15 @@
 .sc-risco { position: absolute; left: 24%; right: 24%; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--errado); transform: rotate(-16deg); }
 .alts.com-texto .sc-risco { left: 8px; right: auto; width: 30px; }
 
+/* a entrada toca só na chegada (.sc-chega sai 3 s depois): voltar da Teoria, da Fonte ou da pausa não repete */
 @media (prefers-reduced-motion: no-preference) {
-  .sc-risco { animation: sc-corre .3s .1s ease-out both; }
-  .sc-tit { animation: sc-surge .3s .2s ease-out both; }
-  .sc-dica { animation: sc-surge .3s .45s ease-out both; }
-  .sc-rot { animation: sc-surge .3s .4s ease-out both; }
-  .sc-folha { animation: sc-pousa .34s .4s cubic-bezier(.2, .7, .3, 1) both; }
-  .sc-onda { animation: sc-traca .8s .95s ease-in-out both; }   /* a caneta passa da esquerda para a direita */
-  .com-folha .sc-dica { animation-delay: 1.8s; }
+  .sc-chega .sc-risco { animation: sc-corre .3s .1s ease-out both; }
+  .sc-chega .sc-tit { animation: sc-surge .3s .2s ease-out both; }
+  .sc-chega .sc-dica { animation: sc-surge .3s .45s ease-out both; }
+  .sc-chega .sc-rot { animation: sc-surge .3s .4s ease-out both; }
+  .sc-chega .sc-folha { animation: sc-pousa .34s .4s cubic-bezier(.2, .7, .3, 1) both; }
+  .sc-chega .sc-onda { animation: sc-traca .8s .95s ease-in-out both; }   /* a caneta passa da esquerda para a direita */
+  .sc-chega .com-folha .sc-dica { animation-delay: 1.8s; }
 }
 @keyframes sc-corre { from { clip-path: inset(-9px 100% -9px 0); } to { clip-path: inset(-9px 0 -9px 0); } }
 @keyframes sc-surge { from { opacity: 0; } }

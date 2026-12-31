@@ -6,9 +6,20 @@ import type { Letra } from '../dados/tipos';
  * volta na revisão mesmo quando a segunda acerta. Nada muda no simulado nem no formato do progresso.
  */
 
-/** A dica que cita a letra de uma alternativa entrega ou descarta resposta: nessas questões a correção abre direto, como hoje. */
-const CITA_LETRA = /\b(?:[Aa]lternativas?|[Ll]etras?|[Oo]p(?:ção|ções)|[Ii]te(?:m|ns)|[Gg]abarito)\s+["“(]?[A-E]\b(?!\s*[=+\-−·×/])|\([A-E]\)/;
-export const dicaServe = (dica?: string | null): dica is string => !!dica?.trim() && !CITA_LETRA.test(dica);
+/**
+ * A dica não pode entregar nem descartar resposta. Com qualquer letra de A a E solta ("Na B, complete o quadrado…", "Compare C e D"), a
+ * correção abre direto, como hoje: em 238 dicas a letra solta era a certa. A regra é larga de propósito (pega também o ponto B e o C=O):
+ * quem fica de fora não perde nada do que já tem. "A" e "E" que abrem a frase são o artigo e o "e" ("A tabela está…", "E, antes de…").
+ */
+const SOLTA = /(?<![\p{L}\d])[A-E](?![\p{L}\d])/gu, ABRE_FRASE = /(?:^|[.!?:;…]\s*["“‘']?\s*|["“‘'(]\s*)$/;
+export function dicaServe(dica?: string | null): dica is string {
+  if (!dica?.trim()) return false;
+  for (const m of dica.matchAll(SOLTA)) {
+    const antes = dica.slice(0, m.index), depois = dica.slice(m.index! + 1);
+    if (!(ABRE_FRASE.test(antes) && (m[0] === 'A' ? /^ \p{Ll}{2,}/u : m[0] === 'E' ? /^[ ,] ?\p{L}/u : /^\b$/).test(depois))) return false;
+  }
+  return true;
+}
 
 /** A conta de quem marca aquela letra, escrita por um especialista: a fila de números como o aluno a leu, os que ele pegou (do 1º ao
  *  último, no lápis dele) e a conta que fez. A caneta vermelha marca só o que está errado; aqui, a fila fora de ordem (a conta está certa). */
