@@ -54,6 +54,7 @@ Sequência por conteúdo (6 a 10 slides; nem todo conteúdo usa todos os tipos):
 - Nada de emoji, nada de visual "de IA", nada de texto dentro de imagem que dependa de inglês.
 
 ## Convenções
+- **`destaque` de conceito e as 3 linhas do `fixe` são o que o aluno completa de memória: têm de ser o que a prova cobra** (dono, 31/12/2026). Cada frase nova ou mudada leva, em `docs/revisao/<matéria>/justificativas.json`, a questão real do mesmo conteúdo que a justifica (teste `frasesQueCaem.test.ts`). Critério: `fabrica_saida/conteudo/frases-que-caem/CRITERIO.md`.
 - `fixe`: as 3 linhas em `texto`, separadas por "\n". Sem fração em linha nem ali: "(a/2)·t²" NÃO; escreva por extenso ("metade de a vezes t²") ou deixe a fórmula para o campo `formula`.
 - Cores do visual: laranja #F27700 (ou a cor da matéria) para o que importa; eixos e o resto em cinza; segunda grandeza tracejada.
 - Matemática no `caderno` dos cartões entre `$…$`, com \frac; `formula`, `conta` e `formulas` em LaTeX puro.
