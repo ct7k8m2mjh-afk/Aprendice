@@ -96,7 +96,7 @@ Professor experiente, de cursinho de ponta. Entradas: `<lote>.json` (questões e
 (avisos do programa para o conteúdo inteiro: use só os destas questões, confirme ou descarte), `<lote>.leigo1.json` (falhas e faltas do leigo).
 PRIMEIRO, às cegas: abra só `<lote>.aluno-questoes.json` (não traz a letra oficial) e os prints, resolva todas e grave as letras em
 `<lote>.professor-cegas.json` (`{"<id>":"B"}`); só depois abra `<lote>.json`, que mostra o gabarito e a resolução. `minha_letra` é a dessa
-primeira vez, mesmo se você mudar de ideia depois; letra diferente da oficial ou dúvida entre duas: `certeza` baixa ou média.
+primeira vez, mesmo se você mudar de ideia depois; os avisos do lote ficam em `<lote>.avisos.md`: abra-o só depois de gravar as letras; letra diferente da oficial ou dúvida entre duas: `certeza` baixa ou média.
 Para cada questão: resolva SOZINHO antes de ler a resolução (print quando `ler_o_print` for true, houver figura ou o texto parecer
 incompleto); compare com `gabarito_oficial` (se divergir, registre a letra que marcou às cegas e o motivo; não proponha trocar);
 confira a resolução campo a campo. Se está fora do modelo, um problema `passos` com a lista completa em `correcao` (mesmo formato
