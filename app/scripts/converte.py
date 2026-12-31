@@ -10,7 +10,7 @@ Uso:
   python3 scripts/converte.py            # conteúdo completo em public/conteudo
   python3 scripts/converte.py --amostra  # amostra pequena embutida em src/previa/dados.json (prévia de arquivo único)
 """
-import base64, glob, json, os, re, shutil, sys, hashlib
+import base64, collections, glob, json, os, re, shutil, sys, hashlib, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1468,11 +1468,91 @@ def marca_caiu(m='mat'):
     return {p: sum(v) for p, v in g['caiu']['provas'].items()}
 
 
+def marca_repetidas():
+    """A mesma questão em dois cadernos da mesma prova (UEA por área, Unitins caderno 1 e 2) ou repetida em outra prova: as
+    cópias ganham 'rep' (o id da que fica) e o site não mostra as duas na mesma lista (semRepetidas, logica/regiao.ts).
+    Nada se apaga: cada id continua abrindo, com o que o aluno já respondeu, e a prova inteira mostra a dela.
+    É a mesma quando o texto todo (enunciado e alternativas, em qualquer ordem) coincide; perguntas sobre o mesmo texto-base
+    ficam abaixo de 0,95, e as do mesmo caderno nunca se comparam. Limites medidos nas publicadas em 31/12/2026."""
+    def palavras_de(x):
+        x = unicodedata.normalize('NFD', re.sub(r'[~*_]', '', x)).encode('ascii', 'ignore').decode().lower()
+        return re.findall(r'[a-z0-9]+', x)
+
+    def igual(a, b):
+        return 2 * sum((a & b).values()) / (sum(a.values()) + sum(b.values()))
+
+    rel = {}
+    for m in MATERIAS + NOVAS:
+        arq = os.path.join(DESTINO, m, 'banco.json')
+        if not os.path.exists(arq):
+            continue
+        banco, textos = ler(arq), {}
+        for f in glob.glob(os.path.join(DESTINO, m, 'txt', '*.json')):
+            textos.update(ler(f))
+        no_ar = {}
+        for q in banco:
+            q.pop('rep', None)
+            if q.get('pendente') or q.get('retirada') or q.get('indisponivel') or q.get('outraMateria') or q.get('anuladaAprendice'):
+                continue
+            t = textos.get(q['id']) or {}
+            alts = t.get('alts') or q.get('alts') or {}
+            w = palavras_de((t.get('enun') or q.get('enun') or '') + ' ' + ' '.join(map(str, alts.values() if isinstance(alts, dict) else alts)))
+            if len(w) >= 25:
+                no_ar[q['id']] = (q, w, collections.Counter(w), q.get('prova') or q.get('provaOficial') or f"{q['escola']}|{q['ano']}|{q.get('fase') or ''}")
+        # só se comparam as que dividem uma das palavras mais raras de cada uma
+        quantas = collections.Counter(x for _, w, _, _ in no_ar.values() for x in set(w))
+        por_palavra = collections.defaultdict(list)
+        for i, (_, w, _, _) in no_ar.items():
+            for x in sorted(set(w), key=lambda x: (quantas[x], x))[:8]:
+                por_palavra[x].append(i)
+        dono, vistos = {i: i for i in no_ar}, set()
+
+        def raiz(i):
+            while dono[i] != i:
+                i = dono[i]
+            return i
+        for l in por_palavra.values():
+            if len(l) > 40:
+                continue
+            for i, a in enumerate(l):
+                for b in l[i + 1:]:
+                    if (a, b) in vistos or no_ar[a][3] == no_ar[b][3]:
+                        continue
+                    vistos.add((a, b))
+                    (qa, wa, ca, _), (qb, wb, cb, _) = no_ar[a], no_ar[b]
+                    if min(len(wa), len(wb)) < 0.85 * max(len(wa), len(wb)):
+                        continue
+                    s = igual(ca, cb)
+                    if s < 0.92:
+                        continue
+                    n = min(45, max(18, min(len(wa), len(wb)) // 3))   # a pergunta e as alternativas, no fim do texto
+                    fim = igual(collections.Counter(wa[-n:]), collections.Counter(wb[-n:]))
+                    mesmo_lugar = (qa['escola'], qa['ano'], qa['n']) == (qb['escola'], qb['ano'], qb['n'])
+                    if s >= 0.965 or fim >= 0.95 or (mesmo_lugar and fim >= 0.6):
+                        dono[raiz(a)] = raiz(b)
+        grupos = collections.defaultdict(list)
+        for i in no_ar:
+            grupos[raiz(i)].append(no_ar[i][0])
+        n = 0
+        for g in grupos.values():
+            if len(g) > 1:
+                fica = min(g, key=lambda q: (not q.get('cr'), q['ano'], q['id']))
+                for q in g:
+                    if q is not fica:
+                        q['rep'] = fica['id']
+                        n += 1
+        if n:
+            gravar(arq, banco)
+        rel[m] = n
+    return rel
+
+
 def gera_indice_inicio():
     """Índice leve do Início (designer do Início + coordenação, 07/12/2026): só o que a Revisão de hoje precisa, para o
     Início não baixar o banco inteiro das 9 matérias. Por matéria, as questões que entram no banco do aluno (as mesmas
     de `monta` em src/dados/conteudo.ts: sem pendente, outra matéria, anulada pelo Aprendice nem indisponível), cada uma
-    como [id, sub, dif, degrau, rg, escola]; a escola só vai quando falta o rg (o site deduz a região por ela).
+    como [id, sub, dif, degrau, rg, escola, rep]; a escola só vai quando falta o rg (o site deduz a região por ela), e o
+    rep, na cópia de outra questão (marca_repetidas).
     As retiradas já vêm no código do site (estado/migracao.ts). Não entra no relatório nem na versão do conteúdo."""
     out = {}
     for m in MATERIAS + NOVAS:
@@ -1481,7 +1561,8 @@ def gera_indice_inicio():
             if q.get('pendente') or q.get('outraMateria') or q.get('anuladaAprendice') or q.get('indisponivel'):
                 continue
             rg = q.get('rg') or ''
-            lista.append([q['id'], q['sub'], q['dif'], q.get('degrau') or 0, rg] + ([] if rg else [q.get('escola') or '']))
+            fim = ['' if rg else q.get('escola') or '', q['rep']] if q.get('rep') else [] if rg else [q.get('escola') or '']
+            lista.append([q['id'], q['sub'], q['dif'], q.get('degrau') or 0, rg] + fim)
         out[m] = lista
     gravar(os.path.join(DESTINO, 'indice-inicio.json'), {'v': 1, 'm': out})
     return {m: len(l) for m, l in out.items()}
@@ -1536,6 +1617,8 @@ def main():
     print('questões por capítulo em cada prova (Tenho pouco tempo)', relatorio['caiu_na_prova'])
     relatorio['com_resolucao'] = marca_resolvidas()
     print('questões com resolução', relatorio['com_resolucao'])
+    relatorio['repetidas'] = marca_repetidas()
+    print('a mesma questão em outro caderno ou prova', relatorio['repetidas'])
     relatorio['resolucoes_das_irmas'] = resolucoes_das_irmas()
     print('resolução da questão antiga nas provas completas', relatorio['resolucoes_das_irmas']['embutidas'],
           '| fora, para conferir (relatorio.json):', len(relatorio['resolucoes_das_irmas']['fora']))

@@ -80,6 +80,8 @@ export interface Questao {
   rg?: 'nac' | 'sp' | 'se' | 'sul' | 'ne' | 'no' | 'co';
   /** estado (UF) da prova; o ENEM não tem */
   uf?: string;
+  /** a mesma questão já aparece com este id (outro caderno da mesma prova, ou outra prova): as duas não entram na mesma lista (marca_repetidas) */
+  rep?: string;
 }
 
 /** Questão elaborada pelo Aprendice (princípio 1): identificada como "Questão Aprendice" e sem fonte, crédito ou link de
