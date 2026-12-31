@@ -95,6 +95,10 @@
   font: 600 var(--fs-tema)/1.4 var(--fonte); color: var(--tinta); }
 .rv-formula { padding: 14px 18px; border: 1px solid var(--cad-borda); border-radius: var(--r); background: var(--cad-papel); color: var(--cad-tinta);
   font-size: var(--fs-mao-grande); line-height: 1.45; min-width: 0; }
+/* o texto coberto enquanto o aluno completa a frase sem olhar: some a leitura, o lugar fica (nada pula) */
+.rv-cobre { transition: filter .25s var(--curva); }
+.rv-cobre.sim { filter: blur(9px); user-select: none; }
+@media (prefers-reduced-motion: reduce) { .rv-cobre { transition: none; } }
 .rv-leg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px; font: 400 var(--fs-texto)/1.45 var(--fonte); color: var(--lapis); }
 .rv-leg li { padding-left: 14px; position: relative; }
 .rv-leg li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--p); }

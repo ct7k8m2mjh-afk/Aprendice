@@ -113,6 +113,14 @@ export function opcoesFormula(tema: TemaRevisao, sub: string, k: number): { opco
   return { opcoes: ordem.map((i) => todas[i]), certa: ordem.indexOf(0) };
 }
 
+/** A tentativa que o slide pede de fato. Abre direto a fórmula sem outras do tema para comparar (não há escolha a fazer) e a frase que o título já diz. */
+export function perguntaDoSlide(tema: TemaRevisao, sub: string, k: number, s: Slide): 'frase' | 'formula' | null {
+  const p = pedeTentativa(s);
+  if (p === 'formula' && opcoesFormula(tema, sub, k).opcoes.length < 2) return null;
+  if (p === 'frase' && confereLacuna(lacuna(s.destaque!).falta, s.titulo) === 'a') return null;
+  return p;
+}
+
 /* ============================================================ lacunas ("lembrar sem olhar") */
 
 const FUNCAO = new Set(['e', 'de', 'da', 'do', 'das', 'dos', 'o', 'a', 'os', 'as', 'com', 'no', 'na', 'nos', 'nas', 'em', 'um', 'uma', 'é', 'são', 'que', 'se', 'por', 'para', 'ao', 'à']);

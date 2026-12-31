@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Lembrou } from '../../estado/tipos';
 import type { MateriaId, Resolucao } from '../../dados/tipos';
 import { MATERIAS_ANIMADAS, type PassoSlide, type Slide, type TemaRevisao } from '../../dados/revisao';
-import { confereLacuna, lacuna, opcoesFormula, pedeTentativa } from '../../logica/cicloRevisao';
+import { confereLacuna, lacuna, opcoesFormula, perguntaDoSlide } from '../../logica/cicloRevisao';
 import { latexParaMotor } from '../../logica/latex';
 import { contaEhTexto, partesFracao } from '../../logica/fracao';
 import { ResolucaoAnimada } from '../ResolucaoAnimada';
@@ -42,9 +42,7 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   /** marca do pilar 1.2 ("você errou na pergunta inicial") */ aviso?: string;
   lembrou?: Lembrou; aoLembrar?: (v: Lembrou) => void;
 }) {
-  const t0 = aoLembrar ? pedeTentativa(s) : null;
-  // fórmula sem outras do tema para comparar: não há escolha a fazer, o slide abre direto
-  const tent = t0 === 'formula' && opcoesFormula(tema, sub, k).opcoes.length < 2 ? null : t0;
+  const tent = aoLembrar ? perguntaDoSlide(tema, sub, k, s) : null;
   const [revelado, setRevelado] = useState(!tent || lembrou !== undefined);
   // Humanas (Filosofia e Sociologia...): passos de raciocínio e "fórmulas" em frase, na letra da interface
   // ("1 + 1" é conta em Física e Matemática e texto nas matérias em que o passo é sempre texto)
@@ -54,6 +52,9 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   const res = useMemo(() => (s.passos?.length ? passosParaMotor(s.passos, prosa) : null), [s.passos, prosa]);
   // visual: só o que o motor desenha de verdade (a foto que entra). O roteiro de produção nunca aparece (auditoria A1)
   const temVisual = !!s.visual?.foto?.img;
+  // lembrar sem olhar (proposta `slide-sem-olhar`): o texto fica à vista para ler e se cobre enquanto o aluno completa a frase; volta quando ele confere
+  // ou apaga o que escreveu e sai do campo. Em um de cada cinco slides, o texto trazia as palavras que faltavam
+  const [coberto, setCoberto] = useState(false);
   const marca = (v: Lembrou) => { aoLembrar?.(v); setRevelado(true); };
   // ver acontecer: a fórmula e a frase-chave se escrevem à mão pelo motor quando o slide abre (ou quando são reveladas)
   const escrita = useRef<HTMLDivElement>(null);
@@ -78,11 +79,11 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
       <div className="rv-corpo">
         <div className="rv-txt">
           <h2 id={`rv-tit-${k}`} className="rv-tit">{s.titulo}</h2>
-          {s.texto && <p className="rv-texto">{textoRev(s.texto)}</p>}
+          {s.texto && <p className={'rv-texto rv-cobre' + (coberto ? ' sim' : '')} aria-hidden={coberto || undefined}>{textoRev(s.texto)}</p>}
           {tent === 'formula' && !revelado ? (
             <EscolheFormula tema={tema} sub={sub} k={k} prosa={prosa} aoResponder={marca} />
           ) : tent === 'frase' && !revelado ? (
-            <CompletaFrase frase={s.destaque!} aoResponder={marca} />
+            <CompletaFrase frase={s.destaque!} aoResponder={marca} coberto={coberto} aoCobrir={setCoberto} />
           ) : (
             <div className="rv-escrita" ref={escrita}>
               {!destaqueDepois && destaque}
@@ -91,7 +92,7 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
             </div>
           )}
           {s.legenda && s.legenda.length > 0 && (revelado || tent !== 'formula') && (
-            <ul className="rv-leg">{s.legenda.map((l, i) => <li key={i}>{textoRev(l)}</li>)}</ul>
+            <ul className={'rv-leg rv-cobre' + (coberto ? ' sim' : '')} aria-hidden={coberto || undefined}>{s.legenda.map((l, i) => <li key={i}>{textoRev(l)}</li>)}</ul>
           )}
           {s.passos && s.passos.length > 0 && (res && anima
             ? <div className="rv-conta"><ResolucaoAnimada r={res} materia={m} /></div>
@@ -151,11 +152,11 @@ function EscolheFormula({ tema, sub, k, prosa, aoResponder }: { tema: TemaRevisa
 }
 
 /** Lembrar sem olhar no slide de conceito: completar a frase-chave antes de ver. */
-function CompletaFrase({ frase, aoResponder }: { frase: string; aoResponder: (v: Lembrou) => void }) {
+function CompletaFrase({ frase, aoResponder, coberto, aoCobrir }: { frase: string; aoResponder: (v: Lembrou) => void; coberto: boolean; aoCobrir: (sim: boolean) => void }) {
   return (
     <div className="rv-tenta">
-      <p className="rv-tenta-p"><Icone nome="lampada" tam={17} /> Antes de ver: complete a frase-chave</p>
-      <Lacuna frase={frase} id="rv-frase" aoResponder={aoResponder} />
+      <p className="rv-tenta-p"><Icone nome="lampada" tam={17} /> {coberto ? 'O texto volta quando você conferir' : 'Agora sem olhar: complete a frase'}</p>
+      <Lacuna frase={frase} id="rv-frase" aoResponder={aoResponder} aoCobrir={aoCobrir} />
     </div>
   );
 }
@@ -166,11 +167,14 @@ const NOTAS: [Lembrou, string, string][] = [['e', 'Não lembrei', '1'], ['q', 'Q
  * Uma lacuna: a pista fica à vista, o resto o aluno escreve de memória (ou pede para ver). Ao conferir, aparece a frase
  * inteira ao lado do que ele escreveu, com a sugestão do site; quem decide é o aluno (Não lembrei · Quase · Lembrei).
  */
-export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string; id: string; valor?: Lembrou; aoResponder: (v: Lembrou) => void; foco?: boolean }) {
+export function Lacuna({ frase, id, valor, aoResponder, aoCobrir, foco }: { frase: string; id: string; valor?: Lembrou; aoResponder: (v: Lembrou) => void; /** o texto do slide se cobre enquanto ele escreve */ aoCobrir?: (sim: boolean) => void; foco?: boolean }) {
   const { pista, falta } = useMemo(() => lacuna(frase), [frase]);
   const [txt, setTxt] = useState('');
   const [conf, setConf] = useState<Lembrou | null>(valor ? valor : null);
   const inp = useRef<HTMLInputElement>(null);
+  const [noCampo, setNoCampo] = useState(false);
+  const cobre = conf == null && (noCampo || !!txt.trim());
+  useEffect(() => { aoCobrir?.(cobre); }, [cobre, aoCobrir]);
   const confere = (naoSei = false) => setConf(naoSei ? 'e' : confereLacuna(falta, txt));
   // teclas 1, 2 e 3 escolhem Não lembrei, Quase e Lembrei depois de conferir (auditoria B5)
   useEffect(() => {
@@ -197,7 +201,7 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
       <p className="rv-lacuna-l">
         <span className="rv-pista">{textoRev(pista)}</span>
         {conf == null
-          ? <input id={id} ref={inp} className="rv-in" value={txt} autoFocus={foco} onChange={(e) => setTxt(e.target.value)} placeholder="complete de memória" autoComplete="off"
+          ? <input id={id} ref={inp} className="rv-in" value={txt} autoFocus={foco} onChange={(e) => setTxt(e.target.value)} onFocus={() => setNoCampo(true)} onBlur={() => setNoCampo(false)} placeholder="complete de memória" autoComplete="off"
               aria-label={`Complete: ${pista}`} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); confere(); } }} />
           : <mark className="rv-falta">{textoRev(falta)}</mark>}
       </p>
