@@ -30,6 +30,24 @@ const RE_MAIUSC_IND = /(?<![A-Za-zÀ-ÿ0-9_#.,/\-])([A-Z])(\d)(?![A-Za-zÀ-ÿ0-9
 // (revisão de 21/11, passada 8 A5) letra grega com índice seguida de outra grandeza maiúscula ("ε0A" = ε₀ · A)
 const RE_GREGA_IND = /(?<![A-Za-zÀ-ÿ0-9_#.,])([α-ω])(\d)(?=[A-Z](?![A-Za-z0-9]))/g;
 
+// (31/12/2026) nomes e siglas feitos só de letras de elementos: conferência ("COP30"), vírus ("H5N1", "HCoV-OC43", "HPV16"),
+// proteína ("HSP47"), variedade de cana ("SP79"), código de artigo ("PIIS0140"). Não são fórmula: ficam como estão
+const NOME = /^(?:COP\d{1,2}|H\d{1,2}N\d{1,2}|OC43|HPV\d+|HSP\d+|SP\d{2,}|PIIS\d+|VB\d+)$/;
+// íon de vários átomos com a carga colada no índice ("SO42-", "PO43−", "CO32-"): o último algarismo é da carga
+const POLIATOMICO = /^(.*(?:SO4|SO3|S2O3|CO3|PO4|CrO4|Cr2O7|SiO3|SiO4|C2O4|MnO4|MoO4|BO3|AsO4))([2-4])$/;
+const ROMANO = /^(?:I{1,3}|IV|V|VI{0,3})$/;
+const ANION_2_LETRAS = new Set(['Cl', 'Br', 'At', 'Rh']);
+
+/** o "-" depois do símbolo é hífen, e não carga: "Re-" (prefixo), "Eu-\nropeia" (quebra de linha), "I- Interfase, II- Anáfase" (lista) */
+function ehHifen(f: string, s: string, ini: number, fim: number): boolean {
+  if (ANION_2_LETRAS.has(f)) return false;
+  if (/^[A-Z][a-z]$/.test(f)) return true;
+  if (/^[A-Z]$/.test(f) && /^-\s*\n\s*[a-zà-ÿ]/.test(s.slice(fim - 1))) return true;
+  if (ROMANO.test(f) && (f.length > 1 || /(?<![A-Za-z])II ?[-–−]/.test(s))) return true;
+  // rótulo de lista no começo da linha: "B- Uretra"
+  return /^[A-Z]$/.test(f) && /(?:^|\n)\s*$/.test(s.slice(0, ini)) && /^ [A-ZÀ-Ý][a-zà-ÿ]/.test(s.slice(fim));
+}
+
 /** é uma fórmula química de verdade (todos os pedaços são símbolos de elementos; tem índice ou carga)? */
 export function ehFormulaQuimica(f: string): boolean {
   const m = /^(.*?)(\^?\d?[+−-])?$/.exec(f)!;
@@ -53,10 +71,14 @@ export function partesNotacao(s: string, maiusculas = false): ParteNotacao[] {
   // 1) fórmula química: o número depois do símbolo (ou do parêntese) desce; a carga sobe
   RE_FORMULA.lastIndex = 0;
   for (let m = RE_FORMULA.exec(s); m; m = RE_FORMULA.exec(s)) {
-    const f = m[1], carga = m[2];
-    if (!ehFormula(f, carga)) continue;
-    const ini = m.index, fim = m.index + m[0].length;
-    if (!livre(ini, fim)) continue;
+    let f = m[1], carga: string | undefined = m[2];
+    if (!ehFormula(f, carga) || NOME.test(f)) continue;
+    const ini = m.index;
+    let fim = m.index + m[0].length;
+    if (!livre(ini, fim) || ((carga === '-' || carga === '−') && ehHifen(f, s, ini, fim))) continue;
+    const poli = POLIATOMICO.exec(f);
+    if (poli && !carga && /^–(?![A-Za-zÀ-ÿ0-9(])/.test(s.slice(fim))) { carga = '–'; fim += 1; }
+    if (poli && carga && /^[+−–-]$/.test(carga)) { f = poli[1]; carga = `${poli[2]}${carga}`; }
     const partes: ParteNotacao[] = [];
     // íon de um elemento só com número antes da carga ("Fe2+", "Ca2+"): o número é da carga
     const monoCarga = carga && /^[A-Z][a-z]?\d$/.test(f) && !carga.startsWith('^');

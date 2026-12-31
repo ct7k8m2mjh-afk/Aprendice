@@ -41,4 +41,18 @@ describe('passada 4 S2/S6: "ℓ1" é variável com índice', () => {
     expect(partesNotacao('Aℓ2O3').some((p) => p.t === 'sub' && p.v === '2' && false)).toBe(false);
     expect(tokeniza('P₁ = 3300 W → ℓ1 é o maior').filter((t) => t.k === 'var').map((t) => t.v)).toContain('ℓ1');
   });
+
+  it('nome e sigla que parecem fórmula ficam como estão (31/12/2026)', () => {
+    for (const s of ['a COP30, em Belém', 'COP3 (1997)', 'o vírus H5N1 e o H1N1', 'HCoV-OC43', 'a proteína HSP47', 'HPV16', 'SP79 sobra 10,5', 'I- Interfase, II- Anáfase, III- Metáfase, IV- Telófase e V- Prófase',
+      'o prefixo “Re-” indica repetição', 'a União Eu-\nropeia', 'Pa-\nrassimpático', 'B- Uretra\nC- Testículos']) expect(desenho(s)).toBe(s);
+  });
+  it('íon de verdade continua com a carga em cima (31/12/2026)', () => {
+    expect(desenho('Cl- e I-')).toBe('Cl^{-} e I^{-}');
+    expect(desenho('Rh- e O-')).toBe('Rh^{-} e O^{-}');
+    expect(desenho('B- que têm')).toBe('B^{-} que têm');
+    expect(desenho('Na+ e Ca2+')).toBe('Na^{+} e Ca^{2+}');
+    expect(desenho('2 SO42– + HPO42- + CO32- + PO43−')).toBe('2 SO_{4}^{2–} + HPO_{4}^{2-} + CO_{3}^{2-} + PO_{4}^{3−}');
+    expect(desenho('íons OH−\nlivres, NO3−\ne Rh-\ne')).toBe('íons OH^{−}\nlivres, NO_{3}^{−}\ne Rh^{-}\ne');
+    expect(desenho('H2N–CH2')).toBe('H_{2}N–CH_{2}');
+  });
 });

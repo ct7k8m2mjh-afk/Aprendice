@@ -184,7 +184,7 @@ Nunca use como checagem "soa bem ao ouvido". Isso aparece em vídeo de colocaç�
 **8. Conectivo: valor e troca sem mudar o sentido (P04.2, P09.1, P09.4)**
 - Reconhecer: "estabelece relação de", "pode ser substituído, sem prejuízo do sentido, por", "o termo que articula", "reescrevendo-se o período iniciando por".
 - Roteiro: identificar as duas ideias ligadas → perguntar o que a segunda faz com a primeira (contraria, explica, conclui, condiciona, concede, compara, marca tempo, finalidade) → trocar pelo conectivo-modelo da relação → se a ordem das orações mudar, refazer a relação (efeito + porque + causa = causa + portanto + efeito).
-- Ideia-chave: o valor é do contexto, não da palavra. "E" pode ser consequência (Professor Noslen); "pois" antes do verbo é explicativo e depois do verbo é conclusivo; "já que" é causa, embora "já" seja tempo; "aliás" acrescenta dado sem mudar de assunto e "agora" pode mudar o foco (Curso Enem Gratuito).
+- Ideia-chave: o valor é do contexto, não da palavra. "E" pode ser consequência (Professor Noslen); "pois" costuma ser explicativo antes do verbo e conclusivo depois dele, mas quem prova é o sentido (cabe "porque" ou cabe "portanto"?), não a posição; "já que" é causa, embora "já" seja tempo; "aliás" acrescenta dado sem mudar de assunto e "agora" pode mudar o foco (Curso Enem Gratuito).
 - Armadilha: classificar a palavra solta, e não a relação.
 - Distratores: valor da palavra isolada ("já" = tempo, "assim" = modo, "para" = lugar); inversão causa/consequência; concessivo no lugar de adversativo quando o verbo exigiria subjuntivo; conectivo certo que muda o modo verbal da frase.
 - Exemplo completo no fim deste arquivo.

@@ -27,6 +27,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
   dica-letra  a dica (`pista`), que aparece antes de responder, cita a letra do gabarito ("Na B, complete o quadrado..."): se a letra
               é ponto, matriz ou gráfico, pode ficar; se é alternativa, reescreva sem letra (31/12/2026)
   passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
+  marca-crua  "**negrito**" ou "~~itálico~~" no que o aluno vê: a resolução não interpreta a marca, e ela aparece na tela (31/12/2026)
+  fim-vazio   último passo que só repete a letra ("Conclua: alternativa D. É a correta."): leve o resultado e o motivo (31/12/2026)
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
@@ -68,6 +70,15 @@ def dica_da_letra(pista, gab):
 
 def sem_motivo(t):
     return bool(TEM_ITEM.search(t)) and not re.search(r'\d{2}|=', t) and len(re.sub(r'\W', '', SO_ITENS.sub('', t))) <= 14
+
+
+MARCA_CRUA = re.compile(r'\*\*\S.*?\*\*|~~\S.*?~~')
+SO_LETRA = re.compile(r'\b(alternativa|letra|resposta|opção|a|o|é|e|correta|certa|gabarito|conclua|marque|com|bate|valor|ligue|à|assinale|[A-E])\b', re.I)
+
+
+def fim_vazio(p):
+    """Último passo em que nem a conta nem o porquê dizem algo além da letra."""
+    return not re.sub(r'\W', '', SO_LETRA.sub('', f"{p.get('conta') or ''} {p.get('porque') or ''}"))
 
 
 def ler(f, p=None):
@@ -250,6 +261,11 @@ def checa(q, r):
     porques = [re.sub(r'\W', '', str(p.get('porque') or '')) for p in r.get('passos') or []]
     if porques and (sum(map(len, porques)) < 60 or sum(len(x) <= 10 for x in porques[:-1]) >= 2):
         av.append(('passos', 'passo-raso', 'porquês que só dão o veredito ou quase vazios'))
+    if r.get('passos') and fim_vazio(r['passos'][-1]):
+        av.append((f"passos.{len(r['passos']) - 1}", 'fim-vazio', 'o último passo só repete a letra'))
+    for c, t in visiveis(r):
+        if MARCA_CRUA.search(t):
+            av.append((c, 'marca-crua', f'marca que aparece na tela: "{MARCA_CRUA.search(t).group(0)}"'))
     # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
     # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
     if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):
