@@ -6,7 +6,7 @@
  */
 import { ilustra } from './ilustra.mjs';
 export const U = 0.082, CHAO = 762, FOCINHO = 1528, CABECA = 1.2, PESCOCO = [1060, 540], RAD = Math.PI / 180;
-const TINTA = '#3A2C24', LIMA = '#D8DA45', ESCURO = '#2F6A3A', CREME = '#EBD8B4';
+const TINTA = '#3A2C24', LIMA = '#D8DA45', ESCURO = '#2F6A3A', OSSO = '#B0926C', OSSO_LUZ = '#CBB28C';
 const PECA = { cauda: { x: 28, y: 245, w: 429, h: 532 }, corpo: { x: 324, y: 111, w: 864, h: 520 }, cabeca: { x: 983, y: -41, w: 482, h: 740 } }, QUADRIL = [430, 420];
 export const PELES = { verde: ['#77A52A', '#5C8722'], azul: ['#4078C0', '#30609E'], laranja: ['#DE6E2E', '#B95520'] };
 export const BOCAS = ['fechada', 'meia', 'aberta', 'festa'];
@@ -46,11 +46,16 @@ const torre = (T, em, g, R, ri, v, { fecha = 0, riso = 0, pele, q, raios = 10 })
   else if (fecha > 0.02) { const h = mix(-r, r * 0.35, fecha); s += `<path d="M${n1(C[0] - r + 0.6)} ${n1(C[1])}${A} 1 ${n1(C[0] + r - 0.6)} ${n1(C[1])}Q${n1(C[0])} ${n1(C[1] + 2 * h)} ${n1(C[0] - r + 0.6)} ${n1(C[1])}Z" style="fill:${pele};stroke:${TINTA};stroke-width:${n1(1.1 * u)}"/>`; }
   return s;
 };
-/** a sobrancelha de osso: faixa creme com contas, em peça solta. `alto` = px que ela sobe; a ponta de dentro nunca desce para o focinho */
-const osso = (T, g, alto, q, P = [[1112, 262], [1146, 224], [1190, 200], [1236, 193], [1280, 203], [1314, 228]], r = 21) => {
-  const p = P.map((a) => { const b = T(naCabeca(a, g)); return [b[0], b[1] - alto]; }), d = 'M' + p.map((a) => a.map(n1).join(' ')).join('L'), k = r * CABECA * q;
-  return `<path d="${d}" ${risco(TINTA, 2 * k + 2 * q / U)}/><path d="${d}" ${risco(CREME, 1.5 * k)}/>` + p.map((a) => `<circle cx="${n1(a[0])}" cy="${n1(a[1])}" r="${n1(k)}" style="fill:${CREME};stroke:#A98C61;stroke-width:${n1(0.7 * q / U)}"/>`).join('');
+/** a sobrancelha de osso: uma crista só, marrom-clara, colada na beirada de cima do olho; começa atrás dele e desce um pouco para o focinho. `alto` = px que ela sobe */
+const crista = (C, r, de, ate, n) => Array.from({ length: n }, (_, i) => { const a = (de + (ate - de) * i / (n - 1)) * RAD; return [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)]; });
+const SOBRE = [crista(OLHO, 105, 190, 336, 14), crista(LONGE, 66, 196, 338, 8)];
+const osso = (T, g, alto, q, P = SOBRE[0], r = 14) => {
+  const p = P.map((a) => { const b = T(naCabeca(a, g)); return [b[0], b[1] - alto]; }), d = 'M' + p.map((a) => a.map(n1).join(' ')).join('L'), k = r * CABECA * q, u = q / U;
+  return `<path d="${d}" ${risco(TINTA, 2 * k + 2.2 * u)}/><path d="${d}" ${risco(OSSO, 2 * k)}/>` + p.map((a) => `<circle cx="${n1(a[0])}" cy="${n1(a[1] - k * 0.28)}" r="${n1(k * 0.62)}" style="fill:${OSSO_LUZ}"/>`).join('');
 };
+/** a volta de fora de cada peça: por ela passa o fio claro do tema escuro (--fo-fio), para o contorno não sumir na terra */
+const VOLTA = { cauda: '424,252 452,418 432,521 346,494 315,492 307,500 355,537 378,572 388,611 381,671 354,717 320,747 273,768 216,772 140,748 78,690 52,627 49,570 35,550 43,500 81,425 151,357 176,351 203,329 225,328 249,309 281,308 312,287 340,291 360,275 392,273 424,252', corpo: '805,117 828,119 854,137 895,128 929,153 974,157 990,175 1007,220 1117,284 1171,372 1182,421 1179,481 1169,514 1141,558 1103,574 899,619 703,621 588,597 411,510 330,493 330,287 340,291 367,272 392,273 420,252 443,252 465,232 490,227 513,205 545,199 570,173 613,168 647,140 691,145 733,121 772,135 804,118', fechada: '1085,-32 1175,8 1241,66 1312,164 1314,190 1352,216 1381,254 1458,406 1458,427 1441,467 1378,521 1368,551 1343,557 1324,572 1303,572 1285,585 1263,583 1241,596 1221,591 1204,601 1180,595 1154,603 1139,594 1115,600 1102,593 1085,576 1082,540 1049,499 1026,413 993,352 990,318 1010,238 996,24 1018,-6 1059,-12 1084,-32', meia: '1079,-35 1169,3 1262,90 1310,161 1307,186 1348,212 1381,254 1458,403 1453,439 1423,462 1441,480 1440,503 1383,553 1377,575 1360,586 1344,585 1327,600 1266,607 1245,617 1220,609 1195,618 1179,609 1155,615 1136,603 1103,601 1085,579 1082,540 1049,499 1026,413 993,352 990,318 1010,238 996,19 1017,-6 1053,-14 1079,-35', aberta: '1083,-34 1172,6 1238,63 1311,162 1310,187 1367,233 1457,402 1451,442 1434,452 1406,448 1393,468 1434,536 1428,582 1394,618 1383,647 1354,651 1332,668 1309,663 1298,673 1279,677 1262,668 1236,677 1216,663 1193,668 1101,623 1086,591 1082,540 1049,499 1026,413 993,352 990,318 1010,238 1011,173 999,113 996,19 1016,-6 1057,-14 1082,-34', festa: '1091,-32 1180,12 1245,71 1317,168 1319,192 1354,218 1381,254 1457,403 1453,439 1424,452 1405,484 1434,566 1425,615 1402,639 1369,655 1346,685 1310,683 1278,693 1262,683 1235,691 1214,676 1189,679 1166,662 1146,663 1121,643 1090,632 1082,540 1049,499 1026,413 993,352 990,318 1010,238 996,19 1020,-8 1065,-12 1090,-31' };
+const fio = (T, qual, k, apoio, g, u) => { const c = Math.cos(g * RAD), s = Math.sin(g * RAD); return `<polygon points="${VOLTA[qual].split(' ').map((v) => { const [a, b] = v.split(',').map(Number), x = (a - apoio[0]) * k, y = (b - apoio[1]) * k; return T([apoio[0] + x * c - y * s, apoio[1] + x * s + y * c]).map(n1).join(','); }).join(' ')}" style="fill:none;stroke:var(--fo-fio,none);stroke-width:${n1(2 * u)};stroke-linejoin:round"/>`; };
 
 /**
  * o bicho. o = { x, y: a ponta do focinho e o chão, s, c: ciclos de passo já andados, ciclo: px de cada um, pele, nova: a cor que está chegando,
@@ -66,9 +71,9 @@ export const bicho = (o, naBoca = '') => {
   const pernas = (la) => PERNAS.filter((P) => !!P.la === la).map((P) => perna(P, c, ciclo / q, (p) => (p[1] > CHAO - 170 ? chao(p) : T(p)), q, PELES[tem(P.q[0])][la ? 1 : 0])).join('');
   const rosto = PELES[tem(1240)][0], op = { fecha, riso, pele: rosto, q };
   return {
-    tras: pernas(true),
+    tras: fio(T, 'cauda', 1, QUADRIL, o.cauda || 0, s) + fio(T, 'corpo', 1, [700, 400], 0, s) + fio(T, BOCAS[o.boca || 0], CABECA, PESCOCO, cabeca, s) + pernas(true),
     frente: uma('cauda', PECA.cauda, T(QUADRIL), QUADRIL, o.cauda || 0, 1) + uma('corpo', PECA.corpo, T([700, 400]), [700, 400], 0, 1) + pernas(false)
-      + osso(T, cabeca, (o.osso || 0) * s, q, [[1362, 240], [1390, 226], [1422, 232]], 15) + torre(T, LONGE, cabeca, 64, 30, longe, { ...op, raios: 8 })
+      + torre(T, LONGE, cabeca, 64, 30, longe, { ...op, raios: 8 }) + osso(T, cabeca, (o.osso || 0) * s, q, SOBRE[1], 11)
       + uma('cabeca', PECA.cabeca, T(PESCOCO), PESCOCO, cabeca, CABECA, 'cabeca-' + BOCAS[o.boca || 0]) + naBoca + torre(T, OLHO, cabeca, 100, 47, olhar, op) + osso(T, cabeca, (o.osso || 0) * s, q),
   };
 };

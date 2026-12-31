@@ -80,7 +80,7 @@ def conta_atras(L,pts,r):
 PELES={'verde':dict(pele='#77A52A',luz='#9CC24F',faixa='#35723B',faixaluz='#579359',barriga='#2B5C31',narina='#5F8A22'),
  'azul':dict(pele='#4078C0',luz='#74A2DC',faixa='#2A5594',faixaluz='#4C7AB8',barriga='#22467C',narina='#3263A4'),
  'laranja':dict(pele='#DE6E2E',luz='#F09A62',faixa='#A8431F',faixaluz='#C76539',barriga='#8C3617',narina='#C05820')}
-FIXO=dict(tinta='#3A2C24',lima='#D8DA45',creme='#EBD8B4',papo='#CBD49A',boca='#8A3038',fundoboca='#5E1F28',lingua='#EE8F93')
+FIXO=dict(tinta='#3A2C24',lima='#D8DA45',creme='#CFB88C',papo='#A9B677',boca='#8A3038',fundoboca='#5E1F28',lingua='#EE8F93')
 hx=lambda s:[int(s[i:i+2],16) for i in (1,3,5)]
 def salva(L,nome,box,px):
     """box em unidades; px = pontos do arquivo por unidade"""
@@ -92,13 +92,31 @@ def salva(L,nome,box,px):
         a=(R>0).astype(float); im=np.dstack([C[R]*a[...,None],a*255]).astype(np.float32); im=np.dstack([np.asarray(Image.fromarray(im[...,k]).resize((w,h),Image.LANCZOS)) for k in range(4)]); al=np.clip(im[...,3:],0,255)
         O=np.dstack([np.clip(im[...,:3]/np.maximum(al/255,1e-3),0,255),al]).round().astype(np.uint8); Image.fromarray(O).save(f'out/n-{nome}-{p}.webp',lossless=True,method=6)
     return {'x':x0,'y':y0,'w':x1-x0,'h':y1-y0}
+def silhueta(L,folga=5.5):
+    """a volta de fora da peça, em poucos pontos: é por ela que passa o fio claro do tema escuro"""
+    m=ndimage.binary_closing(L>0,iterations=14); r,q=ndimage.label(m); m=r==1+int(np.argmax(ndimage.sum(m,r,range(1,q+1)))); m=ndimage.binary_fill_holes(m); y,x=np.nonzero(m); p=(int(y[0]),int(x[0])); C=[p]; d=6; V=[(0,1),(1,1),(1,0),(1,-1),(0,-1),(-1,-1),(-1,0),(-1,1)]; a=p
+    for _ in range(60000):
+        for k in range(8):
+            j=(d+k)%8; b=(a[0]+V[j][0],a[1]+V[j][1])
+            if 0<=b[0]<m.shape[0] and 0<=b[1]<m.shape[1] and m[b]: a=b; d=(j+6)%8; break
+        if a==p: break
+        C.append(a)
+    P=[(c[1]/K,c[0]/K-TOPO) for c in C]; o=[]; pilha=[(0,len(P)-1)]; fica={0,len(P)-1}; Q=np.array(P)
+    meio=len(P)//2; pilha=[(0,meio),(meio,len(P)-1)]; fica.add(meio)
+    while pilha:
+        i,j=pilha.pop()
+        if j-i<2: continue
+        u=Q[j]-Q[i]; n=np.hypot(*u) or 1; h=abs(u[0]*(Q[i:j,1]-Q[i,1])-u[1]*(Q[i:j,0]-Q[i,0]))/n; t=int(h.argmax())
+        if h[t]>folga: fica.add(i+t); pilha+= [(i,i+t),(i+t,j)]
+    return [[round(P[i][0]),round(P[i][1])] for i in sorted(fica)]
 def caixa(L,m=6): y,x=np.nonzero(L); return (int(x.min()/K)-m,int(y.min()/K-TOPO)-m,int(x.max()/K)+m,int(y.max()/K-TOPO)+m)
 if __name__=='__main__':
     M={}; C=corpo(); C=engrossa(C)
     # a cauda se solta do corpo atrás do quadril; o corpo entra um pouco por baixo dela
     sh=C.shape; cd=C.copy(); cd[~masc(sh,[(0,0),(425,250),(452,420),(425,560),(420,900),(0,900)])]=0; co=C.copy(); co[masc(sh,[(0,-100),(330,-100),(330,498),(418,512),(418,900),(0,900)])]=0
-    M['cauda']=salva(cd,'cauda',caixa(cd),.30); M['corpo']=salva(co,'corpo',caixa(co),.30)
+    M['cauda']=salva(cd,'cauda',caixa(cd),.30); M['corpo']=salva(co,'corpo',caixa(co),.30); F={'cauda':silhueta(cd),'corpo':silhueta(co)}
     H=[cabeca(f'bruto-novo-{n}.webp') for n in ('sem-pernas','boca-meia','boca-aberta','boca-festa')]; 
     H=[conta_atras(h,beira(h),25) for h in H]; b=[caixa(h) for h in H]; box=(min(q[0] for q in b),min(q[1] for q in b),max(q[2] for q in b),max(q[3] for q in b))
-    for h,n in zip(H,('fechada','meia','aberta','festa')): M['cabeca-'+n]=salva(h,'cabeca-'+n,box,.36)
+    for h,n in zip(H,('fechada','meia','aberta','festa')): M['cabeca-'+n]=salva(h,'cabeca-'+n,box,.36); F['cabeca-'+n]=silhueta(h)
+    open('/tmp/claude-0/s/423840727008/scratchpad/fio.json','w').write(json.dumps(F,separators=(',',':'))); print({k:len(v) for k,v in F.items()})
     json.dump(M,open('out/n-medidas.json','w'),indent=1); print(M)
