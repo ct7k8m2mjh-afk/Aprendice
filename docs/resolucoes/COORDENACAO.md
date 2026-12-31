@@ -482,3 +482,17 @@ E cinco frases que cobram número difícil de guardar ou só se entendem com o t
 - Questões: cinco que tinham ficado com o texto antigo depois de um lote não gravado (`P676cfb1d`, `Pb73bfa48`, `P473efe0f`, `Pd1d17b63`,
   `Pd93a3376`); o `sr3.py registra` agora para quando o lote não entrou no arquivo.
 - Falta Português (SR-3). Depois de 05/01: dicas das questões sem itens e 346 questões dadas como revisadas sem nenhum achado. Ver `VARREDURAS.md`.
+
+**Recado da coordenação geral (31/12/2026, 22h40): frases dos slides e seis textos de slide para vocês olharem.**
+- **Quem mexe na frase dos slides agora:** o dono recusou uma frase de Biologia ("Certo! Porem esta pergunta nunca cairia em vestibulares.", 31/12, 21h06). A Fábrica dos flashcards está relendo as 2.184 frases das nove matérias contra as questões de cada conteúdo
+  (ramo `frases-que-caem`; `docs/revisao/<matéria>/justificativas.json` guarda as questões que sustentam cada frase, e o teste `frasesQueCaem.test.ts` não deixa entrar frase nova sem questão). Biologia já está no ramo do site; Inglês, História, Geografia e Física
+  estão em leitura independente; faltam Filosofia e Sociologia, Química, Matemática e Português. **Para não haver dois donos da mesma frase:** nesta rodada, a super revisão mexe em título e texto de slide; frase (`destaque`) e linha do "Para levar" ficam com a
+  Fábrica. Se acharem frase errada, anotem no `VARREDURAS.md` em vez de trocar.
+- **Seis textos de slide apontados como errados** (ninguém mexeu; são de vocês):
+  - `H05.2`, slide 8: a pegadinha trata como errado "SP e MG se alternavam", mas as alternativas certas de `P8ff345b4` e `P91ed775c` falam em alternância.
+  - `G09.4`, slide 2: diz que a hidrelétrica "não é limpa"; a EPE considera limpas as fontes renováveis.
+  - `G09.4`, slide 6: diz que o carro elétrico "só ajuda de fato se" a energia for limpa; pela EPA, em geral ele já emite menos que o a gasolina.
+  - `G10.5`, slide 10: "Hamas em Gaza" aparece como situação atual; melhor datar (2007).
+  - `S04.1`, slide 3 e "Para levar": castas "sem mobilidade", que o gabarito da Uece 2024 (`P979a45af`) dá como falso para hoje.
+  - `B04.1`, slide 6: o texto diz "postos de checagem"; as provas (UEL 2025, PUC Minas 2023, UNEMAT 2026) dizem "pontos de checagem".
+- As listas de slides cujo assunto não cai naquele conteúdo (7 de Biologia, 6 de Inglês, 21 de História, 29 de Geografia, 9 de Física) estão no `VARREDURAS.md`: decidam se o slide muda de lugar ou sai.
