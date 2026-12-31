@@ -8,7 +8,11 @@ import { QuestaoTela } from '../telas/Questao';
 import { pegaEstado, substituiSemMarcar } from '../estado/loja';
 import { estadoVazio } from '../estado/tipos';
 import { resumoErros } from '../logica/resumoErros';
-import type { MateriaRevisao } from '../dados/conteudo';
+import type { MateriaCarregada, MateriaRevisao } from '../dados/conteudo';
+import { desempenhoPorNivel, pontosFracos } from '../logica/nivel';
+import { atividadeRecente, questoesVencidas, respostasPorDia, resumoMateria } from '../logica/estatisticas';
+import { desempenhoPeriodo } from '../logica/inicio';
+import { emNDias } from '../logica/revisao';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -60,7 +64,7 @@ async function abre() {
 
 describe('uma tentativa a mais, só uma', () => {
   const tent = () => pegaEstado().materias.mat?.q.PQ1?.tent;
-  const SALVA = 'Conta como errada e fica nos seus erros';
+  const SALVA = 'Conta como errada e fica em Revise seus erros';
   const titulo = (el: HTMLElement) => el.querySelector('#res-tit')!.textContent!.replace(/\u00a0/g, ' ');
   const vivas = (el: HTMLElement) => [...el.querySelectorAll<HTMLButtonElement>('.alts .alt')].filter((b) => !b.disabled).map((b) => b.textContent!.trim()[0]);
 
@@ -92,13 +96,53 @@ describe('uma tentativa a mais, só uma', () => {
     expect(t.el.querySelector('.res-cab')!.textContent).toContain(SALVA);
     expect(tent()).toMatchObject([{ letra: 'A', ok: false }]);
   });
-  it('sair no meio e voltar não dá outra tentativa', async () => {
+  it.each([['C'], ['B']])('a segunda (%s) conta como errada uma vez, e não duas, em todo lugar que conta', async (letra) => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500;
+    t.tecla(letra); t.tecla('Enter'); await espera();
+    const e = pegaEstado(), m = e.materias.mat!, banco = [q('PQ1', 1), q('PQ2', 2)] as never[];
+    const mc = { banco, porId: new Map([['PQ1', banco[0]], ['PQ2', banco[1]]]), porSub: new Map([['M14.1', banco]]), retiradas: new Map(), conteudo: { flash: [], flashImg: [] } } as unknown as MateriaCarregada;
+    // nível: uma feita, nenhuma certa
+    expect(desempenhoPorNivel(banco, m)[0]).toMatchObject({ feitas: 1, certas: 0, acerto: 0 });
+    // "onde você mais erra" (fala a partir de 3 feitas no nível): com outros dois erros, 0% de acerto, e não um terço
+    const tres = [...banco, q('PQ3', 2)] as never[], erro = { tent: [{ letra: 'A' as const, ok: false, ts: relogio, seg: 5 }] };
+    expect(pontosFracos([{ ref: 'M14.1', qs: tres }], { ...m, q: { ...m.q, PQ2: erro, PQ3: erro } })).toEqual([{ ref: 'M14.1', nivel: 'basico', feitas: 3, acerto: 0 }]);
+    // a matéria, o período, a meta da semana e a última atividade
+    expect(resumoMateria(mc, m, relogio)).toMatchObject({ feitas: 1, acertos: 0, tentativas: 1, acertoTentativas: 0 });
+    expect(desempenhoPeriodo(e, 7, relogio)).toEqual([{ m: 'mat', resolvidas: 1, acertos: 0 }]);
+    expect([...respostasPorDia(e).values()]).toEqual([1]);
+    expect(atividadeRecente(e)).toMatchObject([{ id: 'PQ1', ok: false }]);
+    // revisão espaçada: volta amanhã, e não hoje
+    expect([questoesVencidas(mc, m, relogio), questoesVencidas(mc, m, emNDias(relogio, 1) + 1000).map((x) => x.id)]).toEqual([[], ['PQ1']]);
+  });
+  it('a correção leva até "Revise seus erros"', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500;
+    t.tecla('C'); t.tecla('Enter'); await espera();
+    expect(t.el.querySelector('.sc-erros')!.getAttribute('href')).toBe('/m/mat');
+  });
+  it('trocar de aba ou pausar, antes ou depois da segunda, não abre outra tentativa', async () => {
+    const t = await abre(), aba = (n: string) => act(async () => { [...t.el.querySelectorAll<HTMLElement>('[role="tab"]')].find((x) => x.textContent!.includes(n))!.click(); });
+    t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500;
+    for (const n of ['Teoria', 'Fonte', 'Resolução']) await aba(n);
+    t.tecla('P'); await espera(); t.tecla('P'); await espera();
+    expect([vivas(t.el), t.el.querySelector('.sc-tit')!.textContent]).toEqual([['B', 'C', 'D', 'E'], 'Não é a A. Última tentativa.']);
+    t.tecla('A'); expect(t.el.querySelector('.alt.sel')).toBeNull(); // a letra que já foi não responde
+    t.tecla('C'); t.tecla('Enter'); await espera(); relogio += 1500;
+    for (const n of ['Teoria', 'Fonte', 'Resolução']) await aba(n);
+    t.tecla('P'); t.tecla('B'); await espera();
+    expect([vivas(t.el), titulo(t.el)]).toEqual([[], 'Você marcou A e depois C. A resposta correta é B.']);
+    expect(tent()).toHaveLength(1);
+  });
+  it.each([['antes'], ['depois']])('sair, recarregar ou voltar %s da segunda não dá outra tentativa', async (quando) => {
     let t = await abre();
     t.tecla('A'); t.tecla('Enter'); await espera();
+    if (quando === 'depois') { relogio += 1500; t.tecla('B'); t.tecla('Enter'); await espera(); }
     act(() => raiz?.unmount()); document.body.innerHTML = '';
     t = await abre();
     expect([vivas(t.el), t.el.querySelector('.sc-tit')]).toEqual([[], null]);
     expect(titulo(t.el)).toContain('A resposta correta é B.');
+    expect(tent()).toHaveLength(1);
   });
   it('quem acerta de primeira não vê nada disso', async () => {
     const t = await abre();
