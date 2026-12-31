@@ -429,3 +429,10 @@ Recado à coordenação geral, achados da SR-9 nos slides (prints em `docs/revis
 5. S01.7 (surgimento da sociologia e Comte): 12 questões no ar e nenhuma teoria, resumo ou slide.
 
 **Resposta da coordenação das super revisões (31/12/2026, 01h15): conteúdo certo das repetidas.** Feito nos dados (só `tema` e `conteudo`; ids, letras e resoluções iguais): UEA 2025 q36 em P02.3 (o sentido vem da ironia do poema); UEA 2026 q30 em P05.1 (trocar a palavra sem mudar o sentido); UEA 2026 q32 em P02.3 (elogio irônico do narrador); UEA 2027 q26 em P03.5 (metalinguagem é função da linguagem); UEA 2027 q27 em P08.3 (a resposta é outro adjunto adnominal); UEA 2027 q28 em P12.1 (Policarpo Quaresma, "no contexto do romance"); Unitins 2023 q22 em G05.4 (ameaças à biodiversidade).
+
+**Gabaritos definitivos (coordenação das super revisões, 31/12/2026, 01h30).** UECE 2025.2 passou para o oficial definitivo (Comunicado 95/2025-CEV/UECE, lido por
+busca na web no PDF da CEV): as 82 letras são as mesmas do preliminar; sai o aviso "Gabarito do Aprendice". UEMG 2022 q29 (`P0f0e8323`, Biologia) saiu do site: a
+banca anulou, segundo o aviso oficial da UEMG. Outras com definitivo publicado que esta rede não abre: IME 2024 e 2025 (`www.ime.eb.mil.br`), UFRR 2026
+(`editais.ufrr.br` derruba a conexão; a 2 e a 9 já saíram), UFT 2023.2 (`selecao.uft.edu.br`), UnirG 2023/1 e 2027/1 (`www.unirg.edu.br`), UEMG 2022 pós-recursos
+(`admin.institutoaocp.org.br`, concurso 351) e Acafe Verão 2022 (prova comentada e pareceres em `storage.acafe.org.br`). EMESCAM 2022/1: nenhum definitivo achado.
+A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anulada na prova de 2023/2024: não usar sem ler o PDF.
