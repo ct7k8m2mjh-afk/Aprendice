@@ -412,3 +412,9 @@ inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões da
 rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.
 De código, sem correção (já conhecidos): marca-texto no último item da lista, mesmo quando não é o resultado (P5c534dc5, Pc2408d84); frações de linhas
 seguidas quase se encostando (Pf2a416ee, Pc6b5295b); valor quebrado entre linhas, "R$ / 1 078,00" (P7fbbf1b9); palavra comum em letra de conta ("anos", "dia").
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+5 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 0. Anuladas 5: `P4a7315ba`, `Pe5e60c08`, `P3096b9d8`, `Pdb5c0ef7`, `P712b3cc3` (`E109d981` no banco). Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.

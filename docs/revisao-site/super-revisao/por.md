@@ -274,3 +274,9 @@ Letra antes do último passo (31/12, para o fim da matéria, junto com a auditor
 Preconceito do personagem dito como fato (Pf23d181b, `erradas.A`, corrigida): busca por programa de 31/12 em Português, História, Filosofia e Sociologia, Geografia, Inglês e Biologia (povo ou gênero perto de adjetivo depreciativo), cerca de 90 trechos lidos; nenhum outro caso, todos dizem de quem é a ideia.
 - Alerta que contesta o número do parágrafo: conferir no print ao chegar em Paecc91c (P10.5; a frase parece estar mesmo no 3º, então o alerta é falso) e P50c8490 (P05.1).
 - Para a coordenação (fim de P04.2): História Pec1882ac cita "o trecho em destaque", e a transcrição mostrada ao aluno não traz a marca; conferir com o print. Em Português, nenhuma (as da UECE mostram o print).
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+7 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 5. Anuladas 3: `P9efb2f59`, `P9e46b252`, `P035e3f0`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
