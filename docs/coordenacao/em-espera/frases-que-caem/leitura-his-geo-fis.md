@@ -2,7 +2,7 @@
 
 Pedido da coordenação geral para a Fábrica das perguntas dos flashcards (31/12/2026). Oito professores independentes leram as 381 frases do commit 50f2a0bae e abriram as questões citadas; outro professor tentou derrubar cada problema. De 78 problemas apontados, 23 caíram e **55 ficaram de pé** (22 médios e 33 leves), em História, Geografia e Física. Nenhum outro campo dos slides tinha mudado e todas as frases tinham justificativa.
 
-**O que fazer:** conferir cada item contra o seu commit mais novo (se a frase já mudou, ignore o item), acertar, passar as frases mexidas pela lente de fatos e entregar no ramo `frases-que-caem`. A coluna "sugestão" é do professor que conferiu: todas cortam no dois-pontos pela `lacuna()` do ramo do site, mas **não foram relidas pela sua trava nova** (pista que termina em verbo ou preposição está marcada com ⚠ e precisa de outra redação).
+**O que fazer:** conferir cada item contra o seu commit mais novo (se a frase já mudou, ignore o item), acertar, passar as frases mexidas pela lente de fatos e entregar no ramo `frases-que-caem`. A coluna "sugestão" é do professor que conferiu: todas cortam no dois-pontos pela `lacuna()` do ramo do site, mas **não foram relidas pela sua trava nova** (pista que termina em verbo ou preposição está marcada com "ATENÇÃO" e precisa de outra redação).
 
 Legenda do problema: **fato** (a frase afirma algo errado ou com exceção), **a questão não sustenta** (a citada trata de outra coisa ou só traz o termo em alternativa errada), **não se confere no slide**, **lacuna** (pista vaga, duas respostas certas ou resposta entregue).
 
@@ -200,7 +200,7 @@ Legenda do problema: **fato** (a frase afirma algo errado ou com exceção), **a
 - **F04.2#10.2** · lacuna · media
   - Frase lida: Deformação da mola em dobro: energia elástica quatro vezes maior.
   - Por quê: Confere nos dois pontos. A 1ª linha, que fica à vista, diz 'velocidade em dobro, energia quatro vezes maior': basta copiar. E em PUC Minas 2022 q40 (gabarito A, EA = 2 EB; k com deformação 2x contra 2k com deformação x) a frase sozinha leva ao distrator B (EA = 4 EB), que a resolução do banco registra como erro de quem esquece a constante dobrada. Aviso: no ramo frases-que-caem (commit 911c4d870, 22h47) essa linha já foi trocada por 'Energia guardada na mola: k vezes x², dividido por 2.', que resolve os dois [...]
-  - Sugestão: Energia elástica da mola depende: da constante k e do quadrado da deformação. ⚠ pista termina em verbo ou preposição
+  - Sugestão: Energia elástica da mola depende: da constante k e do quadrado da deformação. (ATENÇÃO: a pista termina em verbo ou preposição)
 
 - **F07.4#4** · lacuna · media
   - Frase lida: Condição para boiar: densidade menor que a do líquido.
@@ -225,7 +225,7 @@ Legenda do problema: **fato** (a frase afirma algo errado ou com exceção), **a
 - **F01.2#4** · lacuna · leve
   - Frase lida: Ordem de grandeza, critério mais usado: comparar o coeficiente com 3,16.
   - Por quê: Confere: o slide 4 e a 2ª linha do 'Para levar' têm a mesma pista ('Ordem de grandeza, critério mais usado:') com respostas diferentes; quem repete no 'Para levar' o que aprendeu no slide 4 recebe 'Quase' do conferidor. O fato está certo e decide UERJ 2026 q46 (gabarito B: 3,95 × 10³ passa de 3,16 e dá 10⁴). O 'mais usado' tem de ficar: em UEG 2026 q24 o gabarito E dá 10²⁶ para 3,6 × 10²⁶, fora desse critério. Não uso a frase do leitor: com 'no critério mais usado' no fim da resposta, quem escreve só '3,16' recebe [...]
-  - Sugestão: O critério mais usado compara: o coeficiente com 3,16, a raiz de 10. ⚠ pista termina em verbo ou preposição
+  - Sugestão: O critério mais usado compara: o coeficiente com 3,16, a raiz de 10. (ATENÇÃO: a pista termina em verbo ou preposição)
 
 - **F01.6#2** · lacuna · leve
   - Frase lida: Feitos de quarks, no núcleo: os prótons e os nêutrons.
@@ -245,7 +245,7 @@ Legenda do problema: **fato** (a frase afirma algo errado ou com exceção), **a
 - **F04.2#3** · lacuna · leve
   - Frase lida: Energia potencial gravitacional: cresce com a altura do corpo.
   - Por quê: Confere: a pista é só o nome da grandeza e não pergunta nada; pelo slide cabem 'depende da altura em relação a um plano de referência', 'abaixo dele é negativa' e, pelo slide 5, 'm · g · h'. Quem escreve 'm g h' recebe 'Não lembrei'. UFT 2022 q53 (gabarito D, U1 = U2 = U3 = U4; os sinais entre os U não aparecem na camada de texto, li a letra na resolução do banco) se decide por mesma bola e mesma altura: o caminho não entra. A frase abaixo repete o texto do slide com a pista perguntando uma coisa só; corta nos [...]
-  - Sugestão: Energia potencial gravitacional depende: da altura em relação ao plano de referência. ⚠ pista termina em verbo ou preposição
+  - Sugestão: Energia potencial gravitacional depende: da altura em relação ao plano de referência. (ATENÇÃO: a pista termina em verbo ou preposição)
 
 - **F07.1#3** · lacuna · leve
   - Frase lida: Condição para um corpo flutuar: ser menos denso que o líquido.
