@@ -461,3 +461,10 @@ A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anul
 "conferida em Python", "conferido na lente A2", "fora do livro"). A lista, slide por slide, está em `docs/revisao-site/atelie/entrega-2/LEIA.md`: Filosofia e
 Sociologia 41, Biologia 8, Geografia 4, História 4, Inglês 3. Cada matéria acerta as suas quando passar pelos slides: tirem a anotação, e onde só
 há "fora do livro" ponham a fonte de verdade (lei, obra ou página consultada). Fonte sem fonte não entra (princípio 3).
+
+**Varredura de 31/12/2026, terceira parte (coordenação das super revisões).** Para a próxima publicação, já no ramo do site:
+- "Ver em texto" sem número solto (1.065 questões; 58 da UFSM 2023 deixam de oferecer o botão) e 84 explicações corrigidas nas oito matérias prontas.
+- 532 dicas que entregavam a resposta foram refeitas, cada uma conferida por outro professor. Regra na skill `resolucao-exercicios` (seção `pista`) e aviso
+  `dica-suspeita` no `checa.py`. Falta ler as dicas das questões sem itens (cerca de 23 mil), depois de 05/01; ver `VARREDURAS.md`.
+- `converte.py`: 115 dicas já revisadas de questões antigas não apareciam, porque a tela dá preferência à dica do banco. Teste novo: `dicaRevisada.test.ts`.
+- `confere.sh` completo com OK antes da junção com os lotes de Português (153 arquivos, 2.907 testes); depois dela, conversão e testes ligados às dicas.
