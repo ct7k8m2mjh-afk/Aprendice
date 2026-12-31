@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icones_tema  # noqa: E402  (ícones de tema do dono: docs/icones/)
 import capas  # noqa: E402  (capas e ícone da matéria do dono: docs/capas/, comando 32)
 import revisao  # noqa: E402  (revisão em slides: docs/revisao/<m>/<TEMA>.json, comandos 24 e 26)
+from entrega import alternativas, entrega  # noqa: E402  (nome do conteúdo ou conceito que traz a certa, 31/12/2026)
 import resolucao_irma  # noqa: E402  (resolução da questão antiga na prova completa, 30/12/2026)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -147,6 +148,12 @@ def aplica_ajustes_temas(m, materia):
         mod['nome'] = temas.get(mod['id'], mod['nome'])
         for s in mod['subs']:
             s['nome'] = conteudos.get(s['id'], s['nome'])
+    # 31/12/2026: cartão da Teoria que dizia a resposta de uma questão ("conteúdo|título" -> campos trocados)
+    faltam = dict(aj.get('cartoes', {}))
+    for mod in materia['modulos']:
+        mod['cartoes'] = [{**c, **faltam.pop(f"{c.get('sub')}|{c.get('titulo')}", {})} for c in mod.get('cartoes', [])]
+    if faltam:
+        raise SystemExit(f'{m}: cartões de Teoria que não existem (conteudo-fonte/ajustes-temas.json): {sorted(faltam)}')
     fora = set(aj.get('areas_fora', []))
     materia['areas'] = [{**a, **aj.get('areas', {}).get(a['id'], {})} for a in materia.get('areas', []) if a['id'] not in fora]
     # cada tema em uma área só (item 10): para a conversão se o ajuste deixar tema repetido
@@ -289,15 +296,41 @@ def banco_antigo(m, d=None):
     # comando 21: as questões de sites didáticos ficam só em app-atual/ (não vão ao site)
     banco = [questao(q) for q in d['banco'] if (q.get('tipo') or 'prova') != 'site']
     # super revisão SR-T (03/12/2026): texto da prova (enunciado/alternativas) corrigido contra o print, para as questões
-    # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?}})
+    # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?, pista?}});
+    # a pista entrou em 31/12/2026: três dicas antigas entregavam a letra certa; a transcrição também, para a questão só de
+    # texto cujo print saiu sem o poema: ela aparece escrita, como as das provas completas
+    # a dica da questão antiga fica no banco, e o site mostra essa antes da que está na resolução: quando a super revisão
+    # refez a resolução, vale a dica refeita (31/12/2026: 115 dicas revisadas não chegavam ao aluno)
+    f_res = os.path.join(APP, 'conteudo-fonte', 'correcoes-res', m + '.json')
+    if os.path.exists(f_res):
+        corr_res = ler(f_res)
+        for q in banco:
+            if q['pista'] and (corr_res.get(q['id']) or {}).get('pista'):
+                q['pista'] = corr_res[q['id']]['pista']
     f_enun = os.path.join(APP, 'conteudo-fonte', 'correcoes-enun', m + '.json')
     if os.path.exists(f_enun):
         corr_enun = ler(f_enun)
         for q in banco:
             c = corr_enun.get(q['id'])
             if c:
-                q.update({k: v for k, v in c.items() if k in ('enun', 'alts')})
+                q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao')})
     return banco
+
+
+def troca_prints_corrigidos(m, prints):
+    """31/12/2026: print do protótipo que saiu sem o texto comum ou a figura de que a pergunta depende. O print refeito com o
+    recorte da própria prova fica em conteudo-fonte/prints-corrigidos/<m>/<id>.webp e entra no lugar do antigo; app-atual/ não
+    se altera. Arquivo com id que não tem print antigo é engano de nome: a conversão para."""
+    pasta = os.path.join(APP, 'conteudo-fonte', 'prints-corrigidos', m)
+    for f in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        qid, ext = os.path.splitext(f)
+        if ext != '.webp':
+            continue
+        if qid not in prints:
+            raise SystemExit(f'prints-corrigidos/{m}/{f}: a questão {qid} não tem print antigo para trocar')
+        with open(os.path.join(pasta, f), 'rb') as arq:
+            prints[qid] = 'data:image/webp;base64,' + base64.b64encode(arq.read()).decode()
+    return prints
 
 
 def resolucoes_das_irmas(saida=None):
@@ -354,6 +387,7 @@ def converte_materia(m, amostra_ids=None):
             novo = next(q['sub'] for q in banco if q['id'] == qid)
             res_por_sub.setdefault(novo, {})[qid] = r
     res_por_sub = {k: v for k, v in res_por_sub.items() if v}
+    troca_prints_corrigidos(m, prints)
 
     # ícones: só os de tema enviados pelo dono (docs/icones/); os antigos (ic.json do protótipo) não entram no site
     icones = icones_da_materia(m)
@@ -393,6 +427,9 @@ def converte_materia(m, amostra_ids=None):
         flash = novo.get('flash', flash)
         flash_img = novo.get('flash_img', flash_img)
         dic_extra = novo.get('dic_extra') or []  # formas novas para o corretor (revisão pedagógica, 17/12/2026)
+        # frases para completar reescritas (31/12/2026): o protótipo não se altera; {id: {campos que mudam}} vai por cima
+        for f in (d.get('essencial') or {}).get('completar') or []:
+            f.update((novo.get('completar') or {}).get(f['id']) or {})
     else:
         dic_extra = []
     materia = {
@@ -557,8 +594,9 @@ def anuladas_aprendice():
 
 
 def marca_anuladas_aprendice(provas):
-    """Marca anuladaAprendice (motivo) na questão da prova completa. Id da lista que não existe em nenhuma prova para a
-    conversão com erro (lista desatualizada)."""
+    """Marca anuladaAprendice (motivo) na questão da prova completa. Questão antiga do banco sem a prova completa no site
+    (31/12/2026) também pode estar na lista: quem a tira do ar é aplica_anuladas_aprendice. Id que não existe em nenhuma
+    prova nem no banco antigo para a conversão com erro (lista desatualizada)."""
     an = anuladas_aprendice()
     achou = set()
     for p in provas:
@@ -566,9 +604,11 @@ def marca_anuladas_aprendice(provas):
             if pq['id'] in an:
                 pq['anuladaAprendice'] = an[pq['id']]
                 achou.add(pq['id'])
-    falta = sorted(set(an) - achou)
+    falta = set(an) - achou
     if falta:
-        raise SystemExit(f'anuladas-aprendice.json: ids que não estão em nenhuma prova: {falta}')
+        falta -= {q['id'] for m in MATERIAS for q in ler(os.path.join(ORIGEM, m, 'dados.json'))['banco']}
+    if falta:
+        raise SystemExit(f'anuladas-aprendice.json: ids que não estão em nenhuma prova nem no banco antigo: {sorted(falta)}')
     return len(achou)
 
 
@@ -604,7 +644,11 @@ NOTA_INTERNA = re.compile(
     r'brasil\s*escola|brasilescola|mundo\s*educa|prepara\s*enem|infoescola|estrat[eé]gia|curso[\s-]objetivo|'
     r'acesso autom|\bdono\b|\bdrive\b|c[oó]pia|daqui|n[aã]o respond|gab_preliminar|pacote|sess[aã]o d|tirad[oa] d|'
     r'\bocr\b|\btls\b|rob[oô]s|web\.archive|https?:|\w\.(?:br|com|org)\b|\bachad[oa]|apagad|reconferir|'
-    r'n[aã]o conferid|arquivo|\blink\b|baixad|obtid|bloqueia', re.I)
+    r'n[aã]o conferid|arquivo|\blink\b|baixad|obtid|bloqueia|nota de rodap[eé]|no p[eé] da p[aá]gina', re.I)
+# a nota aparece logo acima de "Começar simulado": número de questão com a letra do gabarito é a resposta por escrito
+# (31/12/2026, varredura "resposta antes da hora": 9 questões em 8 provas)
+NOTA_LETRA = re.compile(r'\b[Gg]abarito\s+(?:[ée]\s+)?[A-E]\b|\b[Qq]\.?\s*\d+\s*[=:]\s*[A-E]\b|\b(?:de|do)\s+[A-E]\s+para\s+(?:[oa]\s+)?[A-E]\b|'
+                        r'\b[A-E]\s+(?:passou|mudou|foi)\s+(?:a|para)\s+[A-E]\b|\b(?:letra|alternativa|resposta)\s+[A-E]\b')
 
 # reescritas de frases da coleta que têm uma parte útil ao aluno (aplicadas antes do filtro)
 NOTA_REESCRITA = [
@@ -626,7 +670,7 @@ NOTA_REESCRITA = [
 def _sem_parenteses_internos(s):
     """Tira os parênteses (sem aninhar) que trazem detalhe interno."""
     while True:
-        novo = re.sub(r'\s*\(([^()]*)\)', lambda m: '' if NOTA_INTERNA.search(m.group(1)) else m.group(0).replace('(', '\0').replace(')', '\1'), s)
+        novo = re.sub(r'\s*\(([^()]*)\)', lambda m: '' if NOTA_INTERNA.search(m.group(1)) or NOTA_LETRA.search(m.group(1)) else m.group(0).replace('(', '\0').replace(')', '\1'), s)
         if novo == s:
             return s.replace('\0', '(').replace('\1', ')')
         s = novo
@@ -694,6 +738,14 @@ def nota_aluno(nota, prova=None):
         f = _sem_parenteses_internos(f.strip().rstrip('.'))
         trechos = []
         for t in _divide_fora_de_parenteses(f, '; '):
+            m = NOTA_LETRA.search(t)
+            if m:
+                # sem a letra, o que vem antes da vírgula fica solto ("a 32, na mesma página"): só vale o trecho antes de ': '
+                k = t.rfind(': ', 0, m.start())
+                e = t.rfind(' e ', max(k, 0), m.start())
+                # "a questão 16 foi anulada e a 36 mudou de B para D": a primeira oração, inteira, fica
+                k = e if k > 0 and e > 0 and re.search(r'\bfo(?:i|ram)\b', t[k:e]) else k
+                t = t[:k] if k > 0 else ''
             m = NOTA_INTERNA.search(t)
             if m:
                 # corta no último ', ' ou ': ' (fora de parênteses) antes do detalhe interno
@@ -709,7 +761,7 @@ def nota_aluno(nota, prova=None):
             s = '; '.join(trechos)
             out.append(s[0].upper() + s[1:] + '.')
     texto = ' '.join(out)
-    assert not NOTA_INTERNA.search(texto), texto
+    assert not NOTA_INTERNA.search(texto) and not NOTA_LETRA.search(texto), texto
     return texto
 
 
@@ -1468,6 +1520,36 @@ def marca_caiu(m='mat'):
     return {p: sum(v) for p, v in g['caiu']['provas'].items()}
 
 
+def marca_entrega():
+    """Nome do conteúdo ou conceito que traz a alternativa certa e nenhuma outra: 'ent' na questão (scripts/entrega.py). Nas listas,
+    enquanto ela espera ser refeita, a fonte aparece no lugar (app/src/logica/escada.ts)."""
+    rel = {'lidas': 0, 'conteudo': 0, 'conceito': 0}
+    for m in MATERIAS + NOVAS:
+        arq = os.path.join(DESTINO, m, 'banco.json')
+        if not os.path.exists(arq):
+            continue
+        banco, textos = ler(arq), {}
+        for f in glob.glob(os.path.join(DESTINO, m, 'txt', '*.json')):
+            textos.update(ler(f))
+        nome = {s['id']: s['nome'] for x in ler(os.path.join(DESTINO, m, 'materia.json'))['modulos'] for s in x['subs']}
+        for q in banco:
+            q.pop('ent', None)
+            if q.get('pendente') or q.get('outraMateria') or q.get('indisponivel') or not q.get('gab'):
+                continue
+            t = textos.get(q['id']) or {}
+            alts = alternativas({**(q.get('alts') or {}), **((t.get('transcricao') or {}).get('alts') or {})}, t.get('enun') or q.get('enun'))
+            if not alts:
+                continue
+            c, k = entrega(nome.get(q['sub'], ''), alts, q['gab']), entrega(q.get('conceito'), alts, q['gab'])
+            rel['lidas'] += 1
+            rel['conteudo'] += c
+            rel['conceito'] += k
+            if c or k:
+                q['ent'] = c + 2 * k
+        gravar(arq, banco)
+    return rel
+
+
 def marca_repetidas():
     """A mesma questão em dois cadernos da mesma prova (UEA por área, Unitins caderno 1 e 2) ou repetida em outra prova: as
     cópias ganham 'rep' (o id da que fica) e o site não mostra as duas na mesma lista (semRepetidas, logica/regiao.ts).
@@ -1619,6 +1701,8 @@ def main():
     print('questões com resolução', relatorio['com_resolucao'])
     relatorio['repetidas'] = marca_repetidas()
     print('a mesma questão em outro caderno ou prova', relatorio['repetidas'])
+    relatorio['rotulo_que_entrega'] = marca_entrega()
+    print('nome do conteúdo ou conceito que traz a certa', relatorio['rotulo_que_entrega'])
     relatorio['resolucoes_das_irmas'] = resolucoes_das_irmas()
     print('resolução da questão antiga nas provas completas', relatorio['resolucoes_das_irmas']['embutidas'],
           '| fora, para conferir (relatorio.json):', len(relatorio['resolucoes_das_irmas']['fora']))

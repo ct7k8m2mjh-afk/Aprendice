@@ -82,7 +82,7 @@
 
 /* ---------- tempo 2: o slide ---------- */
 .rv-slide { container-type: inline-size; padding: 22px 26px 24px; border-radius: var(--r-dest); box-shadow: var(--sombra-tema); min-width: 0; }
-.rv-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.rv-cab { min-height: 25px; /* a altura da etiqueta: o título não pula no slide sem ela */ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .rv-cab .etq { font-size: 13px; }
 .rv-aviso { background: var(--aviso-bg); color: var(--aviso); white-space: normal; }
 .rv-aviso .ic { width: 14px; height: 14px; flex: none; }
@@ -274,8 +274,12 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
 /* fórmula e frase-chave que o motor escreve: o bloco não pula de tamanho (o DOM é o estado final) */
 .rv-escrita { display: flex; flex-direction: column; gap: 14px; }
 .rv-escrita:empty { display: none; }
-/* teclas 1, 2, 3 nos botões da lacuna */
-.rv-notas .nota kbd { top: 50%; transform: translateY(-50%); }
+/* teclas 1, 2, 3 nos botões da lacuna: ao lado da palavra, na mesma linha. No canto, o número cobria "Não lembrei" no slide com foto (31/12/2026) */
+.rv-notas { gap: 8px; }
+.rv-notas:focus, .rv-slide:focus { outline: none; }
+.rv-notas .nota { flex-direction: row; gap: 6px; padding: 8px 6px; }
+.rv-notas .nota b, .rv-notas > span { white-space: nowrap; }
+.rv-notas .nota kbd { position: static; }
 /* correção sem resolução publicada */
 .rv-sr-p { margin-top: 12px; color: var(--lapis); }
 /* listas da Revisão (?aba=...). 768: até 900px a lista das matérias fica numa coluna (a linha da questão não aperta o

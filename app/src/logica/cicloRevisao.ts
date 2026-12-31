@@ -106,8 +106,10 @@ export function opcoesFormula(tema: TemaRevisao, sub: string, k: number): { opco
   // as distratoras: das outras, as de tamanho mais parecido (não dá para acertar pelo comprimento)
   const dist = outras.sort((a, b) => Math.abs(a.length - certa.length) - Math.abs(b.length - certa.length) || a.localeCompare(b)).slice(0, 2);
   const todas = [certa, ...dist];
-  const semente = [...(sub + '#' + k)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const ordem = todas.map((_, i) => i).sort((a, b) => ((a * 7919 + semente) % 13) - ((b * 7919 + semente) % 13) || a - b);
+  // cada opção recebe uma nota própria. A conta de antes somava só 2 de uma opção para a outra, e a certa saía em primeiro em 87 dos
+  // 108 slides (31/12/2026)
+  const nota = (f: string) => { let h = 2166136261; for (const c of `${sub}#${k}#${f}`) h = Math.imul(h ^ c.codePointAt(0)!, 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
+  const ordem = todas.map((_, i) => i).sort((a, b) => nota(todas[a]) - nota(todas[b]) || a - b);
   return { opcoes: ordem.map((i) => todas[i]), certa: ordem.indexOf(0) };
 }
 
@@ -130,6 +132,16 @@ export function lacuna(frase: string): { pista: string; falta: string } {
   let k = 1;
   while (k < palavras.length - 1 && palavras.slice(0, k).join(' ').length < n * 0.3) k++;
   while (k > 1 && FUNCAO.has(palavras[k - 1].toLowerCase())) k--;
+  // uma palavra só não é pergunta ("Filosofia ___"): a pista vai até a primeira pausa da frase ("Preconceito é ideia; ___") ou ganha a palavra seguinte
+  if (termos(palavras.slice(0, k).join(' ')).length < 2) {
+    const pausa = [/[;:]$/, /,$/].map((r) => palavras.findIndex((w, i) => i > 0 && i < palavras.length - 1 && r.test(w)) + 1)
+      .find((p) => p && palavras.slice(0, p).join(' ').length <= n * 0.7);
+    if (pausa) k = pausa;
+    else while (k < palavras.length - 1 && (termos(palavras.slice(0, k).join(' ')).length < 2 || FUNCAO.has(palavras[k - 1].toLowerCase()))) k++;
+    // "Filosofia é busca, não posse": a resposta é o que vem antes do "não"; a pista para no verbo ("Filosofia é ___")
+    const verbo = palavras[k].toLowerCase() === 'não' ? palavras.findIndex((w, i) => i < k && /^(?:é|são)$/.test(w)) + 1 : 0;
+    if (verbo) k = verbo;
+  }
   return { pista: palavras.slice(0, k).join(' '), falta: palavras.slice(k).join(' ') };
 }
 
@@ -152,7 +164,8 @@ export function termos(x: string): string[] {
 /** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
  *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
 export function confereLacuna(falta: string, escrito: string): Lembrou {
-  const alvo = [...new Set(termos(falta))];
+  // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
+  const alvo = [...new Set(termos(falta.replace(/,\s+não\s[^,;:.]*\.?$/, '')))];
   if (!alvo.length || !escrito.trim()) return 'e';
   const tem = new Set(termos(escrito));
   const p = alvo.filter((w) => tem.has(w)).length / alvo.length;

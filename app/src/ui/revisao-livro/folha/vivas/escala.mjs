@@ -5,7 +5,7 @@
  */
 import { ret, viaja, some } from './ferramentas.mjs';
 import { ENTRELINHA } from './nota.mjs';
-export const letras = (H) => (H >= 330 ? { R: 14, C: 28, M: 46 } : H >= 300 ? { R: 16, C: 31, M: 52 } : { R: 17, C: 33, M: 56 });
+export const letras = (H) => (H >= 330 ? { R: 14.4, C: 28, M: 46 } : H >= 300 ? { R: 16, C: 31, M: 52 } : { R: 17, C: 33, M: 56 });
 /** a nota: 18 px e 21 px na tela, em qualquer janela, com a entrelinha que o dono aprovou */
 export const nota2 = (z = 1) => { const t1 = Math.min(25, 18 / z), t2 = t1 * 21 / 18; return { t1, t2, salta: t2 * ENTRELINHA }; };
 const n1 = (x) => (Math.round(x * 10) / 10).toString(), limpo = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');

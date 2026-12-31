@@ -1,5 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
+import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
@@ -102,8 +102,9 @@ export function QuestaoTela() {
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
   const cronoRef = useRef(crono);
-  cronoRef.current = crono;
   useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
+  useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
@@ -111,8 +112,6 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
-  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
-  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -134,15 +133,19 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
-  useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
-    { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
+  // questão nova: tudo volta ao começo aqui, durante o desenho, e não num efeito. No efeito ela era pintada primeiro com o estado da
+  // anterior: a letra certa dela piscava em verde, com "A resposta correta é…" (31/12/2026, varredura "resposta antes da hora")
+  const chaveQ = `${ctx}:${m}:${id}`;
+  const [vista, setVista] = useState('');
+  if (vista !== chaveQ) {
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res');
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
-      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
+      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : respostaNaRevisao(m, id)?.letra as Letra | undefined;
     setEscolha(dada || null); setRevelado(!!dada);
-  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -162,7 +165,7 @@ export function QuestaoTela() {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
-    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
+    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra: escolha });
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
@@ -397,7 +400,7 @@ export function QuestaoTela() {
               {aba === 'teo' && (
                 <div className="q-teoria">
                   <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
-                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} q={revelado ? undefined : q} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
@@ -422,7 +425,14 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
     const cel = matchMedia('(max-width: 700px)');
     const mede = () => {
       el.removeAttribute('data-aperto');
-      if (!cel.matches) return;
+      const barra = el.parentElement, mat = barra?.querySelector<HTMLElement>('.n');
+      barra?.removeAttribute('data-sem-materia');
+      if (!cel.matches) {
+        // computador: com o tema de nome comprido, a matéria quebrava numa coluna ao lado dele (1280 px, "Filosofia e / Sociologia"). Aí o nome da
+        // matéria sai, como já sai até 1240 px: o ícone e o menu continuam dizendo qual é (31/12/2026)
+        if (mat && nome && mat.getBoundingClientRect().height > 1.6 * (parseFloat(getComputedStyle(mat).lineHeight) || 19)) barra!.setAttribute('data-sem-materia', '');
+        return;
+      }
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
       const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
       for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }

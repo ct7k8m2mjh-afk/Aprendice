@@ -146,6 +146,9 @@
 
 /* fração, raiz e letras gregas da conta à mão */
 .lv .fo-ov{position:relative;display:inline-block}
+.lv .fo-sg-contem::before,.lv .fo-sg-igual::before{content:'⊂';display:inline-block}
+.lv .fo-sg-contem::before{transform:scaleX(-1)}
+.lv .fo-sg-igual::before{line-height:1.06;border-bottom:.07em solid currentColor}
 .lv .fo-ov::before{content:'';position:absolute;left:.04em;right:.04em;top:.16em;height:.075em;border-radius:1px;background:currentColor}
 .lv .fo-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1;position:relative;top:-.05em}
 .lv .fo-fr>i{font-style:normal;font-size:.78em;line-height:1.04;padding:0 .18em;white-space:nowrap}
@@ -439,7 +442,7 @@
 .lv .fo-ex u.fo-r::after{content:"";position:absolute;z-index:-1;left:-3px;right:-6px;bottom:-9px;height:13px;background:var(--lv-lima);-webkit-mask:var(--giz-r1) 0 0/100% 100% no-repeat;mask:var(--giz-r1) 0 0/100% 100% no-repeat}
 .lv .fo-ex li:nth-child(3n+2) u.fo-r::after{-webkit-mask-image:var(--giz-r2);mask-image:var(--giz-r2)}
 .lv .fo-ex li:nth-child(3n) u.fo-r::after{-webkit-mask-image:var(--giz-r3);mask-image:var(--giz-r3)}
-.lv .fo-ex u.fo-r:has(.fo-fr)::after{left:-6px;right:-20px;bottom:-8px;height:10px}
+.lv .fo-ex u.fo-r:has(.fo-fr)::after{left:-6px;right:-12px;bottom:-8px;height:10px}
 .lv .fo-ex li:last-child:has(u.fo-r .fo-fr)>*{position:relative;top:-5px}
 /* a resposta que é uma matriz: a caixa do exemplo termina logo abaixo do colchete, então ela sobe um pouco e o traço vai mais fino */
 .lv .fo-ex u.fo-r:has(.fo-mz)::after{bottom:-6px;height:9px}
@@ -528,6 +531,13 @@
 .lv .fo-prio .fo-tab:not(.fo-txt) tr.fo-alta td{font-size:34px}
 .lv .fo-prio .fo-tab:not(.fo-txt) tr.fo-alta td:has(.fo-mz){font-size:29px}
 .lv .fo-prio .fo-linha-conta{font-size:38px}
+.lv .fo-prio .fo-cena-pe .fo-cena-de{min-height:calc(24.5px/var(--k))}
+/* o Confira e a folha de véspera: a conta de cada alternativa e a regra levada são maiores que a explicação */
+.lv .fo-prio .fo-grade .fo-conta{font-size:30px}
+.lv .fo-prio .fo-grade.fo-cheia .fo-conta{font-size:29px}
+.lv .fo-prio .fo-vesp .fo-vt{font-size:var(--p2)}
+/* p, q, g e y em cima da fração: a perna da letra não atravessa o traço */
+.lv .fo-prio .fo-regra .fo-g .fo-perna>i:first-child{padding-bottom:.16em}
 .lv .fo-prio .fo-tab .fo-linha-conta:not(:has(.fo-fr,.fo-mz)){line-height:60px}
 .lv .fo-prio .fo-linha-conta:has(.fo-fr,.fo-mz){font-size:32px}
 .lv .fo-prio.fo-prio p .fo-fr,.lv .fo-prio.fo-prio .fo-ex li>span .fo-fr,.lv .fo-prio.fo-prio .fo-cuid .fo-fr,.lv .fo-prio.fo-prio .fo-n .fo-fr{font-size:1.02em}
@@ -553,8 +563,29 @@
 /* o nome da linha é do apoio: a mesma letra; a conta não encosta na borda da caixa */
 .lv .fo-prio .fo-tab tbody th{font:600 19px/29px var(--fonte)}
 .lv .fo-prio .fo-regra.fo-quadro tbody td:last-child{padding-right:14px}
+/* LETRA MIÚDA (31/12/2026). O expoente e o índice continuam com 62% da letra (dono, 27/11/2026); onde eles ficariam menores que os do texto
+   normal da página (10,5 px na tela, e 9,2 na folha baixa), quem cresce é o número inteiro, base e expoente juntos. Tudo na tela, já com o zoom:
+   --pt = a letra de quem tem expoente ou índice; --pf = número da fração e nome do desenho; --pe = fração dentro de fração */
+.lv .fo-prio{--pe:10.5px;--pf:12px;--pt:16.95px}
+.lv .fo-prio.fo-curta{--pe:9.2px;--pf:11px;--pt:14.85px}
+.lv .fo-prio .fo-nw:has(sup,sub){font-size:max(1em,calc(var(--pt)/var(--k)));line-height:1}
+.lv .fo-prio .fo-fr>i{font-size:max(.78em,calc(var(--pf)/var(--k)))}
+.lv .fo-prio .fo-fr:has(sup,sub)>i{font-size:max(.78em,calc(var(--pt)/var(--k)))}
+.lv .fo-prio .fo-grade>button>i,.lv .fo-prio .fo-vesp a>i{font-size:max(14px,calc(var(--pf)/var(--k)))}
+.lv .fo-prio :is(.fo-fr,sup,sub) .fo-fr>i{font-size:max(.78em,calc(var(--pe)/var(--k)))}
+/* na frase, essa fração é mais apertada por dentro, para não encostar na linha de cima */
+.lv .fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub){margin-block:-12px}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i{line-height:.8;padding-block:0 .07em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:first-child:has(sub){padding-bottom:.2em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr.fo-perna:has(sup,sub)>i:first-child{padding-bottom:.18em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:last-child{padding-block:.1em 0}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:last-child:has(sup){padding-top:.16em}
+/* o índice não encosta no traço da fração, nem o expoente no traço da raiz */
+.lv .fo-prio .fo-fr>i:first-child:has(sub){padding-bottom:.18em}
+.lv .fo-prio .fo-rz-x{padding-right:.2em}
+.lv .fo-prio .fo-figura .f-t:has(tspan:is([font-size],[style*="font-size"]):not([style*="1.32em"])){font-size:min(21px,calc(17px*var(--ff)))}
 /* 5. os nomes do desenho: o mesmo tamanho na tela, seja qual for a figura */
-.lv .fo-prio .fo-figura .f-t{font-size:min(18px,calc(13.2px*var(--ff)))}
+.lv .fo-prio .fo-figura .f-t{font-size:max(min(18px,calc(13.2px*var(--ff))),calc(var(--pf)*var(--ff)))}
 .lv .fo-prio .fo-figura .f-t.t-m{font-size:min(21px,calc(17px*var(--ff)))}
 /* conta com raiz desenhada: a letra fica do tamanho em que a raiz foi medida; e o índice não apaga a letra ao lado */
 .lv .fo-prio .fo-figura .f-t.t-raiz{font-size:18px}

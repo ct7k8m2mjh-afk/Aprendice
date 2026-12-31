@@ -207,3 +207,9 @@ Feito pela SR-4, no fluxo com auditor. 15 questões: 14 sem revisão (B01.4 a B0
 Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução. Auditor em cada resolução
 inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
 rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+11 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 2. Anuladas 9: `Pf9c1cdfa`, `P9a36f22d`, `Pa4b41ede`, `P2a291665`, `Pd9bfe9fd`, `Pd884733a`, `Pd4a52feb`, `Pc481e226`, `Pe6efc90d`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.

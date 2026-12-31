@@ -19,6 +19,7 @@ import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { Letra, MateriaId } from '../dados/tipos';
 import { fonteDaQuestao } from '../logica/numeroProva';
+import { rotuloNaFila } from '../logica/escada';
 import { previasFlash } from '../logica/previasFlash';
 import { linkFlash } from '../logica/sessaoFlash';
 import { PalcoCartoes } from '../ui/CartaoVitrine';
@@ -267,7 +268,8 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const [anima] = useState(() => !vazio && podeAnimar(mc.id)); // o bloco ganha key por matéria: troca de matéria remonta
   useEffect(() => { if (anima) marcaAnimado(mc.id); }, [anima, mc.id]);
 
-  const sub = qf ? cap(nomeSub.get(qf.sub) || qf.sub) : '';
+  // o nome do conteúdo; quando ele é a resposta da questão ("Barroco"), a fonte no lugar (logica/escada.ts)
+  const sub = qf ? rotuloNaFila(qf, 1, cap(nomeSub.get(qf.sub) || qf.sub), true) : '';
   const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
   const fileira = letras.length ? letras : LETRAS_ALT;
   const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
@@ -275,7 +277,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
     : erroFolha.dica ? 'acertou com dica' : !erroFolha.hoje ? voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence)
       : erroFolha.letra === undefined ? 'na revisão' : errouHa(diasEntre(erroFolha.ts, agora)); // sem letra a mostrar (gabarito trocado): não diz que errou
   const marcou = (x: ErroAluno | null) => (!x ? 'no lugar de uma questão retirada' : x.letra === null ? 'deixada em branco' : x.letra ? `você marcou ${x.letra}` : x.dica ? 'acertou com dica' : 'na revisão');
-  const fonte = qf ? fonteDaQuestao(qf) : '';
+  const fonte = qf ? fonteDaQuestao(qf) : '', qual = sub === fonte ? fonte : `${fonte}, ${sub}`;
   // acertos espaçados que a questão da folha já tem para sair (a substituta ainda não foi respondida: não mostra)
   const acertos = vazio ? 0 : erroFolha ? erroFolha.acertos : null;
   const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;
@@ -290,8 +292,8 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const faltaSair = acertos === null ? '' : `; ${SAIDA - acertos === 1 ? 'falta 1 acerto' : `faltam ${SAIDA - acertos} acertos`} para sair da revisão`;
   const descricao = vazio
     ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
-    : (cheio ? `Abre a primeira: ${fonte}, ${sub}${erroFolha ? `, ${quando}` : ''}` : `A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
-      + `; ${marcou(erroFolha)}` + faltaSair + '.';
+    : (cheio ? `Abre a primeira: ${qual}${erroFolha ? `, ${quando}` : ''}` : `A próxima, ${qual}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
+      + (marcou(erroFolha) === quando ? '' : `; ${marcou(erroFolha)}`) + faltaSair + '.'; // "acertou com dica" uma vez só
   const idTit = useId();
   const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
 

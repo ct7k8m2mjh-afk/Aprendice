@@ -69,8 +69,10 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     // UEA 2026 q1, UFSM 2023 q86 e PUC-SP 2025 q32
     expect(textoDoPrint('A figura ilustra uma célula bacteriana e seus componentes\nestruturais.\nPilus\nRibossomo\nCápsula\nParede\ncelular\nFlagelo\nNucleoide (DNA)', { materia: 'bio' }))
       .toBe('A figura ilustra uma célula bacteriana e seus componentes estruturais.\nPilus\nRibossomo\nCápsula\nParede celular\nFlagelo\nNucleoide (DNA)');
-    for (const t of ['I’ve been searching for it\neverywhere” referem-se a\njar.\nlabel.\nmyself.\nhappiness.\neverywhere.\nc\nb\na\ne\nd', 'E) desmerecedora da situação do país\nconquistador.\nj\np\np'])
-      expect(textoDoPrint(t, { materia: 'ing' })).toBe(t);
+    const coluna = 'I’ve been searching for it\neverywhere” referem-se a\njar.\nlabel.\nmyself.\nhappiness.\neverywhere.\nc\nb\na\ne\nd';
+    expect(textoDoPrint(coluna, { materia: 'ing' })).toBe(coluna);
+    // as pernas das letras da linha cortada no pé ("j / p / p") não são texto da prova: saem (31/12/2026)
+    expect(textoDoPrint('E) desmerecedora da situação do país\nconquistador.\nj\np\np', { materia: 'ing' })).toBe('E) desmerecedora da situação do país\nconquistador.');
   });
   it('frase que começa por artigo, sem palavra de ligação no meio, também volta a ser uma linha', () => {
     // UEG 2021/1 q5 e UFAM 2021 q10
@@ -103,6 +105,36 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     expect(textoDoPrint('Eles eram\n1\nconsiderados', { numero: 1, materia: 'por' })).toContain('1');
     expect(textoDoPrint('Questão 29.\n1 – O Arena conta a história\n2 – História de gente negra', { numero: 29, materia: 'his' })).toBe('1 – O Arena conta a história\n2 – História de gente negra');
   });
+  it('o número no pé, depois da última alternativa, sai; na prova inteira ele sobe para a primeira linha', () => {
+    const uerj = 'Esse processo de significação recebe o nome de:\n(A) sinonímia\n(B) antonímia\n(C) polissemia\n(D) monossemia\n02';
+    expect(textoDoPrint(uerj, { numero: 2, materia: 'por' })).toMatch(/\(D\) monossemia$/);
+    expect(textoDoPrint(uerj, { numero: 2, materia: 'por', comNumero: true })).toMatch(/^02\.\nEsse processo[\s\S]*monossemia$/);
+    expect(textoDoPrint('Quantos ossos?\n(C) 185.\n(D) 299.\n(E) 308.\n37', { numero: 37, materia: 'bio' })).toMatch(/\(E\) 308\.$/);
+    // número da página, depois da última alternativa
+    expect(textoDoPrint('QUESTÃO 24\nSão VERDADEIRAS apenas:\n(C) I, III e V.\n(D) II, III, IV e V.\n\n21', { numero: 24, materia: 'bio' })).toMatch(/IV e V\.$/);
+  });
+  it('no pé, dado da questão fica: fração, letra sem texto, eixo de gráfico e frase que pede número', () => {
+    expect(textoDoPrint('A probabilidade é de\n(C) 1 .\n2\n(D) 3 .\n4', { numero: 22, materia: 'bio' })).toMatch(/3 \.\n4$/);
+    expect(textoDoPrint('O valor é\n(D) 4\n(E)\n5', { numero: 5, materia: 'geo' })).toMatch(/\(E\) 5$/);
+    expect(textoDoPrint('Casos por ano\n0\n5\n10', { numero: 10, materia: 'geo' })).toMatch(/0\n5\n10$/);
+    expect(textoDoPrint('Leia o texto para responder à questão\n12', { numero: 12, materia: 'por' })).toMatch(/12$/);
+  });
+  it('o número sozinho entre o texto de apoio e o enunciado sai, mesmo depois de texto comprido', () => {
+    const apoio = 'Leia o texto para responder às questões de 01 a 05.\n' + 'O cronista escreve sobre a cidade e os seus moradores. '.repeat(6);
+    expect(textoDoPrint(`${apoio}\n(Quando é dia de futebol, 2014.)\n04\nO narrador relata uma série de eventos`, { numero: 4, materia: 'por' })).toContain('2014.)\nO narrador relata');
+    expect(textoDoPrint(`${apoio}\n(Quando é dia de futebol, 2014.)\n04\nO narrador relata uma série de eventos`, { numero: 4, materia: 'por', comNumero: true })).toContain('2014.)\n04\nO narrador');
+    // com a numeração das linhas grudada antes dele ("80 / 85 / 90 / 2"), sai a fila inteira
+    const fila = `${apoio}\nRetrieved on: July 2, 2019. Adapted.\n70\n75\n80\n85\n90\n2\nIn the fragment “The oldest ice`;
+    expect(textoDoPrint(fila, { numero: 2, materia: 'ing' })).toContain('Adapted.\nIn the fragment');
+    expect(textoDoPrint(fila, { numero: 2, materia: 'ing', comNumero: true })).toContain('Adapted.\n2\nIn the fragment');
+  });
+  it('número de fila (linha numerada uma a uma, lista, eixo) igual ao da questão fica', () => {
+    const l = (n: number) => `${n}\nA hidratação deve começar imediatamente e o atendimento é fundamental para evitar o agravamento.`;
+    expect(textoDoPrint([4, 5, 6, 7, 8].map(l).join('\n'), { numero: 7, materia: 'por' })).toContain('\n7\nA hidratação');
+    const longo = 'O texto de apoio conta a história da cidade e dos seus moradores. '.repeat(5);
+    expect(textoDoPrint(`${longo}\n50\n40\n30\n20\n10\nIdade`, { numero: 30, materia: 'bio' })).toContain('40\n30\n20');
+    expect(textoDoPrint(`${longo}\nTerritórios:\n1\nNorte\n2\nSul`, { numero: 2, materia: 'geo' })).toContain('\n2\nSul');
+  });
   it('a instrução não fica pela metade', () => {
     expect(textoDoPrint('Atente para o post, para responder às questões 13 e\n14.\nAnálise do discurso', { numero: 14, materia: 'por' })).toContain('questões 13 e\n14.');
     expect(textoDoPrint('Leia a tirinha para responder a QUESTÃO\n21.\nQUESTÃO 21\nConsiderando a tirinha', { numero: 21, materia: 'ing' })).toBe('Leia a tirinha para responder a QUESTÃO\n21.\nConsiderando a tirinha');
@@ -126,6 +158,9 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     expect(textoIncompleto('A massa de 1010 moléculas de água, a 1,79 × 10–24 g cada', 'mat')).toBe(true);
     expect(textoIncompleto('uma área de 20 m2', 'fis')).toBe(true);
     expect(textoIncompleto('uma área de 20 km2', 'geo')).toBe(false);
+    // UFSM 2023: as bolinhas do gabarito em coluna, sem a letra nas alternativas
+    expect(textoIncompleto('Está(ão) correta(s)\napenas I.\napenas II.\napenas III.\nI e II.\nII e III.\nc\nb\na\ne\nd\n40', 'bio')).toBe(true);
+    expect(textoIncompleto('Observe as figuras\na\nb\nc\nd\ne\ne responda', 'bio')).toBe(false);
     expect(textoIncompleto('Leia o texto.\n(A) um\n(B) dois', 'mat')).toBe(false);
     // letra embaralhada (PUC-SP 2024) e sinal perdido; o travessão invisível volta a ser travessão (PUC-Campinas 2026)
     expect(textoIncompleto('-v0-u-|-vŊ\u0002;l࢛v\u0002ķ-1oul-\u0086uuol7o', 'bio')).toBe(true);

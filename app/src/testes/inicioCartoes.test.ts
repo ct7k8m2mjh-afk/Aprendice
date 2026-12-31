@@ -140,6 +140,8 @@ describe('plano de estudos: a tarefa de um tema e o destino de cada item', () =>
     const t = tarefaDoTema(['M01.1', 'M01.2'], de, s, null, 180);
     expect(t.porFazer).toBe(0);
     expect(t.destino).toBe('m0');
+    // e o botão sabe quais respostas da visita esquecer, para nenhuma abrir já corrigida (31/12/2026)
+    expect(t.refaz).toEqual(qs.map((x) => x.id));
   });
   it('destinos: tema abre a questão na escada; sem questão, a tela do tema; revisão segue o bloco do Início', () => {
     expect(destinoDoItem('mat|M01', { revisao: '/revisao', destinoTema: 'm2' })).toBe('/m/mat/q/m2?ctx=escada');
@@ -178,6 +180,18 @@ describe('Continue de onde parou (índice leve)', () => {
     responde(e.materias.mat!, 'a', true, AGORA - 5000);
     responde(e.materias.mat!, 'sumiu', true, AGORA);
     expect(ondeParouLeve([mat], e, (l) => l)).toMatchObject({ m: 'mat', prox: 'b' });
+  });
+  it('conteúdo todo feito: segue na ordem, sem reabrir a que acabou de ser respondida', () => {
+    const e = estadoVazio();
+    e.materias.bio = estadoMateriaVazio();
+    responde(e.materias.bio!, 'x', true, AGORA - 5000);
+    expect(ondeParouLeve([bio], e, (l) => l)!.refaz).toBeUndefined();
+    responde(e.materias.bio!, 'y', false, AGORA);
+    // a seguinte à última, sem esquecer nada; respondida nesta visita, ela não volta; com todas respondidas na visita, recomeça da primeira
+    const x = ondeParouLeve([bio], e, (l) => l)!;
+    expect([x.prox, x.posicao, x.refaz]).toEqual(['x', 1, undefined]);
+    expect(ondeParouLeve([bio], e, (l) => l, (id) => id === 'x')).toMatchObject({ prox: 'y' });
+    expect(ondeParouLeve([bio], e, (l) => l, () => true)).toMatchObject({ prox: 'x', refaz: ['x', 'y'] });
   });
 });
 
