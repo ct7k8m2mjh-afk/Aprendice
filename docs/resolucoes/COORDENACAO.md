@@ -397,3 +397,13 @@ Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2
 **Publicado em 30/12, 18h52 UTC (`fbca86200`), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação geral pode
 publicar de novo. O que as sessões gravaram depois das 18h21 vai na próxima. Pendentes de print: P5d2ae0b5 (UFT 2022/1 q8, falta o Texto I;
 com a SR-3) e P17aea30d (UFRR 2022 q13, falta a alternativa E).
+
+**31/12/2026, varredura das questões já publicadas** (regra do dono, 30/12: "Se for achado algum erro que pode ter sido cometido anteriormente
+tem que ser revisado todas novamente para corrigilo"). O registro, erro por erro, está em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+Para a coordenação geral:
+- As correções estão no ramo do site e a coordenação das super revisões publica quando a última varredura fechar. Se outra publicação sair
+  antes, elas podem ir junto: são só textos, prints e anulações, já conferidos.
+- A regra "Verificar as questões já publicadas" entrou no `CLAUDE.md` do ramo do site; falta copiar para a `main`.
+- Item de código: 124 pares de questões publicadas são a mesma questão em dois cadernos da mesma prova. As respostas de todos os pares
+  batem. Nada se apaga e os ids ficam; falta o treino e o simulado por conteúdo não mostrarem a mesma questão duas vezes
+  (`ferramentas/super-revisao/repetidas.py` lista os pares; `acha_duplicatas`, no `converte.py`, já faz algo parecido entre provas).
