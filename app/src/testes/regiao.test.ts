@@ -7,8 +7,7 @@ import { CATALOGO } from '../dados/provas';
 import type { Questao } from '../dados/tipos';
 import {
   POUCAS, REGIOES_PRATICA, descreveFiltro, filtraRegiao, minhasRegioes, passa, questoesTreinoGeral, regiaoDaProva,
-  regiaoDaQuestao, regioesDasProvas, regioesDoFiltro, type RegiaoId,
-} from '../logica/regiao';
+  regiaoDaQuestao, regioesDasProvas, regioesDoFiltro, type RegiaoId, semRepetidas, soDaRegiao, filtraTema } from '../logica/regiao';
 import { sorteiaMisto } from '../logica/treinoMisto';
 import { migraEstado, v5paraV6, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoMateriaVazio, estadoVazio, type Estado } from '../estado/tipos';
@@ -184,5 +183,26 @@ describe('migração v5 -> v6 (região nas preferências)', () => {
     const e = estadoVazio();
     expect(e.versao).toBe(VERSAO_ATUAL);
     expect(migraEstado(e)).toEqual(e);
+  });
+});
+
+describe('a mesma questão em dois cadernos (31/12/2026): uma vez só em cada lista', () => {
+  const q = (id: string, rg: 'no' | 'ne', rep?: string, sub = 'P01.2') => ({ id, escola: '', rg, sub, modulo: 'P01', dif: 3, origem: 'prova' as const, ...(rep ? { rep } : {}) });
+  const a = q('a', 'no'), a2 = q('a2', 'no', 'a'), a3 = q('a3', 'no', 'a'), b = q('b', 'ne'), c2 = q('c2', 'no', 'fora'), c3 = q('c3', 'no', 'fora'), ids = (l: { id: string }[]) => l.map((x) => x.id);
+  it('fica a principal, venha antes ou depois; sem ela na lista, fica uma das cópias; sem cópia, a lista é a mesma', () => {
+    expect([ids(semRepetidas([a2, a, a3, b])), ids(semRepetidas([a2, b, a3])), ids(semRepetidas([c2, c3]))]).toEqual([['a', 'b'], ['a2', 'b'], ['c2']]);
+    const l = [a, b]; expect(semRepetidas(l)).toBe(l);
+  });
+  it('lista, contagem e aviso usam a mesma conta; na região, a cópia de lá não some com a principal de fora', () => {
+    const f = filtraRegiao([a, a2, a3, b], null); expect([ids(f.l), f.total]).toEqual([['a', 'b'], 2]);
+    expect(ids(filtraRegiao([q('p', 'ne'), q('p2', 'no', 'p'), q('p3', 'no', 'p')], new Set(['no' as const])).l)).toEqual(['p2']);
+    expect(filtraTema(['x'], () => [a, a2, b], null)).toMatchObject({ total: 2, daRegiao: 2 });
+  });
+  it('a fila da revisão pergunta uma vez só; se o aluno só errou a cópia, é ela que volta', () => {
+    expect([ids(soDaRegiao([a, a2], null)), ids(soDaRegiao([a2, b], null))]).toEqual([['a'], ['a2', 'b']]);
+  });
+  it('o Treino geral não repete, nem na lista base nem ao completar com a região', () => {
+    expect(questoesTreinoGeral(['a2', 'b', 'a'], [a, a2, b], null)).toEqual(['b', 'a']);
+    expect(questoesTreinoGeral(['a', 'b'], [a, a2, a3, b, q('d', 'no')], new Set(['no' as const]))).toEqual(['a', 'd']);
   });
 });

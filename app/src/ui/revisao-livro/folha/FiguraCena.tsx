@@ -49,7 +49,7 @@ const ESPERA = 500, CARGA = 2000, MAO = 0.72, FOLGA = 4;
 /** `meio`: parada num instante (só com "reduzir movimento" e nas fotos) */
 type Modo = 'toca' | 'meio' | 'fim';
 
-export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) {
+export function FiguraCena({ f, W, H, s = 1 }: { f: FigPronta; W: number; H: number; /** quanto a figura cresce na folha */ s?: number }) {
   const nome = f.cena!, svg = useRef<SVGSVGElement>(null), g = useRef<SVGGElement>(null), frase = useRef<HTMLParagraphElement>(null), voz = useRef<HTMLDivElement>(null), caixa = useRef<HTMLDivElement>(null);
   const [cena, setCena] = useState<Cena | null>(null), [falhou, setFalhou] = useState(false), [parado, setParado] = useState(reduz);
   const [voltas, setVoltas] = useState(0), [modo, setModo] = useState<Modo>(() => (reduz() || TOCADAS.has(nome) ? 'fim' : 'toca')), [k, setK] = useState(0);
@@ -174,7 +174,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   const primeiro = parado && k <= 0, ultimo = modo === 'fim';
   return (
     <div className="fo-cena" ref={caixa} role="group" aria-label={f.desc} onKeyDown={tecla}>
-      <svg ref={svg} className={viva ? 'fo-gira' : undefined} width={W} height={H} viewBox={`0 0 ${W} ${H}`}
+      <svg ref={svg} className={viva ? 'fo-gira' : undefined} width={W * s} height={H * s} viewBox={`0 0 ${W} ${H}`}
         {...(viva ? { role: 'slider', tabIndex: 0, 'aria-label': 'Passos da figura', 'aria-valuemin': 1, 'aria-valuemax': n, onPointerDown: pega, onPointerMove: leva, onPointerUp: solta, onPointerCancel: solta } : { 'aria-hidden': true })}>
         <g ref={g} transform={`translate(${(W - LARGURA_PRONTA) / 2} 0)`} />
       </svg>

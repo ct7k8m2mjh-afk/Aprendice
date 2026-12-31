@@ -57,14 +57,14 @@ export interface MateriaCarregada {
  *  índice leve (conteudo/indice-inicio.json), sem baixar o banco inteiro. MateriaCarregada também serve. */
 export type MateriaRevisao = Pick<MateriaCarregada, 'id' | 'banco' | 'porSub' | 'retiradas'>;
 
-/** Uma linha do índice leve, gerado por scripts/converte.py (gera_indice_inicio): [id, sub, dif, degrau, rg, escola?]. */
-export type LinhaIndice = [string, string, number, number, string, string?];
+/** Uma linha do índice leve, gerado por scripts/converte.py (gera_indice_inicio): [id, sub, dif, degrau, rg, escola?, rep?]. */
+export type LinhaIndice = [string, string, number, number, string, string?, string?];
 
 /** Monta a matéria leve a partir das linhas do índice, na mesma ordem e com as mesmas retiradas de `monta`. Só id, sub,
  *  dif, degrau, rg e escola existem nessas questões: use-as apenas na revisão (nunca para mostrar a questão). */
 export function montaLeve(id: MateriaId, linhas: LinhaIndice[]): MateriaRevisao {
-  const banco = linhas.map(([qid, sub, dif, degrau, rg, escola]) =>
-    ({ id: qid, sub, dif, degrau, modulo: sub.split('.')[0], escola: escola || '', ...(rg ? { rg } : {}) } as unknown as Questao));
+  const banco = linhas.map(([qid, sub, dif, degrau, rg, escola, rep]) =>
+    ({ id: qid, sub, dif, degrau, modulo: sub.split('.')[0], escola: escola || '', ...(rg ? { rg } : {}), ...(rep ? { rep } : {}) } as unknown as Questao));
   const porSub = new Map<string, Questao[]>();
   for (const q of banco) porSub.set(q.sub, [...(porSub.get(q.sub) || []), q]);
   for (const l of porSub.values()) l.sort(ordemEvolucao);

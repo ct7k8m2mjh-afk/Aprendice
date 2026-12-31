@@ -91,6 +91,17 @@ export function proximaSemResposta(s: Pick<SimuladoAndamento, 'itens' | 'resp' |
   return -1;
 }
 
+/** A rodada `sid` ainda aberta e com todas as questões respondidas: por onde quer que o aluno saia dela, ela é entregue. */
+export function rodadaAcabou(s: SimuladoAndamento | null | undefined, sid: string | undefined, existe?: (it: ItemSimulado) => boolean): s is SimuladoAndamento {
+  return !!s && s.sid === sid && ehRodadaDireta(s) && proximaSemResposta(s, existe) < 0;
+}
+
+/** Há duas circuladas encostadas na grade (lado a lado ou uma embaixo da outra)? `lugares`: a posição de cada uma. */
+export function circuladasVizinhas(lugares: number[], colunas = 18): boolean {
+  const l = new Set(lugares);
+  return lugares.some((i) => l.has(i + colunas) || (l.has(i + 1) && (i + 1) % colunas !== 0));
+}
+
 /** Os simulados que contam como nota: a rodada curta de "refazer" cujo resultado de origem está na lista fica de fora de
  *  "Meus resultados" e da pista do Início (ela aparece no próprio resultado, nas casas que ficaram verdes). O "refazer"
  *  antigo, com todas as erradas juntas, continua na lista. */

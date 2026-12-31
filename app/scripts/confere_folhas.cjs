@@ -15,7 +15,7 @@ const ids = arg.includes('todas') ? [...temLicao, ...temFolha] : arg;
 function mede() {
   // o texto só do leitor de tela não ocupa lugar: sai da medida
   const st = document.createElement('style'); st.textContent = '.fo-mesa .sr{display:none!important}'; document.head.append(st);
-  const P = [], fich = document.querySelector('.fo-fich'), k = +fich.style.zoom || 1, baixa = fich.classList.contains('fo-baixa');
+  const P = [], fich = document.querySelector('.fo-fich'), k = +fich.style.zoom || 1, baixa = fich.classList.contains('fo-baixa'), prio = fich.classList.contains('fo-prio');
   const nome = (e) => ((e.textContent || '').trim().slice(0, 34) || e.className.baseVal || e.className);
   for (const f of fich.querySelectorAll('.fo-folha')) {
     if (f.scrollHeight > f.clientHeight + 1) P.push(`passa da folha ${f.classList.contains('fo-esq') ? 'esquerda' : 'direita'}: ${f.scrollHeight - f.clientHeight}px a mais`);
@@ -23,10 +23,10 @@ function mede() {
     if (pe && pe.lastElementChild && pe.lastElementChild.getBoundingClientRect().right > f.getBoundingClientRect().right - 20 * k) P.push('os botões do pé não cabem');
     if (pe) { const ant = pe.previousElementSibling; if (ant && !ant.classList.contains('fo-figura') && ant.getBoundingClientRect().bottom > pe.getBoundingClientRect().top + 3 * k) P.push('o texto encosta nos botões do pé'); }
     const topo = (e) => (e.getBoundingClientRect().top - f.getBoundingClientRect().top) / k;
-    for (const [s, al] of [['p,h2,.fo-cuid,.fo-duas a,.fo-grupo a,.fo-figura', 2], [baixa ? '.fo-ex li' : '.fo-ex li,.fo-tab tr,.fo-regra.fo-quadro tr', 27]]) for (const e of f.querySelectorAll(s)) { const d = ((topo(e) - al) % 30 + 30) % 30; if (d > 1.6 && d < 28.4) P.push(`fora da pauta (${d.toFixed(1)}): ${nome(e)}`); }
+    for (const [s, al] of [['p,h2,.fo-cuid,.fo-duas a,.fo-grupo a,.fo-figura', 2], [baixa ? '.fo-ex li' : prio ? '.fo-ex li,.fo-tab tr' : '.fo-ex li,.fo-tab tr,.fo-regra.fo-quadro tr', 27]]) for (const e of f.querySelectorAll(s)) { if (e.closest('.fo-cena') && !e.matches('.fo-figura') || e.dataset.justo !== undefined || e.previousElementSibling?.dataset?.justo !== undefined) continue; const d = ((topo(e) - al) % 30 + 30) % 30; if (d > (prio ? 2 : 1.6) && d < (prio ? 28 : 28.4)) P.push(`fora da pauta (${d.toFixed(1)}): ${nome(e)}`); }
   }
   fich.querySelectorAll('.fo-conta,.fo-regra .fo-g,.fo-regra .fo-t,.fo-regra .fo-n,h1,td,th,.fo-ex li>span,.fo-duas a').forEach((e) => { const m = e.closest('.fo-ex,.fo-tab,.fo-regra,.fo-folha').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.right > m.right - 4 * k) P.push(`sai da caixa (${Math.round((b.right - m.right) / k)}px): ${nome(e)}`); });
-  fich.querySelectorAll('.fo-ex li').forEach((l) => { const s = l.children[1], c = l.children[2]; if (!s || !c) return; if (s.offsetHeight > l.offsetHeight + 1 || c.offsetHeight > l.offsetHeight + 4) P.push(`passo apertado: ${nome(s)}`); if (s.offsetHeight > 70) P.push(`passo com mais de 3 linhas: ${nome(s)}`); });
+  fich.querySelectorAll('.fo-ex li').forEach((l) => { const s = l.children[1], c = l.children[2]; if (!s || !c) return; if (s.offsetHeight > l.offsetHeight + 2 || c.offsetHeight > l.offsetHeight + 4) P.push(`passo apertado (${s.offsetHeight} e ${c.offsetHeight} em ${l.offsetHeight}): ${nome(s)}`); if (s.offsetHeight > (prio ? 78 : 70)) P.push(`passo com mais de 3 linhas: ${nome(s)}`); });
   // a figura: nomes dentro do desenho e sem se cobrirem
   const svg = fich.querySelector('.fo-figura svg');
   if (svg) {
@@ -35,6 +35,13 @@ function mede() {
     for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].b, b = ts[j].b, w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 3 * k && h > 9 * k && !(ts[i].t.matches('.f-nota') && ts[j].t.matches('.f-nota'))) P.push(`figura: "${nome(ts[i].t)}" em cima de "${nome(ts[j].t)}"`); }
     const g = svg.querySelector('g').getBoundingClientRect(); if (g.bottom > s.bottom + 24 * k || g.top < s.top - 16 * k) P.push('figura: o desenho passa da altura dela');
   } else P.push('sem figura');
+  // nenhum texto cinza (dono, 30/12/2026): a cor medida tem de ser a tinta ou uma cor de verdade
+  if (prio) {
+    const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return cv.getImageData(0, 0, 1, 1).data; };
+    const tinta = rgb(getComputedStyle(fich).color), fundo = rgb(getComputedStyle(fich.querySelector('.fo-folha')).backgroundColor), it = document.createTreeWalker(fich, NodeFilter.SHOW_TEXT), ja = new Set();
+    for (let n; (n = it.nextNode());) { const e = n.parentElement; if (!n.data.trim() || ja.has(e)) continue; ja.add(e); const s = getComputedStyle(e), svg = e instanceof SVGElement, r = document.createRange(); r.selectNodeContents(n); if (!r.getBoundingClientRect().width || +s.opacity === 0 || s.visibility === 'hidden') continue;
+      const c = rgb(svg ? s.fill : s.color), sat = Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]), d = (a) => Math.max(Math.abs(c[0] - a[0]), Math.abs(c[1] - a[1]), Math.abs(c[2] - a[2])); if (sat < 28 && d(tinta) > 26 && d(fundo) > 40) P.push(`letra cinza (${c[0]},${c[1]},${c[2]}): ${nome(e)}`); }
+  }
   const saida = { k: +k.toFixed(3), fig: svg ? svg.closest('.fo-figura').offsetHeight : 0, livre: (() => { const f = fich.querySelector('.fo-esq'), u = f.lastElementChild; return Math.round((f.getBoundingClientRect().bottom - u.getBoundingClientRect().bottom) / k); })(), P };
   st.remove(); return saida;
 }

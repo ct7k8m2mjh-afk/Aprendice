@@ -10,5 +10,5 @@ export const desenho = (H) => {
       const cx = x + i * (w + g) + w / 2, no = l === 'ABC'[i];
       return texto(cx, y - 17, 'ABC'[i], { c: 'l' }) + ret(x + i * (w + g), y - 5, w, 48, boa ? 'f-b1' : no ? 'f-b2' : 'f-b0', 6) + `<text class="f-t t-m t-semh" style="fill:var(${boa || no ? '--folha' : '--tinta'})" x="${cx}" y="${y + 27}" text-anchor="middle">${l}</text>`;
     }).join('') + texto(x + (3 * w + 2 * g) / 2, y + 73, boa ? 'nenhuma no lugar' : leg[o], { c: boa ? 'p' : 'cos' });
-  }).join('') + (H >= 330 ? texto(320, H - 7, 'em cinza, o lugar de cada letra', { c: 'l' }) : '');
+  }).join('') + (H >= 330 ? texto(320, H - 7, 'em cima, o lugar de cada letra', { c: 'l' }) : '');
 };
