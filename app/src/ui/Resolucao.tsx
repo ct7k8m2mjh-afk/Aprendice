@@ -4,13 +4,13 @@ import { Paginas, type AvancaParte, type Peca } from './Paginas';
 import { Icone } from './Icone';
 import { MATERIAS_ANIMADAS } from '../dados/revisao';
 import { ResolucaoAnimada } from './ResolucaoAnimada';
-import { comFracoes, MateriaDoTexto } from './Fracao';
+import { FracoesDaResposta, comFracoes, MateriaDoTexto } from './Fracao';
 import { textoCorrecao } from '../logica/aspas';
 import { itensDaConta } from '../logica/motorConta';
 import { erroEPegadinha } from '../logica/pegadinhaRepetida';
 
 /** texto da correção: aspas curvas, ordinal certo e frações empilhadas (o texto dos dados não muda) */
-const txt = (s: string) => comFracoes(textoCorrecao(s));
+const txt = (s: string) => <FracoesDaResposta texto={textoCorrecao(s)} frase />;
 import { materiaDoCodigo } from '../logica/fracao';
 import { materiaDaArea } from '../dados/provasCompletas';
 
@@ -157,19 +157,20 @@ export const comecaResposta = (t: string) => (!FORMULA.test(t) && (PALAVRA_CURTA
 const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
 function RespostaCerta({ s }: { s: string }) {
   const { letra, resto, porte } = partesDaResposta(s);
-  if (!letra) return <p className="cor-resp">{txt(s)}</p>;
+  if (!letra) return <p className="cor-resp"><FracoesDaResposta texto={textoCorrecao(s)} /></p>;
   return (
     <p className={`cor-resp com-letra ${porte}` + (FRACAO_LARGA.test(resto) ? ' larga' : '')}>
       <span className="cor-letra"><span className="sr">Alternativa </span>{letra}</span>
-      {resto && <span className="cor-valor">{txt(colaUnidade(comecaResposta(resto)))}</span>}
+      {resto && <span className="cor-valor"><FracoesDaResposta texto={textoCorrecao(colaUnidade(comecaResposta(resto)))} /></span>}
     </p>
   );
 }
 
-export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
   partes?: { fim: ReactNode; inicio?: ReactNode; /** o botão de avançar pelo teclado (ui/Paginas.tsx) */ avanca?: AvancaParte };
+  /** outra aba do painel está aberta: a correção fica guardada onde o aluno parou, e a animação espera */ oculta?: boolean;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
   /** sem efeito desde 02/12/2026: a correção não tem mais rodapé de fonte (a linha da fonte fica embaixo da questão) */ semFonte?: boolean }) {
@@ -195,16 +196,17 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
       <p className="cor-expl">{txt(caiu ? comecoDeFrase(caiu) : erradaTxt)}</p>
     </div>
   );
+  const blPegadinha = pegadinha && (
+    <div className="cor-pegadinha">
+      <b>A pegadinha</b>
+      <p className="cor-expl">{txt(comecoDeFrase(pegadinha))}</p>
+    </div>
+  );
   const blResposta = r && (r.resposta || pegadinha) && (
     <div className="cor-bloco cor-resposta">
       <h3 className="cor-tit">Resposta correta</h3>
       {r.resposta && <RespostaCerta s={r.resposta} />}
-      {pegadinha && (
-        <div className="cor-pegadinha">
-          <b>A pegadinha</b>
-          <p className="cor-expl">{txt(comecoDeFrase(pegadinha))}</p>
-        </div>
-      )}
+      {(!partes || !r.resposta) && blPegadinha}
     </div>
   );
   const blOutras = outras.length > 0 && (
@@ -219,8 +221,10 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
     if (!r) l.push({ id: 'sem', no: <p className="miolo">A resolução comentada desta questão está em revisão pela banca do Aprendice. O gabarito acima já está confirmado.</p> });
     if (blErrei) l.push({ id: 'errei', no: blErrei });
     if (blResposta) l.push({ id: 'resposta', no: blResposta });
+    // resposta comprida: as duas não cabiam numa parte, e a pegadinha ficava cortada no meio, sem sinal (30/12/2026)
+    if (r?.resposta && blPegadinha) l.push({ id: 'pegadinha', junto: true, comAntes: 20, no: <div className="cor-bloco cor-resposta">{blPegadinha}</div> });
     if (r && temPassos) {
-      if (animada) l.push({ id: 'animada', cheia: true, no: <ResolucaoAnimada r={r} materia={mat} encaixada /> });
+      if (animada) l.push({ id: 'animada', cheia: true, no: <ResolucaoAnimada r={r} materia={mat} encaixada oculta={oculta} /> });
       else l.push(...pecasTexto(r, mat));
     }
     if (outras.length) {
@@ -234,11 +238,11 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
       if (abertas) outras.slice(1).forEach((o) => l.push({ id: `outras-${o[0]}`, junto: true, no: <div className="cor-outras cont"><ul>{item(o)}</ul></div> }));
     }
     return l;
-  }, [q.id, r, marcada, mat, !!partes, abertas]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [q.id, r, marcada, mat, !!partes, abertas, oculta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <MateriaDoTexto.Provider value={mat}>
-    <section className={'resolucao' + (acertou ? ' ok' : marcada ? ' err' : '') + (partes ? ' em-partes' : '')} aria-labelledby="res-tit">
+    <section className={'resolucao' + (acertou ? ' ok' : marcada ? ' err' : '') + (partes ? ' em-partes' : '')} aria-labelledby="res-tit" hidden={oculta}>
       <header className="res-cab">
         <span className={'res-selo ' + (acertou ? 'ok' : marcada ? 'err' : '')}>
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
@@ -259,7 +263,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
           {/* 2. Resposta correta + a pegadinha */}
           {blResposta}
           {/* 3. Resolução animada (um motor só para todas: logica/motorConta.ts) */}
-          {r && temPassos && (animada ? <ResolucaoAnimada r={r} materia={mat} /> : <ResolucaoTexto r={r} materia={mat} />)}
+          {r && temPassos && (animada ? <ResolucaoAnimada r={r} materia={mat} oculta={oculta} /> : <ResolucaoTexto r={r} materia={mat} />)}
           {/* 4. Por que as outras estão erradas: fechado, abre ao clicar */}
           {r && blOutras}
         </>

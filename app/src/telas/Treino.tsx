@@ -116,9 +116,11 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
       <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
         <AbasPainel aba={aba} aoMudar={setAba} />
         <div className="q-lado-corpo" id="q-lado-corpo">
-          {aba === 'res' && (revelado ? <><ResolucaoView q={q} r={res ? res[q.id] : undefined} marcada={escolha} /><div className="q-lado-fim"><span /><button className="btn" onClick={termina}>Continuar <Icone nome="direita" /></button></div></> : (
+          {/* a correção fica guardada, e não recomeça, quando o aluno abre a Teoria ou a Fonte (30/12/2026) */}
+          {revelado && <><ResolucaoView q={q} r={res ? res[q.id] : undefined} marcada={escolha} oculta={aba !== 'res'} /><div className="q-lado-fim" hidden={aba !== 'res'}><span /><button className="btn" onClick={termina}>Continuar <Icone nome="direita" /></button></div></>}
+          {aba === 'res' && !revelado && (
             <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. A correção começa pela alternativa que você marcou.</p></div></div>
-          ))}
+          )}
           {aba === 'teo' && (
             <div className="q-teoria">
               <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>

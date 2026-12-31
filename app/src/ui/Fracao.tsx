@@ -1,5 +1,6 @@
 import { createContext, Fragment, useContext, type ReactNode } from 'react';
 import { ehFracaoUnicode, partesFracao, type ParteFracao } from '../logica/fracao';
+import { fracoesDaResposta } from '../logica/fracaoResposta';
 import { partesNotacao } from '../logica/notacao';
 import { miudos, trechoMao } from './maoGlifos';
 
@@ -125,9 +126,14 @@ function TextoComFracoes({ texto, inteira, titulo }: { texto: string; inteira?: 
   return <>{desenhaFracoes(texto, materia, inteira, titulo, useContext(NaMao), maiusc)}</>;
 }
 
+/** A correção (a resposta grande e, com `frase`, as explicações): empilha também a fração de letras ("ab/(1 − a)"), que numa frase ficaria na linha (logica/fracaoResposta.ts) */
+export function FracoesDaResposta({ texto, frase }: { texto: string; frase?: boolean }) {
+  const materia = useContext(MateriaDoTexto);
+  return <>{desenhaFracoes(texto, materia, false, false, false, useContext(IndiceMaiusculo) || materia === 'fis', fracoesDaResposta(texto, materia, frase))}</>;
+}
+
 /** `titulo`: o texto é o título do passo (passada 10 C3: "Calcule T/V em cada ponto" empilha) */
-function desenhaFracoes(texto: string, materia?: string, inteira = false, titulo = false, mao = false, maiusc = false): ReactNode {
-  const partes = partesFracao(texto, materia, inteira, titulo);
+function desenhaFracoes(texto: string, materia?: string, inteira = false, titulo = false, mao = false, maiusc = false, partes = partesFracao(texto, materia, inteira, titulo)): ReactNode {
   if (partes.length === 1 && partes[0].t === 'txt') return comNotacao(texto, mao, maiusc);
   return partes.map((p, i) => p.t === 'txt' ? <Fragment key={i}>{comNotacao(p.v, mao, maiusc)}</Fragment> : p.t === 'nuc' ? (
     // nuclídeo: número de massa em cima e número atômico embaixo, à esquerda do símbolo, sem barra
