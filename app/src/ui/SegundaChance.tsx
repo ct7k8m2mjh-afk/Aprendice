@@ -28,7 +28,7 @@ export function SegundaChance({ id, letra, dica }: { id: string; letra: Letra; d
   const f = folhaDoErro(id, letra);
   return (
     <section className={'sc' + (f ? ' com-folha' : '')} role="status">
-      <h2 className="sc-tit">Não é a {letra}. Você tem só mais uma tentativa.</h2>
+      <h2 className="sc-tit">Não é a {letra}. Última tentativa.</h2>
       {f && <><p className="sc-rot">Quem marca {letra} costuma fazer assim</p><Folha f={f} /></>}
       <p className="sc-dica"><Icone nome="lampada" tam={20} /><span>{dica}</span></p>
     </section>

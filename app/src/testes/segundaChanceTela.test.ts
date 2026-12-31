@@ -60,14 +60,14 @@ async function abre() {
 
 describe('uma tentativa a mais, só uma', () => {
   const tent = () => pegaEstado().materias.mat?.q.PQ1?.tent;
-  const SALVA = 'Entrou como errada e ficou nos seus erros para rever';
+  const SALVA = 'Conta como errada e fica nos seus erros';
   const titulo = (el: HTMLElement) => el.querySelector('#res-tit')!.textContent!.replace(/\u00a0/g, ' ');
   const vivas = (el: HTMLElement) => [...el.querySelectorAll<HTMLButtonElement>('.alts .alt')].filter((b) => !b.disabled).map((b) => b.textContent!.trim()[0]);
 
   it('errou a primeira: dica, a letra riscada e nenhuma resposta à vista', async () => {
     const t = await abre();
     t.tecla('A'); t.tecla('Enter'); await espera();
-    expect(t.el.querySelector('.sc-tit')!.textContent).toBe('Não é a A. Você tem só mais uma tentativa.');
+    expect(t.el.querySelector('.sc-tit')!.textContent).toBe('Não é a A. Última tentativa.');
     expect(t.el.querySelector('.sc-dica')!.textContent).toContain('Junte as duas parcelas.');
     expect([vivas(t.el), t.el.querySelector('.resolucao'), t.el.querySelector('.certa')]).toEqual([['B', 'C', 'D', 'E'], null, null]);
     expect(tent()).toMatchObject([{ letra: 'A', ok: false }]);
@@ -104,7 +104,7 @@ describe('uma tentativa a mais, só uma', () => {
     const t = await abre();
     t.tecla('B'); t.tecla('Enter'); await espera();
     expect(titulo(t.el)).toBe('Você acertou');
-    expect(t.el.textContent).not.toContain('Entrou como errada');
+    expect(t.el.textContent).not.toContain('Conta como errada');
     expect(tent()).toMatchObject([{ letra: 'B', ok: true }]);
   });
 });
