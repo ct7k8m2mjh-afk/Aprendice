@@ -54,7 +54,8 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   const res = useMemo(() => (s.passos?.length ? passosParaMotor(s.passos, prosa) : null), [s.passos, prosa]);
   // visual: só o que o motor desenha de verdade (a foto que entra). O roteiro de produção nunca aparece (auditoria A1)
   const temVisual = !!s.visual?.foto?.img;
-  const marca = (v: Lembrou) => { aoLembrar?.(v); setRevelado(true); };
+  const cartao = useRef<HTMLElement>(null);
+  const marca = (v: Lembrou) => { aoLembrar?.(v); setRevelado(true); cartao.current?.focus({ preventScroll: true }); };
   // ver acontecer: a fórmula e a frase-chave se escrevem à mão pelo motor quando o slide abre (ou quando são reveladas)
   const escrita = useRef<HTMLDivElement>(null);
   const menos = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,7 +69,7 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   const destaque = s.destaque && <p className="rv-destaque">{textoRev(s.destaque)}</p>;
 
   return (
-    <article className={`rv-slide folha t-${s.tipo}` + (temVisual ? ' com-vis' : '')} aria-labelledby={`rv-tit-${k}`}>
+    <article className={`rv-slide folha t-${s.tipo}` + (temVisual ? ' com-vis' : '')} aria-labelledby={`rv-tit-${k}`} ref={cartao} tabIndex={-1}>
       <header className="rv-cab">
         {/* "Gráfico" só quando há imagem: o motor ainda não desenha os dos roteiros, e a etiqueta prometia o que não está na tela (31/12/2026) */}
         {(s.tipo !== 'grafico' || temVisual) && <span className="etq cor">{NOME_TIPO[s.tipo]}</span>}
@@ -170,7 +171,11 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
   const { pista, falta } = useMemo(() => lacuna(frase), [frase]);
   const [txt, setTxt] = useState('');
   const [conf, setConf] = useState<Lembrou | null>(valor ? valor : null);
-  const inp = useRef<HTMLInputElement>(null);
+  const inp = useRef<HTMLInputElement>(null), grupo = useRef<HTMLDivElement>(null);
+  // o campo some ao conferir e os botões somem com a nota: o teclado segue no que apareceu, em vez de voltar ao começo da página (31/12/2026)
+  useEffect(() => { if (!valor && conf != null) grupo.current?.focus({ preventScroll: true }); }, [valor, conf]);
+  // as lacunas do passo 3 já estão montadas, escondidas: o autoFocus só valeria na montagem
+  useEffect(() => { if (foco) inp.current?.focus(); }, [foco]);
   const confere = (naoSei = false) => setConf(naoSei ? 'e' : confereLacuna(falta, txt));
   // teclas 1, 2 e 3 escolhem Não lembrei, Quase e Lembrei depois de conferir (auditoria B5)
   useEffect(() => {
@@ -197,7 +202,7 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
       <p className="rv-lacuna-l">
         <span className="rv-pista">{textoRev(pista)}</span>
         {conf == null
-          ? <input id={id} ref={inp} className="rv-in" value={txt} autoFocus={foco} onChange={(e) => setTxt(e.target.value)} placeholder="complete de memória" autoComplete="off"
+          ? <input id={id} ref={inp} className="rv-in" value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="complete de memória" autoComplete="off"
               aria-label={`Complete: ${pista}`} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); confere(); } }} />
           : <mark className="rv-falta">{textoRev(falta)}</mark>}
       </p>
@@ -209,7 +214,7 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
       ) : (
         <>
           {txt.trim() && <p className="rv-escreveu"><span>Você escreveu:</span> {txt}</p>}
-          <div className="notas rv-notas" role="group" aria-label="Como foi">
+          <div className="notas rv-notas" role="group" aria-label="Como foi" ref={grupo} tabIndex={-1}>
             <span className="fraco">Como foi?</span>
             {NOTAS.map(([v, t, k]) => (
               <button key={v} type="button" className={'nota n-' + v + (conf === v ? ' sugerida' : '')} onClick={() => aoResponder(v)}><b>{t}</b><kbd>{k}</kbd></button>

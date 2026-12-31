@@ -132,12 +132,15 @@ export function lacuna(frase: string): { pista: string; falta: string } {
   let k = 1;
   while (k < palavras.length - 1 && palavras.slice(0, k).join(' ').length < n * 0.3) k++;
   while (k > 1 && FUNCAO.has(palavras[k - 1].toLowerCase())) k--;
-  // uma palavra só não é pergunta ("Filosofia ___"): a pista vai até a primeira pausa da frase ("Filosofia é busca, ___") ou ganha a palavra seguinte
+  // uma palavra só não é pergunta ("Filosofia ___"): a pista vai até a primeira pausa da frase ("Preconceito é ideia; ___") ou ganha a palavra seguinte
   if (termos(palavras.slice(0, k).join(' ')).length < 2) {
     const pausa = [/[;:]$/, /,$/].map((r) => palavras.findIndex((w, i) => i > 0 && i < palavras.length - 1 && r.test(w)) + 1)
       .find((p) => p && palavras.slice(0, p).join(' ').length <= n * 0.7);
     if (pausa) k = pausa;
     else while (k < palavras.length - 1 && (termos(palavras.slice(0, k).join(' ')).length < 2 || FUNCAO.has(palavras[k - 1].toLowerCase()))) k++;
+    // "Filosofia é busca, não posse": a resposta é o que vem antes do "não"; a pista para no verbo ("Filosofia é ___")
+    const verbo = palavras[k].toLowerCase() === 'não' ? palavras.findIndex((w, i) => i < k && /^(?:é|são)$/.test(w)) + 1 : 0;
+    if (verbo) k = verbo;
   }
   return { pista: palavras.slice(0, k).join(' '), falta: palavras.slice(k).join(' ') };
 }
