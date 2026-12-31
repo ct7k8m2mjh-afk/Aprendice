@@ -27,7 +27,7 @@ export const desenho = (H) => {
     let s = ds.map((d, i) => ret(X(i) + 2, topo, g - 4, h, 'f-b0', 6) + grande(X(i) + g / 2, topo + 38, d, 31, 'tinta')).join('');
     for (let k = de; k !== ate; k += passo) s += caminho(`M${X(k)} ${y}Q${X(k + passo / 2)} ${y - 36} ${X(k + passo)} ${y - (k + passo === ate ? 5 : 0)}`).replace('fill:none', `fill:none;stroke:var(--lv-${cor})`);
     s += ponta(X(ate), y + 4, 270).replace('<polygon ', `<polygon style="fill:var(--lv-${cor})" `);
-    s += grande(X(de), topo + 44, ',', 40, 'lapis') + grande(X(ate), topo + 44, ',', 48, 'lv-' + cor);
+    s += grande(X(de), topo + 44, ',', 40, 'lapis') + grande(X(ate), topo + 44, ',', 44, 'lv-' + cor);
     return s + texto(352, topo + 16, t1, { a: 'start', c: cor }) + linha(352, topo + 48, t2, { a: 'start', c: 'm ' + cor });
   };
   const a = 37;

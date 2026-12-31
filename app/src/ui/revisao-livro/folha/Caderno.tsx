@@ -71,12 +71,28 @@ function medeRisco(h: HTMLElement) {
   const s = h.firstElementChild as HTMLElement | null, L = s?.getBoundingClientRect();
   if (!s || !L?.width) return;
   const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), r = document.createRange(); let parte = 1;
+  // em duas linhas, o risco fica na de baixo, embaixo do fim do texto
+  r.selectNodeContents(s);
+  const fim = [...r.getClientRects()].reduce((a, b) => (b.bottom > a.bottom + 4 || (b.bottom > a.bottom - 4 && b.right > a.right) ? b : a)), duas = h.classList.contains('fo-duas-l');
+  s.style.setProperty('--gd', duas ? ((L.right - fim.right) / L.width * 100).toFixed(1) + '%' : '0%');
   for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.nodeValue!.matchAll(/\S+/g)) {
     r.setStart(n, m.index!); r.setEnd(n, m.index! + m[0].length);
-    const p = (L.right - r.getBoundingClientRect().left) / L.width;
+    const b = r.getBoundingClientRect(), p = ((duas ? fim.right : L.right) - b.left) / L.width;
+    if (duas && b.bottom < fim.bottom - 8) continue;
     if (p < parte && p * s.offsetWidth >= 84) parte = p;
   }
   s.style.setProperty('--gz', (parte * 100).toFixed(1) + '%');
+}
+
+/**
+ * O título diz o que se vai estudar e é a maior letra do caderno (dono, 31/12/2026). Comprido: diminui até 49 e, daí em diante, vai para duas linhas;
+ * na folha baixa, que não tem pauta sobrando, diminui até caber
+ */
+function acertaTitulo(h: HTMLElement, Hf: number) {
+  h.style.fontSize = ''; h.classList.remove('fo-duas-l');
+  const cabe = h.clientWidth, tem = h.scrollWidth, z = Math.floor(parseFloat(getComputedStyle(h).fontSize) * cabe / tem * 2) / 2;
+  if (tem <= cabe) return;
+  if (z >= 49 || Hf < 810 || h.dataset.uma) h.style.fontSize = Math.max(24, z) + 'px'; else h.classList.add('fo-duas-l');
 }
 
 export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }: {
@@ -91,12 +107,11 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
     if (!r || reduz()) return;
     r.classList.remove('fo-troca'); void r.offsetWidth; r.classList.add('fo-troca');
   }, [troca]);
-  // título comprido: a letra diminui até caber na linha
   useLayoutEffect(() => {
     raiz.current?.querySelectorAll<HTMLElement>('h1').forEach((h) => {
-      h.style.fontSize = '';
-      const cabe = h.clientWidth, tem = h.scrollWidth, cheio = parseFloat(getComputedStyle(h).fontSize);
-      if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
+      acertaTitulo(h, Hf);
+      const f = h.closest<HTMLElement>('.fo-folha');
+      if (f && !f.querySelector('.fo-figura') && Hf >= 810) h.classList.toggle('fo-justo', f.scrollHeight > f.clientHeight + 1);
       medeRisco(h);
     });
     // janela baixa: se a folha da direita passa por uma ou duas linhas, os passos do exemplo cedem a sobra que têm em cima e embaixo; a letra não muda
@@ -169,6 +184,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   useLayoutEffect(() => {
     const fe = ref.current, fo = fe?.closest<HTMLElement>('.fo-folha');
     if (!fe || !fo) return;
+    const h1 = fo.querySelector<HTMLElement>('h1');
+    if (h1) { h1.classList.remove('fo-justo'); delete h1.dataset.uma; acertaTitulo(h1, M.Hf); }
     { // a regra pode acabar no meio de uma pauta: o desenho começa na linha seguinte
       // a fórmula alta (fração dentro de fração, matriz, parêntese grande) ganha as pautas de que precisa: não desce em cima da nota
       const g = fe.previousElementSibling?.querySelector<HTMLElement>(':scope.fo-alta > .fo-g, :scope.fo-mao > .fo-g');
@@ -181,7 +198,11 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     }
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
-    const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe, larga = fe.clientWidth;
+    const espaco = () => fo.clientHeight - fe.offsetTop - resto - 10 - pe, larga = fe.clientWidth;
+    let livre = espaco();
+    // o título maior não encolhe o desenho: se faltar uma pauta, ele sobe; se ainda faltar, as duas linhas voltam a ser uma
+    if (h1 && M.Hf >= 810 && (alturaDaFigura(f, livre + 30) > alturaDaFigura(f, livre) || alturaDaFigura(f, livre) > livre)) { h1.classList.add('fo-justo'); livre = espaco(); }
+    if (h1?.classList.contains('fo-duas-l') && alturaDaFigura(f, livre) > livre) { h1.dataset.uma = '1'; acertaTitulo(h1, M.Hf); livre = espaco(); }
     let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
     if (M.m < 1) { // a pauta encolheu, o desenho não: na tela ele fica do tamanho de sempre, ou o maior que couber
       const cabe = Math.floor(livre / 30) * 30, alts = f.tipo === 'svg' ? (f as FigPronta).svgs.map((x) => x.alt) : [H], ate = Math.min(larga / 668, 1.06 / M.m);

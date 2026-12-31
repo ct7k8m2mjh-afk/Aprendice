@@ -141,6 +141,7 @@ também colhe da página de aprovação as respostas com porquê. A lição que 
 - Texto pequeno que explica nunca é cinza nem em letra de aplicativo (sem serifa, fina): fica menos importante pelo tamanho, com a mesma tinta do texto principal. Porque: é a marca mais comum de tela feita por IA, e estragou uma página que já estava com a ordem certa. Dono: "Esta esta com cara de ia e esta estragando tudo. Digo os textos pequenos explicativos cinza. Horriveis" (rev-prioridade-caderno, 30/12/2026) · erro
 - Quando uma peça do site muda (cartão, folha, botão), procure todas as miniaturas e amostras dela e mude junto; a miniatura é a própria peça encolhida, nunca um desenho à parte. Porque: o cartão do flashcard mudou em 22/12, e os botões da matéria e do Início continuaram com o modelo branco antigo. Dono: "O flahs card Precisa ser igual como realmente é no botao" (30/12/2026) · erro
 - Cor que quer dizer alguma coisa não aparece no meio de uma troca entre outras duas: o camaleão ia de azul a laranja passando pelo verde, que na cena quer dizer "o total". Troque direto. Revisor: commit d1d6389b1 (30/12/2026) · 1 caso
+- No caderno, o título que diz o que se vai estudar ("Regra de três simples") é a maior letra da página; nem a regra nem a resposta passam dele. Dono: "Titulos que avisam o que o usuario ira estudar e que sinalizam os temas. Precisam ser os maiores no caderno e nenhum maior que eles. Aumente." (página de aprovação, `letras-fixas`, 31/12/2026) · Confere: `ferramentas/visual/titulo_maior.cjs`
 
 ## Simulados
 
