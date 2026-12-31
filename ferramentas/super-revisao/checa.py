@@ -28,6 +28,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
               é ponto, matriz ou gráfico, pode ficar; se é alternativa, reescreva sem letra (31/12/2026)
   passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
   marca-crua  "**negrito**" ou "~~itálico~~" no que o aluno vê: a resolução não interpreta a marca, e ela aparece na tela (31/12/2026)
+  resp-falsa  questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` só copia a afirmação falsa, e o aluno a lê como
+              verdade ("Alternativa C — A vitamina K está associada ao raquitismo."): diga que é a incorreta e por quê (31/12/2026)
   fim-vazio   último passo que só repete a letra ("Conclua: alternativa D. É a correta."): leve o resultado e o motivo (31/12/2026)
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
@@ -79,6 +81,18 @@ SO_LETRA = re.compile(r'\b(alternativa|letra|resposta|opção|a|o|é|e|correta|c
 def fim_vazio(p):
     """Último passo em que nem a conta nem o porquê dizem algo além da letra."""
     return not re.sub(r'\W', '', SO_LETRA.sub('', f"{p.get('conta') or ''} {p.get('porque') or ''}"))
+
+
+NEGATIVA = re.compile(r'\b(INCORRET[AO]S?|incorret[ao]s?|EXCETO|exceto|N[ÃA]O|ERRAD[AO]|FALS[AO]|falsa)\b')
+
+
+def resposta_falsa(texto, resposta):
+    """Questão negativa (o comando logo antes das alternativas pede a errada) com `resposta` igual ao texto de uma alternativa."""
+    ini = [x.start() for x in re.finditer(r'(?:^|\n)\s*\(?[Aa]\s*[).–-]', texto)]
+    if not ini or not NEGATIVA.search(texto[max(0, ini[-1] - 260):ini[-1]]):
+        return False
+    so = re.sub(r'\W+', ' ', re.sub(r'^Alternativa [A-E]\W*', '', resposta)).strip().lower()
+    return len(so) > 25 and so in re.sub(r'\W+', ' ', texto[ini[-1]:]).lower()
 
 
 def ler(f, p=None):
@@ -255,6 +269,8 @@ def checa(q, r):
     for L, txt in err.items():
         if L != gab and txt and sem_motivo(str(txt)):
             av.append((f'erradas.{L}', 'sem-motivo', f'diz quais itens, sem o motivo: "{txt}"'))
+    if resposta_falsa(str(q.get('texto') or q.get('enun') or ''), str(r.get('resposta') or '')):
+        av.append(('resposta', 'resp-falsa', f'a questão pede a errada, e a resposta repete a afirmação como verdade: "{str(r["resposta"])[:120]}"'))
     dica = str(q.get('pista') or r.get('pista') or '')   # a mesma ordem do site (telas/Questao.tsx)
     if gab and dica_da_letra(dica, gab):
         av.append(('pista', 'dica-letra', f'a dica cita a letra certa ({gab}): "{dica[:120]}"'))
@@ -289,10 +305,11 @@ def main():
     out, n, nav, alto = {}, 0, 0, 0
     for s in subs:
         res = ler(os.path.join(pub, 'res', s + '.json'), {})
+        txt = ler(os.path.join(pub, 'txt', s + '.json'), {})
         for q in banco:
             if q['sub'] != s or q['id'] not in res:
                 continue
-            av, risco = checa(q, res[q['id']])
+            av, risco = checa({**q, 'texto': (txt.get(q['id']) or {}).get('enun')}, res[q['id']])
             n += 1
             nav += bool(av)
             alto += risco == 'alto'

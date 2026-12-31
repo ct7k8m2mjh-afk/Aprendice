@@ -55,6 +55,14 @@ def test_sem_motivo():
         assert 'sem-motivo' not in tipos(res(erradas={'A': bom})), bom
 
 
+def test_resposta_falsa():
+    q = dict(Q, enun='Sobre as vitaminas, assinale a INCORRETA.\nA) A vitamina C evita o escorbuto.\nB) A vitamina K está associada ao raquitismo.')
+    copia = 'Alternativa B — A vitamina K está associada ao raquitismo.'
+    assert 'resp-falsa' in tipos(res(resposta=copia), q)
+    assert 'resp-falsa' not in tipos(res(resposta='Alternativa B — é a incorreta: o raquitismo vem da falta de vitamina D.'), q)
+    assert 'resp-falsa' not in tipos(res(resposta=copia), dict(q, enun=q['enun'].replace('INCORRETA', 'correta')))
+
+
 def test_passo_raso():
     veredito = [{'faz': 'Teste A', 'conta': 'x', 'porque': 'Errada.'}, {'faz': 'Teste B', 'conta': 'x', 'porque': 'Correta.'},
                 {'faz': 'Conclua', 'conta': 'B', 'porque': 'A B é a única que combina com o texto do enunciado e com o gráfico dado.'}]
