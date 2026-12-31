@@ -11,6 +11,7 @@ import { enderecoDaRevisao, guardaSessao, sessaoDoDia } from '../logica/revisaoD
 import { desempenhoPeriodo, diasDeConstancia, ondeParouLeve, preparacao } from '../logica/inicio';
 import { feita, respostas } from '../logica/respostas';
 import { destinoDaRevisao } from '../logica/planoEstudos';
+import { respostaDaVisita } from '../logica/historico';
 import { catalogoDaQuestao } from '../dados/provas';
 import { metaDoDia } from '../logica/perfil';
 export { metaDoDia };
@@ -228,7 +229,7 @@ export function Inicio() {
   const [aberta, setAberta] = useProvaAberta(alvos);
   const conj = regiaoDoEstado(e).conj;
   const chaveRegiao = conj ? [...conj].join(',') : '';
-  const onde = useMemo(() => (todas ? ondeParouLeve(todas, e, (l) => filtraRegiao(l, conj).l) : null), [todas, e.materias, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onde = useMemo(() => (todas ? ondeParouLeve(todas, e, (l) => filtraRegiao(l, conj).l, (id) => !!respostaDaVisita(id)) : null), [todas, e.materias, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
   const prep = useMemo(() => (todas ? preparacao(todas, e, aberta ? (q) => catalogoDaQuestao(q) === aberta : null, (l) => soDaRegiao(l, conj)) : null), [todas, e.materias, aberta, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
   const revisao = useMemo(() => {
     if (!todas) return { n: 0, destino: '/revisao' };

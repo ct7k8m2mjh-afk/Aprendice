@@ -102,8 +102,9 @@ export function QuestaoTela() {
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
   const cronoRef = useRef(crono);
-  cronoRef.current = crono;
   useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
+  useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
@@ -134,15 +135,19 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
-  useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
-    { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
+  // questão nova: tudo volta ao começo aqui, durante o desenho, e não num efeito. No efeito ela era pintada primeiro com o estado da
+  // anterior: a letra certa dela piscava em verde, com "A resposta correta é…" (31/12/2026, varredura "resposta antes da hora")
+  const chaveQ = `${ctx}:${m}:${id}`;
+  const [vista, setVista] = useState('');
+  if (vista !== chaveQ) {
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res');
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
       : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
     setEscolha(dada || null); setRevelado(!!dada);
-  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -398,7 +403,7 @@ export function QuestaoTela() {
               {aba === 'teo' && (
                 <div className="q-teoria">
                   <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
-                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} q={revelado ? undefined : q} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
