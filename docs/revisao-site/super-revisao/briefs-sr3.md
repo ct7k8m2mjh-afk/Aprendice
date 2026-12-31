@@ -51,6 +51,9 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo;
   "desde que + indicativo = tempo" (também é causa); "para/por + infinitivo = finalidade/causa" como regra (vale o sentido da frase); "que integrante troca por isso" (quem troca é a oração
   inteira); "aonde = verbo de movimento" (decide a preposição "a" que o verbo pede: ir, chegar; jogar não); descarte "pediria/viria com tal conectivo".
+- **Sentido das palavras (P05), erros já vistos (31/12):** sentido figurado "fora do dicionário" (muitos estão no dicionário: é o sentido que se afasta do
+  literal, por semelhança); "X é o contrário de Y" sem ser (hesitação é dúvida, não o contrário de êxito); "nem tudo" dito como contradição de "tudo";
+  palavra tratada como sinônimo de dicionário quando a equivalência vem só do trecho (diga "aqui"); "eventualmente" explicado pelo inglês.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` diz que a afirmação é falsa e por quê; nunca só repete a frase da alternativa
@@ -91,6 +94,9 @@ Grave `<lote>.leigo<t>.json`: `[{"id","letra","caminho":[{"passo","de_onde"}],"f
 ## PROFESSOR
 Professor experiente, de cursinho de ponta. Entradas: `<lote>.json` (questões e `resolucao_no_site`), `<lote>.programa.json`
 (avisos do programa para o conteúdo inteiro: use só os destas questões, confirme ou descarte), `<lote>.leigo1.json` (falhas e faltas do leigo).
+PRIMEIRO, às cegas: abra só `<lote>.aluno-questoes.json` (não traz a letra oficial) e os prints, resolva todas e grave as letras em
+`<lote>.professor-cegas.json` (`{"<id>":"B"}`); só depois abra `<lote>.json`, que mostra o gabarito e a resolução. `minha_letra` é a dessa
+primeira vez, mesmo se você mudar de ideia depois; letra diferente da oficial ou dúvida entre duas: `certeza` baixa ou média.
 Para cada questão: resolva SOZINHO antes de ler a resolução (print quando `ler_o_print` for true, houver figura ou o texto parecer
 incompleto); compare com `gabarito_oficial` (se divergir, registre a letra que marcou às cegas e o motivo; não proponha trocar);
 confira a resolução campo a campo. Se está fora do modelo, um problema `passos` com a lista completa em `correcao` (mesmo formato
