@@ -66,10 +66,21 @@ export function ehRodadaDireta(s: Pick<SimuladoAndamento, 'sid' | 'modo' | 'limi
   return !!s && s.modo === 'treino' && s.limiteSeg === null && s.itens.length <= POR_VEZ && origemDoRefazer(s.sid) !== null;
 }
 
+/** As respostas da rodada que ficou pela metade (o aluno saiu antes da última): no resultado elas já valem como refeitas, e só o que falta
+ *  responder continua circulado (30/12/2026). Na rodada, a letra só é guardada depois de confirmada. */
+export function respostasDaRodada(s: Pick<SimuladoAndamento, 'itens' | 'resp'>, gab: (id: string) => Letra | undefined): Map<string, Refeita> {
+  const r = new Map<string, Refeita>();
+  for (const { id } of s.itens) { const x = s.resp[id], g = gab(id); if (x && g) r.set(id, { letra: x.letra, ok: x.letra === g, ts: x.ts || 0 }); }
+  return r;
+}
+
+/** A que ainda falta acertar: é o que "Só erros" conta e mostra, também depois de uma rodada (30/12/2026). */
+export const faltaAcertar = (x: Pick<SimuladoFeito['itens'][number], 'id' | 'ok'>, refeitas: Map<string, Refeita>): boolean => !x.ok && !refeitas.get(x.id)?.ok;
+
 /** Quantas erradas ou em branco ainda faltam acertar num resultado (sem olhar se saíram do ar: conta rápida das listas). */
 export function faltamRefazer(f: SimuladoFeito, feitos: SimuladoFeito[]): number {
   const r = refeitasDe(rodadasDe(f.ts, feitos));
-  return f.itens.filter((x) => !x.ok && !r.get(x.id)?.ok).length;
+  return f.itens.filter((x) => faltaAcertar(x, r)).length;
 }
 
 /** A próxima questão sem resposta da rodada, a partir da atual e dando a volta; -1 quando todas têm resposta. A que saiu do

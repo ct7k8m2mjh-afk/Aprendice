@@ -14,7 +14,7 @@ import { classeCorSimulado, casasDaFolha, posDoItem, ultimoDaFolha, type CasaFol
 import { entraramNaRevisao } from '../logica/tentativasSimulado';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { useIrmas } from '../dados/irmas';
-import { circuladasVizinhas } from '../logica/refazer';
+import { circuladasVizinhas, faltaAcertar } from '../logica/refazer';
 import { abreRodada, Circulo, useCaneta, useRodada, Visto, type Rodada } from '../ui/simulados/SeisCirculadas';
 import type { SimuladoFeito } from '../estado/tipos';
 import type { Letra, MateriaId, Resolucao } from '../dados/tipos';
@@ -71,7 +71,7 @@ export function SimuladoResultado() {
   // pelas questões que estão na grade (todas ou só os erros), sem voltar à lista; não cria entrada no histórico, então o
   // Voltar do navegador sai do resultado como antes
   const navRef = useRef<HTMLDivElement>(null);
-  const visiveis = f ? f.itens.filter((x) => filtro === 'todas' || !x.ok) : [];
+  const visiveis = f ? f.itens.filter((x) => filtro === 'todas' || !rodada || faltaAcertar(x, rodada.refeitas)) : [];
   const ordem = itDaProva && visiveis.includes(itDaProva) ? visiveis : f?.itens || [];
   const pos = itDaProva ? ordem.indexOf(itDaProva) : -1;
   const antId = pos > 0 ? ordem[pos - 1].id : null;
@@ -184,6 +184,7 @@ export function SimuladoResultado() {
  * refazer; embaixo, a grade, com as seis mais fáceis que o aluno não acertou circuladas à caneta e as outras apagadas.
  * Depois de cada rodada, as refeitas ficam com a resposta nova e a caneta circula as próximas seis.
  */
+const EXTENSO = ['', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis'];
 function QuestoesDoResultado({ f, casas, rodada, filtro, aoFiltrar, aberta, aoAbrir, children }: { f: SimuladoFeito; casas: CasaFolha[]; rodada: Rodada; filtro: 'todas' | 'erros';
   aoFiltrar: (x: 'todas' | 'erros') => void; aberta: string | null; aoAbrir: (id: string | null) => void; children: ReactNode }) {
   const nav = useNavigate();
@@ -192,20 +193,23 @@ function QuestoesDoResultado({ f, casas, rodada, filtro, aoFiltrar, aberta, aoAb
   const circula = voltando ? rodada.ultimaCirculada : rodada.circula;
   const alvo = voltando ? rodada.ultima : rodada.circula ? rodada.ids : [];
   const primeira = rodada.feitas - (voltando ? 1 : 0) === 0;
-  const titulo = !circula ? 'Questões' : primeira ? 'Comece pelas seis circuladas' : 'Agora, as próximas seis';
-  const nErros = f.itens.filter((x) => !x.ok).length;
+  const faltam = EXTENSO[rodada.ids.length] || String(rodada.ids.length), uma = rodada.ids.length === 1;
+  const titulo = !circula ? 'Questões' : rodada.metade && !voltando ? (uma ? 'Falta a circulada' : `Faltam as ${faltam} circuladas`) : primeira ? 'Comece pelas seis circuladas' : 'Agora, as próximas seis';
+  const nErros = f.itens.filter((x) => faltaAcertar(x, rodada.refeitas)).length;
   // `state`: a rodada sabe que veio daqui e volta pelo histórico, sem empilhar um resultado novo a cada seis
   const refaz = () => { if (rodada.semProva) { nav(`/simulados/refazer/${f.ts}`); return; } abreRodada(f, rodada.ids); nav('/simulado/agora', { state: { resultado: f.ts } }); };
   const lista = casas.map((c) => (c.anulada ? { anulada: true as const, n: c.pos } : { ...f.itens[c.i], anulada: false as const, n: c.pos }))
-    .filter((x) => filtro === 'todas' || (!x.anulada && !x.ok));
+    .filter((x) => filtro === 'todas' || (!x.anulada && faltaAcertar(x, rodada.refeitas)));
   // duas circuladas vizinhas: os círculos ficam um pouco menores, para um não passar por cima do outro
   const perto = circula && circuladasVizinhas(lista.flatMap((x, i) => (!x.anulada && alvo.includes(x.id) ? [i] : [])));
+  const rotulo = !rodada.comecada ? (rodada.circula ? 'Refazer estas seis' : uma ? 'Refazer a errada' : 'Refazer erradas')
+    : rodada.circula ? (uma ? 'Continuar esta' : `Continuar estas ${faltam}`) : !uma ? 'Continuar as erradas' : rodada.metade ? 'Continuar a que falta' : 'Refazer a errada';
   return (
     <section className="secao sr-questoes">
       <div className={'sr-cab' + (circula ? ' da-vez' : '')}>
-        <div className="sr-tit"><h2>{titulo}</h2>{circula && primeira && <p>As mais fáceis que você não acertou.</p>}</div>
+        <div className="sr-tit"><h2>{titulo}</h2>{circula && primeira && !rodada.metade && <p>As mais fáceis que você não acertou.</p>}</div>
         <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => aoFiltrar('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => aoFiltrar('erros')}>Só erros ({nErros})</button></div>
-        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={refaz}>{rodada.ids.length === 1 ? 'Refazer a errada' : rodada.comecada ? (rodada.circula ? 'Continuar estas seis' : 'Continuar as erradas') : rodada.circula ? 'Refazer estas seis' : 'Refazer erradas'}</button>}
+        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={refaz}>{rotulo}</button>}
       </div>
       <div className={'gabarito-grade' + (circula && (fase !== 'espera' || voltando) ? ' com-circulo' : '') + (fase === 'desenha' ? ' desenha' : '') + (perto ? ' perto' : '')}>
         {lista.map((x) => {

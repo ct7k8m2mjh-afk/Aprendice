@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { circuladasVizinhas, ehRodadaDireta, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadaAcabou, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
+import { circuladasVizinhas, ehRodadaDireta, faltaAcertar, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, respostasDaRodada, rodadaAcabou, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
 import { casasDaFolha, planoRefazer } from '../logica/simulados';
 import { ingressos, linhasDosSimulados } from '../logica/mapaProvas';
 
@@ -63,6 +63,18 @@ describe('depois de uma rodada', () => {
     expect(semRodadas([r1]).map((x) => x.ts)).toEqual([2000]);
     expect(ingressos([base, r1, r2]).lista.map((x) => x.ts)).toEqual([1000]);
     expect(linhasDosSimulados([], [base, r1, r2]).map((x) => x.ts)).toEqual([1000]);
+  });
+});
+
+describe('a rodada que ficou pela metade (30/12/2026)', () => {
+  const gab = (id: string) => (id === 'x' ? undefined : 'A' as const);
+  it('as respondidas já valem como refeitas; a que falta e a que saiu do ar, não', () => {
+    const s = { itens: [{ id: 'q1' }, { id: 'q2' }, { id: 'q3' }, { id: 'x' }], resp: { q1: { letra: 'A' as const, seg: 1, ts: 7 }, q2: { letra: 'C' as const, seg: 1 }, x: { letra: 'A' as const, seg: 1 } } };
+    expect(Object.fromEntries(respostasDaRodada(s, gab))).toEqual({ q1: { letra: 'A', ok: true, ts: 7 }, q2: { letra: 'C', ok: false, ts: 0 } });
+  });
+  it('"Só erros" conta e mostra só o que ainda falta acertar', () => {
+    const ref = new Map([['q1', { letra: 'A' as const, ok: true, ts: 1 }], ['q2', { letra: 'C' as const, ok: false, ts: 1 }]]);
+    expect(base.itens.filter((x) => faltaAcertar(x, ref)).map((x) => x.id)).toEqual(['q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8']);
   });
 });
 

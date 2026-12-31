@@ -9,7 +9,7 @@ import { especie, partesFracao, type ParteFracao } from './fracao';
  * `frase`: a explicação da correção ("Por que eu errei", "A pegadinha", os porquês dos passos), que é texto corrido: número, espaço e
  * letra é quantidade com unidade ("2 μSv/h", "200 S/cm"), e fica na linha.
  */
-const UNIDADES = new Set(('m s g h L l J N W V A K C F H T B t u kg km cm mm dm nm mg ng pg mL dL min mol cal kcal Gcal kJ MJ kN kW MW kWh Pa kPa MPa atm bar rad eV '
+const UNIDADES = new Set(('ms ns m s g h L l J N W V A K C F H T B t u kg km cm mm dm nm mg ng pg mL dL min mol cal kcal Gcal kJ MJ kN kW MW kWh Pa kPa MPa atm bar rad eV '
   + 'MN mN μN MeV keV GeV Sv mSv μSv µSv μA mA μV MV kV mV Hz kHz MHz GHz cd lm lx Mb MB GB ha hab ano dia mês bit litro pés Mol').split(' '));
 const MIUDO = /[²³⁰¹⁴-⁹⁺⁻₀-₉ₐ-ₜ]/, LETRA = /[A-Za-zα-ωΔ∆Φπℏℓ]/, FECHA: Record<string, string> = { ')': '(', ']': '[' }, ABRE: Record<string, string> = { '(': ')', '[': ']' };
 
@@ -35,6 +35,11 @@ const concentracao = (x: string) => /^(?:\[[^[\]]+\][²³⁴⁰¹⁵-⁹]*)+$/.t
 
 /** concentração em porcentagem (massa por volume) e nomes de isômeros: a barra não divide */
 const NOTACAO = /^(?:[mpv]\/[mpv]|R\/S|S\/R|E\/Z|Z\/E|D\/L|M\/s|S\/c?m)$/i;
+const PALAVRA = /[a-zà-öø-ÿ]{3,}|^[A-Z]{3,}$/;
+/** pressão, volume, temperatura e mols com índice ("P1V1/V2"): não são fósforo e vanádio */
+const GASES = /^(?=.*\d)(?:[PVTn]\d?){1,3}$/;
+/** o que vem embaixo numa unidade ("10m/s", "5g/L") */
+const POR_UNIDADE = /^\(?(?:s|h|min|[mdk]?L|l|k?g|mol|[cdk]?m|K|°?C|N|J|dia|ano|hab)[²³]?(?![A-Za-z])/;
 const FUNCAO = /(?:^|[^A-Za-z])(?:sen|cos|tg|ln|log)[₀-₉]*$/; // "1/ln 2": o de baixo continua depois do espaço
 /** a barra está dentro de um expoente ou índice ("e^(−x²/2)"): quem desenha o expoente cuida dela */
 function noExpoente(s: string, i: number): boolean {
@@ -58,8 +63,10 @@ function naResposta(s: string, materia: string, frase: boolean): ParteFracao[] {
     if (/[A-Za-zÀ-ÿ\d]/.test(s[b] || '') || /[A-Za-zÀ-ÿ\d]/.test(s[a - 1] || '')) continue; // termo que não foi lido inteiro
     if (!conc) {
       const lados = [...nomes(n), ...nomes(d)];
-      if (!lados.length || (soUnidade(n) && soUnidade(d)) || lados.some((x) => /[a-zà-öø-ÿ]{3,}|^[A-Z]{3,}$/.test(x)) || FUNCAO.test(d) || /^(?:e|ou)$/i.test(n) || /^(?:e|ou)$/i.test(d)) continue;
-      if (materia === 'qui' && ((especie(n, true) && especie(d, true)) || NOTACAO.test(`${n}/${d}`.replace(/[()]/g, '')))) continue;
+      // "2mg/A": o número colado nas letras é coeficiente (com unidade, há um espaço); "m/(mnp)": letras juntas no parêntese são um produto
+      const produto = (/^\d+(?:,\d+)?[A-Za-z]/.test(n) && !POR_UNIDADE.test(d)) || /^\([a-zA-Z]{2,4}\)$/.test(d);
+      if (!lados.length || (!produto && soUnidade(n) && soUnidade(d)) || (/^\((.+)\)$/.test(d) && soUnidade(n) && UNIDADES.has(d.slice(1, -1))) || nomes(n).some((x) => PALAVRA.test(x)) || (!produto && nomes(d).some((x) => PALAVRA.test(x))) || FUNCAO.test(d) || /^(?:e|ou)$/i.test(n) || /^(?:e|ou)$/i.test(d)) continue;
+      if (materia === 'qui' && ((especie(n, true) && especie(d, true) && !(GASES.test(n) && GASES.test(d))) || NOTACAO.test(`${n}/${d}`.replace(/[()]/g, '')))) continue;
       // o número escrito antes, com espaço, multiplica a letra: "2 CGmM/B²", "√5 x²/5"
       const coef = /(?:^|[\s(=])((?:\d+(?:,\d+)?)?(?:√\d+)? )$/.exec(s.slice(ult, a));
       if (coef && coef[1].trim() && frase && !coef[1].includes('√')) continue;
