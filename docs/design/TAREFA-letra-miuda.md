@@ -1,6 +1,6 @@
 # Tarefa: letra miúda no caderno de Matemática
 
-Pedido da coordenação, 31/12/2026, 02h10. Para a sessão "Designer — revisão". É conserto de letra ilegível, dentro da regra do dono
+Pedido da coordenação, 31/12/2026, 01h56. Para a sessão "Designer — revisão". É conserto de letra ilegível, dentro da regra do dono
 "Correcoes de erros nao precisa da minha aprovacao apenas da sua." (30/12) e de "O que importa é maior". Não muda o desenho, a letra nem a cor.
 
 ## O que está errado
