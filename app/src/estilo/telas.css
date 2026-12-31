@@ -548,8 +548,9 @@ button.pm:hover { background: var(--folha2); }
 .sr-questoes .gq .num, .sr-questoes .gq .fr-anul-t { color: var(--tinta); }
 .gq.ok { --gq-f: var(--certo-bg); --gq-b: color-mix(in srgb, var(--certo) 40%, transparent); }
 .gq.err { --gq-f: var(--errado-bg); --gq-b: color-mix(in srgb, var(--errado) 40%, transparent); }
-/* o círculo da caneta: 8 px para os lados e 6 px para cima e para baixo da casa, sem encostar na vizinha */
+/* o círculo da caneta passa da casa sem encostar no de outra: com duas circuladas vizinhas (.perto), ele passa menos */
 .gq-circ { position: absolute; left: -9px; top: -8.5px; width: calc(100% + 18px); height: calc(100% + 17px); overflow: visible; pointer-events: none; }
+.perto .gq-circ { left: -4px; top: -5px; width: calc(100% + 8px); height: calc(100% + 10px); }
 .gq-circ path { fill: none; stroke: var(--cad-caneta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .desenha .gq-circ path { animation: caneta .26s cubic-bezier(.4, .1, .4, 1) both; animation-delay: calc(.32s + var(--k) * .2s); }
 @keyframes caneta { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }

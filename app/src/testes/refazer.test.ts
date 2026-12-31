@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { ehRodadaDireta, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
+import { circuladasVizinhas, ehRodadaDireta, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadaAcabou, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
 import { casasDaFolha, planoRefazer } from '../logica/simulados';
 import { ingressos, linhasDosSimulados } from '../logica/mapaProvas';
 
@@ -79,6 +79,15 @@ describe('a rodada, questão por questão', () => {
     expect(proximaSemResposta(s({ i: 2, resp: { a: r, b: r, c: r } }))).toBe(-1);
     expect(proximaSemResposta(s({ i: 0 }), (x) => x.id === 'c')).toBe(2);  // a que saiu do ar é pulada
     expect(proximaSemResposta(s({ i: 2, resp: { c: r } }), (x) => x.id === 'c')).toBe(-1);
+  });
+  it('com todas respondidas, sair por qualquer caminho entrega a rodada; faltando uma, ela continua aberta', () => {
+    const sid = 'prova:x|refazer:1', cheia = { a: r, b: r, c: r };
+    expect([rodadaAcabou(s({ resp: cheia }), sid), rodadaAcabou(s({ resp: { a: r, b: r } }), sid), rodadaAcabou(s({ resp: cheia }), 'prova:x|refazer:2'), rodadaAcabou(null, sid)]).toEqual([true, false, false, false]);
+    expect(rodadaAcabou(s({ resp: { a: r, b: r } }), sid, (x) => x.id !== 'c')).toBe(true);           // a que falta saiu do ar
+    expect(rodadaAcabou(s({ resp: cheia, limiteSeg: 600 }), sid)).toBe(false);                       // com relógio, só o "Entregar" entrega
+  });
+  it('circuladas vizinhas: lado a lado na mesma linha ou uma embaixo da outra', () => {
+    expect([circuladasVizinhas([3, 4]), circuladasVizinhas([17, 18]), circuladasVizinhas([2, 20]), circuladasVizinhas([0, 2, 21])]).toEqual([true, false, true, false]);
   });
   it('a folha do "refazer" conta só as questões dele, sem as anuladas da prova', () => {
     const p = { questoes: [{ id: 'a', n: 91, gab: 'A' }, { id: 'x', n: 92, gab: undefined }, { id: 'b', n: 93, gab: 'B' }], fora: {} } as never;
