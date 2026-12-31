@@ -230,9 +230,9 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // aparece inteiro se der para ler (60%). Ao responder, a linha de "Próxima questão" entra embaixo: o print inteiro cede só essa
       // altura e continua inteiro (até 50%), e o que rola não muda de tamanho
       const tela = `${Math.round(col)}x${innerHeight}`;
-      if (tela !== medida) { medida = tela; voltas = 0; if (resp) mediuSem = false; }   // janela mudou depois da resposta: conta normal
-      const semLetras = fixa && !resp, cedeu = fixa && !!resp && mediuSem;
-      const piso = Math.max(cedeu ? 270 : 320, Math.min(alvo, (lado ? 0.3 : cedeu ? 0.5 : semLetras ? 0.6 : 0.55) * nw));
+      if (tela !== medida) { medida = tela; voltas = 0; if (resp) mediuSem = false; }
+      const semLetras = fixa && !resp, cedeu = fixa && !!resp;
+      const pisoSem = Math.max(320, Math.min(alvo, 0.6 * nw)), piso = semLetras ? pisoSem : Math.max(cedeu ? 260 : 320, Math.min(alvo, (lado ? 0.3 : cedeu ? 0.5 : 0.55) * nw));
       // Se nem no menor tamanho a questão aparece inteira em cima da linha A–E (o pé do print e o "Ver em texto" podem ficar para rolar),
       // encolher não adianta (30/12/2026): ela fica com a letra perto do tamanho do texto do site e rola, com A–E e "Confirmar" presos no
       // pé. Antes ia ao mínimo, com letra de ~8 px, e rolava do mesmo jeito. Uma vez inteira, aceita uns pixels a menos: o pé do print
@@ -240,13 +240,22 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const fundo = (fixa ? cartao.getBoundingClientRect().bottom + scrollY : innerHeight) - (resp && !lado ? respMax : 0) - (pr.querySelector('.np-topo') ? 6 : 0);
       const cabeQuestao = (fundo - topo + 3) * ar;
       const pisoAntigo = Math.max(320, Math.min(alvo, 0.55 * nw));   // a que cabia com as letras embaixo (138 px) continua inteira
+      if (cedeu && !mediuSem) {
+        // a questão já abriu respondida (F5, "Questão anterior") ou a janela mudou depois da resposta: refaz a conta de antes dela, para a
+        // imagem ficar do tamanho em que o aluno a deixou
+        const antes = cabeQuestao + respMax * ar;
+        inteiro = antes >= pisoSem || antes - 136 * ar >= pisoAntigo;
+        wAntes = Math.min(col, Math.round(inteiro ? Math.min(alvo, Math.max(Math.min(pisoSem, Math.floor(antes) - 2), cabe + (respMax + 4) * ar)) : Math.max(pisoSem, 0.8 * nw)));
+        mediuSem = true; atual = 0;
+        if (!inteiro) { if (wAntes < col - 1) { atual = wAntes; cartao.style.setProperty('--q-pw', wAntes + 'px'); } else tira(); }
+      }
       const serve = cedeu ? inteiro : cabeQuestao >= piso * (inteiro ? 0.94 : 1) || (semLetras && cabeQuestao - 136 * ar >= pisoAntigo);
       if (inteiro && !serve) voltas++;
       inteiro = serve && voltas < 2;
       if (semLetras) mediuSem = true;
       if (cedeu && !inteiro) return;
       if (semLetras) wAntes = atual || col;
-      const pw = Math.round(cedeu ? Math.min(wAntes, Math.max(270, cabe, Math.min(wAntes * 0.9, Math.floor(cabeQuestao) - 2))) : inteiro ? Math.min(alvo, Math.max(semLetras ? Math.min(piso, Math.floor(cabeQuestao) - 2) : piso, cabe)) : Math.max(piso, Math.min(col, 0.8 * nw)));
+      const pw = Math.round(cedeu ? Math.min(wAntes, Math.max(260, cabe, Math.min(wAntes * 0.9, Math.floor(cabeQuestao) - 2))) : inteiro ? Math.min(alvo, Math.max(semLetras ? Math.min(piso, Math.floor(cabeQuestao) - 2) : piso, cabe)) : Math.max(piso, Math.min(col, 0.8 * nw)));
       if (pw >= col - 1) { tira(); return; }
       const passouDoPe = inteiro && (semLetras || cedeu) && atual > cabeQuestao;   // uns pixels a mais já cortariam a última alternativa
       if (!atual || Math.abs(pw - atual) > 24 || passouDoPe) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); if (semLetras) wAntes = pw; }   // sem tremer por poucos pixels

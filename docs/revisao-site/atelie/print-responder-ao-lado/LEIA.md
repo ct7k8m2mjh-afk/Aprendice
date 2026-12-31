@@ -17,4 +17,5 @@ Imagens em `telas/`: `prlA-note` (antes) e `prlD-*` (depois), do pacote da propo
 - Nenhuma que aparecia inteira ao abrir deixa de aparecer. Ao responder, a imagem cede a altura da linha de "Próxima questão" (cerca de 45 px de largura); a última alternativa deixava de caber em duas questões na medida da proposta e em nenhuma na recontagem.
 - Menor tamanho: perto de 60% do tamanho de leitura ao abrir e 50% depois de responder.
 - Referências: a "forma 2" do simulado, aprovada em 27/11/2026, e a prova digital do SAT, com a questão de um lado e a resposta do outro. No 21st não havia nada de prova com imagem que servisse.
+- Revisor à parte, última passada: "pode ir ao ar". Acertado depois dele: recarregar ou voltar a uma questão já respondida reabria 13 de 80 imagens maiores e cortadas; agora as 81 continuam inteiras ao responder e ao recarregar. Fica: na questão com a dica mais comprida (P870bab7) já respondida antes, em 1366 × 657, a dica rola 37 px por dentro.
 - Regra no `DESIGN.md`, "Questão com imagem no computador: as letras ficam ao lado".
