@@ -127,11 +127,16 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
           <span className="pg-pontos">
             {/* só este texto é anunciado: as bolinhas entram e saem da fila, e o leitor de tela leria o nome delas */}
             <span className="sr" aria-live="polite">Parte {atual + 1} de {total}</span>
-            {Array.from({ length: ate - de + 1 }, (_, i) => de + i).map((k) => (
-              // a bolinha menor na ponta avisa que há mais partes daquele lado
-              <button key={k} type="button" className={'pg-ponto' + (k === atual ? ' atual' : (k === de && de > 0) || (k === ate && ate < total - 1) ? ' ponta' : '')} onClick={() => vai(k)}
-                aria-label={`Parte ${k + 1} de ${total}`} aria-current={k === atual ? 'step' : undefined} />
-            ))}
+            {/* a faixa inteira é um controle só: entre os dois botões cada bolinha tinha de 10 a 16 px, pequena demais para acertar
+                (mínimo de 24 px; 31/12/2026). O clique vai para a bolinha mais perto; no teclado, as setas passam as partes */}
+            <span className="pg-fila" role="slider" tabIndex={0} aria-label="Parte da correção" aria-valuemin={1} aria-valuemax={total} aria-valuenow={atual + 1} aria-valuetext={`Parte ${atual + 1} de ${total}`}
+              onClick={(e) => { const x = [...e.currentTarget.children].map((c) => { const r = c.getBoundingClientRect(); return Math.abs(e.clientX - (r.left + r.right) / 2); }); vai(de + x.indexOf(Math.min(...x))); }}
+              onKeyDown={(e) => { const k = { ArrowRight: atual + 1, ArrowUp: atual + 1, ArrowLeft: atual - 1, ArrowDown: atual - 1, Home: 0, End: total - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); e.stopPropagation(); if (k >= 0 && k < total) vai(k); }}>
+              {Array.from({ length: ate - de + 1 }, (_, i) => de + i).map((k) => (
+                // a bolinha menor na ponta avisa que há mais partes daquele lado
+                <i key={k} className={'pg-ponto' + (k === atual ? ' atual' : (k === de && de > 0) || (k === ate && ate < total - 1) ? ' ponta' : '')} />
+              ))}
+            </span>
           </span>
         ) : <span />}
         {atual < total - 1
