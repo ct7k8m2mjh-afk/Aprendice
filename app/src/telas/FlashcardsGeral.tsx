@@ -1,3 +1,4 @@
+import { temaDaResposta } from '../logica/rodadaTreino';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { EH_PREVIA, MATERIAS_COM_CONTEUDO, useConteudoMaterias } from '../dados/conteudo';
@@ -269,6 +270,8 @@ export function FlashcardsGeral() {
   const mc = conteudos[it.m];
   const todos = cartoesDe[it.m] || [];
   const c = todos.find((x) => x.id === it.id);
+  // "Impulso e quantidade de movimento" no pé responderia dois cartões do tema: aí o pé diz a matéria, a rodada inteira (31/12/2026)
+  const entregaCartao = !!tema && temaDaResposta(tema.nome, fila.flatMap((x) => (cartoesDe[x.m] || []).filter((y) => y.id === x.id)));
   const avanca = (n: Nota) => setRodada((r) => (r ? { ...r, i: r.i + 1, res: { ...r.res, [it.id]: n } } : r));
   const prox = fila[i + 1] ? infoMateria(fila[i + 1].m) : undefined;
   const resto = Math.max(0, total - i - 2);
@@ -287,7 +290,7 @@ export function FlashcardsGeral() {
         <Icone nome="cartas" />
         <span>{treino && 'Treino extra · '}Cartão <b>{i + 1}</b> de {total}</span>
         <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
-        <i className="fcard-sep" aria-hidden>·</i><span>{tema ? tema.nome : nomeFiltro(escolhidasDisp, disponiveis)}</span>
+        <i className="fcard-sep" aria-hidden>·</i><span>{tema && !entregaCartao ? tema.nome : nomeFiltro(escolhidasDisp, disponiveis)}</span>
         {prox && <span className="fcard-pe-prox" aria-hidden style={{ '--k': prox.paleta.principal } as CSSProperties}><i />Próximo: <b>{prox.nome}</b></span>}
         {resto > 0 && <span className="fcard-pe-mais" aria-hidden>+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}
       </p>

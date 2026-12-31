@@ -109,8 +109,9 @@ export function QuestaoTela() {
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
   const cronoRef = useRef(crono);
-  cronoRef.current = crono;
   useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
+  useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
@@ -141,15 +142,19 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
-  useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null);
-    { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
+  // questão nova: tudo volta ao começo aqui, durante o desenho, e não num efeito. No efeito ela era pintada primeiro com o estado da
+  // anterior: a letra certa dela piscava em verde, com "A resposta correta é…" (31/12/2026, varredura "resposta antes da hora")
+  const chaveQ = `${ctx}:${m}:${id}`;
+  const [vista, setVista] = useState('');
+  if (vista !== chaveQ) {
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null); setChegando(false);
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
       : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
     setEscolha(dada || null); setRevelado(!!dada);
-  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -167,7 +172,7 @@ export function QuestaoTela() {
   const avancaParte = useRef<(() => void) | null>(null);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
-    // só a primeira resposta é guardada: o erro volta na revisão mesmo quando a segunda acerta
+    // só a primeira resposta é guardada: depois da única tentativa extra, acertando ou não, a questão entra como errada e fica nos erros (dono, 31/12/2026)
     if (!errou) {
       registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
       marcaRespondida(q.id, escolha);
@@ -401,12 +406,12 @@ export function QuestaoTela() {
               {/* respondida, a correção não sai da tela quando o aluno abre a Teoria ou a Fonte: só fica escondida. Antes ela voltava à
                   parte 1, com a animação do zero (30/12/2026) */}
               {revelado && !respNoPainel && (dupla ? (
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} oculta={aba !== 'res'} partes={{
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={errou} oculta={aba !== 'res'} partes={{
                     avanca: avancaParte,
                     fim: <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} oculta={aba !== 'res'} />
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={errou} oculta={aba !== 'res'} />
                   <div className="q-lado-fim" hidden={aba !== 'res'}>
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
                     <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
@@ -425,7 +430,7 @@ export function QuestaoTela() {
               {aba === 'teo' && (
                 <div className="q-teoria">
                   <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
-                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} q={revelado ? undefined : q} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
@@ -450,7 +455,14 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
     const cel = matchMedia('(max-width: 700px)');
     const mede = () => {
       el.removeAttribute('data-aperto');
-      if (!cel.matches) return;
+      const barra = el.parentElement, mat = barra?.querySelector<HTMLElement>('.n');
+      barra?.removeAttribute('data-sem-materia');
+      if (!cel.matches) {
+        // computador: com o tema de nome comprido, a matéria quebrava numa coluna ao lado dele (1280 px, "Filosofia e / Sociologia"). Aí o nome da
+        // matéria sai, como já sai até 1240 px: o ícone e o menu continuam dizendo qual é (31/12/2026)
+        if (mat && nome && mat.getBoundingClientRect().height > 1.6 * (parseFloat(getComputedStyle(mat).lineHeight) || 19)) barra!.setAttribute('data-sem-materia', '');
+        return;
+      }
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
       const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
       for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }

@@ -33,7 +33,11 @@ export function usaTema() {
   }, []);
   const escuro = doAparelho ? sistemaEscuro : pref === 'escuro' || (pref === 'sistema' && sistemaEscuro);
   useEffect(() => {
-    document.documentElement.dataset.theme = escuro ? 'dark' : 'light';
+    // Dia/Noite troca de uma vez: com as transições de cor ligadas, as abas do caderno piscavam brancas no escuro
+    const raiz = document.documentElement;
+    const troca = !!raiz.dataset.theme && (raiz.dataset.theme === 'dark') !== escuro;
+    if (troca) { raiz.classList.add('trocando-tema'); setTimeout(() => raiz.classList.remove('trocando-tema'), 80); }
+    raiz.dataset.theme = escuro ? 'dark' : 'light';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', escuro ? '#1A1712' : '#F5F0E6');
   }, [escuro]);
   return escuro;

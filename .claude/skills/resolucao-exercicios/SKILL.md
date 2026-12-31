@@ -50,6 +50,12 @@ Escreva para um aluno que **errou** a questão e está lendo na tela. Use frases
 ### `pista`: por onde começar, sem entregar
 - Uma ou duas frases que apontam o primeiro movimento ou o primeiro cuidado, como "Antes de multiplicar, olhe as duas unidades lado a lado" ou "Primeiro descubra a fração que sobrou; só depois vire quilos".
 - Nunca dê o resultado, a letra ou a regra final pronta.
+- O teste: quem não sabe a matéria e só lê a pista, com as alternativas na frente, não pode acertar a letra. Por isso (varredura de 31/12/2026):
+  - não ponha item nem palavra sob suspeita: nada de 'Desconfie de "imutável"', "Procure o erro em III e V", "a corrente é mesmo fria?";
+  - em questão de itens (I, II, III ou V/F), trate todos por igual; não separe os certos dos errados ("Na I, isole z1; nas outras, procure um contraexemplo" diz que só a I vale);
+  - não faça pergunta de resposta óbvia ("Fungo e bactéria são da mesma espécie?") nem de duas opções em que uma é claramente a certa ("o racismo acabou ou mudou de forma?");
+  - não descreva a alternativa certa nem diga o que as erradas têm em comum.
+  Diga o conceito a lembrar, o que comparar, onde olhar ou a conta por onde começar.
 
 ### `passos`: o caminho, um movimento por passo
 - `faz`: o comando, no imperativo, com até ~8 palavras ("Converta o volume para litro").

@@ -149,7 +149,7 @@ export function Escada() {
             const lv = l.filter((q) => nivelDe(q.dif) === d.nivel);
             // nível sem questão da região: o botão treina o nível com as de outras regiões (nunca sem questão)
             const lvOutras = lv.length ? [] : todasRegioes.filter((q) => nivelDe(q.dif) === d.nivel);
-            const pv = lv.find((q) => !feita(s.q[q.id])) || lv[0] || lvOutras[0];
+            const pv = [...lv, ...lvOutras].find((q) => !feita(s.q[q.id])) || lv[0] || lvOutras[0];
             const fraco = d.acerto !== null && d.feitas >= 3 && d.acerto < 0.6;
             return (
               // apagado só o nível sem questão nenhuma (sem botão); o que treina com as de outras regiões fica normal, com a frase
@@ -160,7 +160,7 @@ export function Escada() {
                 {lv.length > 0 && <span className={'num nv-acerto' + (fraco ? ' err' : '')}>{d.acerto === null ? 'Ainda sem respostas' : `${Math.round(d.acerto * 100)}% de acerto · ${plural(d.feitas, 'feita', 'feitas')}`}</span>}
                 {lvOutras.length > 0 && <span className="fraco nv-outras">{plural(lvOutras.length, 'questão', 'questões')} de outras regiões</span>}
                 {pv
-                  ? <Link to={`/m/${m}/q/${pv.id}?ctx=nivel&nv=${d.nivel}`} className="btn peq sec">Treinar {nomeNivel(d.nivel).toLowerCase()}</Link>
+                  ? <Link to={`/m/${m}/q/${pv.id}?ctx=nivel&nv=${d.nivel}`} className="btn peq sec" onClick={() => { if (feita(s.q[pv.id])) esqueceRespostas([...lv, ...lvOutras].map((x) => x.id)); }}>Treinar {nomeNivel(d.nivel).toLowerCase()}</Link>
                   : <span className="fraco" style={{ fontSize: 14 }}>Ainda sem questões neste nível</span>}
               </div>
             );
@@ -205,7 +205,7 @@ export function Escada() {
                 const ult = ultimaResposta(s.q[q.id]);
                 const f = filaDe(s.q[q.id], ag);
                 // o conceito só depois de responder (não entrega a resposta antes; logica/escada.ts)
-                const tx = textoDegrau(q, !!ult);
+                const tx = textoDegrau(q, !!ult, !!f);
                 const apoio = [tx.apoio, f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ');
                 return (
                   <li key={q.id}>

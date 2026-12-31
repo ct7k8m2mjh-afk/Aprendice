@@ -2,8 +2,8 @@ import type { Letra } from '../dados/tipos';
 
 /**
  * "Errou? Tente mais uma vez" (proposta `ideia-segunda-chance`, roteiro em docs/coordenacao/ideias/segunda-chance.md; só vai ao ar com o
- * Aprovo do dono): quem erra ganha a dica da questão e mais uma tentativa antes da correção. Só a primeira resposta é guardada: o erro
- * volta na revisão mesmo quando a segunda acerta. Nada muda no simulado nem no formato do progresso.
+ * Aprovo do dono): quem erra ganha a dica da questão e uma única tentativa a mais antes da correção. Só a primeira resposta é guardada:
+ * depois dela, acertando ou não, a questão entra como errada e fica nos erros para rever (pedido do dono, 31/12/2026). Nada muda no simulado nem no formato do progresso.
  */
 
 /**

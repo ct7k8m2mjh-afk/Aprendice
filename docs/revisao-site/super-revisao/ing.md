@@ -202,3 +202,9 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P9bee525d (Unitins 2021/1 q48, E)
 
 Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: Pa96f997d (questão 57 (2º dia)).
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+80 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 61. Anuladas 19: `P93946146`, `P0d4050fc`, `P15c1575a`, `P0d27a44a`, `P19bf6730`, `Pc1484479`, `P9fdc07b6`, `P31e3bccc`, `Pd1089ddd`, `P4381a971`, `P41d399e2`, `P0fea2fcf`, `Pafddd51d`, `Pe28d98bb`, `Pfc253277`, `P43ed4176`, `P197651ae`, `P2b8c1a63`, `P88857c14`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.

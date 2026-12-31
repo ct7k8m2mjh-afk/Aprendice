@@ -220,7 +220,7 @@ def caminho(alvo, campo):
     return cur, (int(partes[-1]) if isinstance(cur, list) else partes[-1])
 
 
-_ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])')
+_ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])(?!\. \w)')  # 'A D. Alba' e 'A E. coli' não são letra
 
 
 def _sem_nbsp(o):
@@ -272,7 +272,8 @@ def cmd_aplica(arq):
         pai, ch = caminho(raiz, c['campo'])
         atual = pai[ch] if (isinstance(pai, list) and ch < len(pai)) or (isinstance(pai, dict) and ch in pai) else None
         if 'antes' in c and atual != c['antes'] and atual != norm_alt(c['antes']) and _sem_nbsp(atual) != _sem_nbsp(norm_alt(c['antes'])):
-            sys.exit(f'{c["id"]} {c["campo"]}: "antes" não bate com o arquivo.\n  arquivo: {atual!r}\n  antes:   {c["antes"]!r}')
+            sys.exit(f'{c["id"]} {c["campo"]}: "antes" não bate com o arquivo.\n  arquivo: {atual!r}\n  antes:   {c["antes"]!r}\n'
+                     f'NADA DO LOTE FOI GRAVADO ({len(corr)} correções): acerte este "antes" e rode de novo antes de registrar.')
         if c.get('apagar'):
             if isinstance(pai, list):
                 pai.pop(ch)
@@ -291,8 +292,43 @@ def cmd_aplica(arq):
     print('aplicadas', feitos, 'correções em', len(cache), 'arquivos')
 
 
+def faltam_no_arquivo(corr):
+    """Correções da lista que não estão no arquivo-fonte (o `aplica` não rodou ou parou antes de gravar)."""
+    cache, fora = {}, []
+    for c in corr:
+        f = os.path.join(RAIZ, c['fonte'])
+        kid = c.get('fonte_id') or c['id']
+        if os.path.abspath(f).startswith(ANTIGO + os.sep):
+            f = os.path.join(CORRECOES, os.path.relpath(f, ANTIGO).split(os.sep)[0] + '.json')
+        r = cache.setdefault(f, ler(f, {})).get(kid) or {}
+        raiz = r if '/provas/' not in f or c['campo'].split('.')[0] in CAMPOS_RES else r.get('resolucao') or {}
+        try:
+            pai, ch = caminho(json.loads(json.dumps(raiz)), c['campo'])
+            atual = pai[ch]
+        except (KeyError, IndexError, TypeError, ValueError):
+            atual = None
+        if not c.get('apagar') and _sem_nbsp(atual) != _sem_nbsp(norm_alt(c['novo'])):
+            fora.append(c)
+    return fora
+
+
+def confere_gravado(lote):
+    """Trava de 31/12/2026: três lotes de Português entraram no controle sem as correções terem chegado ao site, porque
+    o `aplica` para no primeiro "antes" que não bate e não grava nada. Quem registra confere antes: se mais da metade
+    das correções não está no arquivo-fonte, para com erro; se faltam poucas, só avisa (uma correção pode cobrir outra)."""
+    corr = ler(os.path.join(TRAB, lote) + '.final.json', []) or ler(os.path.join(TRAB, lote) + '.correcoes.json', [])
+    corr = [c for c in corr if c.get('fonte') and not c.get('apagar')]
+    fora = faltam_no_arquivo(corr)
+    for c in fora:
+        print('NÃO ESTÁ NO ARQUIVO:', c['id'], c['campo'])
+    if len(fora) * 2 > len(corr):
+        sys.exit(f'{lote}: {len(fora)} de {len(corr)} correções não estão no site. Nada foi registrado: rode o `aplica` e '
+                 'acerte o "antes" que não bate.')
+
+
 def cmd_registra(lote):
     """Acrescenta ao <m>-achados.jsonl os achados do lote (correções conferidas, rejeitados, dados, gabarito)."""
+    confere_gravado(lote)
     m, sub = lote.split('-')[0], lote.split('-')[1]
     base = os.path.join(TRAB, lote)
     conf = {(c['id'], c['campo']): c for c in ler(base + '.conferencia.json', [])}

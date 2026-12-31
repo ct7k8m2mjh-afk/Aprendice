@@ -170,7 +170,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta, 
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
   partes?: { fim: ReactNode; inicio?: ReactNode; /** o botão de avançar pelo teclado (ui/Paginas.tsx) */ avanca?: AvancaParte };
-  /** a letra é a da segunda tentativa: o acerto diz "Agora sim: é a C." */ segunda?: boolean;
+  /** a letra do primeiro erro, quando houve segunda tentativa: a questão entra como errada nos dois casos (dono, 31/12/2026) */ segunda?: Letra | null;
   /** outra aba do painel está aberta: a correção fica guardada onde o aluno parou, e a animação espera */ oculta?: boolean;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
@@ -249,9 +249,10 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta, 
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? (segunda ? `Agora sim: é a ${q.gab}.` : 'Você acertou') : marcada ? <><span className="res-voce">Você marcou {marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? (segunda ? `Agora sim: é a ${q.gab}.` : 'Você acertou') : marcada ? <><span className="res-voce">Você marcou {segunda && segunda !== marcada ? `${segunda} e depois ${marcada}` : marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
+          {segunda && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="repetir" tam={14} /> Entrou como errada e ficou nos seus erros para rever</span></p>}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}
         </div>
       </header>

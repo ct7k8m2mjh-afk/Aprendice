@@ -22,6 +22,7 @@ import { fonteDaQuestao } from '../logica/numeroProva';
 import { urlPrint } from '../dados/conteudo';
 import { registraTentativa } from './Questao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
+import { ESPERA_DEPOIS_DE_CONFIRMAR } from '../logica/teclas';
 import { filtraRegiao } from '../logica/regiao';
 import { Lacuna, SlideRevisao } from '../ui/revisao/SlideRevisao';
 
@@ -232,12 +233,18 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
   const [escolha, setEscolha] = useState<Letra | null>(feita?.letra || null);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const t0 = useRef(Date.now());
-  useEffect(() => { setEscolha(feita?.letra || null); setRiscadas(new Set()); t0.current = Date.now(); }, [q0?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // tecla segurada ou Enter-Enter não pode pular a correção (igual à questão, ao treino e ao simulado)
+  const feitaEm = useRef(0);
+  // a questão nova nasce sem a letra marcada na anterior (durante o desenho, como em telas/Questao.tsx)
+  const [vista, setVista] = useState(q0?.id);
+  if (vista !== q0?.id) { setVista(q0?.id); setEscolha(feita?.letra || null); setRiscadas(new Set()); }
+  useEffect(() => { t0.current = Date.now(); }, [q0?.id]);
 
   const confirma = useCallback(() => {
     if (!q || !escolha || feita) return;
     const ok = escolha === q.gab;
     registraTentativa(m, q.id, { letra: escolha, ok, ts: Date.now(), seg: Math.round((Date.now() - t0.current) / 1000), ctx: CTX_SLIDES });
+    feitaEm.current = Date.now();
     aoResponder(q, { id: q.id, letra: escolha, ok });
   }, [q, escolha, feita, m, aoResponder]);
   const segue = useCallback(() => { if (i + 1 < ids.length) aoIr(i + 1); else aoFim(); }, [i, ids.length, aoIr, aoFim]);
@@ -250,7 +257,7 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
       const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
       if (l && !feita) { e.preventDefault(); if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else setEscolha(l); }
-      else if (e.key === 'Enter' && (alvo?.tagName !== 'BUTTON')) { e.preventDefault(); if (feita) segue(); else confirma(); }
+      else if (e.key === 'Enter' && (alvo?.tagName !== 'BUTTON')) { e.preventDefault(); if (e.repeat) return; if (!feita) confirma(); else if (Date.now() - feitaEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) segue(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -392,7 +399,7 @@ function FaseLembrar({ sub, and, fixe, aoLembrar, aoFim }: {
       </ol>
       {primeira < 0 && (
         <div className="rv-lembrar-fim">
-          <button className="btn" onClick={aoFim}>{and.idsApl.length ? 'Aplicar numa questão nova' : 'Concluir'} <Icone nome="direita" /></button>
+          <button className="btn" autoFocus onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }} onClick={aoFim}>{and.idsApl.length ? 'Aplicar numa questão nova' : 'Concluir'} <Icone nome="direita" /></button>
         </div>
       )}
     </section>
