@@ -1,6 +1,6 @@
 diff --git a/app/src/estilo/segunda-chance.css b/app/src/estilo/segunda-chance.css
 new file mode 100644
-index 000000000..9e55da10f
+index 000000000..15f61db59
 --- /dev/null
 +++ b/app/src/estilo/segunda-chance.css
 @@ -0,0 +1,42 @@
@@ -25,9 +25,9 @@ index 000000000..9e55da10f
 +.sc-dica .ic { flex: none; margin-top: 3px; color: var(--aviso); }
 +
 +/* a letra que já foi: apagada, com o risco em cor cheia por cima */
-+.q-bolhas .alt.fora, .q-bolhas .alt.fora:hover { position: relative; cursor: default; opacity: 1; transform: none; }
++.q-bolhas .alt.fora[disabled]:not(.certa):not(.errada) { position: relative; cursor: default; opacity: 1; transform: none; }
 +.q-bolhas .alt.fora > :not(.sc-risca) { opacity: .45; }
-+.sc-risca { position: absolute; left: 22%; right: 22%; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--cad-caneta); rotate: -16deg; transform-origin: 0 50%; }
++.sc-risca { position: absolute; left: 22%; right: 22%; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--cad-caneta); transform: rotate(-16deg); }
 +.alts.com-texto .sc-risca { left: 9px; right: auto; width: 30px; }
 +
 +@media (prefers-reduced-motion: no-preference) {
@@ -41,11 +41,11 @@ index 000000000..9e55da10f
 +  .sc-dica { animation: sc-surge .3s .5s ease-out both; }
 +  .com-folha .sc-dica { animation-delay: 1.7s; }
 +}
-+@keyframes sc-corre { from { transform: scaleX(0); } }
++@keyframes sc-corre { from { clip-path: inset(-9px 100% -9px 0); } to { clip-path: inset(-9px 0 -9px 0); } }
 +@keyframes sc-apaga { from { opacity: 1; } }
 +@keyframes sc-surge { from { opacity: 0; } }
 +@keyframes sc-pousa { from { opacity: 0; transform: translateX(24px) rotate(0); } }
-+@keyframes sc-traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
++@keyframes sc-traca { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 diff --git a/app/src/logica/segundaChance.ts b/app/src/logica/segundaChance.ts
 new file mode 100644
 index 000000000..c670533f2
@@ -186,6 +186,30 @@ index ee739223a..263c995c7 100644
                  <>
                    {anteriores > 0 && (
                      <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
+diff --git a/app/src/testes/segunda-chance.test.ts b/app/src/testes/segunda-chance.test.ts
+new file mode 100644
+index 000000000..4aca75375
+--- /dev/null
++++ b/app/src/testes/segunda-chance.test.ts
+@@ -0,0 +1,18 @@
++import { describe, expect, it } from 'vitest';
++import { dicaServe, folhaDoErro } from '../logica/segundaChance';
++
++describe('segunda chance', () => {
++  it('sem dica, ou com dica que cita a letra de uma alternativa, a correção abre direto', () => {
++    for (const d of [undefined, null, '', '  ', 'Compare com a alternativa B.', 'A letra "C" troca causa e efeito.', 'Releia o item (D).']) expect(dicaServe(d), String(d)).toBe(false);
++  });
++  it('a dica comum serve, mesmo começando por "A" ou falando de um ponto B', () => {
++    for (const d of ['A tabela está na ordem dos anos. O que fazer com os números antes de procurar o meio?', 'Qual é a distância do ponto A ao ponto B?']) expect(dicaServe(d), d).toBe(true);
++  });
++  it('a folha da questão 148 é só da letra A, circula os dois 11 e não mostra a resposta', () => {
++    const f = folhaDoErro('P7f8a7b01', 'A')!;
++    expect(f.numeros.map(Number)).toEqual([15, 16, 13, 15, 16, 11, 11, 18, 12, 17, 24, 20]);
++    expect(f.numeros.slice(f.circula[0], f.circula[1] + 1)).toEqual(['11', '11']); expect((11 + 11) / 2).toBe(+f.da);
++    const o = f.numeros.map(Number).sort((a, b) => a - b); expect((o[5] + o[6]) / 2).toBe(15.5); expect(JSON.stringify(f)).not.toContain('15,5');
++    for (const l of ['B', 'D', 'E'] as const) expect(folhaDoErro('P7f8a7b01', l)).toBeUndefined();
++  });
++});
 diff --git a/app/src/ui/QuestaoCartao.tsx b/app/src/ui/QuestaoCartao.tsx
 index 887052d70..b0b15bab1 100644
 --- a/app/src/ui/QuestaoCartao.tsx
