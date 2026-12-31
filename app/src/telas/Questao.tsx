@@ -1,5 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
+import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
@@ -119,8 +119,6 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
-  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
-  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -147,12 +145,11 @@ export function QuestaoTela() {
   const chaveQ = `${ctx}:${m}:${id}`;
   const [vista, setVista] = useState('');
   if (vista !== chaveQ) {
-    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null); setChegando(false);
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res'); setChegando(false);
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
-    const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
-      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
-    setEscolha(dada || null); setRevelado(!!dada);
+    const dada = (ctx !== 'revisao' ? respostaDaVisita(id) : doDia ? doDia.find((x) => x.m === m && x.id === id) : respostaNaRevisao(m, id)) as { letra?: Letra; chance?: boolean; seg?: Letra } | null | undefined;
+    setEscolha(dada?.seg || dada?.letra || null); setRevelado(!!dada?.letra); setErrou((dada?.chance && dada.letra) || null);
   }
   useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
@@ -173,17 +170,20 @@ export function QuestaoTela() {
   const confirma = () => {
     if (!q || !escolha || revelado) return;
     // só a primeira resposta é guardada: depois da única tentativa extra, acertando ou não, a questão entra como errada e fica nos erros (dono, 31/12/2026)
-    if (!errou) {
-      registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
-      marcaRespondida(q.id, escolha);
-      if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
-    }
+    const chance = !errou && !!q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista);
+    if (!errou) registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+    // a visita guarda as duas letras: quem recarrega ou volta encontra a mesma correção, e nunca outra tentativa
+    const letra = errou || escolha, mais = errou ? { chance: true, seg: escolha } : chance ? { chance } : undefined;
+    marcaRespondida(q.id, letra, mais);
+    if (doDia) anotaResposta(m, q.id, letra, mais); else if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra, ...mais });
     reveladoEm.current = Date.now();
     setAba('res');
-    if (!errou && q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista)) {
+    if (chance) {
       setErrou(escolha); setEscolha(null); setChegando(true);
       // numa coluna só, ela entra em cima das letras: a tela desce o mínimo para as duas aparecerem (scroll-margin em segunda-chance.css)
-      requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      // de novo quando a letra da dica chega: com ela a dica pode passar de uma para duas linhas, e a segunda ficava atrás das letras
+      const desce = () => requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      desce(); requestAnimationFrame(() => document.fonts?.ready.then(desce));
       return;
     }
     corrige();

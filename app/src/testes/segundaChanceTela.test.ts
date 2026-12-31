@@ -45,11 +45,11 @@ beforeEach(() => {
 });
 afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-async function abre() {
+async function abre(ctx = '') {
   const el = document.createElement('div');
   document.body.appendChild(el);
   raiz = createRoot(el);
-  await act(async () => { raiz!.render(createElement(MemoryRouter, { initialEntries: ['/m/mat/q/PQ1'] }, createElement(Routes, null, createElement(Route, { path: '/m/:m/q/:id', element: createElement(QuestaoTela) })))); });
+  await act(async () => { raiz!.render(createElement(MemoryRouter, { initialEntries: [`/m/mat/q/PQ1${ctx}`] }, createElement(Routes, null, createElement(Route, { path: '/m/:m/q/:id', element: createElement(QuestaoTela) })))); });
   await espera(20);
   /** a tecla como no navegador: Enter num botão com foco vira clique, se ninguém impediu */
   const tecla = (key: string, repeat = false) => act(() => {
@@ -134,14 +134,19 @@ describe('uma tentativa a mais, só uma', () => {
     expect([vivas(t.el), titulo(t.el)]).toEqual([[], 'Você marcou A e depois C. A resposta correta é B.']);
     expect(tent()).toHaveLength(1);
   });
-  it.each([['antes'], ['depois']])('sair, recarregar ou voltar %s da segunda não dá outra tentativa', async (quando) => {
-    let t = await abre();
+  it.each([
+    ['', '', 'Você marcou A. A resposta correta é B.'], ['', 'C', 'Você marcou A e depois C. A resposta correta é B.'], ['', 'B', 'Agora sim: é a B.'],
+    ['?ctx=revisao', '', 'Você marcou A. A resposta correta é B.'], ['?ctx=revisao', 'C', 'Você marcou A e depois C. A resposta correta é B.'], ['?ctx=revisao', 'B', 'Agora sim: é a B.'],
+  ])('recarregar ou voltar (%s, segunda "%s") reabre a mesma correção, sem outra tentativa', async (ctx, segunda, diz) => {
+    let t = await abre(ctx);
     t.tecla('A'); t.tecla('Enter'); await espera();
-    if (quando === 'depois') { relogio += 1500; t.tecla('B'); t.tecla('Enter'); await espera(); }
+    if (segunda) { relogio += 1500; t.tecla(segunda); t.tecla('Enter'); await espera(); }
     act(() => raiz?.unmount()); document.body.innerHTML = '';
-    t = await abre();
-    expect([vivas(t.el), t.el.querySelector('.sc-tit')]).toEqual([[], null]);
-    expect(titulo(t.el)).toContain('A resposta correta é B.');
+    t = await abre(ctx);
+    expect([vivas(t.el), t.el.querySelector('.sc-tit'), titulo(t.el)]).toEqual([[], null, diz]);
+    expect(t.el.querySelector('.res-cab')!.textContent).toContain(SALVA);
+    relogio += 1500; t.tecla('C'); await espera();
+    expect(tent()).toMatchObject([{ letra: 'A', ok: false }]);
     expect(tent()).toHaveLength(1);
   });
   it('quem acerta de primeira não vê nada disso', async () => {
