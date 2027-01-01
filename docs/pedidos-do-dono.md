@@ -301,3 +301,4 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - 01/01/2027 — **Publicado às 07h47** (commit 25aac946d), só correção de erro: 4.264 dicas de História, Inglês e Geografia que entregavam a resposta, refeitas; 73 imagens de prova sem a marca d'água do cursinho.
 - 01/01/2027 — **Publicado às 08h13** (commit 2f574535d), só correção de erro: 167 desenhos dos flashcards corrigidos e 1.281 dicas que entregavam a resposta, quase todas de Filosofia e Sociologia.
 - 01/01/2027 — **Publicado às 08h37** (commit 505515f1e), só correção de erro: 1.517 dicas de Biologia que entregavam a resposta, refeitas; dois desenhos de flashcard gerados de novo.
+- 01/01/2027 — **Publicado às 09h34** (commit c9179ecd5), só correção de erro: 2.080 dicas novas ou refeitas, a maior parte de Física e Química; 326 questões de Matemática que não tinham dica passam a ter.
