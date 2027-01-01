@@ -87,7 +87,7 @@ export function reparte(d: HTMLElement): void {
   const passos = ol.children.length - 1;
   let n = Math.floor((pe.offsetTop - ult.offsetTop - ult.offsetHeight) / PAUTA + 0.02) - 1;
   if (passos && n >= passos) { ol.style.rowGap = PAUTA + 'px'; n -= passos; } else if (passos) d.classList.add('fo-cheia');
-  if (n > 0) { ex.classList.add('fo-folga'); n--; }
   if (n > 0) { q.style.marginBottom = PAUTA + 'px'; n--; }
+  if (n > 0) { ex.classList.add('fo-folga'); n--; }
   if (n >= blocos.length) blocos.forEach((b) => { b.style.marginTop = 2 * PAUTA + 'px'; });
 }

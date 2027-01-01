@@ -208,9 +208,9 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     };
     regra?.classList.remove('fo-folga');
     let o = mede();
-    if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela, se o desenho não diminuir por isso
+    if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela, se o desenho continuar grande (ele cresce com o que sobra)
       const a = o; regra.classList.add('fo-folga'); o = mede();
-      if (o.H * o.s < a.H * a.s - 0.5 || (o.livre < o.H * o.s && o.livre < a.livre)) { regra.classList.remove('fo-folga'); o = mede(); }
+      if (o.H * o.s < a.H * a.s * 0.8 || (o.livre < o.H * o.s && o.livre < a.livre)) { regra.classList.remove('fo-folga'); o = mede(); }
     }
     // o desenho usa as linhas que sobraram no pé; a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s;
