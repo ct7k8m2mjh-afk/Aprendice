@@ -144,8 +144,8 @@ const BORDA = 10;
 export function fecha(f: HTMLElement, k: number): void {
   for (const c of f.querySelectorAll<HTMLElement>('.fo-regra,.fo-ex,.fo-tab,.fo-cuid')) {
     const t = tintaDe(c, k), b = c.getBoundingClientRect(); if (!Number.isFinite(t.cima)) continue;
-    if (c.classList.contains('fo-justa')) { // o cartão: a borda é a da tabela
-      const q = c.querySelector('table')!.getBoundingClientRect(), n = c.querySelector('.fo-n'), d = (BORDA - (c.querySelector('thead') ? 2 : 4)) * k; t.cima = q.top + d; if (!n) t.baixo = q.bottom - d;
+    if (c.classList.contains('fo-justa')) { // o cartão: a borda é a da tabela, sem chegar perto demais da tinta nem longe demais dela
+      const q = c.querySelector('table')!.getBoundingClientRect(), n = c.querySelector('.fo-n'), d = (BORDA - (c.querySelector('thead') ? 2 : 4)) * k; t.cima = Math.max(t.cima - 4 * k, Math.min(t.cima, q.top + d)); if (!n) t.baixo = Math.min(t.baixo + 4 * k, Math.max(t.baixo, q.bottom - d));
     }
     c.style.setProperty('--cima', ((t.cima - b.top) / k - BORDA).toFixed(1) + 'px'); c.style.setProperty('--baixo', ((b.bottom - t.baixo) / k - BORDA).toFixed(1) + 'px');
   }

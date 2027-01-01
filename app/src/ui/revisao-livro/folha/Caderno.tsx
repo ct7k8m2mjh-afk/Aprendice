@@ -228,7 +228,11 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela: sempre que elas se tocariam, e nas outras se o desenho continuar grande
       assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k); regra.classList.add('fo-folga'); o = mede();
       if ((o.H * o.s < a.H * a.s - 0.5 || naoCabe(o)) && !encaixa(a) && (naoCabe(o) || o.H * o.s < a.H * a.s * 0.9)) { // folha cheia
-        if (toca) for (const la of [46, 42, 38, 34]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * 0.9) break; }
+        if (toca) {
+          const solta = o; let deu = false; // a folga, se nenhum cartão servir e ela couber
+          for (const la of [46, 42, 38, 34]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * 0.9) { deu = true; break; } }
+          if (!deu && !naoCabe(solta)) { tiraCartao(regra); regra.classList.add('fo-folga'); abreRegra(regra, M.k); regra.classList.add('fo-folga'); assenta(fo, M.k); o = mede(); }
+        }
         else { regra.classList.remove('fo-folga'); assenta(fo, M.k); o = mede(); }
       }
     }
