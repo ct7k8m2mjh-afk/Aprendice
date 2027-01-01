@@ -114,7 +114,10 @@ def ing_d028(d): return limpa(d,fundo_de('ing-d028'),f(d,.1,0,.9,.1),f(d,.1,0,.9
 def geo_d020(d):
     # o céu tinha a cor do chão e faltava o horizonte à direita: o sol parecia estar no barro
     c=cor(d,150,100); H,W=d.shape[:2]; h=curva([(0,185),(120,184),(236,184.5),(330,187),(420,186),(W,189)]); ceu=mascara(d,h+[(W,0),(0,0)])*perto(d,c,14,30); di=nd.distance_transform_edt(np.pad(d[...,3]>128,1))[1:-1,1:-1]; ceu=np.maximum(ceu,mascara(d,[(0,178),(W,178),(W,0),(0,0)])*(di<5)*(d[...,3]>0)); m=ceu[...,None]; d[...,:3]=d[...,:3]*(1-m)+np.array((250,232,190.))*m
-    return sobre(d,mlinha(d,[v for v in h if v[0]>238],1.7)*nd.minimum_filter(np.maximum(perto(d,c,40,70),perto(d,(250,232,190),40,70)),3),(70,50,30))
+    return sobre(d,mlinha(d,[v for v in h if v[0]>238],1.7)*~nd.binary_dilation((d[...,1]>d[...,0]-6)|(d[...,:3].mean(-1)<120),iterations=1),(70,50,30))
+def geo_d017(d):
+    # no alto da nuvem de ar frio a limpeza da borda puxou o contorno dela: o trecho volta ao original e só o fio vira azul do céu
+    q=[(338,14),(402,18),(402,48),(338,44)]; d=devolve(d,'geo-d017',q); o=abre('geo-d017'); b,_=franja(o,fundo_de('geo-d017'),sobra=60); c=cor(d,300,30); m=(b&(mascara(d,q)>.5))[...,None]; d[...,:3]=np.where(m,np.array(c,float),d[...,:3]); return d
 def por_d031(d):
     # a linha do chão passava por cima da fumaça
     for x in range(265,388):

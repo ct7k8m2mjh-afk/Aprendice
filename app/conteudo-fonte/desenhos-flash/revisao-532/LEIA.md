@@ -12,7 +12,7 @@ Pedido da coordenação: leitura às cegas dos desenhos que já estavam no site.
 | Consertados | 167 |
 | Só a descrição reescrita | 8 |
 | Ficaram como estão (não era erro) | 2: `por-d024` e `ing-d074` |
-| Descrições trocadas ao todo | 17 |
+| Descrições trocadas ao todo | 18 |
 
 **Por tipo:** acabamento 128 (borda cortada sem contorno, fio da cor do fundo de geração na borda, traço que some no tema claro, sombra ou brilho que vira argola no escuro), fato errado 34, descrição que não batia com o desenho 9, leitura maliciosa ou ofensiva 5, objeto trocado 2, entrega a resposta 1.
 
