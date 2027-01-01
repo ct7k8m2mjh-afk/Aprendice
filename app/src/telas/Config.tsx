@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { carregaMateria, MATERIAS_COM_CONTEUDO } from '../dados/conteudo';
 import { pegaEstado, substitui, useEstado, zera } from '../estado/loja';
+import { esqueceVisita } from '../logica/historico';
+import { guardaSessao } from '../logica/revisaoDoDia';
 import { aplicaAlias, importaArquivo } from '../estado/migracao';
 import { baixaProgresso } from '../estado/copia';
 import { Toast, useTitulo } from '../ui/comum';
@@ -67,7 +69,7 @@ export function Config() {
           {!zerando ? <button className="btn fantasma" onClick={() => setZerando(true)}><Icone nome="lixo" /> Zerar progresso</button> : (
             <div className="confirma-zera">
               <p><b>Zerar todo o progresso?</b>{comConta ? ' As estatísticas recomeçam do zero, também na sua conta. Uma cópia de segurança fica guardada neste aparelho.' : ' Uma cópia de segurança fica guardada neste aparelho, mas as estatísticas recomeçam do zero.'}</p>
-              <div className="fc-acoes"><button className="btn sec" onClick={() => setZerando(false)}>Cancelar</button><button className="btn perigo" onClick={() => { zera(); setZerando(false); setToast('Progresso zerado. A cópia de segurança ficou guardada.'); }}>Zerar</button></div>
+              <div className="fc-acoes"><button className="btn sec" onClick={() => setZerando(false)}>Cancelar</button><button className="btn perigo" onClick={() => { zera(); esqueceVisita(); guardaSessao([]); setZerando(false); setToast('Progresso zerado. A cópia de segurança ficou guardada.'); }}>Zerar</button></div>
             </div>
           )}
         </div>

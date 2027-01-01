@@ -7,12 +7,14 @@
 // quando a pergunta é longa (ajustaFaixa); e as linhas da pergunta equilibradas, sem palavra sozinha na última (quebrasEm).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { criaCorretor } from '../logica/correcao';
 import { montaRodadaFlash, vencidosENovos } from '../logica/sessaoFlash';
 import { ajustaFaixa, ajustaPergunta, FlashcardView, PalavraCerta, quebrasEm, tamanhoPalavra, type PalavraMedida } from '../ui/Cartoes';
 import { DESENHOS_2D } from '../dados/ilustracoesFlash';
+import { Desenho2D } from '../ui/Desenho2D';
 import desenhos2d from '../dados/desenhos2d.json';
 import { existsSync } from 'node:fs';
 import { atualiza, pegaEstado } from '../estado/loja';
@@ -297,6 +299,15 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     expect(DESENHOS_2D[FIG.id]).toBeUndefined();
     // o caminho antigo do desenho (faixa com fundo, miniatura) saiu, com os arquivos dele
     expect(existsSync('public/ilustracoes/flash')).toBe(false);
+  });
+  it('o fio claro do tema escuro é cortado pela mesma mancha de onde nasce: nunca falta um pedaço da reta', () => {
+    const t = renderToStaticMarkup(createElement(Desenho2D, { dados: { src: '/x.webp', w: 640, h: 420 }, anima: false }));
+    const f = t.slice(t.indexOf('id="fcard-contorno"'), t.indexOf('</filter>'));
+    // engorda "a" e tira "a"; medido nos 537 desenhos com ferramentas/visual/fio-flashcards.py (antes, 474 tinham falha)
+    expect(f).toMatch(/<feMorphology in="a" operator="dilate"[^>]*result="d"/);
+    expect(f).toMatch(/<feComposite in="d" in2="a" operator="out"/);
+    // borda suave, e não corte seco: numa reta no meio de um ponto da tela, o fio não pula de linha
+    expect(f).toMatch(/result="a"><feFuncA type="linear"/);
   });
   it('frente: a pergunta e, depois dela, o desenho (a mesma ordem para o leitor de tela); sem classe de proposta', () => {
     abre(LISO);

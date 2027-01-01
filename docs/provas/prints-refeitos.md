@@ -1156,6 +1156,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 15 | P9563ac2 | 786x1593 | 958x1843 | caderno original (siriolibanes2027_prova): 7: 299,23,595,813 |
 | 2027-01-01 | cmmg-2022-1 | 6 | — | 958x1033 | 958x1019 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
 | 2027-01-01 | cmmg-2023-1 | 1 | — | 984x1328 | 984x1314 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
 | 2027-01-01 | cmmg-2023-1 | 2 | — | 955x1302 | 955x1288 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
@@ -1392,7 +1393,6 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fuvest 2019) | 54 | Ped0bb37 | 785x1120 | 974x1505 | caderno original (fuvest2019_1fase_prova): 16: 299,39,595,465 |
 | 2027-01-01 | protótipo (Fuvest 2019) | 55 | P28e377c | 785x698 | 953x1096 | caderno original (fuvest2019_1fase_prova): 16: 299,471,595,774 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2027) | 13 | P027ff1a | 700x934 | 958x1584 | caderno original (siriolibanes2027_prova): 6: 299,23,595,813 |
-| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 15 | P9563ac2 | 786x1593 | 958x1843 | caderno original (siriolibanes2027_prova): 7: 299,23,595,813 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2027) | 16 | P76a859d | 786x1115 | 958x1385 | caderno original (siriolibanes2027_prova): 8: 0,23,297,813 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2027) | 17 | P25568e4 | 786x1034 | 958x1240 | caderno original (siriolibanes2027_prova): 8: 299,23,595,813 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2027) | 18 | P806a6ef | 786x1382 | 958x1633 | caderno original (siriolibanes2027_prova): 9: 0,23,297,813 |

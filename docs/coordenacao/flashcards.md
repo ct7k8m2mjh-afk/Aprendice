@@ -51,6 +51,7 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
    `PARTE=uso NODE_PATH=$(npm root -g) node ferramentas/visual/uso-flashcards.cjs http://127.0.0.1:4861`
    `PARTE=fotos NODE_PATH=$(npm root -g) node ferramentas/visual/uso-flashcards.cjs http://127.0.0.1:4861 <fotos> geo-d042`
    A primeira faz a rodada até o fim, só com teclado, Enter segurado e clique duplo, em 1440×900, 1366×657 e 1280×720, claro e escuro. A segunda fotografa os seis lugares.
+   Mudou `ui/Desenho2D.tsx` ou entrou desenho novo: `python3 ferramentas/visual/fio-flashcards.py` mede o fio claro do tema escuro em todos (reprova se faltar um pedaço de reta).
 3. **Olhe as fotos.** O programa não vê desenho feio nem letra apagada.
 4. Tamanho, cor ou opacidade: três medidas lado a lado, e a prancha vai no pacote.
 5. Desenho novo ou pergunta nova: um agente que não viu a resposta olha o desenho ao lado da pergunta. Ele não entrega nem contradiz a resposta, e **os números batem** (pergunta "2k e 7k", pilhas de 2 e 7). Em geometria, prolongue a linha e meça: em `mat-d073` o gerador fez a bissetriz no lugar da mediana. Onde a pergunta fala em tamanho, meça a pessoa do desenho: em `his-d075` a catedral tinha só 8 homens de altura.
@@ -59,4 +60,5 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
 - A pergunta nova parou de explicar o assunto e o desenho antigo passou a dar a resposta: `geo-d038`, `geo-d033`, `fs-d062`, `fis-d071`, `bio-d001` e `qui-d066` (01/01/2027). Olhe também o que o corretor aceita (`aceita`): se a cena, dita em palavras comuns, vale como certa, o desenho entrega.
 - O cartão mudou e os botões da matéria e do Início ficaram 8 dias com o antigo (22 a 30/12).
+- Redesenhei por código os blocos e as bolinhas de `qui-d078`, e a coordenação recusou (01/01/2027): o dono quer ilustração gerada (22/12). Por programa, só defeito pequeno: limpar o fundo, fechar um contorno, acertar uma ponta, mudar uma cor. Peça que já foi gerada pode ser recortada e repetida.
 - Clique duplo desfazia o que o primeiro clique fez (30/12): todo botão que troca de função espera 600 ms.

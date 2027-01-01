@@ -1,6 +1,6 @@
 import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useEffect, useId, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
@@ -259,6 +259,9 @@ const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
  *  data: dono, 07/12). */
 function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
   const agora = Date.now();
+  // quem vem da correção ("Conta como errada e fica em Revise seus erros") chega com o bloco à vista, e não no alto da página
+  const veio = (useLocation().state as { ver?: string } | null)?.ver === 'erros';
+  useEffect(() => { if (veio) requestAnimationFrame(() => document.querySelector('.er-bloco')?.scrollIntoView({ block: 'center' })); }, [veio]);
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   const vazio = er.emRevisao === 0;
