@@ -118,8 +118,10 @@ function beirada(fe: HTMLElement, f: FigPronta, H: number, /** a escala em que e
   v.setAttribute('style', 'position:absolute;visibility:hidden;width:668px;height:10px'); v.innerHTML = `<g>${letraIgual(svgDaFigura(f, LARGURA_PRONTA, H), g, apoios)}</g>`; fe.append(v);
   const b = (v.firstElementChild as SVGGElement).getBBox(), z = (v.getBoundingClientRect().width / 668 || 1) / s, nomes = [...v.querySelectorAll('text')], ts = nomes.map((t) => t.getBoundingClientRect()), colado = g === 1 && colados(nomes);
   const junto = ts.reduce((n, a, i) => n + ts.slice(i + 1).filter((c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 2.5 * z && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 8 * z).length, 0);
+  const fs = [...v.querySelectorAll('circle,rect')].filter((e) => !e.closest('defs,clipPath,mask,marker,symbol')).map((e) => e.getBoundingClientRect()), z1 = z * s; let folga = Infinity;
+  fs.forEach((a, i) => fs.slice(i + 1).forEach((c) => { const d = Math.hypot(Math.max(0, a.left - c.right, c.left - a.right), Math.max(0, a.top - c.bottom, c.top - a.bottom)) / z1; if (d > 0.5) folga = Math.min(folga, d); }));
   v.remove(); let ap: ReturnType<typeof apoiosDe> | undefined;
-  return { /** onde cada nome que corta uma linha se prende a ela */ linhas: () => { if (!ap) { fe.append(v); ap = apoiosDe(v); v.remove(); } return ap; }, larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), /** o vazio em cima */ topo: b.y, junto, colado };
+  return { /** onde cada nome que corta uma linha se prende a ela */ linhas: () => { if (!ap) { fe.append(v); ap = apoiosDe(v); v.remove(); } return ap; }, larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), /** o vazio em cima */ topo: b.y, junto, colado, /** o menor vão entre duas formas */ folga };
 }
 /** quantos nomes o desenho tem nesta altura: a versão baixa de alguns perde a frase de explicação, e não pode entrar no lugar da inteira */
 const nomes = (f: FigFolha, H: number) => (f.tipo === 'svg' ? (f as FigPronta).svgs.find((x) => x.alt === H)?.svg.split('<text').length || 0 : 0);
@@ -219,6 +221,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     if (!fe || !fo) return;
     // a folha anterior usa os mesmos elementos: nada do que foi medido nela fica
     fo.querySelectorAll<HTMLElement>('.fo-regra,.fo-regra *,p,.fo-sec,table').forEach((e) => { e.style.top = e.style.height = e.style.marginTop = e.style.marginBottom = ''; });
+    fe.style.removeProperty('--ff');
     const regra = fo.querySelector<HTMLElement>('.fo-regra'); regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
     acertaRegra(fo);
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
@@ -269,12 +272,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     // o desenho usa as linhas que sobraram no pé; a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s; let apoios: Apoio[] = [];
     if (!pe && !corta && f.tipo === 'svg' && !fe.classList.contains('fo-topo0') && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
-      const cabe = Math.floor(o.livre / 30) * 30; fe.style.setProperty('--ff', String(1 / (s0 * M.k)));
+      const cabe = Math.floor(o.livre / 30) * 30; fe.style.setProperty('--ff', String(1 / (s0 * M.k))); // a letra, do tamanho que vai sair
       const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H, o.s); let area = de.w * de.h * o.s * o.s * 1.01;
       const l0 = de.colado ? null : de.linhas();
       if (!de.colado) for (const { alt } of (f as FigPronta).svgs) {
         const b = beirada(fe, f as FigPronta, alt, s0), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
-        if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area) continue;
+        if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || (b.folga * s < 6 / M.k && b.folga * s < de.folga * s0 * 0.75)) continue;
         const c = beirada(fe, f as FigPronta, alt, s, s / s0, b.linhas().a); if (c.junto > Math.min(de.junto, b.junto) || c.linhas().toca.some((d, i) => !l0!.a[i] && d < (l0!.toca[i] ?? 0) - 1)) continue; // crescer não pode levar um nome para cima de outro nem de uma linha
         apoios = b.linhas().a; area = b.w * b.h * s * s; o = { ...o, H: alt, s };
       }
@@ -286,7 +289,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
     }
     const { H, s } = o;
-    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g && a.corta === corta ? a : { W, H, s, g, corta, apoios }));
+    const W = larga / s, g = s / s0; fe.style.setProperty('--ff', String(g / (s * M.k))); setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g && a.corta === corta ? a : { W, H, s, g, corta, apoios }));
   }, [f, M, pe]);
   // atrás do nome escrito em cima de uma linha, a linha abre um vão
   useLayoutEffect(() => {
