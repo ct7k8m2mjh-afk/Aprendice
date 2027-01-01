@@ -16,6 +16,21 @@ describe('crédito da prova na barra do print', () => {
     expect(creditoProva({ banca: '', escola: 'Santa Casa (FCMSCSP)', ano: '2026' }).texto).toBe('© Santa Casa 2026');
     expect(creditoProva({ banca: 'Núcleo de Seleção UEG', escola: 'UEG', ano: '2020' }).texto).toBe('© UEG 2020');
   });
+  it('a mesma prova tem a mesma banca em todas as matérias (135 da Fatec diziam Vunesp, 01/01/2027)', () => {
+    const bancas = new Map<string, Set<string>>();
+    for (const m of ['bio', 'qui', 'mat', 'por', 'fis', 'geo', 'his', 'fs', 'ing']) {
+      const arq = `public/conteudo/${m}/banco.json`;
+      if (!existsSync(arq)) return;
+      for (const q of JSON.parse(readFileSync(arq, 'utf8')) as { escola: string; ano: string; fase?: string; banca?: string }[]) {
+        // "Albert Einstein" e "Einstein", "Santa Casa (FCMSCSP)" e "Santa Casa" são a mesma escola; as duas edições do ano podem
+        // ter bancas diferentes (UNIRG 2026/1, Ipefae; 2026/2, a própria UNIRG)
+        const k = `${q.escola.replace(/^Albert | \(.*\)$/g, '')} ${q.ano.slice(0, 4)}${/20\d\d(\/\d)/.exec(q.fase || '')?.[1] || ''}`;
+        if (q.banca) bancas.set(k, (bancas.get(k) || new Set()).add(q.banca.toLowerCase()));
+      }
+    }
+    expect([...bancas].filter(([, b]) => b.size > 1).map(([k, b]) => `${k}: ${[...b].join(', ')}`)).toEqual([]);
+    expect([...bancas].filter(([k, b]) => k.startsWith('Fatec') && !b.has('centro paula souza')).map(([k]) => k)).toEqual([]);
+  });
   it('banca desconhecida: só o texto, sem link', () => {
     expect(creditoProva({ banca: 'Banca Nova', escola: 'X', ano: '2026' })).toMatchObject({ texto: '© Banca Nova · X 2026', site: null });
   });
