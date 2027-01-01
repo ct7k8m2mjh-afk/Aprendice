@@ -13,8 +13,7 @@ import { feita, respostas } from '../logica/respostas';
 import { destinoDaRevisao } from '../logica/planoEstudos';
 import { respostaDaVisita } from '../logica/historico';
 import { catalogoDaQuestao } from '../dados/provas';
-import { metaDoDia } from '../logica/perfil';
-export { metaDoDia };
+import { metaDeHoje } from '../logica/perfil';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../dados/provas';
@@ -74,9 +73,9 @@ export function tempoCurto(min: number): string {
   return `cerca de ${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
 }
 
-/** Revisões de hoje: o que falta da meta do dia (meta do dia menos o que já respondeu hoje), nunca mais que a fila. */
-export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feitasHoje: number): number {
-  return Math.min(fila, Math.max(0, metaDoDia(metaSemanal) - feitasHoje));
+/** Revisões de hoje: o que falta da meta do dia (`metaDeHoje`, menos o que já respondeu hoje), nunca mais que a fila. */
+export function sessaoDeHoje(fila: number, metaHoje: number, feitasHoje: number): number {
+  return Math.min(fila, Math.max(0, metaHoje - feitasHoje));
 }
 
 /** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
@@ -86,8 +85,9 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
   const sem = semanaDeRevisao(todas, e, agora, ag);
   const fila = sem[0].n;
   const seg = segPorQuestao(e.materias);
-  const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
-  const cumpriu = n === 0 && fila > 0; // a meta do dia já foi feita e ainda há fila
+  const metaHoje = metaDeHoje(e.perfil, agora);
+  const n = sessaoDeHoje(fila, metaHoje, semana(e, agora).hoje);
+  const cumpriu = n === 0 && fila > 0; // a meta do dia já foi feita, ou hoje não é dia de estudo, e ainda há fila
   const max = Math.max(1, ...sem.map((x) => x.n));
   // com sessão menor que a fila, a 1ª coluna é a fila inteira (o "hoje" é o número grande)
   const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? (n < fila ? 'Fila' : 'Hoje') : SEMANA[new Date(x.dia).getDay()]);
@@ -97,7 +97,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
         <b className="num">{n.toLocaleString('pt-BR')}</b>
         <span>
           <strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
-          {cumpriu ? 'meta do dia feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
+          {cumpriu ? (metaHoje ? 'meta do dia feita' : 'dia livre') : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
           {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>
@@ -194,7 +194,7 @@ export function RevisarHoje() {
     if (!todas) return;
     const e = pegaEstado(), agora = Date.now();
     const fila = (n: number) => sessaoDoDia(todas, e, agora, agendaDe(e, agora), regiaoDoEstado(e).conj, n);
-    const n = qs.has('n') || qs.has('seguir') ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : sessaoDeHoje(Infinity, e.perfil?.meta, semana(e, agora).hoje);
+    const n = qs.has('n') || qs.has('seguir') ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : sessaoDeHoje(Infinity, metaDeHoje(e.perfil, agora), semana(e, agora).hoje);
     const sessao = fila(n);
     guardaSessao(sessao);
     setDestino(sessao.length ? enderecoDaRevisao(sessao[0]) : '/');
@@ -232,11 +232,11 @@ export function Inicio() {
   const onde = useMemo(() => (todas ? ondeParouLeve(todas, e, (l) => filtraRegiao(l, conj).l, (id) => !!respostaDaVisita(id)) : null), [todas, e.materias, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
   const prep = useMemo(() => (todas ? preparacao(todas, e, aberta ? (q) => catalogoDaQuestao(q) === aberta : null, (l) => soDaRegiao(l, conj)) : null), [todas, e.materias, aberta, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
   const revisao = useMemo(() => {
-    if (!todas) return { n: 0, destino: '/revisao' };
+    if (!todas) return { n: 0, destino: '/revisao', livre: false };
     const agora = Date.now();
     const fila = semanaDeRevisao(todas, e, agora, agendaDe(e, agora))[0].n;
-    const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
-    return { n, destino: destinoDaRevisao(n, fila) };
+    const metaHoje = metaDeHoje(e.perfil, agora), n = sessaoDeHoje(fila, metaHoje, semana(e, agora).hoje);
+    return { n, destino: destinoDaRevisao(n, fila), livre: !metaHoje && fila > 0 };
   }, [todas, e]);
   // os estilos do Início novo só valem enquanto ele está aberto
   const novo = !!todas && !onde;

@@ -85,3 +85,9 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: geral
 - Descrição: palavras dele, 01/01/2027: "Eu ja falei para buscar referencias de tudo que sera feito! Isso é Regra." e "Voce pode buscar referencias em varios Lugares. E pesquisar o que realmente prexisa saber [...] voce deve pesquisar exatamente isso. Voce precisa ser especifico atras da busca de referencias". Antes de desenhar ou mudar uma tela: escrevam a pergunta exata sobre a coisa de verdade (em Simulados, por exemplo: "como um aluno escolhe a prova num site de simulado, e como é a folha de prova real?"), procurem em três lugares ou mais, abram e olhem. No pacote, a linha "Referência: <pergunta> · <lugares> · <o que tirou> <link>". O `confere.sh` reprova proposta sem ela (`ferramentas/coordenacao/referencia.sh`). Vale também para os pacotes das rodadas 30 e 39-A. Conserto de erro com o desenho que já existe não precisa.
 - Estado: aberto
+
+### 2027-01-01 18:10 (Brasília) — O número da Revisão de hoje mudou de conta (aprovado pelo dono)
+- Gravidade: baixa
+- Tela: Início
+- Descrição: pedido do dono de 03/12/2026, aprovado por ele em 01/01/2027 (`meta-dias-de-estudo`). O aluno marca os dias em que estuda, no cadastro e no painel do nome, e a meta do dia é a da semana dividida por esses dias, arredondada para cima. No Início só mudam números e palavras: em dia que não é de estudo, a "Revisão de hoje" mostra 0 e "dia livre"; na Meta da semana, a frase diz "por dia de estudo". Nada do desenho de vocês mudou: as colunas tracejadas de sábado e domingo na Meta da semana continuam como estavam. Uma conta só, em `logica/perfil.ts` (`metaDeHoje`, `metaDoDia`) e `logica/inicio.ts` (`ritmoDaMeta`): usem essas, sem dividir por 7. Atualizem o ramo de vocês antes de mexer no Início.
+- Estado: informado

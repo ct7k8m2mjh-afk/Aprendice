@@ -1,4 +1,5 @@
 /** Números da aba Início (comando 32): desempenho por matéria num período, constância e destaque. Sem DOM. */
+import { SEMANA_TODA } from './perfil';
 import type { MateriaId } from '../dados/tipos';
 import type { Estado } from '../estado/tipos';
 import { DIA, iniDia } from './revisao';
@@ -202,9 +203,9 @@ export function resultadosDaPista(feitos: { ts: number; titulo: string; acertos:
   return { bandeiras, dif: validos.length > 1 ? pc(validos[validos.length - 1]) - pc(validos[0]) : 0, total: validos.length };
 }
 
-/** Meta da semana: o que falta e quanto dá por dia até domingo (hoje conta). `dow`: 0 = segunda ... 6 = domingo. */
-export function ritmoDaMeta(meta: number, feitas: number, dow: number): { falta: number; porDia: number; diasRestantes: number } {
+/** Meta da semana: o que falta e quanto dá em cada dia de estudo que resta (hoje conta). `dow`: 0 = segunda ... 6 = domingo. */
+export function ritmoDaMeta(meta: number, feitas: number, dow: number, dias = SEMANA_TODA): { falta: number; porDia: number; diasRestantes: number } {
   const falta = Math.max(0, meta - feitas);
-  const diasRestantes = 7 - Math.min(6, Math.max(0, dow));
-  return { falta, porDia: Math.ceil(falta / diasRestantes), diasRestantes };
+  const diasRestantes = dias.filter((d) => d >= Math.min(6, Math.max(0, dow))).length;
+  return { falta, porDia: diasRestantes ? Math.ceil(falta / diasRestantes) : 0, diasRestantes };
 }

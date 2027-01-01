@@ -6,7 +6,7 @@
  */
 import type { MateriaId } from '../dados/tipos';
 import { mesclaMateria, migraEstado } from './migracao';
-import { estadoMateriaVazio, estadoVazio, type Estado, type Preferencias } from './tipos';
+import { estadoMateriaVazio, estadoVazio, type DiasDeEstudo, type Estado, type Perfil, type Preferencias } from './tipos';
 import { mesclaAndamento } from '../logica/simuladosAndamento';
 
 function obj(x: unknown): Record<string, unknown> | null { return x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null; }
@@ -26,13 +26,23 @@ export function estadoDaNuvem(dados: unknown): Estado | null {
 /** preferências de estudo que acompanham o aluno de um aparelho para outro (tema, menu e última matéria ficam no aparelho) */
 const PREF_ESTUDO = ['regioes', 'filtroRegiao', 'rodadaMisto', 'minutosHoje'] as const;
 
-/** O que vai para a nuvem: o progresso, sem o perfil (que tem tabela própria), sem perfis guardados de outras contas e
- *  sem as preferências do aparelho. */
+/** Os dias de estudo são do perfil, mas a tabela dele não tem coluna para isso: vão junto do progresso (`diasEstudo`), com a hora da escolha. */
+export function diasDaNuvem(dados: unknown): DiasDeEstudo | null {
+  const x = obj(obj(dados)?.diasEstudo);
+  return x && Array.isArray(x.d) && typeof x.em === 'number' ? { d: x.d.filter((n): n is number => typeof n === 'number'), em: x.em } : null;
+}
+/** O perfil com a escolha de dias mais nova. Sem nada novo, devolve o mesmo objeto. */
+export function comDias(p: Perfil | null, dias: DiasDeEstudo | null | undefined): Perfil | null {
+  return p && dias && dias.em > (p.dias?.em || 0) ? { ...p, dias } : p;
+}
+
+/** O que vai para a nuvem: o progresso, sem o perfil (que tem tabela própria; só os dias de estudo vão aqui), sem perfis guardados de
+ *  outras contas e sem as preferências do aparelho. */
 export function paraNuvem(e: Estado): Record<string, unknown> {
-  const { perfil: _p, perfisSalvos: _ps, perfilSalvo: _p1, conta: _c, pref, ...resto } = e;
+  const { perfil, perfisSalvos: _ps, perfilSalvo: _p1, conta: _c, pref, ...resto } = e;
   const prefEstudo: Partial<Preferencias> = {};
   for (const k of PREF_ESTUDO) if (pref[k] !== undefined) (prefEstudo as Record<string, unknown>)[k] = pref[k];
-  return { ...resto, pref: prefEstudo };
+  return { ...resto, pref: prefEstudo, ...(perfil?.dias ? { diasEstudo: perfil.dias } : {}) };
 }
 
 /** O plano de estudos é do dia: fica o do dia mais novo e, no mesmo dia, o do lado mexido por último. Sem plano nos
@@ -50,7 +60,7 @@ function unePorChave<T>(a: T[], b: T[], chave: (x: T) => string): T[] {
 
 /**
  * Junta o estado do aparelho (a) com o da nuvem (b). O perfil e o que é do aparelho (tema, perfis guardados, dono do
- * progresso) ficam com `a`; o progresso é unido.
+ * progresso) ficam com `a`; o progresso é unido. Dos dias de estudo, fica a escolha mais nova.
  */
 export function mesclaEstados(a: Estado, b: Estado | null): Estado {
   if (!b) return a;
@@ -81,6 +91,7 @@ export function mesclaEstados(a: Estado, b: Estado | null): Estado {
 
   return {
     ...a,
+    perfil: comDias(a.perfil, diasDaNuvem(b)),
     versao: 8,
     materias,
     simuladosFeitos,

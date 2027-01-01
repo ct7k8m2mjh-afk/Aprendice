@@ -90,7 +90,11 @@ export interface Perfil {
   criadoEm: number;
   /** data de cada prova-alvo, "AAAA-MM-DD" (v7, comando 24 fase 2): a agenda da revisão conta a partir da próxima */
   datasProva?: Record<string, string>;
+  /** dias da semana em que o aluno estuda (`meta-dias-de-estudo`, aprovado em 01/01/2027). Opcional: sem ele, a semana inteira */
+  dias?: DiasDeEstudo;
 }
+/** `d`: 0 = segunda ... 6 = domingo; `em`: quando o aluno escolheu (entre dois aparelhos, vale a escolha mais nova) */
+export interface DiasDeEstudo { d: number[]; em: number }
 
 /** Item de simulado. Questões do banco por matéria trazem m; questões de prova completa trazem p (id da prova),
  *  a (área segundo a própria prova) e m só quando a prova separa por matéria. Campos novos são opcionais: dados antigos seguem válidos. */

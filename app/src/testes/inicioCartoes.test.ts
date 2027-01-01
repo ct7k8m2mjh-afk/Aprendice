@@ -269,6 +269,13 @@ describe('Meus resultados e Meta da semana', () => {
     expect(ritmoDaMeta(150, 140, 6)).toEqual({ falta: 10, porDia: 10, diasRestantes: 1 });
     expect(ritmoDaMeta(100, 130, 2).falta).toBe(0);
   });
+  it('meta com dias de estudo escolhidos: só eles dividem o que falta', () => {
+    const util = [0, 1, 2, 3, 4];
+    expect(ritmoDaMeta(150, 0, 0, util)).toEqual({ falta: 150, porDia: 30, diasRestantes: 5 });
+    expect(ritmoDaMeta(150, 60, 2, util)).toEqual({ falta: 90, porDia: 30, diasRestantes: 3 });
+    expect(ritmoDaMeta(150, 100, 2, [1, 4])).toEqual({ falta: 50, porDia: 50, diasRestantes: 1 });
+    expect(ritmoDaMeta(150, 140, 5, util)).toEqual({ falta: 10, porDia: 0, diasRestantes: 0 });   // acabaram os dias de estudo da semana
+  });
 });
 
 describe('linha do cartão de flashcards', () => {

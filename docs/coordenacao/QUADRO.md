@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 17h42.
 
-CONTINUAR DE: `meta-dias-de-estudo` espera a resposta do dono na página; `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
+CONTINUAR DE: `meta-dias-de-estudo`, aprovada às 17h11, entra na próxima publicação; `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
 
 ## No ar
 
@@ -15,7 +15,7 @@ Commit `ea8276a68` (01/01/2027, 17h42 de Brasília): a folha do caderno com duas
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` no ar. `meta-dias-de-estudo` na página. **Parado até a coordenação chamar.** |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` no ar. `meta-dias-de-estudo` aprovada e junta. **Parado até a coordenação chamar.** |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `letras-fixas-3` | a proposta das letras do site (pedida em 01/01/2027, 17h). Título e folha com duas linhas de espaço no ar |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
@@ -40,9 +40,9 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- `meta-dias-de-estudo` (Ateliê, `afc8a224c`, posta em 01/01/2027, 14h55; versão da página 1798826110-1310): o aluno escolhe os dias em que estuda e a meta do dia se divide por eles. Com o Aprovo: juntar o ramo, registrar os dias no `DESIGN.md` e no `PRODUCT.md` e testar com Lighthouse. Avisar a coordenação de design, porque o número do Início muda.
+- Nenhuma. A leitura de hora em hora está desligada desde 01/01/2027, 18h05: ligar de novo ao pôr proposta (`trig_01NeFum7uV39ngsTVwDjFYpu`).
 
-Duas vagas livres. Respondidas em 01/01/2027: `trecho-no-painel`, **Aprovo** (13h31), no ar às 14h22; `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), no ar às 13h41; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto, no ar às 17h42.
+Três vagas livres. Respondidas em 01/01/2027: `meta-dias-de-estudo`, **Aprovo** (17h11), junta; `trecho-no-painel`, **Aprovo** (13h31), no ar às 14h22; `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), no ar às 13h41; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto, no ar às 17h42.
 
 ## Fila da página (três vagas; nesta ordem)
 
@@ -71,7 +71,8 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Nada.
+Já no ramo do site:
+- A meta do dia pelos dias de estudo (`meta-dias-de-estudo`, aprovada às 17h11).
 
 Pedidas ao Ateliê, sem pressa:
 - Ao fechar a imagem ampliada, o foco do teclado volta ao "Ampliar" (acessibilidade).

@@ -3,10 +3,11 @@ import { andamentoMeta, estadoDaConta, limpaNome, metaDoDia, pedeConfirmacaoAoSa
 
 describe('painel Meu perfil: meta', () => {
   it('ritmo por dia com os mesmos números do Início e do cadastro', () => {
-    expect([70, 100, 150, 200, 300].map(metaDoDia)).toEqual([10, 14, 21, 29, 43]);
+    expect([70, 100, 150, 200, 300].map((m) => metaDoDia(m))).toEqual([10, 15, 22, 29, 43]);
     expect(textoRitmo(70)).toBe('10 por dia, o ritmo da Revisão do Início. Vale toda questão respondida.');
-    expect(textoRitmo(150)).toBe('Cerca de 21 por dia, o ritmo da Revisão do Início. Vale toda questão respondida.');
-    expect(textoRitmo(undefined)).toContain('Cerca de 21 por dia');
+    expect(textoRitmo(150)).toBe('Cerca de 22 por dia, o ritmo da Revisão do Início. Vale toda questão respondida.');
+    expect(textoRitmo(150, 5)).toBe('30 por dia de estudo, o ritmo da Revisão do Início. Vale toda questão respondida.');
+    expect(textoRitmo(undefined)).toContain('Cerca de 22 por dia');
   });
   it('andamento desde segunda, quantas faltam e meta batida', () => {
     expect(andamentoMeta(61, 150, false)).toEqual({ feitas: 61, falta: 89, batida: false, fracao: 61 / 150, sufixo: 'desde segunda' });

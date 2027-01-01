@@ -8,6 +8,7 @@ import { atualiza } from '../../estado/loja';
 import type { Estado } from '../../estado/tipos';
 import { semana } from '../../logica/estatisticas';
 import { ritmoDaMeta } from '../../logica/inicio';
+import { diasDeEstudo } from '../../logica/perfil';
 import { IcLapis, useAoVer, useSobe } from './pecas';
 
 const OPCOES = [50, 100, 150, 200];
@@ -42,7 +43,8 @@ export function MetaSemana({ e }: { e: Estado }) {
     foco.current = '.mt17-muda';
   };
   const nOutro = /^\d{1,3}$/.test(outro) ? Number(outro) : 0;
-  const r = ritmoDaMeta(meta, s.semana, dow);
+  const dias = diasDeEstudo(e.perfil), r = ritmoDaMeta(meta, s.semana, dow, dias);
+  const ultimo = dias[dias.length - 1], todos = dias.length === 7;   // quem não estuda todos os dias lê "por dia de estudo", sem "até": de segunda a sexta podem ser só 2 dias
   const teto = Math.max(TETO_DIA, ...s.dias);
   const rotulo = `${juntaE(s.dias.slice(0, dow + 1).map((n, i) => `${i === dow ? 'hoje' : LONGO[i]} ${n}`))} ${s.dias.slice(0, dow + 1).length === 1 && s.dias[dow] === 1 ? 'questão' : 'questões'}, de uma meta de ${meta} na semana.`;
   return (
@@ -69,9 +71,10 @@ export function MetaSemana({ e }: { e: Estado }) {
         <div className="mp-barra" aria-hidden="true"><i style={{ '--w': `${Math.min(100, Math.round((s.semana / meta) * 100))}%` } as CSSProperties} /></div>
         <p className="m15-frase">
           {r.falta === 0 ? 'Meta da semana batida.'
-            : s.semana === 0 ? <>Dá uns <b>{r.porDia} por dia</b>{r.diasRestantes < 7 ? ' até domingo' : ''}.</>
-            : r.diasRestantes === 1 ? <>Faltam <b>{r.falta}</b> para fechar a meta hoje.</>
-            : <>{r.falta === 1 ? 'Falta' : 'Faltam'} <b>{r.falta}</b>: uns <b>{r.porDia} por dia</b> até domingo.</>}
+            : !r.diasRestantes ? <>{r.falta === 1 ? 'Falta' : 'Faltam'} <b>{r.falta}</b> para a meta.</>
+            : r.diasRestantes === 1 ? <>{r.falta === 1 ? 'Falta' : 'Faltam'} <b>{r.falta}</b> para fechar a meta {ultimo === dow ? 'hoje' : `${ultimo < 5 ? 'na' : 'no'} ${LONGO[ultimo]}`}.</>
+            : s.semana === 0 ? <>Dá uns <b>{r.porDia} por dia</b>{!todos ? ' de estudo' : r.diasRestantes < 7 ? ' até domingo' : ''}.</>
+            : <>{r.falta === 1 ? 'Falta' : 'Faltam'} <b>{r.falta}</b>: uns <b>{r.porDia} por dia</b>{todos ? ' até domingo' : ' de estudo'}.</>}
         </p>
         <div className="m15-dias" role="img" aria-label={rotulo}>
           {s.dias.map((n, i) => (
