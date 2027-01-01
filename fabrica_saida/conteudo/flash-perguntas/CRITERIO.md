@@ -66,7 +66,14 @@ pergunta ("Que ligação une átomos…? Ligação covalente" é aceitável porq
 resposta; "Como se chama a equação exponencial com incógnita no expoente?" não). Também não entrega por eliminação
 óbvia nem por pista gramatical que só serve a uma palavra.
 
-A regra vale para todas as formas de `aceita`, não só para o verso.
+A regra vale para todas as formas de `aceita`, não só para o verso, e para tudo o que o aluno lê antes de responder: a
+pergunta do cartão, a frase de completar e a descrição do desenho (`alt`, lida pelo leitor de tela).
+
+Traduzir a palavra inteira também entrega: quem conhece as raízes monta a resposta sem ter estudado.
+- Ruim: "Como se chama a quebra da água pela luz, que libera O₂ na fotossíntese?" (foto = luz, lise = quebra)
+- Bom: "Que reação da fase clara libera o O₂ e repõe os elétrons da clorofila?"
+Definir o termo traduzindo só uma das partes é aceitável; a pergunta dá, de preferência, o papel, o lugar ou a
+consequência.
 
 **R7. Uma só resposta possível.** Quem sabe tem certeza. A pergunta fecha a categoria ("Que hormônio…", "Que
 organela…", "Que lei…") e traz o detalhe que exclui o vizinho (outro nível de detalhe, outro exemplo, outro termo
@@ -75,8 +82,11 @@ A mesma resposta não serve a dois cartões da matéria.
 
 **R8. Resposta de uma palavra ou palavra composta**, digitável no teclado: sem fração, sem expressão, sem número de
 conta. Sigla só quando a prova usa a sigla (TSH, IDH, CLT). Resposta genérica ou de duas opções (direita/esquerda,
-aumenta/diminui, zero, constante, quantidade) não é resposta de cartão. Em Inglês a resposta é em português, salvo
-quando a palavra inglesa é o que se decora (must, going to, simple past).
+aumenta/diminui, zero, constante, quantidade) não é resposta de cartão.
+- **Exceção de Inglês:** a resposta é em português, salvo quando a palavra inglesa é o que se decora (must, going to,
+  simple past, most, headline). Nesse caso a pergunta diz que quer a palavra em inglês ou o nome do tempo verbal.
+- **Frase de completar:** resposta de até três palavras, uma lacuna só. Ela treina também a conta curta e a comparação,
+  por isso pode ter número, fração, "zero" ou "maior"; cartão não pode.
 
 **R9. Teórico, para decorar.** Nada que exija conta, montar cruzamento, resolver problema ou raciocínio em etapas.
 Em Mat, Fís e Quí: o nome do conceito, da lei, da fórmula, da propriedade, da grandeza, da unidade. Pergunta que pede
@@ -90,6 +100,7 @@ discurso.
 Sem oração intercalada que não ajuda a decidir a resposta. Cada palavra da pergunta ou fecha a resposta ou sai.
 90 é teto, não alvo: a pergunta reescrita não fica mais longa que a original, salvo quando o acréscimo elimina uma
 segunda resposta ou uma entrega. O R10 vence o R11. Flashcard não tem lacuna "___".
+O teste para em 95 caracteres (150 em Português) e, na frase de completar, em 130.
 
 **R11. Contexto de prova quando ajuda a fixar.** A banca quase sempre parte de uma situação (hemácia em água
 destilada, barbitúricos e fígado, anel de Malpighi, naftalina no armário). A situação clássica das provas na pergunta
@@ -140,6 +151,10 @@ escritos como a prova escreve (H₂SO₄, Na⁺, ΔH). Nada de enunciado de prov
   das provas em que aparece. **Resposta nova leva id novo**, nunca reaproveitando número já usado; o antigo sai do
   conteúdo e a troca vai para `ids-trocados.json`. Se o desenho não servir, entra em `desenhos-a-refazer.json`.
 
+**A regra do id:** só virou a pergunta, mesmo fato e mesma resposta: mesmo id. Trocou o fato: id novo. O histórico do
+aluno está preso ao id, e ele não pode valer para um fato que o aluno nunca viu.
+Troca que tira do baralho um fato que cai na prova não se decide sozinho: vai em "falta decidir", na entrega.
+
 Na dúvida entre (a) e (b): se a pergunta nova não for claramente melhor para o aluno, fica (a). Na dúvida entre (b) e
 (c): (b) só quando o fato e a resposta são o que a prova cobra e cumprem R8 e R9. O desenho não decide. Mudar por mudar não é melhoria.
 O (b) também passa pela lente de fatos. Peso do cartão novo = frequência do conteúdo no banco; conteúdo com muitas
@@ -164,6 +179,16 @@ questões e nenhum cartão tem prioridade nas trocas.
 2. Lente de fatos (outro agente, com web, só fontes permitidas do `CONFERE-FLASH.md`): confere fato, resposta,
    `aceita`, `quase`; grava a fonte nos dados.
 3. Lente didática e de ambiguidade (outro agente, às cegas): lê só a pergunta, responde, procura a segunda resposta
-   certa e confere R1 a R12.
+   certa e confere R1 a R12. Em pergunta ou resposta nova, abre também o desenho (`app/public/ilustracoes/flash2d/<id>.webp`)
+   ao lado das duas: ele não pode entregar a resposta a quem não estudou nem contradizer a resposta. Falhou: entra em
+   `desenhos-a-refazer.json`, e a troca espera o desenho.
 4. A lente de fatos volta em tudo que mudou depois dela.
 5. Na dúvida, o cartão fica pendente (continua no ar como estava e entra na lista de pendentes).
+
+## 8. O que o teste confere e o que só a leitura pega
+
+- **Por programa, em todos os cartões e frases:** R6, palavra repetida na pergunta, na frase ou na descrição do desenho
+  (`app/src/testes/flashSemEntrega.test.ts`); R6, palavra traduzida parte por parte, R8 e R10
+  (`app/src/testes/flashCriterio.test.ts`). Exceção nova entra na lista do teste com o porquê.
+- **Por leitor às cegas:** sinônimo evidente, eliminação, segunda resposta, nível, e o desenho ao lado da pergunta.
+- Erro apontado em um cartão é procurado em todos antes da entrega (princípio 3 do `CLAUDE.md`).

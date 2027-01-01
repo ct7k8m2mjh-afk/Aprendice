@@ -175,7 +175,7 @@ Os programas abrem o site em `127.0.0.1:4885`. Ligue antes, em outra janela: `cd
 2. **A cena rodando do início ao fim**, no ritmo de verdade: `node ferramentas/revisao-cenas/toca.cjs '<ID>?p=<n>' 1366x768 claro`.
 3. **Um agente que não fez e não leu o pedido** vê um quadro sem texto e diz o que está acontecendo; vê a cena e escreve a sequência, que tem de bater com a sua lista, sem "de repente". Ao lado de `docs/revisao/mat/cenas/referencias/estilo-2d-aprovado.jpg`, o desenho parece da mesma mão.
 4. **Com o camaleão, as três perguntas de vida:** vivo ou parado? Que cara ele faz? O que você olhou primeiro?
-5. Cena de tipo novo vai sozinha ao dono. A proposta segue como pacote à coordenação geral, que a põe na página (`docs/coordenacao/LEIA.md`, seção 3, item 9).
+5. Cena de tipo novo vai sozinha ao dono; as do mesmo tipo, só depois do Aprovo dela, em grupos de até três. A proposta segue como pacote à coordenação geral, que a põe na página (`docs/coordenacao/LEIA.md`, seção 3, item 9).
 
 ## Conferir a página (obrigatório antes de entregar)
 ```
