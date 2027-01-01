@@ -104,7 +104,6 @@ export function acertaTitulo(h: HTMLElement, k: number, mede: () => number, /** 
   const ds = h.querySelector('.fo-tr') ? DUAS : UMA, menor = ds[ds.length - 1], justo = { ...menor, ocupa: menor.ocupa - 1 };
   poe(h, justo, k); const antes = mede();
   poe(h, menor, k); const agora = mede(), como = jeito();
-  h.dataset.d = (agora / antes).toFixed(3);
   if (!agora || agora < antes * MENOS) { poe(h, justo, k); mede(); return; }
   for (const d of ds.slice(0, -1)) if (poe(h, d, k) && mede() >= agora * 0.995 && jeito() === como) return;
   poe(h, menor, k); mede();
