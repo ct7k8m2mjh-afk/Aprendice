@@ -318,7 +318,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
               if (v) folga -= (h - alto) * ar;
               w = alvoW; alto = h;
             }
-            coube = folga >= minimo - 1;
+            coube = folga >= minimo - 1 - (v ? 8 * ar : 0);   // no limite, vale sem os respiros da conta (como em oQueSeVe)
           }
           if (!coube) { inteiro = false; poe(wAntes < col - 1 ? wAntes : 0); }
         }
