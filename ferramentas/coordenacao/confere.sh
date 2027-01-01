@@ -3,6 +3,7 @@
 #   ferramentas/coordenacao/confere.sh [pasta de saída do site montado]
 # O que faz, nesta ordem:
 #   0. avisa, sem reprovar: quantos commits do ramo do site faltam aqui, o que este ramo muda e o que está fora do commit;
+#      e REPROVA proposta ou desenho novo sem link de referência (referencia.sh);
 #   1. converte o conteúdo (app/scripts/converte.py), só se alguma fonte do conteúdo mudou desde a última conversão;
 #   2. ao mesmo tempo: confere os tipos (tsc), roda todos os testes (vitest) e monta o site (vite build).
 # Sai com 0 só se tudo passou; a última linha diz "CONFERE: OK" ou "CONFERE: FALHOU" com a etapa.
@@ -40,6 +41,7 @@ if git rev-parse -q --verify "origin/$SITE" >/dev/null; then
 else echo "AVISO: o ramo do site (origin/$SITE) não existe aqui"; fi
 fora="$(git status --porcelain | grep -v ' app/node_modules$')"
 if [ -n "$fora" ]; then echo "AVISO: $(grep -c . <<<"$fora") arquivos fora do commit (o teste conta com eles; a entrega, não):"; lista 20 <<<"$fora"; else echo "tudo está no commit"; fi
+SITE="$SITE" bash "$RAIZ/ferramentas/coordenacao/referencia.sh"; [ $? = 1 ] && { echo "CONFERE: FALHOU (falta a referência: regra do dono)"; exit 1; }
 
 # 1. Conversão do conteúdo: só quando mudou o que o converte.py lê.
 #    Fontes: app-atual/, app/conteudo-fonte/, app/scripts/ e as pastas de docs/ que os scripts leem (nada de .md): capas, ícones,

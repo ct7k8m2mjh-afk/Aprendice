@@ -201,7 +201,7 @@ function soVazias(resp: string, formas: string[]): boolean {
  *  sempre; as palavras comuns de cada matéria somam a ela, contadas nos próprios cartões e no dicionário (criaCorretor). */
 const GENERICAS = new RegExp('^(' + ('leis?|ciclos?|cadeias?|solucao|solucoes|sistemas?|formulas?|equacao|equacoes|relacao|relacoes|teoremas?|principios?|constantes?|'
   + 'velocidades?|forcas?|energias?|cartas?|artigos?|politicas?|poder|poderes|revolucao|revolucoes|tratados?|guerras?|meios?|acidos?|movimentos?|efeitos?|processos?|'
-  + 'periodos?|numeros?|funcao|funcoes|taxas?|graus?|teorias?|metodos?|conferencias?|planos?|estados?|'
+  + 'modelos?|regras?|concilios?|ligacao|ligacoes|pontos?|camadas?|periodos?|numeros?|funcao|funcoes|taxas?|graus?|teorias?|metodos?|conferencias?|planos?|estados?|'
   + 'primeir[oa]s?|segund[oa]s?|terceir[oa]s?|quart[oa]s?') + ')$');
 /** a palavra digitada é a certa muito mal escrita ("boeilee" por "Boyle"): mais da metade igual, com a mesma primeira
  *  letra; com outra primeira letra, só um tropeço ("rebs", "rKebs" por "Krebs"). Fórmula e número (também o romano, "Pedro I" e "Pedro II") não entram. */
@@ -344,16 +344,41 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     return x;
   }
 
-  // "é hemólise", "o nome é lei de Lenz": o que abre a frase não é parte da resposta (antes, o "é" contava como palavra a mais
-  // e a resposta certa dava "errado"; 22/12/2026). Só vale quando melhora: "foi realizado" pode ser a forma do cartão. Em
-  // Português o verbo sozinho pode ser a resposta ("É proibida"): lá só sai a abertura inteira ("o nome é").
-  const ABRE = pt ? /^\s*(?:o nome|a resposta)\s+(?:é|eh|e)\s+(?=\S)/i
+  // "é hemólise", "uma hemólise", "o nome é lei de Lenz": o que abre a frase não é parte da resposta (antes, o "é" e o "uma"
+  // contavam como palavra a mais e a resposta certa dava "errado"; 22/12/2026 e 01/01/2027). Só vale quando melhora: "foi
+  // realizado" pode ser a forma do cartão. Em Português o verbo e o artigo podem ser a resposta ("É proibida", "À escola"):
+  // lá só sai a abertura inteira ("o nome é"), a não ser no cartão de termo (verso de 5 letras ou mais, nenhuma forma começando por "à", "é", "são" ou "não").
+  const FRASE = pt ? /^\s*(?:o nome|a resposta)\s+(?:é|eh|e)\s+(?=\S)/i
     : /^\s*(?:(?:o nome|a resposta|isso|chama-se|chamam-se|se chama|se chamam)\s+)?(?:(?:é|eh|são|foi|foram)\s+)?(?=\S)/i;
+  const ARTIGO = /^\s*(?:(?:é|eh|são|era|eram)\s+)?(?:(?:o|a|os|as|um|uma)\s+)?(?=\S)/i;
+  const podeArtigo = (c: Flashcard) => !pt || (norm(c.verso).length >= 5 && !formasCurtas(c).some((f) => /^\s*(?:às?|é|são|não)\s/i.test(f)));
+  const semAbertura = (c: Flashcard, resp: string) => { const s = resp.replace(FRASE, ''); return podeArtigo(c) ? s.replace(ARTIGO, '') : s; };
   const ORDEM: Record<Veredito, number> = { errado: 0, quase: 1, certo: 2 };
+  // a resposta certa com um complemento tirado da própria pergunta ("parede celular da bactéria", "mecenato no Renascimento"):
+  // forma aceita + preposição + só palavras que estão na pergunta = certo (coordenação, 01/01/2027; antes, 71 de 495 davam
+  // "errado"). Palavra de conteúdo, negação ou número que não está na pergunta não ganha perdão, e o quase do cartão vale antes.
+  const LIGA = /^(?:d[aeo]s?|n[ao]s?|nums?|numas?|em|entre|com|por|pel[ao]s?|para|aos?|às?)$/i;
+  function comComplemento(c: Flashcard, resp: string): Correcao | null {
+    const w = resp.trim().split(/\s+/), alvos = formasCurtas(c);
+    if (w.length < 3 || comparaGrafia(resp, c.quase || [], vocab).casa !== 'nao') return null;
+    const daFrente = toks(c.frente, true);
+    const naPergunta = (x: string) => daFrente.some((k) => x === k || mesmaPalavra(x, k) || estrito(x, k));
+    for (let i = w.length - 2; i >= 1; i--) {
+      if (!LIGA.test(w[i])) continue;
+      const comeco = w.slice(0, i).join(' '), resto = w.slice(i + 1).join(' ');
+      if (temNegacao(resto) || !toks(resto, true).every((x) => STOP[x] || naPergunta(x)) || toks(resto).every((x) => STOP[x])) continue;
+      if (nums(comeco).length && toks(resto, true).some((x) => UNIDADE.test(x))) continue;
+      const g = comparaGrafia(comeco, alvos, vocab, { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso], pergunta: pt ? [c.frente, ...(c.quase || [])].join(' ') : undefined });
+      if (g.casa !== 'nao') return certoGrafia(g.grafia);
+    }
+    return null;
+  }
   return function corrige(c: Flashcard, resp: string): Correcao {
     const r = corrigeUma(c, resp);
     if (r.veredito === 'certo' || !cartaoCurto(c)) return r;
-    const semAbre = String(resp || '').replace(ABRE, '');
+    const inteira = String(resp || ''), semAbre = semAbertura(c, inteira);
+    const comp = comComplemento(c, inteira) || (semAbre && semAbre !== inteira ? comComplemento(c, semAbre) : null);
+    if (comp) return comp;
     if (!semAbre || semAbre === resp || semAbre === String(resp).trim()) return r;
     const r2 = corrigeUma(c, semAbre);
     return ORDEM[r2.veredito] > ORDEM[r.veredito] ? r2 : r;
