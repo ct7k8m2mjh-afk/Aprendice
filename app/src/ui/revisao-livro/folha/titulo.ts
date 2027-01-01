@@ -16,14 +16,14 @@ export type Mistura = 'a' | 'b' | 'c';
 /** do maior para o menor; o último cabe no lugar que o título já tinha (as duas letras na linha 1) */
 const DUAS: Record<Mistura, Degrau[]> = {
   // "QUÍMICA / radiação" (Duda Studies): a palavra forte, a cursiva fina embaixo e a faixa de marcador ao lado dela
-  a: [{ ocupa: 4, reta: [1, 1.65], cur: [3, 1.45] }, { ocupa: 3, reta: [1, 1.65], cur: [3, 1.45] }, { ocupa: 2, reta: [1, 1.65], cur: [1, 1.5] }],
+  a: [{ ocupa: 4, reta: [1, 1.65], cur: [3, 1.45] }, { ocupa: 2, reta: [1, 1.65], cur: [1, 1.5] }],
   // "Tutorial de / Lettering" (Nathalia Prado) e "HAND / Lettering" (Staedtler): a cursiva com quase o dobro da reta
-  b: [{ ocupa: 5, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 4, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 3, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 2, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }],
+  b: [{ ocupa: 5, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 4, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 2, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }],
   // "Circulação / fetal" (Nathalia Prado): a cursiva em cima, com sombra, e a reta pequena embaixo
-  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 3, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1], liga: 0.8 }],
+  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1], liga: 0.8 }],
 };
 /** C, quando o começo é só ligação: ele fica pequeno em cima */
-const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3], liga: 0.9 }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 3, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9], liga: 0.8 }];
+const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3], liga: 0.9 }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9], liga: 0.8 }];
 /** C: a segunda linha diz o tema. Ela cede até o primeiro; depois quem cede é a cursiva; só no fim a reta vai ao segundo, em linhas */
 const PISO = [0.78, 0.62];
 /** título de uma palavra só: a cursiva sozinha */
@@ -35,8 +35,9 @@ const UMA: Record<Mistura, Degrau[]> = {
 /** as três propostas de `titulo-caderno-3`: fica uma, a que o dono escolher (?tit=A, B ou C na página local) */
 export const MISTURA = (/[?&]tit=([ABC])/.exec(typeof location === 'undefined' ? '' : location.href)?.[1] || 'B').toLowerCase() as Mistura;
 
-/** o menor respiro entre as duas linhas, e entre o título e a borda de cima da folha (ele começa 32 abaixo dela) */
-const RESPIRO = 6, BORDA = 6, ALTO = 32;
+/** o menor respiro entre as duas linhas; na tela, da letra mais alta até a borda da folha (o título começa 32 abaixo dela) e do ponto mais baixo do
+ *  título (a perna ou o risco) até o topo das maiúsculas do texto */
+const RESPIRO = 6, ALTO = 32, BORDA_TELA = 10.5, TEXTO_TELA = 13.5;
 const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
 interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean; /** palavra de ligação, na letra reta */ liga: boolean }
 /** a tinta de cada letra de uma linha: onde começa, onde acaba, o alto e o baixo, na medida da folha e a partir do canto do título */
@@ -81,7 +82,7 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
   }
   // acento de maiúscula dentro da folha (antes de olhar se as linhas se tocam: a letra que diminui muda de lugar)
   for (let i = 0; i < 20; i++) { // encolhe a que passa
-    const alto = (l: HTMLElement | null, y: number) => (l ? Math.min(...tinta(h, l, y, k).map((x) => x.cima)) : 99) + ALTO < BORDA, c = alto(cur, bc), t = alto(ret, br);
+    const alto = (l: HTMLElement | null, y: number) => (l ? Math.min(...tinta(h, l, y, k).map((x) => x.cima)) : 99) + ALTO < BORDA_TELA / k, c = alto(cur, bc), t = alto(ret, br);
     if (!c && !t) break;
     if (c) sc = Math.floor(sc * 0.97 * 2) / 2; if (t) sr = Math.floor(sr * 0.97 * 2) / 2; veste();
   }
@@ -99,23 +100,13 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
     } else sc = Math.floor(sc * 0.97 * 2) / 2;
     veste();
   }
-  // sem linha vazia embaixo, a perna não pode encostar na primeira linha do texto
-  const txt = h.nextElementSibling as HTMLElement | null, baixa = bc > br ? { e: cur, b: bc } : { e: ret!, b: br };
-  if (!lado && txt && d.ocupa * PAUTA - baixa.b < PAUTA + 2) {
-    const apoio = baseDaLinha(d.ocupa + 1) - 2, linha = tinta(h, txt.querySelector('p') || txt, apoio, k, 1);
-    const serve = () => { // a letra de baixo entra até três letras (o recuo de um caderno), para a perna cair entre as hastes do texto
-      const t = tinta(h, baixa.e, baixa.b, k), x0 = parseFloat(baixa.e.style.left) || 0, em = baixa.e === cur ? (ret ? tinta(h, ret, br, k) : []) : tinta(h, cur, bc, k);
-      for (let dx = 0; dx <= 30; dx += 3) {
-        const v = t.map((x) => ({ ...x, a: x.a + dx, b: x.b + dx }));
-        if (dx && Math.max(...v.map((x) => x.b)) > larg) return false;
-        if (aperto(v, linha, 2) <= RESPIRO - 1.5 && aperto(em, v) <= 0.01) { baixa.e.style.left = x0 + dx + 'px'; return true; }
-      }
-      return false;
-    };
-    while (!serve()) {
-      if (baixa.e !== cur || sc <= cursiva(1.4)) return false;
-      sc = Math.max(cursiva(1.4), Math.floor(sc * 0.96 * 2) / 2); veste();
-    }
+  // o respiro até o texto: a cursiva cede um pouco; se não bastar, este tamanho não serve
+  const txt = h.nextElementSibling as HTMLElement | null, t1 = txt && tinta(h, txt.querySelector('p') || txt, baseDaLinha(d.ocupa + 1) - 2, k, 1), topo = t1?.length ? Math.min(...t1.map((x) => x.cima)) : baseDaLinha(d.ocupa + 1) - 18;
+  const fundo = () => Math.max(...tinta(h, cur, bc, k).map((x) => x.baixo), ...(ret ? tinta(h, ret, br, k).map((x) => x.baixo) : []), mis === 'b' ? bc + 12 : 0);
+  while (topo - fundo() < TEXTO_TELA / k) {
+    if (sc <= cursiva(1.4)) return false;
+    sc = Math.max(cursiva(1.4), Math.floor(sc * 0.97 * 2) / 2); veste();
+    if (lado && ret) { const [p, q2] = acima ? [cur, ret] : [ret, cur]; q2.style.left = p.offsetWidth + 14 + 'px'; }
   }
   enfeita(h, mis, tinta(h, cur, bc, k), ret ? tinta(h, ret, br, k) : [], { bc, sc, lado, larg });
   return true;
