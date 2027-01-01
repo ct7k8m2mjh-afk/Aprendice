@@ -79,7 +79,7 @@ const caminho = (j, p, U, tem) => {
 /** a base da soma, à esquerda, e a da média, à direita e maior */
 const linhas = (H) => (H >= 330 ? { L1: 42, L2: 42 } : { L1: 38, L2: 38 });
 export const desenho = (H, E = linha.fim) => {
-  const { y0, r, U, LW } = medidas(H), { R: TN } = letras(H), TC = 28, TM = 52, NUM = y0 + 54, NOME = y0 + 71, C = ['cos', 'cos', 'sen', '', ''], fica = 1 - lim(E.v20 * 1.6), T = [E.c2, E.c2, E.c3, 0, 0].map((p) => p * fica);
+  const { y0, r, U, LW } = medidas(H), { R: TN } = letras(H), TC = 28, TM = 50, NUM = y0 + 54, NOME = y0 + 71, C = ['cos', 'cos', 'sen', '', ''], fica = 1 - lim(E.v20 * 1.6), T = [E.c2, E.c2, E.c3, 0, 0].map((p) => p * fica);
   let f = '', o = '', n = '', v = '';
   const P = PASSA.map((_, i) => E['b' + i]), L = lugares(E.ordem), agora = P.findIndex((p) => p > 0 && p < 1);
   // quantos livros há na pilha de cada um (o que está na mão não conta)
