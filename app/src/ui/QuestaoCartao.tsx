@@ -402,9 +402,12 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
   // a transcrição que fala do termo sublinhado sem a marcação perderia o destaque da banca: abre no print (item 4)
   const soNoPrint = !!src && perdeDestaque(q.transcricao);
-  const [original, setOriginal] = useState(soNoPrint);
+  // trocou de questão: texto ou imagem se decide já no primeiro desenho. Num efeito, a nova aparecia por um instante como a anterior, e o painel media errado
+  const qual = `${q.id}|${soNoPrint}`;
+  const [visto, setVisto] = useState({ qual, original: soNoPrint });
+  if (visto.qual !== qual) setVisto({ qual, original: soNoPrint });
+  const original = visto.qual === qual ? visto.original : soNoPrint, setOriginal = (v: boolean) => setVisto({ qual, original: v });
   const [prEl, setPrEl] = useState<HTMLDivElement | null>(null);
-  useEffect(() => setOriginal(soNoPrint), [q.id, soNoPrint]);
   useLarguraPrint(prEl, src);
   const aprendice = ehQuestaoAprendice(q);
   // o número da questão dentro do print (e no texto dele) só aparece no simulado da prova inteira (dono, 07/12/2026)
@@ -462,6 +465,9 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   );
 }
 
+/** O tamanho das alternativas no painel, antes de abrir a dica: quem vai à Teoria e volta com ela aberta as encontra iguais. */
+let JUNTAS: { qual: string; como: string[] } = { qual: '', como: [] };
+
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
@@ -484,14 +490,21 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     if (!p.noPainel || !el) return;
     const passa = () => el.scrollHeight > el.clientHeight + 1;
     // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
-    const sinal = () => el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    const sinal = () => { el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6); el.classList.toggle('tem-antes', el.scrollTop > 6); };
     const mede = () => {
-      if (el.parentElement?.querySelector('.q-dica-aberta, .sc')) { sinal(); return; }
-      el.classList.remove('juntas');
-      if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
+      const nesta = `${p.q.id}|${innerWidth}x${innerHeight}`;
+      if (el.parentElement?.querySelector('.q-dica-aberta, .sc')) { if (JUNTAS.qual === nesta) el.classList.add(...JUNTAS.como); sinal(); return; }
+      el.classList.remove('juntas', 'bem-juntas');
+      if (passa()) {
+        el.classList.add('juntas');
+        // com o trecho citado em cima da pergunta há mais um passo, e elas ficam nele mesmo quando não cabem todas: cada letra a mais à vista conta
+        if (passa()) { if (el.querySelector('.q-trecho')) el.classList.add('bem-juntas'); else el.classList.remove('juntas'); }
+      }
+      JUNTAS = { qual: nesta, como: ['juntas', 'bem-juntas'].filter((c) => el.classList.contains(c)) };
       sinal();
     };
     el.addEventListener('scroll', sinal, { passive: true });
+    el.scrollTop = 0;   // a questão nova começa do alto
     mede();
     document.fonts?.ready.then(mede);
     if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', sinal);
@@ -500,6 +513,21 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     mo.observe(el, { childList: true });
     return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', sinal); };
   }, [p.noPainel, p.q.id]);
+  // dica aberta em janela baixa, com o trecho citado em cima: se sobra menos da metade das letras à vista, a lista desce até a pergunta; o trecho
+  // fica logo acima, com a sombra de que há mais
+  useLayoutEffect(() => {
+    const el = lista.current;
+    if (!comDica || !el) return;
+    let vivo = true;
+    const desce = () => {
+      const t = el.querySelector('.q-trecho'), q = el.querySelector('.q-pergunta');
+      if (!vivo || !t || !q || el.scrollTop > 6) return;
+      const c = el.getBoundingClientRect(), a = [...el.querySelectorAll('.alt')], vistas = a.filter((x) => x.getBoundingClientRect().bottom <= c.bottom + 1).length;
+      if (vistas < a.length / 2) el.scrollTop += q.getBoundingClientRect().top - c.top - 10;
+    };
+    desce(); document.fonts?.ready.then(desce);
+    return () => { vivo = false; };
+  }, [comDica, p.q.id]);
   // última tentativa em janela baixa: o aviso ocupa o alto do painel, e às vezes só sobrava à vista a letra que o aluno acabou de errar. Se
   // nenhuma das abertas aparece inteira, a lista desce até a primeira delas (01/01/2027)
   const aviso = !!p.noPainel && !!p.topo;

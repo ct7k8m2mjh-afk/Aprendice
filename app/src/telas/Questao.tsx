@@ -1,6 +1,7 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as CliqueReact, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -318,7 +319,8 @@ export function QuestaoTela() {
     let vivo = true;
     // mede com a pergunta no lugar dela, no texto; se o cartão rola, ela muda de lado e fica lá até a tela mudar de tamanho
     const mede = () => { const c = document.querySelector('.q-fixa .q-cartao'); if (vivo && c?.querySelector('.q-transcricao') && c.scrollHeight > c.clientHeight + 2) setPerguntaAoLado(true); };
-    const refaz = () => { setPerguntaAoLado(false); requestAnimationFrame(mede); };
+    // tudo antes de a tela ser pintada: senão, a cada passo da janela, a pergunta e a largura do painel piscavam
+    const refaz = () => { flushSync(() => setPerguntaAoLado(false)); flushSync(mede); };
     setPerguntaAoLado(false);
     mede();
     document.fonts?.ready.then(mede);

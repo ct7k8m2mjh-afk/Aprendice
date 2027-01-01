@@ -62,4 +62,8 @@ describe('o trecho citado vai com a pergunta para o painel (proposta `trecho-no-
     const d = ['O primeiro período do Texto II diz o seguinte:', '“A pandemia trouxe um novo problema de saúde pública.”'];
     expect(trecho('Texto comprido.', ...d, 'Sobre esse segmento pode-se afirmar corretamente que')).toEqual(d);
   });
+  it('fala do sublinhado que o texto perdeu: a questão abre na imagem da prova, e nada vai para o painel (P84ac7ddc)', () => {
+    expect(perguntaETrecho(tr('Texto.', '“Embora a forma da mudança difira, creio que descobri.”', 'No contexto em que se insere, o trecho sublinhado expressa ideia de'))).toBeNull();
+    expect(perguntaETrecho(tr('Texto.', '“__Embora a forma da mudança difira__, creio que descobri.”', 'No contexto em que se insere, o trecho sublinhado expressa ideia de'))?.trecho).toHaveLength(1);
+  });
 });

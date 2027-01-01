@@ -93,7 +93,8 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
 /** O mesmo, com o caso em que a pergunta fala do trecho citado no parágrafo de cima ("Em relação à oração que o sucede, o trecho
  *  sublinhado expressa…", P5f1d0cf): sozinha no painel ela não se entende, então o trecho vai junto com ela. */
 export function perguntaETrecho(tr: Transcricao | undefined): { pergunta: string; trecho?: Transcricao['enun'] } | null {
-  if (!tr || tr.enun.length < 2) return null;
+  // a pergunta fala do sublinhado que o texto perdeu: a questão abre na imagem da prova, e no painel ela não se entenderia
+  if (!tr || tr.enun.length < 2 || perdeDestaque(tr)) return null;
   const u = tr.enun[tr.enun.length - 1], t = limpa(u.t).trim();
   if (u.a !== 'e' || !t || t.length > 420) return null;
   if (/^(?:[IVX]{1,5}(?:\s?[.)–—-]|\s+[A-ZÀ-Ú“"])|\d{1,2}\s?[.)–-]|[a-z]\)|\(\s*[VF]?\s*\)|[•–—-]\s)/.test(t)) return null; // item de uma lista
