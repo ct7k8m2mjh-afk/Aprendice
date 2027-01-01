@@ -53,7 +53,7 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
    A primeira faz a rodada até o fim, só com teclado, Enter segurado e clique duplo, em 1440×900, 1366×657 e 1280×720, claro e escuro. A segunda fotografa os seis lugares.
 3. **Olhe as fotos.** O programa não vê desenho feio nem letra apagada.
 4. Tamanho, cor ou opacidade: três medidas lado a lado, e a prancha vai no pacote.
-5. Desenho novo ou pergunta nova: um agente que não viu a resposta olha o desenho ao lado da pergunta. Ele não entrega nem contradiz a resposta, e **os números batem** (pergunta "2k e 7k", pilhas de 2 e 7). Em geometria, prolongue a linha e meça: em `mat-d073` o gerador fez a bissetriz no lugar da mediana.
+5. Desenho novo ou pergunta nova: um agente que não viu a resposta olha o desenho ao lado da pergunta. Ele não entrega nem contradiz a resposta, e **os números batem** (pergunta "2k e 7k", pilhas de 2 e 7). Em geometria, prolongue a linha e meça: em `mat-d073` o gerador fez a bissetriz no lugar da mediana. Onde a pergunta fala em tamanho, meça a pessoa do desenho: em `his-d075` a catedral tinha só 8 homens de altura.
 
 ## 5. Erros que já aconteceram
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
