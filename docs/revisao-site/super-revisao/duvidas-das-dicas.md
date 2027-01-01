@@ -36,6 +36,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pb36032ab: Unimontes 2024 q5: a resolução fala em 'incorreta', mas o comando pede a classificação dos dois gêneros; A frágil, conferir letra e texto da resolução
 - P2b85f30e: a certa chama "investimento" de sujeito; é só o núcleo; a resolução não avisa, conferir
 - P9d3a323a P92561b2b P5c5bec96: discutíveis ("enquanto" proporção; "democracia" aglutinação; "posto que" causa); a resolução já avisa
+- P9968c26b: Unespar 2026: 'paralelo irônico' com Huxley dado como falso é discutível
 
 ## História
 
@@ -108,3 +109,10 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P6cbbac45 P2ec6c1a3: discutíveis (na 1ª a C também define cidade global; na 2ª a C também se sustenta); a resolução já avisa
 - Pb8514046: III (degelo e nível do mar) dada como falsa só por "as duas principais consequências" (B), conferir
 - P3778fb5e: chama de permanentes as migrações por conflito ou desastre; a B (temporárias) também é defensável (C), conferir
+- Pc6b81824: a afirmativa 3 (Rússia, maior presença no Ártico) parece defensável; a resolução diz que a banca a julgou falsa, conferir
+- P58e70ca2: Unicamp 2021: o enunciado chama a laranja de cultura temporária (é permanente); falha da banca, a letra não muda
+
+## Filosofia e Sociologia
+
+- P016bbe3a: Gramsci, letra C diz que a hegemonia é representada pela sociedade política/Estado, o que contraria o trecho, conferir o gabarito publicado
+- P99321ba3: a afirmativa II põe a transfobia como crime no Código Civil; a punição vem da decisão do STF (Lei do Racismo), conferir
