@@ -80,18 +80,54 @@ export function Titulo({ t, toks }: { t: string; toks?: string[] }) {
   return <h1 className={kf('tit', 't' + MISTURA, `gz${gizDaPagina(t)}`, !a && 'so')}>{a && <><T t={a} toks={toks} c="l1" />{' '}</>}<T t={b} toks={toks} c="l2" /></h1>;
 }
 
+const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+/** a tinta de cada letra de uma linha do título, na medida da folha: onde começa, onde acaba, o alto e o baixo */
+function tinta(l: HTMLElement, apoio: number, k: number) {
+  const e = getComputedStyle(l), fs = parseFloat(e.fontSize), o: { a: number; b: number; cima: number; baixo: number }[] = [], r = document.createRange();
+  if (!TELA) return o;
+  TELA.font = `${e.fontWeight} 100px ${e.fontFamily}`;
+  const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), x0 = l.getBoundingClientRect().left;
+  for (let n: Node | null; (n = w.nextNode());) for (let i = 0; i < n.nodeValue!.length; i++) {
+    const c = n.nodeValue![i]; if (!c.trim()) continue;
+    r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(), m = TELA.measureText(c), x = (b.left - x0) / k;
+    o.push({ a: x - m.actualBoundingBoxLeft * fs / 100 - 2, b: x + m.actualBoundingBoxRight * fs / 100 + 2, cima: apoio - m.actualBoundingBoxAscent * fs / 100, baixo: apoio + m.actualBoundingBoxDescent * fs / 100 });
+  }
+  return o;
+}
+/** o menor respiro entre as duas linhas e entre a de cima e a borda da folha (o título começa 32 abaixo dela) */
+const RESPIRO = 3, BORDA = 6, ALTO = 32;
+function arruma(h: HTMLElement, ls: HTMLElement[], k: number) {
+  h.style.removeProperty('--b1'); h.style.removeProperty('--b2');
+  const e = getComputedStyle(h), v = (x: string) => parseFloat(e.getPropertyValue(x)), b2 = v('--b2'); let b1 = v('--b1');
+  for (let i = 0; i < 24; i++) {
+    const lado = h.classList.contains('fo-n2'); // as duas na mesma linha: só não podem sair da folha
+    if (lado) h.style.setProperty('--alta', Math.max(...ls.map((l) => /Dancing/.test(getComputedStyle(l).fontFamily) ? parseFloat(getComputedStyle(l).fontSize) : 0)) + 'px');
+    const t = ls.map((l, j) => tinta(l, ls.length > 1 && !j && !lado ? b1 : b2, k));
+    const alto = Math.min(...t.flat().map((x) => x.cima)) + ALTO - BORDA; // o que sobra até a borda
+    if (ls.length < 2 || lado) { if (alto >= 0) return; } else {
+      let vao = 99; for (const x of t[0]) for (const y of t[1]) if (x.a < y.b && y.a < x.b) vao = Math.min(vao, y.cima - x.baixo);
+      const sobe = RESPIRO - vao; // quanto a linha de cima tem de subir
+      if (sobe <= 0.01 && alto >= -0.01) return;
+      if (sobe <= 0 && -alto <= -sobe) { b1 -= alto; h.style.setProperty('--b1', b1 + 'px'); continue; }
+      if (sobe > 0 && alto >= sobe) { b1 -= sobe; h.style.setProperty('--b1', b1 + 'px'); continue; }
+    }
+    for (const l of ls) l.style.fontSize = Math.floor(parseFloat(getComputedStyle(l).fontSize) * 0.97 * 2) / 2 + 'px';
+  }
+}
+
 /**
  * O título cresce e nenhuma outra letra muda (dono, 31/12/2026: "Os outros NAO!"). Começa no espaço que já era dele, duas pautas, com as duas
  * letras lado a lado; ganha a segunda linha e mais pautas, até cinco, enquanto `cabe()` disser que o resto da folha continua inteiro.
  * Linha comprida diminui até caber na largura.
  */
-function acertaTitulo(h: HTMLElement, cabe: () => boolean) {
+function acertaTitulo(h: HTMLElement, k: number, cabe: () => boolean) {
   const ls = [...h.querySelectorAll<HTMLElement>('.fo-l1,.fo-l2')];
   const poe = (n: number) => {
     h.classList.remove('fo-n2', 'fo-n3', 'fo-n4', 'fo-n5'); h.classList.add('fo-n' + n);
     ls.forEach((l) => { l.style.fontSize = ''; });
     const larg = ls.map((l) => l.offsetWidth), cada = n > 2 ? larg : larg.map(() => larg.reduce((a, b) => a + b, 0) + 16 * (larg.length - 1));
-    ls.forEach((l, k) => { if (cada[k] > h.clientWidth) l.style.fontSize = Math.floor(parseFloat(getComputedStyle(l).fontSize) * h.clientWidth / cada[k] * 2) / 2 + 'px'; });
+    ls.forEach((l, i) => { if (cada[i] > h.clientWidth) l.style.fontSize = Math.floor(parseFloat(getComputedStyle(l).fontSize) * h.clientWidth / cada[i] * 2) / 2 + 'px'; });
+    arruma(h, ls, k);
   };
   poe(2); cabe(); // a medida de partida
   for (const n of [5, 4, 3]) { poe(n); if (cabe()) return; }
@@ -116,22 +152,38 @@ function espalha(d: HTMLElement) {
   passos();
   for (const b of blocos.reverse()) if (n > 0) mais(b);
   passos();
+  for (const b of blocos) if (n > 0) mais(b);
 }
 
-/** o desenho cresceu `g` vezes e a letra não (dono, 31/12/2026: "Os outros NAO!"): cada texto encolhe o mesmo tanto em volta do ponto em que se apoia */
-const letraIgual = (svg: string, g: number) => (Math.abs(g - 1) < 0.001 ? svg : svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (t) => {
-  const x = / x="([-\d.]+)"/.exec(t)?.[1] || '0', y = / y="([-\d.]+)"/.exec(t)?.[1] || '0';
+/** o desenho cresceu `g` vezes e a letra não (dono, 31/12/2026: "Os outros NAO!"): cada texto encolhe o mesmo tanto em volta do próprio apoio, e os
+ *  que estão colados ("log" e o 2 da base, 2 e o expoente) em volta do meio deles, para continuar colados */
+const letraIgual = (svg: string, g: number, apoios: [number, number][]) => { let i = 0; return Math.abs(g - 1) < 0.001 ? svg : svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (t) => {
+  // ao virar a página, o desenho novo sai uma vez com a medida do anterior: sem apoio medido, vale o do próprio texto
+  const [x, y] = apoios[i++] || [/ x="([-\d.]+)"/.exec(t)?.[1] || 0, / y="([-\d.]+)"/.exec(t)?.[1] || 0].map(Number);
   return `<g transform="translate(${x} ${y}) scale(${(1 / g).toFixed(4)}) translate(${-x} ${-y})">${t}</g>`;
-}));
-
+}); };
+/** o ponto em que cada texto se apoia; num grupo de textos colados, o meio do grupo */
+function apoiosDe(ts: SVGTextElement[]): [number, number][] {
+  const b = ts.map((t) => t.getBBox()), dono = ts.map((_, i) => i), raiz = (i: number): number => (dono[i] === i ? i : raiz(dono[i]));
+  b.forEach((p, i) => b.slice(0, i).forEach((q, j) => { // vizinhos de lado, quase encostados, com a altura em comum
+    const vao = Math.max(p.x, q.x) - Math.min(p.x + p.width, q.x + q.width), junto = Math.min(p.y + p.height, q.y + q.height) - Math.max(p.y, q.y);
+    if (Math.abs(vao) < 0.35 * Math.min(p.height, q.height) && junto > 0.4 * Math.min(p.height, q.height)) dono[raiz(i)] = raiz(j);
+  }));
+  return ts.map((t, i) => {
+    const g = b.filter((_, j) => raiz(j) === raiz(i));
+    if (g.length < 2) return [+(t.getAttribute('x') || 0), +(t.getAttribute('y') || 0)];
+    const x0 = Math.min(...g.map((q) => q.x)), x1 = Math.max(...g.map((q) => q.x + q.width)), y0 = Math.min(...g.map((q) => q.y)), y1 = Math.max(...g.map((q) => q.y + q.height));
+    return [+((x0 + x1) / 2).toFixed(1), +((y0 + y1) / 2).toFixed(1)];
+  });
+}
 /** até onde vai o que está desenhado na figura pronta, na medida dela (sem a beirada vazia, ela pode crescer mais), e se algum nome encosta em outro */
-function beirada(fe: HTMLElement, f: FigPronta, H: number, g = 1) {
+function beirada(fe: HTMLElement, f: FigPronta, H: number, /** a escala em que ela vai sair */ s: number, g = 1, apoios: [number, number][] = []) {
   const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  v.setAttribute('style', 'position:absolute;visibility:hidden;width:668px;height:10px'); v.innerHTML = `<g>${letraIgual(svgDaFigura(f, LARGURA_PRONTA, H), g)}</g>`; fe.append(v);
-  const b = (v.firstElementChild as SVGGElement).getBBox(), z = v.getBoundingClientRect().width / 668 || 1, ts = [...v.querySelectorAll('text')].map((t) => t.getBoundingClientRect());
-  const junto = ts.some((a, i) => ts.slice(i + 1).some((c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 2 * z && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 8 * z));
+  v.setAttribute('style', 'position:absolute;visibility:hidden;width:668px;height:10px'); v.innerHTML = `<g>${letraIgual(svgDaFigura(f, LARGURA_PRONTA, H), g, apoios)}</g>`; fe.append(v);
+  const b = (v.firstElementChild as SVGGElement).getBBox(), z = (v.getBoundingClientRect().width / 668 || 1) / s, nomes = [...v.querySelectorAll('text')], ts = nomes.map((t) => t.getBoundingClientRect()), ap = g === 1 ? apoiosDe(nomes) : apoios;
+  const junto = ts.reduce((n, a, i) => n + ts.slice(i + 1).filter((c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 2.5 * z && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 8 * z).length, 0);
   v.remove();
-  return { larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), junto };
+  return { larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), /** o vazio em cima */ topo: b.y, junto, apoios: ap };
 }
 /** quantos nomes o desenho tem nesta altura: a versão baixa de alguns perde a frase de explicação, e não pode entrar no lugar da inteira */
 const nomes = (f: FigFolha, H: number) => (f.tipo === 'svg' ? (f as FigPronta).svgs.find((x) => x.alt === H)?.svg.split('<text').length || 0 : 0);
@@ -153,7 +205,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   useLayoutEffect(() => {
     raiz.current?.querySelectorAll<HTMLElement>('h1').forEach((h) => {
       const f = h.closest<HTMLElement>('.fo-folha');
-      if (!f?.querySelector('.fo-figura')) acertaTitulo(h, () => !f || f.scrollHeight <= f.clientHeight + 1); // com desenho, quem acerta é a Figura
+      if (!f?.querySelector('.fo-figura')) acertaTitulo(h, k, () => !f || f.scrollHeight <= f.clientHeight + 1); // com desenho, quem acerta é a Figura
     });
     // janela baixa: se a folha da direita passa por uma ou duas linhas, os passos do exemplo cedem a sobra que têm em cima e embaixo; a letra não muda
     raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => {
@@ -221,7 +273,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number } | null>(null);
+  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number; /** onde cada texto do desenho se apoia */ apoios: [number, number][] } | null>(null);
   const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
@@ -256,27 +308,28 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     const h1 = fo.querySelector<HTMLElement>('h1');
     if (h1) {
       let antes: typeof o | null = null; // o desenho não diminui nem passa do pé por causa do título
-      acertaTitulo(h1, () => { o = mede(); antes ??= o; return nomes(f, o.H) >= nomes(f, antes.H) && o.H * o.s >= antes.H * antes.s - 0.5 && o.s >= antes.s - 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre); });
+      acertaTitulo(h1, M.k, () => { o = mede(); antes ??= o; return nomes(f, o.H) >= nomes(f, antes.H) && o.H * o.s >= antes.H * antes.s - 0.5 && o.s >= antes.s - 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre); });
     }
     // o desenho ocupa as pautas que sobraram no pé (dono, 31/12/2026); a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
-    const s0 = o.s;
+    const s0 = o.s; let apoios: [number, number][] = [], topo = 0;
     if (h1 && f.tipo === 'svg') {
       const cabe = Math.floor(o.livre / 30) * 30;
       fe.style.setProperty('--ff', String(1 / (s0 * M.k)));
       if (!pe && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
-        const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H); let area = de.w * de.h * o.s * o.s * 1.01;
+        const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H, o.s); let area = de.w * de.h * o.s * o.s * 1.01; topo = de.topo * o.s;
         for (const { alt } of (f as FigPronta).svgs) {
-          const b = beirada(fe, f as FigPronta, alt), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
-          if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || (!de.junto && beirada(fe, f as FigPronta, alt, s / s0).junto)) continue;
-          area = b.w * b.h * s * s; o = { ...o, H: alt, s };
+          const b = beirada(fe, f as FigPronta, alt, s0), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
+          if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || beirada(fe, f as FigPronta, alt, s, s / s0, b.apoios).junto > Math.min(de.junto, b.junto)) continue;
+          area = b.w * b.h * s * s; o = { ...o, H: alt, s }; apoios = b.apoios; topo = b.topo * s;
         }
       }
       // ainda sobrou: pula uma linha antes do desenho, antes da regra e entre os parágrafos
       let n = Math.floor((cabe - Math.ceil(o.H * o.s / 30) * 30) / 30 + 0.02);
-      for (const e of ar) if (n > 1 && e) { e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) || 0) + 30 + 'px'; n--; }
+      for (const [i, e] of ar.entries()) if (n > 1 && e && !(e === fe && topo > (i ? 8 : 26))) { // desenho que já começa com um vazio em cima não ganha outro
+        e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) || 0) + 30 + 'px'; n--; }
     }
     const { H, s } = o;
-    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g ? a : { W, H, s, g }));
+    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g && String(a.apoios) === String(apoios) ? a : { W, H, s, g, apoios }));
   }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
@@ -301,7 +354,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       {t && !pe && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
-          <g dangerouslySetInnerHTML={{ __html: letraIgual(svgDaFigura(f, t.W, t.H, gira ? ang : undefined), t.g) }} />
+          <g dangerouslySetInnerHTML={{ __html: letraIgual(svgDaFigura(f, t.W, t.H, gira ? ang : undefined), t.g, t.apoios) }} />
           {P && <circle className="f-alvo" cx={P.x} cy={P.y} r="16" tabIndex={0} role="slider" aria-label="Ponto P" aria-valuemin={0} aria-valuemax={360} aria-valuenow={Math.round(ang)} aria-valuetext={`${Math.round(ang)} graus`}
             onKeyDown={(e) => { const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 15 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -15 : 0; if (d) { e.preventDefault(); e.stopPropagation(); setAng((a) => (Math.round(a / 15) * 15 + d + 360) % 360); } }} />}
         </svg>

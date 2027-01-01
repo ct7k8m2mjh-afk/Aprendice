@@ -490,9 +490,9 @@
 /* folha cheia: as duas letras na mesma linha */
 .lv .fo-tit.fo-n2{--n:2;--s1:56px;--b1:32px;--s2:76px;--b2:32px}
 .lv .fo-prio h1.fo-tit.fo-n2{display:flex;align-items:baseline;gap:14px}
-.lv .fo-prio h1.fo-tit.fo-n2>.fo-l1,.lv .fo-prio h1.fo-tit.fo-n2>.fo-l2{position:relative;flex:none;top:calc(var(--b2) - .92*var(--s2))}
-/* título em duas ou três pautas: a parte de cima da folha fica sem linha, como o cabeçalho de um caderno */
-.lv .fo-prio h1.fo-tit.fo-n3::before{content:"";position:absolute;z-index:-2;left:-44px;right:-72px;top:-3px;height:84px;background:var(--folha)}
+.lv .fo-prio h1.fo-tit.fo-n2>.fo-l1,.lv .fo-prio h1.fo-tit.fo-n2>.fo-l2{position:relative;flex:none;top:calc(var(--b2) - .92*var(--alta,var(--s2)))}
+/* título em três pautas: a parte de cima da folha fica sem linha, como o cabeçalho de um caderno */
+.lv .fo-prio .fo-folha:has(>h1.fo-n3)::before{height:114px}
 /* uma palavra só: a cursiva, no espaço das duas linhas */
 .lv .fo-tit.fo-so.fo-n2{--s2:80px}.lv .fo-tit.fo-so.fo-n3{--s2:92px;--b2:66px}.lv .fo-tit.fo-so.fo-n4{--s2:104px;--b2:84px}.lv .fo-tit.fo-so.fo-n5{--s2:120px;--b2:114px}
 /* B: a cursiva primeiro, a letra dos títulos embaixo */
@@ -501,8 +501,11 @@
 .lv .fo-prio h1.fo-tb:not(.fo-so)>.fo-l1{font:700 var(--s2)/1.2 var(--escrita);color:var(--lv-p);letter-spacing:0}
 .lv .fo-prio h1.fo-tb:not(.fo-so)>.fo-l2{font:800 var(--s1)/1.21 var(--titulo);color:var(--tinta);letter-spacing:-.03em}
 .lv .fo-prio h1.fo-tb:not(.fo-so)>.fo-l2::after{top:calc(.969*1em - 4px)}
+/* a cursiva em cima precisa de mais folha para o alto da maiúscula */
+.lv .fo-tb:not(.fo-so).fo-n3{--s1:42px;--b1:22px;--s2:62px;--b2:68px}
+.lv .fo-tb:not(.fo-so).fo-n4{--s1:50px;--b1:32px;--s2:76px;--b2:84px}
 /* C: título de capa, a cursiva bem maior, encostada na linha de cima */
-.lv .fo-tc:not(.fo-so).fo-n2{--s1:50px;--s2:80px}
+.lv .fo-tc:not(.fo-so).fo-n2{--s1:50px;--s2:78px}
 .lv .fo-tc:not(.fo-so).fo-n3{--s1:40px;--b1:8px;--s2:76px;--b2:66px}
 .lv .fo-tc:not(.fo-so).fo-n4{--s1:46px;--b1:12px;--s2:96px;--b2:84px}
 .lv .fo-tc:not(.fo-so).fo-n5{--s1:54px;--b1:24px;--s2:116px;--b2:114px}
