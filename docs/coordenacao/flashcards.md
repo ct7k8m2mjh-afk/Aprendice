@@ -24,7 +24,7 @@ Endereços: `?m=bio&so=venc`, `novos` ou `treino` abre a sessão; `&mod=B08`, um
 - **Corretor:** `logica/correcao.ts` (certo, quase, errado) e `logica/grafia.ts` (acento e letra trocada).
 - **Sessão e revisão:** `logica/sessaoFlash.ts`, `logica/revisao.ts`, `estado/notaFlash.ts`, `estado/tirados.ts` (os do "Não").
 - **Texto dos cartões:** `app/conteudo-fonte/flash/<matéria>.json` (Bio, Mat, Por, Quí) e `app/conteudo-fonte/materias/<matéria>.json` (as outras). Trocou o fato, id novo; só a pergunta, mesmo id.
-- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo e `conserta.py` mostra como acertar um desenho com as próprias peças, sem gastar crédito.
+- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo; `conserta.py`, `pecas.py`, `rede.py` e `cidade.py` mostram como tirar, repetir ou montar peças de desenhos que já temos, sem gastar crédito.
 - **Testes** (`testes/`): `flash*`, `baralhoMateria`, `cartaoVitrine`, `corCartao`, `correcao20`, `fimRodada`, `grafia`, `menuMaterias`, `pistaForca`, `previasFlash`. Conteúdo: `app/scripts/confere_flash.ts`.
 
 ## 3. O que não muda sem Aprovo
@@ -57,5 +57,6 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
 
 ## 5. Erros que já aconteceram
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
+- A pergunta nova parou de explicar o assunto e o desenho antigo passou a dar a resposta: `geo-d038`, `geo-d033`, `fs-d062`, `fis-d071`, `bio-d001` e `qui-d066` (01/01/2027). Olhe também o que o corretor aceita (`aceita`): se a cena, dita em palavras comuns, vale como certa, o desenho entrega.
 - O cartão mudou e os botões da matéria e do Início ficaram 8 dias com o antigo (22 a 30/12).
 - Clique duplo desfazia o que o primeiro clique fez (30/12): todo botão que troca de função espera 600 ms.
