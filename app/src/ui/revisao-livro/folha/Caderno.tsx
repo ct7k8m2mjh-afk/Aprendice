@@ -12,7 +12,7 @@ import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { abreConta, abreRegra, alinhaIguais, assenta, fecha, reparte, tocaNaTabela } from './pauta';
+import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, reparte, tiraCartao, tocaNaTabela } from './pauta';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -213,18 +213,26 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
       return { H, s, livre };
     };
-    regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota');
+    regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
     assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
+    type Medida = ReturnType<typeof mede>;
     let o = mede(), corta = 0; // corta: a beirada vazia do desenho que passaria do pé da folha
+    const naoCabe = (x: Medida) => x.livre < x.H * x.s - 0.5;
+    /** o desenho do tamanho de `a` usa o vazio que já existe em volta dele: sobe até duas linhas, e a beirada vazia de baixo não conta */
+    const encaixa = (a: Medida) => {
+      const v = vazioDaFigura(fe, f, a.H, a.s), ant = fe.previousElementSibling as HTMLElement | null, y = fe.offsetTop, vao = y - (ant ? ant.offsetTop + ant.offsetHeight : 0) + v.cima - (pe ? 14 : 0); // na cena, um quadro sobe até 13 acima do último
+      const sobra = fo.clientHeight - resto - y - a.H * a.s - pe + (pe ? 0 : v.baixo), cima = fe.classList.contains('fo-topo0') ? undefined : [0, 30, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
+      if (cima === undefined) return false;
+      fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px'; corta = Math.max(0, y - cima + Math.ceil(a.H * a.s / 30) * 30 + pe - (fo.clientHeight - resto)); o = { ...a, livre: a.H * a.s }; return true;
+    };
     if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela: sempre que elas se tocariam, e nas outras se o desenho continuar grande
       assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k); regra.classList.add('fo-folga'); o = mede();
-      if (o.H * o.s < a.H * a.s - 0.5 || o.livre < o.H * o.s) { // o desenho continua do mesmo tamanho e usa o vazio que já existe em volta dele
-        const v = vazioDaFigura(fe, f, a.H, a.s), ant = fe.previousElementSibling as HTMLElement | null, y = fe.offsetTop, vao = y - (ant ? ant.offsetTop + ant.offsetHeight : 0) + v.cima - (pe ? 14 : 0); // na cena, um quadro sobe até 13 acima do último
-        const sobra = fo.clientHeight - resto - y - a.H * a.s - pe + (pe ? 0 : v.baixo), cima = fe.classList.contains('fo-topo0') ? undefined : [0, 30, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
-        if (cima !== undefined) { fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px'; corta = Math.max(0, y - cima + Math.ceil(a.H * a.s / 30) * 30 + pe - (fo.clientHeight - resto)); o = { ...a, livre: a.H * a.s }; }
+      if ((o.H * o.s < a.H * a.s - 0.5 || naoCabe(o)) && !encaixa(a) && (naoCabe(o) || (!toca && o.H * o.s < a.H * a.s * 0.8))) { // folha cheia
+        if (toca) for (const la of [46, 42, 38, 34]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * 0.8) break; }
+        else { regra.classList.remove('fo-folga'); assenta(fo, M.k); o = mede(); }
       }
-      if (!toca && (o.H * o.s < a.H * a.s * 0.8 || (o.livre < o.H * o.s && o.livre < a.livre))) { regra.classList.remove('fo-folga'); corta = 0; o = mede(); }
     }
+    if (naoCabe(o)) encaixa(o);
     // o desenho usa as linhas que sobraram no pé; a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s;
     if (!pe && !corta && f.tipo === 'svg' && !fe.classList.contains('fo-topo0') && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce

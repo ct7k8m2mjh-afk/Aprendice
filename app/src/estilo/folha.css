@@ -598,6 +598,10 @@
 .lv .fo-prio .fo-sem-enun .fo-ex .fo-q{margin-bottom:0}
 .lv .fo-prio .fo-sem-tab .fo-sec>h2+.fo-tab{margin-top:-5px}
 .lv .fo-prio .fo-junto .fo-ex ol{row-gap:0}
+/* folha cheia demais: o subtítulo entra na linha do texto, como num livro */
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>:is(h2,h2+p){display:inline}
+.lv .fo-prio .fo-corrido .fo-sec>h2+p::before{content:"  "}
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>h2{line-height:0}
 .lv .fo-prio .fo-junto .fo-ex li+li{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lv-p) 30%,transparent)}
 .lv .fo-prio .fo-ex li{height:auto;align-items:start;box-shadow:none}
 .lv .fo-prio .fo-ex li>i,.lv .fo-prio .fo-ex li>.fo-num{margin-top:2px}
@@ -619,11 +623,19 @@
 .lv .fo-prio .fo-regra .fo-g .fo-fr:not(.fo-fr .fo-fr):is(.fo-perna,:has(>i:first-of-type sub))>i:first-of-type{top:-.2em;padding-bottom:0}
 .lv .fo-prio .fo-regra .fo-g .fo-fr:not(.fo-fr .fo-fr)>i:last-of-type{padding-top:.12em}
 /* as tabelas: a linha escrita em cima do fio */
-.lv .fo-prio .fo-folha :is(th,td){height:30px;line-height:30px;vertical-align:top}
+/* o fio de cima é sombra: a borda somava um pixel em cada linha, e a tabela comprida saía da pauta */
+.lv .fo-prio .fo-folha :is(th,td){height:30px;line-height:30px;vertical-align:top;border-top:0!important}
+.lv .fo-prio .fo-folha tr+tr>*,.lv .fo-prio .fo-folha thead+tbody tr:first-child>*{box-shadow:inset 0 1px 0 var(--linha)}
 .lv .fo-prio .fo-folha tr.fo-alta>*{height:60px}
-.lv .fo-prio .fo-cel{display:inline-block;line-height:30px}
+.lv .fo-prio .fo-cel{display:block;line-height:30px}
 .lv .fo-prio .fo-regra.fo-quadro.fo-folga tbody tr+tr>*{padding-top:30px}
 .lv .fo-prio .fo-regra.fo-quadro.fo-cab tbody tr:first-child>*{padding-top:30px}
+/* folha cheia: a tabela é um cartão colado por cima da pauta, com linhas dela, todas iguais (pauta.ts, cartao) */
+.lv .fo-prio.fo-prio .fo-regra.fo-quadro.fo-justa::before{background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa table{position:relative}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody :is(th,td){height:var(--la);padding-block:0;vertical-align:middle}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr>*{box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa:not(:has(thead)) tbody tr:first-child>*{box-shadow:none}
 .lv .fo-prio .fo-regra .fo-t{line-height:30px}
 .lv .fo-prio .fo-regra.fo-aberta .fo-t{line-height:60px;margin-top:-30px}
 .lv .fo-prio .fo-regra.fo-nota .fo-n{margin-top:30px}

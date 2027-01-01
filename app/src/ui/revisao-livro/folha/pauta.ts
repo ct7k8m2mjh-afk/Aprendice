@@ -28,8 +28,11 @@ function bases(es: HTMLElement[], y0: number, k: number): { y: number; fr: boole
   return o;
 }
 export function assenta(f: HTMLElement, k: number): void {
-  const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent), y0 = f.getBoundingClientRect().top;
-  es.forEach((e) => { e.style.top = '0px'; });
+  const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent && !e.closest('.fo-justa table')), y0 = f.getBoundingClientRect().top;
+  es.forEach((e) => {
+    e.style.top = '0px'; if (!e.matches('.fo-cel')) return;
+    e.style.height = ''; const h = e.offsetHeight; if (h > PAUTA + 1) e.style.height = Math.max(1, Math.ceil(h / PAUTA - 0.55)) * PAUTA + 'px'; // a raiz e a fração não dão conta certa
+  });
   const bs = bases(es, y0, k), chao = new Map<Element, number>(); // a linha em que assenta a primeira letra de cada passo e de cada linha de tabela
   es.forEach((e, i) => {
     const { y, fr } = bs[i], par = e.closest('li,tr'), junto = par && chao.get(par);
@@ -138,6 +141,9 @@ const BORDA = 10;
 export function fecha(f: HTMLElement, k: number): void {
   for (const c of f.querySelectorAll<HTMLElement>('.fo-regra,.fo-ex,.fo-tab,.fo-cuid')) {
     const t = tintaDe(c, k), b = c.getBoundingClientRect(); if (!Number.isFinite(t.cima)) continue;
+    if (c.classList.contains('fo-justa')) { // o cartão: a borda é a da tabela
+      const q = c.querySelector('table')!.getBoundingClientRect(), n = c.querySelector('.fo-n'); t.cima = q.top + (BORDA - 2) * k; if (!n) t.baixo = q.bottom - (BORDA - 2) * k;
+    }
     c.style.setProperty('--cima', ((t.cima - b.top) / k - BORDA).toFixed(1) + 'px'); c.style.setProperty('--baixo', ((b.bottom - t.baixo) / k - BORDA).toFixed(1) + 'px');
   }
 }
@@ -147,24 +153,39 @@ export function tocaNaTabela(t: HTMLElement, k: number): boolean {
 }
 
 /**
+ * Folha cheia: a tabela que não cabe pulando linha vira um cartão colado na folha, com as linhas dela, todas da mesma altura (`la`), por cima da
+ * pauta. Embaixo dele a folha volta para a pauta. Devolve se a tabela tem linha que encosta na de cima.
+ */
+export function cartao(q: HTMLElement, la: number, k: number): boolean {
+  q.classList.remove('fo-folga', 'fo-cab'); q.classList.add('fo-justa'); q.style.setProperty('--la', la + 'px');
+  const t = q.querySelector<HTMLElement>('table')!; t.style.marginBottom = '';
+  q.querySelectorAll<HTMLElement>('.fo-cel').forEach((c) => { c.style.top = '0px'; c.style.height = ''; });
+  t.style.marginBottom = (PAUTA - (t.offsetHeight % PAUTA)) % PAUTA + 'px';
+  const ls = [...t.querySelectorAll('tr')].map((l) => letrasDe(l)); return ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 2));
+}
+export function tiraCartao(q: HTMLElement): void { q.classList.remove('fo-justa'); const t = q.querySelector('table'); if (t) t.style.marginBottom = ''; }
+
+/**
  * Quantas linhas vazias: entre os passos, uma; entre blocos, uma, ou duas quando sobra folha, nunca três; e uma entre "Exemplo" e a caixa dele. Folha
  * cheia se aperta nesta ordem, só até caber: a linha do subtítulo para a tabela, a do enunciado para o primeiro passo, a do pé e, por último, a dos
- * passos, e aí um risco fino separa um do outro. A conta não diminui; só se nem assim couber (fo-cheia).
+ * passos, e aí um risco fino separa um do outro. Depois disso o subtítulo entra na linha do texto (fo-corrido). A conta não diminui; só se nem assim couber (fo-cheia).
  */
 export function reparte(d: HTMLElement, k: number): void {
   const ol = d.querySelector<HTMLElement>('.fo-ex ol'), pe = d.querySelector<HTMLElement>('.fo-pe'), blocos = [...d.querySelectorAll<HTMLElement>('.fo-sec~.fo-sec,.fo-cuid')], ult = blocos[blocos.length - 1];
   blocos.forEach((b) => { b.style.marginTop = ''; });
-  d.classList.remove('fo-cheia', 'fo-sem-tab', 'fo-sem-enun', 'fo-junto');
+  d.classList.remove('fo-cheia', 'fo-sem-tab', 'fo-sem-enun', 'fo-junto', 'fo-corrido');
   if (!ol || !pe || !ult) return;
   const lis = [...ol.children] as HTMLElement[]; lis.forEach((l) => { l.style.marginTop = ''; });
   const sobra = () => Math.floor((pe.offsetTop - ult.offsetTop - ult.offsetHeight) / PAUTA + 0.02), cabe = (pe2: number) => sobra() >= pe2 && d.scrollHeight <= d.clientHeight + 1;
   if (!cabe(1) && d.querySelector('.fo-sec>h2+.fo-tab')) d.classList.add('fo-sem-tab');
   if (!cabe(1)) d.classList.add('fo-sem-enun');
+  // a resposta grande do primeiro passo encostaria no enunciado: a linha dele fica, e quem se aperta são os passos
+  const q = d.querySelector('.fo-ex .fo-q'); if (q && d.classList.contains('fo-sem-enun') && tocam(letrasDe(q), letrasDe(lis[0]), k, 2)) d.classList.remove('fo-sem-enun');
   if (!cabe(0)) {
     d.classList.add('fo-junto');
     // o passo que encostaria no de cima continua com a linha dele: motivo com motivo, conta com conta
     const perto = (i: number) => [1, 2].some((c) => tintaDe(lis[i].children[c], k).cima - tintaDe(lis[i - 1].children[c], k).baixo < 2 * k);
     const solta = () => { for (let i = 1; i < lis.length; i++) { lis[i].style.marginTop = ''; if (perto(i)) lis[i].style.marginTop = PAUTA + 'px'; } };
-    solta(); if (!cabe(0)) { d.classList.add('fo-cheia'); solta(); }
+    solta(); if (!cabe(0)) d.classList.add('fo-corrido'); if (!cabe(0)) { d.classList.add('fo-cheia'); solta(); }
   } else if (sobra() - 1 >= blocos.length) blocos.forEach((b) => { b.style.marginTop = 2 * PAUTA + 'px'; });
 }
