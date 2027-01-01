@@ -1,7 +1,8 @@
 # Flashcards que faltam: primeiro lote (01/01/2027)
 
 57 conteúdos com 30 questões ou mais e nenhum flashcard. Resultado: **48 ganharam cartão (56 cartões)** e **9 ficaram
-sem cartão**, com o motivo. Nada daqui está no site: cada cartão espera o desenho.
+sem cartão**, com o motivo. **Entraram no ramo do site em 01/01/2027**, com os 56 desenhos (ver `desenhos-51.md`) e os
+`ajustes-ao-juntar.json` aplicados: daqui em diante, corrigir o cartão no arquivo da matéria, não aqui.
 
 | Arquivo | O que é |
 |---|---|
@@ -13,7 +14,7 @@ sem cartão**, com o motivo. Nada daqui está no site: cada cartão espera o des
 | `lentes/` | os 66 achados da coordenação (`coordenacao.json`), fatos, leitores às cegas e as 1.120 respostas de teste |
 | `prova.sh`, `mede.ts` | somam os cartões aos do site numa cópia, rodam os testes e medem o corretor |
 
-## Para pôr no site (depois do desenho)
+## Como foi posto no site (serve para o próximo lote)
 1. Gerar o desenho de cada cartão pela `_cena` e conferir se não entrega a resposta nem contradiz o fato.
 2. Somar a `flash` de cada matéria os cartões, sem os campos `_`: Biologia, Química, Matemática e Português em
    `app/conteudo-fonte/flash/`; Física, História e Geografia em `app/conteudo-fonte/materias/`.
