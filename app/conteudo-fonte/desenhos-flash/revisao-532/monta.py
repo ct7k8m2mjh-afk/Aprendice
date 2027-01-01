@@ -14,6 +14,6 @@ def faz(i):
     d=(T[i] if i in T else lambda d:d)(abre(i))
     if i in LIMPA: q=LIMPA[i] and [f(d,*v) for v in LIMPA[i]]; d=limpa(d,fundo_de(i),q,q)
     salva(i,V[i](d) if i in V else d); return i
-if __name__=='__main__':
+if __name__=='__main__':      # his-d068 e qui-d044 foram gerados de novo depois desta revisão (gerados.py) e ficam de fora
     assert os.environ.get('ENTRA'),'diga em ENTRA a pasta com os desenhos de antes'
-    with ProcessPoolExecutor(4) as x: print(len(list(x.map(faz,sys.argv[1:] or sorted({*T,*V})))))
+    with ProcessPoolExecutor(4) as x: print(len(list(x.map(faz,sys.argv[1:] or sorted({*T,*V}-{'his-d068','qui-d044'})))))
