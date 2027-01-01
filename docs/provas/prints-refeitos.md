@@ -1116,3 +1116,36 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Unesp 2019) | 20 | P3df8b10 | 700x2849 | 700x2733 | PDF do Objetivo, folhas 21, 23 e 24: volta a primeira linha do texto ("Entre 11 de fevereiro e 03 de junho de 2018, o Museu de") |
 | 2027-01-01 | uema-paes-2026 | 4 | P704392f2 | 1000x549 | 1000x534 | a 2ª linha do texto estava cortada e repetida pela metade na emenda; as duas metades foram encaixadas, sem tocar no resto |
 | 2027-01-01 | uema-paes-2026 | 5 | P3b461aba | 1000x533 | 1000x518 | igual ao nº 4 (mesmo texto de apoio) |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 27 | P003f179 | 786x537 | 700x1176 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2016) | 6 | P43bdc69 | 785x806 | 700x2316 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Unesp 2019) | 71 | P468912c | 785x1239 | 700x1657 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2017) | 46 | P5e6ece7 | 785x809 | 700x1796 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2015) | 8 | Pa927e11 | 700x1133 | 700x1688 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2017) | 31 | 278973d0 | 745x480 | 700x1846 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 5 | 489813f1 | 745x377 | 700x2002 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 32 | 865aa9f8 | 745x566 | 700x1796 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Unesp 2021) | 59 | Pd553662 | 700x1961 | 700x2257 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Unesp 2021) | 58 | Pf440dfb | 785x865 | 700x1328 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2017) | 30 | b4a718ae | 745x763 | 700x2117 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
+| 2027-01-01 | protótipo (Fatec 2017) | 32 | b4e59de5 | 745x527 | 700x1534 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 31 | bb65cd86 | 745x261 | 700x1642 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
+| 2027-01-01 | protótipo (Fatec 2017) | 33 | ca0b2984 | 745x807 | 700x1787 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 2 | d3f6deb4 | 745x602 | 700x2203 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2017) | 4 | d6e49c70 | 700x1309 | 700x1747 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 30 | ddea88c2 | 745x308 | 700x1685 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
+| 2027-01-01 | protótipo (Unesp 2014) | 7 | P0782335 | 700x2149 | 700x2604 | ilustração de Carlo Giovani, citada no comando, que faltava |
+| 2027-01-01 | protótipo (Unesp 2019) | 7 | P341e044 | 700x3184 | 700x3058 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Unesp 2018) | 17 | P360a4da | 700x2400 | 700x2384 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Famema 2023) | 2 | P3e9e057 | 700x2769 | 700x2727 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Unesp 2014) | 9 | P458c424 | 700x1978 | 700x2429 | ilustração de Carlo Giovani, citada no comando, que faltava |
+| 2027-01-01 | protótipo (Famema 2023) | 5 | P5f1d0cf | 700x2874 | 700x2796 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Fatec 2017) | 51 | P784699b | 785x556 | 700x1990 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2019) | 54 | P7ee3116 | 700x1592 | 700x2388 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
+| 2027-01-01 | protótipo (Unesp 2022) | 10 | P8a92fa5 | 700x3302 | 700x2356 | alternativa E inteira: o PDF do cursinho a cortou; refeito pelo caderno oficial da Unesp |
+| 2027-01-01 | protótipo (Unesp 2015) | 20 | P94b990a | 700x3093 | 700x3003 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Unesp 2019) | 5 | P9a843fa | 700x3285 | 700x3147 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Unesp 2014) | 6 | P9f49ab5 | 700x1936 | 700x2400 | ilustração de Carlo Giovani, citada no comando, que faltava |
+| 2027-01-01 | protótipo (Unesp 2014) | 10 | Pa52d2cf | 700x2051 | 700x2500 | ilustração de Carlo Giovani, citada no comando, que faltava |
+| 2027-01-01 | protótipo (Unesp 2015) | 18 | Pf5c512a | 700x3020 | 700x2932 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | protótipo (Fatec 2015) | 52 | Pf5fd9d0 | 771x505 | 700x3209 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Fatec 2014) | 50 | Pff3c449 | 700x2731 | 700x2587 | última linha da folha, que estava cortada ou raspada na emenda |
