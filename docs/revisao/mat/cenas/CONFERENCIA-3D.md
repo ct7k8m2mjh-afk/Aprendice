@@ -25,7 +25,7 @@ Para rodar assim que o corpo 3D (remendo da sessão do mascote) entrar no `revis
 4. Conferência completa: `ferramentas/coordenacao/confere.sh`.
 5. Lighthouse na página e registro de desempenho com a cena tocando: a animação não pode engasgar (quadro acima de 50 ms) no computador de teste.
 
-## 2. No olho, em 1280 × 800, 1440 × 900 e 1366 × 657, claro e escuro, do começo ao fim
+## 2. No olho, em 1440 × 900, 1366 × 657 e 1280 × 720, claro e escuro, do começo ao fim
 
 - `boca-*.png`: M de lábios fechados; A mais aberta; O e U redondas; F com o lábio de baixo no de cima (ele não tem dente); fechada entre palavras.
 - `olhar.png`: no aluno nas falas; no número na hora da língua.
@@ -33,11 +33,12 @@ Para rodar assim que o corpo 3D (remendo da sessão do mascote) entrar no `revis
 - É o camaleão original do dono: comparar lado a lado com a folha do laboratório do mascote. Sem dente, sem branco do olho, sem dedo de gente, sem objeto na mão, sem garganta inflada; a cor nunca passa pelo cinza.
 - Ele e o cenário parecem do mesmo desenho (luz, contorno, tamanho).
 - Quem pede menos movimento vê o quadro final parado.
-- Borrão (`ferramentas/visual/borrao.cjs`), claro e escuro: no fim, "2 horas" é o que mais aparece.
+- Borrão (`ferramentas/visual/borrao.cjs`), claro e escuro: no fim, "2 horas" é o que mais aparece dentro do desenho.
+- "2 horas" não é maior que o título da página, nas três janelas. Medido em 31/12/2026: 50,6, 39,7 e 43,7 px, com o título em 35 (hoje) e 58 (proposta `titulo-caderno`). Com 58, passa; se o dono recusar, a resposta tem de diminuir.
 
 ## 3. Três pessoas que não viram nada
 
-Três agentes novos, um por vez, sem ler código nem documento e sem saber do que se trata. Cada um recebe só os quadros da cena no tamanho real (1440 × 900, 10 por segundo, em ordem), assiste uma vez e responde nesta ordem, sem voltar:
+Três agentes novos, um por vez, sem ler código nem documento e sem saber do que se trata. Cada um recebe só os quadros da cena no tamanho real (10 por segundo, em ordem), numa janela diferente (1440 × 900 claro, 1366 × 657 escuro, 1280 × 720 claro), assiste uma vez e responde nesta ordem, sem voltar:
 
 1. O que aconteceu? Qual é a resposta e como se chegou nela?
 2. O personagem parece dizer as palavras do balão?
@@ -45,9 +46,11 @@ Três agentes novos, um por vez, sem ler código nem documento e sem saber do qu
 4. Ele está parado ou animado?
 5. Que bicho é, e ele é um desenho plano ou tem volume?
 6. Algo atrapalhou a leitura da conta?
+7. Que cara ele faz?
+8. O que você olhou primeiro?
 
-Passa com 3 de 3 em: "2 horas" com o raciocínio (60t + 90t = 300, 150t = 300, 300 dividido por 150); "sim"; "para mim"; "animado"; "camaleão, com volume". O que qualquer um apontar na pergunta 6 é conserto.
+Passa com 3 de 3 em: "2 horas" com o raciocínio (60t + 90t = 300, 150t = 300, 300 dividido por 150); "sim"; "para mim"; "animado"; "camaleão, com volume"; uma cara alegre; e, na pergunta 8, ele ou os carros, nunca um defeito. Sem isso o pacote não sai. O que qualquer um apontar na pergunta 6 é conserto.
 
 ## 4. Revisor separado e pacote
 
-O agente `revisor-design` compara com o DESIGN.md e lista as diferenças; corrigir até não sobrar nenhuma. Depois, o pacote `docs/coordenacao/em-espera/rev-camaleao-carros-3/`: antes (o que está no ar) e depois, claro e escuro, vídeo inteiro, vídeo do rosto falando de perto, arquivo para mexer, fotos com o dobro de pontos, título e no máximo 2 frases. Uma proposta só.
+O agente `revisor-design` compara com o DESIGN.md e lista as diferenças; corrigir até não sobrar nenhuma. Depois, o pacote `docs/coordenacao/em-espera/rev-camaleao-carros-3/`: antes (o que está no ar) e depois, claro e escuro, vídeo inteiro, vídeo do rosto falando de perto, arquivo para mexer, fotos com o dobro de pontos, título e no máximo 2 frases. Uma proposta só, num remendo de um commit que entra sozinho na ponta do ramo do site. Vai à coordenação geral, que põe na página do dono.

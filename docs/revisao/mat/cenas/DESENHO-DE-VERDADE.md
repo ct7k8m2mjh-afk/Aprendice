@@ -1,5 +1,7 @@
 # Desenho de verdade nas animações (pedido do dono, 30/12/2026)
 
+> **Registro; a regra de hoje está em `docs/revisao/FORMATO-LICAO.md`.** Quem põe proposta na página do dono é só a coordenação geral.
+
 **Estado (30/12, 17h):** vaso e "frase ao lado do que muda" com Aprovo. Muro, caixa e mover com Peço mudanças: faça a [rodada 2](#rodada-2-respostas-de-3012-17h), no fim deste arquivo. As partes 1 a 4 continuam valendo como estilo.
 
 Quem faz: a sessão "Designer — revisão". A coordenação geral melhora o pedido, passa a tarefa, confere, junta e publica; ela não desenha.
@@ -276,7 +278,7 @@ A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a pr
 - **Leitura:** hoje a frase aparece escrita ao lado e o camaleão só pega as bolas. Agora a frase é a fala dele: sai dele, ele olha para o aluno quando fala e aponta para o número de que está falando (com a mão, o rabo ou a língua), na hora em que esse número muda na conta.
 - **A fala ensina a conta**, não narra o desenho: "Tirei uma azul: sobram 2 azuis em 4", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
 - **É o mascote oficial** (seção 4 deste arquivo e `docs/mascote/` do ramo `claude/compassionate-galileo-r6foxn`): mesmas cores e proporções. As peças prontas da cena estão no ramo `revisao-motor-imagem` (`camaleao.mjs`, `bote.mjs`, `G20-2.mjs`).
-- **Ele tem rosto:** olhos que se movem cada um para um lado (como o bicho de verdade), pálpebra, boca que abre só enquanto fala. Entre uma fala e outra, quieto: quem se mexe sem motivo distrai da conta.
+- **Ele tem rosto:** olhos que se movem cada um para um lado (como o bicho de verdade), pálpebra, boca que fala. Entre uma fala e outra ele continua vivo (dono, 31/12/2026: "Quero ele mais animado.").
 - **Referência antes:** três personagens que explicam em desenho 2D (como o balão nasce da boca, para onde o personagem olha, quanto tempo a fala fica) e dois vídeos de camaleão de verdade (olho, mão, língua).
 - **Sem som**, sem pausa, com "Assistir de novo"; "reduzir movimento" mostra a figura final com a última fala.
 - **Prova de sim ou não:** quem vê só o vídeo, sem o texto da página, diz de onde saiu cada número da conta e responde "quem explicou?" com "o camaleão".
@@ -297,7 +299,7 @@ A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a pr
 2. **Anda pelo desenho, com os pés nele.** Na régua dos 300 km, na linha do eixo, na borda da mesa: ele vai até a parte de que fala e agarra ali. Não flutua nem aparece do nada.
 3. **Leva o número com a língua.** O número que hoje viaja sozinho do desenho para a conta vai grudado na ponta da língua. Vale a regra: nada se mexe sozinho.
 4. **Um olho no aluno, outro no número.** Os olhos dele giram separados: é natural dele, e diz ao aluno para onde olhar.
-A fala é escrita à mão, sai dele (rabinho curto até a boca), uma ideia por vez, e ensina a conta. A boca só abre enquanto fala. Entre as falas, quieto.
+A fala é escrita à mão, sai dele (rabinho curto até a boca), uma ideia por vez, e ensina a conta. A boca diz cada palavra, e entre as falas ele continua vivo (dono, 31/12/2026).
 
 **Nos carros:** ele está na régua embaixo da estrada. A cada hora, percorre um pedaço azul (60) ou laranja (90) e muda de cor junto; quando os carros se encontram, ele está no ponto do encontro; leva o 60, o 90 e o 300 para a equação. A conta e o "2 horas" continuam sendo as maiores letras, e o carro continua sendo do problema: o camaleão não toma o lugar dele. **Na caixa:** os mesmos quatro gestos; ele já tira as bolas com a língua.
 
