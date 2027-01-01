@@ -12,7 +12,7 @@ Leia antes de mexer em qualquer coisa da Revisão. Os caminhos sem pasta partem 
 ## A aba Revisão não pode ter questões (dono, 07/12/2026)
 Nas palavras dele: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"
 
-A aba só pode ter conteúdo teórico (texto, imagem, animação) e a entrada dos flashcards. O "Confira" do livro de Matemática, aprovado em 13/12/2026, continua. A regra inteira está no `CLAUDE.md`. Ainda não aplicado no site: ver `docs/coordenacao/QUADRO.md`.
+A aba só pode ter conteúdo teórico (texto, imagem, animação) e a entrada dos flashcards. O "Confira" do livro de Matemática, aprovado em 13/12/2026, continua. A regra inteira está no `CLAUDE.md`. Falta só "Questões marcadas", que espera um lugar novo: ver `docs/coordenacao/QUADRO.md`.
 
 ## O que ler para cada tarefa
 | Tarefa | Leia | Para que serve |

@@ -17,7 +17,7 @@ import { metaDoDia } from '../logica/perfil';
 export { metaDoDia };
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
-import { nomeProva } from '../ui/revisao/AgendaRevisao';
+import { nomeProva } from '../dados/provas';
 import { CartaoProva, useProvaAberta } from '../ui/inicio/CartaoProva';
 import { BoasVindas, Continuar } from '../ui/inicio/Continuar';
 import { FlashcardsInicio } from '../ui/inicio/FlashcardsInicio';

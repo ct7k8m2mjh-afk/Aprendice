@@ -286,11 +286,7 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
 .rv-notas .nota kbd { position: static; }
 /* correção sem resolução publicada */
 .rv-sr-p { margin-top: 12px; color: var(--lapis); }
-/* listas da Revisão (?aba=...). 768: até 900px a lista das matérias fica numa coluna (a linha da questão não aperta o
-   título em 3 linhas); no celular, na linha da questão o título vem em cima, inteiro, e a etiqueta embaixo */
-@media (max-width: 900px) {
-  .grade.g2.rv-mats { grid-template-columns: minmax(0, 1fr); }
-}
+/* lista com etiqueta na frente: no celular o título vem em cima, inteiro, e a etiqueta embaixo */
 @media (max-width: 700px) {
   .linha-lista:has(> .etq:first-child) { display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: 12px; row-gap: 6px; }
   .linha-lista > .etq:first-child { grid-row: 2; grid-column: 1; justify-self: start; min-width: 0; }
@@ -425,16 +421,6 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
 
 /* Questão Aprendice: a correção em 4 blocos dentro do slide, sem um cartão dentro do outro (revisão de 19/11/2026, item 20) */
 .es-res .resolucao { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
-
-/* Revisão das questões por matéria (dono, 28/11/2026, "opção A, com uma forma branca nas provas"): o cartão de cada
-   matéria fica na cor forte da matéria, com o nome e o botão em branco; cada prova é uma forma clara dentro dele */
-.rv-mats > .bloco { background: linear-gradient(120deg, color-mix(in srgb, var(--p) 92%, #17110A), color-mix(in srgb, var(--p) 76%, #17110A)); border-color: transparent; }
-.rv-mats > .bloco > .cab-sec h2 { color: #FCFAF5; }
-.rv-mats > .bloco > .cab-sec .ponto { background: #FCFAF5; }
-.rv-mats > .bloco > .cab-sec .btn { background: #FCFAF5; color: color-mix(in srgb, var(--p) 85%, #17110A); border-color: transparent; }
-.rv-mats > .bloco > .linha-lista { background: var(--folha); border: 0; border-radius: 12px; padding-left: 12px; padding-right: 12px; margin-top: 8px; }
-.rv-mats > .bloco > .linha-lista + .linha-lista { border-top: 0; }
-.rv-mats > .bloco > .fraco { color: #FCFAF5; opacity: .9; }
 
 /* ============ Revisão: tela inicial "Escolha uma matéria e revise." (maquete aprovada pelo dono, 03/12/2026) ============
  * Nove cartazes pintados (papel rasgado, tinta, fita crepe, peças ilustradas) sobre o fundo comum a todas as abas
