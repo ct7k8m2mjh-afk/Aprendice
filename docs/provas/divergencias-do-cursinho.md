@@ -59,11 +59,13 @@ O gabarito não mudou em nenhuma.
 
 ## Ainda com o print do cursinho
 
-99 questões: 85 da Fatec em que o caderno usa a folha inteira (a letra ficaria menor na tela) e 14 sem caderno original
-achado (Famema 2022 e 2023, Fuvest 2023 e 2024). Nas 85, o texto comparado por programa mostra estas diferenças:
+Atualizado em 01/01/2027. Das 99 que faltavam:
 
-| id | o cursinho | a prova |
-|---|---|---|
-| P43bdc69 | procedimentos conhecidos de divisão | processos conhecidos de divisão |
-| Pa927e11 | glicêmia | glicemia |
-| 484d2f30 | colocada | colocado |
+- 39 da Fatec, só de texto, passaram a aparecer escritas, copiadas do caderno.
+- 2 da Fuvest 2023 (`Paa70e00` e `P3208cd3`) passaram a usar o recorte do caderno oficial que o site já tinha.
+- 2 saíram do ar: `P3dc8c4d` (Famema 2022 nº 4, anulada) e `Pa4e310d` (Fuvest 2024 nº 48, duas respostas aceitas).
+- 46 da Fatec, com figura, continuam como estão: o caderno usa a folha inteira e a letra ficaria menor na tela. Duas tinham uma
+  palavra diferente da prova, acertada no texto (o print do cursinho continua com o erro): `Pa927e11` (glicêmia, na prova
+  glicemia) e `484d2f30` (colocada, na prova colocado).
+- 10 da Famema 2023 continuam como estão. O texto de todas foi comparado, palavra por palavra, com o caderno da versão 3 e é igual;
+  só a ordem das alternativas muda, porque o cursinho resolveu outra versão. Trocar o print exigiria trocar também a letra certa.

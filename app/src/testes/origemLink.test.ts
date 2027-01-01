@@ -19,6 +19,23 @@ describe('origem do link da questão', () => {
     expect(origemDoLink('https://arquivos.qconcursos.com/prova/arquivo_prova/1/p.pdf').tipo).toBe('terceiros');
     expect(origemDoLink('https://storage.googleapis.com/b/p.pdf').tipo).toBe('hospedado');
   });
+  it('cópia do próprio caderno: caderno, e não resolução (01/01/2027)', () => {
+    const caderno = 'Caderno da prova, em arquivo hospedado na internet', p = 'https://www.curso-objetivo.br/vestibular/resolucao-comentada/';
+    for (const u of ['unesp/2019/1fase/unesp2019_1fase_prova.pdf', 'alberteinstein/2027/alberteinstein2027_prova_I.pdf', 'siriolibanes/2026/siriolibanes2026_prova_II.pdf']) expect(origemDoLink(p + u), u).toEqual({ tipo: 'cursinho', nome: 'Objetivo', rotulo: caderno });
+    expect(origemDoLink(p + 'unesp/2019/1fase/unesp2019_1fase.pdf').rotulo).toBe('PDF de resolução publicada, com a prova');
+    // página oficial do vestibular da Fatec (Centro Paula Souza)
+    expect(origemDoLink('https://multisitescps.blob.core.windows.net/blobmultisites/wp-content/uploads/2018/07/ProvaVestibular.pdf')).toEqual({ tipo: 'oficial', rotulo: 'Caderno da prova oficial' });
+    expect(origemDoLink('https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2025/07/prova.pdf').tipo).toBe('oficial');
+  });
+  it('questão antiga com o print do caderno original tem a url do caderno, não a da resolução', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    const d = JSON.parse(readFileSync('conteudo-fonte/cadernos-originais.json', 'utf8')) as { cadernos: Record<string, string>; questoes: Record<string, string> };
+    for (const [n, u] of Object.entries(d.cadernos)) expect(origemDoLink(u).rotulo, n).toMatch(/^Caderno da prova/);
+    if (!existsSync('public/conteudo/bio/banco.json')) return;
+    const url = new Map<string, string>();
+    for (const m of ['bio', 'qui', 'mat', 'por']) for (const q of JSON.parse(readFileSync(`public/conteudo/${m}/banco.json`, 'utf8')) as { id: string; url: string }[]) url.set(q.id, q.url);
+    expect(Object.entries(d.questoes).filter(([id, n]) => url.get(id) !== d.cadernos[n]).map(([id]) => id)).toEqual([]);
+  });
   // dono, 27/11/2026: só o crédito básico da banca; quem publicou a cópia fica no registro (`nome`), nunca no rótulo do aluno
   it('guarda o nome do cursinho e do site de terceiros só no registro, sem mostrar no rótulo', () => {
     expect(origemDoLink('https://cdn.blog.estrategiavestibulares.com.br/x/prova.pdf')).toEqual({ tipo: 'cursinho', nome: 'Estratégia', rotulo: 'PDF de resolução publicada, com a prova' });
