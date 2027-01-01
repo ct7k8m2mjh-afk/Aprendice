@@ -12,7 +12,7 @@ import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, fechaTabelas, reparte, tiraCartao, tocaNaTabela } from './pauta';
+import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, fechaTabelas, reparte, tintaDe, tiraCartao, tocaNaTabela } from './pauta';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -251,6 +251,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
         const b = beirada(fe, f as FigPronta, alt, s0), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
         if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || beirada(fe, f as FigPronta, alt, s, s / s0).junto > Math.min(de.junto, b.junto)) continue;
         area = b.w * b.h * s * s; o = { ...o, H: alt, s };
+      }
+    }
+    if (regra && !fe.classList.contains('fo-topo0')) { // o desenho colado na caixa da regra desce uma linha, se ela sobrar no pé
+      const v = vazioDaFigura(fe, f, o.H, o.s), y = fe.offsetTop, caixa = (tintaDe(regra, M.k).baixo - fo.getBoundingClientRect().top) / M.k + 10;
+      if (y + v.cima - caixa < 14 && fo.clientHeight - resto - y - o.H * o.s - pe + (pe ? 0 : v.baixo) >= 38) {
+        fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) + 30 + 'px'; corta = Math.max(0, y + 30 + Math.ceil(o.H * o.s / 30) * 30 + pe - (fo.clientHeight - resto));
       }
     }
     const { H, s } = o;

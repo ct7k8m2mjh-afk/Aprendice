@@ -204,7 +204,7 @@ export function reparte(d: HTMLElement, k: number): void {
     // o cartão ocupa linhas inteiras da folha: embaixo dele ela volta para a pauta
     const h = ex.offsetHeight - (c === 'fo-rente' ? 20 : 0), tem = h + d.clientHeight - pe.offsetHeight - ult.offsetTop - ult.offsetHeight - 2, H = Math.floor(tem / PAUTA) * PAUTA, g = Math.min(MAIOR, Math.floor((MENOR + (H - 1 - h) / lis.length) * 2) / 2);
     if (c !== 'fo-rente' && g < (c === 'fo-cheia' ? MENOR : MENOR + falta)) continue;
-    ex.style.setProperty('--ge', Math.max(MENOR, g) + 'px'); ex.style.marginBottom = (PAUTA - ((ex.offsetHeight + (c === 'fo-rente' ? 10 : 0)) % PAUTA)) % PAUTA + 'px'; break;
+    ex.style.setProperty('--ge', Math.max(MENOR, g) + 'px'); ex.style.marginBottom = (PAUTA - ((ex.offsetHeight + (c === 'fo-rente' ? 10 : 0)) % PAUTA)) % PAUTA + 'px'; if (d.scrollHeight > d.clientHeight + 1) ex.style.marginBottom = '0px'; break;
   }
 }
 /** dentro do cartão do exemplo, o menor respiro da tinta de um passo até a do outro */
