@@ -106,6 +106,5 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 - "Volta em…": os slides prometem uma data para rever o conteúdo, e a lista "Conteúdos para rever" não tem link em nenhuma tela. Depois da Matemática.
 - Cubo, cone e gráfico da Revisão ainda sem o camaleão.
 - Cena dos pedreiros (M02.2) maior, para usar o pé da folha da esquerda em 1440: a gente e o muro podem crescer até 30%, mas a fila e os 60 blocos têm de continuar contando certo (`cena-muro.test.ts`). Designer das animações, depois do título aprovado: se ele for em duas linhas, sobra menos.
-- Cartão de ficha do mascote (`docs/mascote/README.md`) existe nos dois ramos com o mesmo nome: a do ramo do mascote muda para `docs/mascote/FICHA.md` quando for junta.
 - Prints para refazer: `P5a880439` e `P6388b9ba`. Questão `P4db2bbce`.
 - `docs/resolucoes/o-que-falta.json` desatualizado.

@@ -161,7 +161,7 @@ Os tempos, as molas e os porquês de cada gesto estão em `direcao-de-movimento.
 | `imagens/adulto-andando.png` | O mesmo corpo, quando ele ainda andava no lápis. Vale o bicho, não o lápis, que saiu em 17/12/2026. |
 | `imagens/adulto-vista-*`, `adulto-andar-*`, `adulto-bote-*`, pranchas 5 e 6 | Estudo de forma e de movimento, ainda com o lápis. O rosto deles não é o padrão. |
 | `imagens/adulto-exp-*`, `adulto-corpo.png` | Estudo mais antigo: olho sem raios, e numa delas há dentes. Não copie. |
-| `ver/08-...`, o modelo com esqueleto | Outro boneco. Não entra no caderno. |
+| `ver/08-...`, o modelo com esqueleto | Outro boneco. Como está, não entra no caderno: só se ficar igual ao aprovado, lado a lado com o retrato. |
 | O boneco 2D das cenas | Só marca o lugar. |
 
 Os `adulto-*.png` têm fundo transparente. Se ao abrir um deles aparecer um fundo riscado ou preto, não é defeito: é a cor guardada atrás da transparência. Ponha sobre papel creme (`#F6F1E4`).

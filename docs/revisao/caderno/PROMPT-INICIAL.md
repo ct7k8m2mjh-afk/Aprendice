@@ -56,7 +56,7 @@ Quando dois arquivos discordarem: vale a fala mais nova do dono, depois o `CLAUD
 
 ## 4. O camaleão: 3D
 
-**O lugar dele é `docs/mascote/`.** Comece por `docs/mascote/VER.md`: mostra, em folhas de fotos, quem ele é, as expressões, os gestos, a boca falando, o andar, a língua, as cores e como ele entra no caderno. Ali também está o laboratório, com ele se mexendo de verdade, e o programa que fotografa qualquer gesto.
+**O lugar dele é `docs/mascote/`.** Comece por `docs/mascote/VER.md`: mostra, em 15 folhas de fotos, quem ele é, as 13 expressões, os 46 gestos, a boca falando, o andar, a língua, as cores e como ele entra no caderno. Ali também estão o laboratório, com ele se mexendo de verdade, o programa que fotografa qualquer gesto e os exemplos prontos para pedir cada movimento.
 
 **Quem ele é.** Um camaleão-do-iêmen jovem, simpático, que gosta de ensinar. O dono amou este rosto e esta textura: `docs/mascote/imagens/adulto-retrato.png`. Não redesenhe o rosto.
 - **Sempre:** olhos em torre com raios, íris dourada, sobrancelha de osso, capacete alto, listras verde-lima, três manchas creme no lado do corpo, pés em pinça, cauda viva com a ponta enrolada, boca larga que sorri, língua rosa.
@@ -219,7 +219,7 @@ Os tipos de lugar:
 ## 11. Onde estamos hoje (01/01/2027)
 
 - O caderno tem 112 assuntos e 283 páginas duplas, todas no ar.
-- Oito desenhos já se mexem: o cubo, o cone, o gráfico, o vaso, mover o gráfico, o muro, a caixa e a média. Nenhum tem o camaleão em 3D.
+- Oito desenhos já se mexem: o cubo, o cone, o gráfico, o vaso, mover o gráfico, o muro, a caixa e a média. Nenhum tem o camaleão em 3D: na caixa ele aparece, ainda em 2D.
 - **A primeira animação com o camaleão é a dos carros** (`M04.5-3`: dois carros saem um ao encontro do outro; em quanto tempo se encontram?). Roteiro: `docs/revisao/mat/cenas/RODADA-7-CAMALEAO.md`. O código está no ramo `revisao-cenas`, ainda com o camaleão em 2D marcando o lugar. O dono viu e pediu mudanças: mais movimento, a boca dizendo cada palavra, o olhar no aluno e o corpo em 3D. A proposta nova se chama `rev-camaleao-carros-3`.
 - Até ele aprovar os carros, nenhuma outra animação nova sai. Depois vêm a caixa, a média e o muro com o camaleão; por último, o cubo, o cone e o gráfico.
 
