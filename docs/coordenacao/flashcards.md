@@ -1,6 +1,6 @@
 # Flashcards: por onde começar
 
-Uma página para quem pega os flashcards numa conversa nova. As regras do cartão estão no `CLAUDE.md` (Vocabulário, **Flashcard**); as medidas, no `DESIGN.md` (**Flashcards**); o texto das perguntas é da Fábrica (`fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`). Ramo: `flash-cartao`. Hoje são 559 cartões: 532 com desenho nosso e 27 com figura (`flashImg`, Bio, Quí e Mat).
+Uma página para quem pega os flashcards numa conversa nova. As regras do cartão estão no `CLAUDE.md` (Vocabulário, **Flashcard**); as medidas, no `DESIGN.md` (**Flashcards**); o texto das perguntas é da Fábrica (`fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`). Ramo: `flash-cartao`. Hoje são 615 cartões: 588 com desenho nosso e 27 com figura (`flashImg`, Bio, Quí e Mat).
 
 ## 1. O cartão aparece em seis lugares
 Mudou o cartão (cor, desenho, letra, posição)? Confira os seis.
