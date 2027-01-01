@@ -44,3 +44,16 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pe49c4e55: Igreja 'criada' em Niceia (E)
 - P2b636d46: borracha derrubava seringueira? (D)
 - P70be0644: África do Sul neutra na Guerra Fria (A, por eliminação)
+- Pd9e37ff8: 5a frase (V) diz Polônia e Tchecoslováquia incorporadas à URSS; eram satélites (E), conferir
+- P4fd822b0: A também está de acordo com Marx, pode haver DUAS CERTAS (E), conferir
+- P0cecd7e4: Argentina presidida por veterano militar depois da guerra? (C), conferir
+- Pacd2249d: afirmativa III defensável, a resolução admite (C), conferir
+- Pc5080929: IV cai só por 'ferro' no lugar de 'aço' (D)
+- Pb5317aaf P0f0831b0 P8a180327 Pfe4894eb: redação frouxa, letra por eliminação
+- P93b5d002: Taunay deputado por Goiás em 1863? (nasceu em 1843) (B), conferir
+
+## Inglês
+
+- P33b01e9f: A e D também só têm frases corretas; o comando não pede a lista completa (B)
+- P5ca769f5: 'They' também é plural e retoma o mesmo (D)
+- P6ef47deb: item I (somewhat x rather muda o sentido) discutível; A por eliminação
