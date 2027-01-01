@@ -28,7 +28,7 @@ def qui():
     barras=[(467,461,585,494),(599,463,703,491),(720,467,823,488),(839,464,929,485)]; presilhas=[(518,450,533,504),(644,451,659,504),(764,453,779,504),(876,449,891,502)]; bolhas=[(510,408,542,449),(638,418,672,449),(760,420,792,449),(870,411,902,445)]
     livres=[*range(587,597),*range(705,717),*range(826,837)]; muda=[450+int(np.argmin(np.diff(nd.gaussian_filter1d(o[450:492,c].sum(1),1.2)))) for c in livres]
     cima=np.median(o[455:465,livres].reshape(-1,3),0); baixo=np.median(o[484:489,livres].reshape(-1,3),0); quilha=np.median(o[489:512,588:597],1)
-    yb=np.interp(np.arange(W),[456,460,464,480,497,*livres,880,905,918,930,942],[454,458,461,472,478,*muda,478,472,462,452,442]); t=np.clip(y-yb[None]+.5,0,1)[...,None]; limpo=cima*(1-t)+baixo*t; limpo[489:512]=quilha[:,None]
+    yb=np.interp(np.arange(W),[456,460,464,480,497,*livres,842,870,885,899,910,922,935,944,960],[454,458,461,472,478,*muda,478,475,471,466.5,463.5,457.5,449,442,428.5]); t=np.clip(y-yb[None]+.5,0,1)[...,None]; limpo=cima*(1-t)+baixo*t; limpo[489:512]=quilha[:,None]
     for c in range(872,900): limpo[489:512,c]=nd.shift(quilha,(-.6*(c-872)/24,0),order=1,mode='nearest')      # o casco sem as peças; a quilha começa a subir na proa
     dif=np.abs(o-limpo).max(2); dentro=lambda b:(x>=b[0])&(x<b[2])&(y>=b[1])&(y<b[3])
     def peca(b,lim):
@@ -40,14 +40,17 @@ def qui():
         met=mb&~ferro&(o.mean(2)>140)&(o[...,2]-o[...,0]>3); f=(y-b[1])/(b[3]-b[1]); tom=np.where((f<.33)[...,None],np.array([206,212,214.]),np.where((f>.76)[...,None],np.array([134,144,150.]),np.array([168,177,182.])))
         ms=nd.binary_closing(met,iterations=2)&mb&~ferro&(o.mean(2)>140); tinta[ms]=tom[ms]                      # metal fosco no lugar dos riscos de vidro
         fora=suave(nd.binary_dilation(mb|mp,iterations=3)|nd.binary_dilation(mg,iterations=2)); r=r*(1-fora)+limpo*fora
-        if b is barras[0]:                                                                                       # a primeira barra fica inteira, de quinas quase retas: é a nova
-            d=np.hypot(np.clip(np.abs(x-525.5)-51,0,None),np.clip(np.abs(y-477)-8.5,0,None))-7; k=np.clip(.5-d,0,1)[...,None]*~ferro[...,None]; l=np.clip(d+3.1,0,1)[...,None]; tinta=tinta*(1-k)+(tom*(1-l)+fio*l)*k; mb=(d<.2)
+        if b in barras[:2]:                                                                                      # a primeira barra fica inteira, de quinas quase retas: é a nova; a segunda ganha a mesma quina do lado que ainda não se gastou
+            um=b is barras[0]; d=np.hypot(np.clip(np.abs(x-(525.5 if um else 651))-(51 if um else 44.5),0,None),np.clip(np.abs(y-477)-(8.5 if um else 6.5),0,None))-7; d=np.where(um|(x>p[2]),d,99); k=np.clip(.5-d,0,1)[...,None]*~ferro[...,None]; l=np.clip(d+3.1,0,1)[...,None]; tinta=tinta*(1-k)+(tom*(1-l)+fio*l)*k; mb=(d<.2)|(mb&(x<=p[2])&(not um))
+        if b is barras[3]:                                                                                       # a ponta fina e virada para cima lembrava um focinho: acaba antes, arredondada
+            c=mb&((x<899)|(np.hypot(x-899,(y-475.5)*1.15)<7)); fim=c&~nd.binary_erosion(c,iterations=2)&(x>896); tinta=np.where(fim[...,None],fio,tinta); mb=c
+        mp&=~((y>488)&((x<=p[0])|(x>=p[2]-1)))                                                                  # caroço de um ponto na quina de baixo da presilha
         P.append((mb|mp,mg))
-    def poe(m,x0,pe,e):                                                                                          # recorta a peça já gerada, aumenta e assenta: x0 é a esquerda, pe é a linha de baixo
-        al=suave(m)[...,0]; ys,xs=np.nonzero(al>.02); c=(xs.min(),ys.min(),xs.max()+1,ys.max()+1); q=np.dstack([tinta*al[...,None],al*255])[c[1]:c[3],c[0]:c[2]]; n=(round(q.shape[1]*e),round(q.shape[0]*e))
+    def poe(m,x0,pe,e,vira=False):                                                                                          # recorta a peça já gerada, aumenta e assenta: x0 é a esquerda, pe é a linha de baixo
+        al=suave(m)[...,0]; ys,xs=np.nonzero(al>.02); c=(xs.min(),ys.min(),xs.max()+1,ys.max()+1); q=np.dstack([tinta*al[...,None],al*255])[c[1]:c[3],c[0]:c[2]]; q=q[:,::-1] if vira else q; n=(round(q.shape[1]*e),round(q.shape[0]*e))
         q=np.dstack([np.array(Image.fromarray(q[...,i].astype('float32')).resize(n,Image.LANCZOS)) for i in range(4)]); w=np.clip(q[...,3:]/255,0,1); y0=pe-n[1]; r[y0:pe,x0:x0+n[0]]=np.clip(q[...,:3],0,255)*(w>0)+r[y0:pe,x0:x0+n[0]]*(1-w); return x0,n[0]
     for i,x0,bx in ((0,470,38),(1,638,38),(3,790,34)):                                                            # três barras maiores: inteira, roída e quase no fim; a terceira gerada sai
-        _,w=poe(P[i][0],x0,496,1.3); poe(P[1][1],x0+w//2+bx-14,438,1)
+        _,w=poe(P[i][0],x0,496,1.3); poe(P[1][1]&((i>0)|(y>428)),x0+w//2+bx-14,438,1,i==1)
     return r
 def recorte(r,fios,exc,lim,perto=3.2,contorno=None,semtraco=None,tambem=None,trigo=None):
     # cada pixel colado no fundo é uma mistura de duas cores: o fundo e uma cor do desenho (o traço, ou a de dentro mais próxima). Fica a cor do desenho, com a transparência da mistura
