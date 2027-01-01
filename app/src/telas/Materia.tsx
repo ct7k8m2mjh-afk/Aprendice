@@ -266,7 +266,7 @@ function BlocoMarcadas({ mc, s }: { mc: MateriaCarregada; s: EstadoMateria }) {
       <ul className="mc-folha">
         {l.slice(0, FITAS).map((q) => {
           const eq = s.q[q.id], sub = conteudoMarcada(q, eq, nomeSub.get(q.sub));
-          return <li key={q.id}><Link to={`/m/${mc.id}/q/${q.id}?ctx=marcadas`} className="mc-fita"><b>{fonteDaQuestao(q)}</b>{sub && <span>{sub}</span>}</Link></li>;
+          return <li key={q.id}><Link to={`/m/${mc.id}/q/${q.id}?ctx=marcadas`} className="mc-fita" title={sub || undefined}><b>{fonteDaQuestao(q)}</b>{sub && <span>{sub}</span>}</Link></li>;
         })}
       </ul>
     </section>

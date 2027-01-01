@@ -11,21 +11,6 @@ export function marcadasDe(mc: Pick<MateriaCarregada, 'banco'>, s: Pick<EstadoMa
   return mc.banco.filter((q) => s.q[q.id]?.rev).sort((a, b) => (s.q[b.id].revEm || 0) - (s.q[a.id].revEm || 0));
 }
 
-/** O nome do tema diz a alternativa certa? "Literatura: do Barroco ao Simbolismo" numa questão cuja certa é "barroco" (a palavra, ou a família dela). */
-const sem = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function temaEntrega(q: Pick<Questao, 'alts' | 'gab'>, nome: string): boolean {
-  const raiz = (x: string | undefined) => (sem(x || '').match(/[a-z]{6,}/g) || []).map((p) => p.slice(0, 6)), t = raiz(nome), outras = Object.entries(q.alts || {}).filter(([l]) => l !== q.gab).flatMap(([, x]) => raiz(x));
-  return raiz(q.alts?.[q.gab]).some((p) => t.includes(p) && !outras.includes(p));
-}
-
-/** As marcadas separadas por tema, na ordem em que os temas aparecem na lista (o da última marcada primeiro). A que o nome do tema entregaria vai
- *  para o fim, sem ele. */
-export function marcadasPorTema(mc: Pick<MateriaCarregada, 'banco' | 'conteudo'>, s: Pick<EstadoMateria, 'q'>): { id: string; nome: string; l: Questao[] }[] {
-  const g = new Map<string, Questao[]>(), nome = (id: string) => mc.conteudo.modulos.find((x) => x.id === id)?.nome || '', fim: Questao[] = [];
-  for (const q of marcadasDe(mc, s)) if (temaEntrega(q, nome(q.modulo))) fim.push(q); else g.set(q.modulo, [...(g.get(q.modulo) || []), q]);
-  return [...[...g].map(([id, l]) => ({ id, nome: nome(id), l })), ...(fim.length ? [{ id: 'outras', nome: g.size ? 'Outras' : '', l: fim }] : [])];
-}
-
 /** O conteúdo da marcada: só depois de respondida (antes, o nome pode dizer a resposta) e nunca quando ele entrega a certa: toda marcada abre em
  *  branco, para refazer, acertada ou não. Vazio: a tela mostra só a prova. */
 export function conteudoMarcada(q: Questao, eq: EstadoMateria['q'][string] | undefined, nome: string | undefined): string {
@@ -35,4 +20,11 @@ export function conteudoMarcada(q: Questao, eq: EstadoMateria['q'][string] | und
 /** O que aconteceu na última vez: é o que ajuda a escolher por onde começar. */
 export function situacao(eq: EstadoMateria['q'][string] | undefined): 'nova' | 'certa' | 'errada' {
   return !eq || !feita(eq) ? 'nova' : ultimaResposta(eq)?.ok ? 'certa' : 'errada';
+}
+
+/** As marcadas pelo que aconteceu da última vez, na ordem em que vale rever: a que errou, a que falta responder, a que acertou. Sem o nome do tema, que
+ *  às vezes é a própria resposta ("Iluminismo", "Guerra Fria"). */
+export const SITUACOES = ['errada', 'nova', 'certa'] as const;
+export function marcadasPorSituacao(mc: Pick<MateriaCarregada, 'banco'>, s: Pick<EstadoMateria, 'q'>): { id: (typeof SITUACOES)[number]; l: Questao[] }[] {
+  const l = marcadasDe(mc, s); return SITUACOES.map((id) => ({ id, l: l.filter((q) => situacao(s.q[q.id]) === id) })).filter((g) => g.l.length);
 }

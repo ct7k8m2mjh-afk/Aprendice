@@ -6,7 +6,7 @@ import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type Mat
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
-import { marcadasPorTema, rotaMarcadas } from '../logica/marcadas';
+import { marcadasPorSituacao, rotaMarcadas } from '../logica/marcadas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
 import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoDaLetra, letraDaTecla } from '../logica/teclas';
@@ -44,13 +44,13 @@ export function alternaMarcada(m: MateriaId, id: string) {
 }
 
 /** O marcador da questão: marca ou tira a marca e, ao marcar, diz ao lado onde ela fica guardada. */
-function Marcador({ m, id, marcada }: { m: MateriaId; id: string; marcada: boolean }) {
+function Marcador({ m, id, marcada, mudo }: { m: MateriaId; id: string; marcada: boolean; /** questão indisponível: não vai para a lista, então não promete */ mudo?: boolean }) {
   const [aviso, setAviso] = useState('');
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 3200); return () => clearTimeout(t); }, [aviso]);
   return (
     <span className="q-marca-lugar">
       <span role="status">{aviso && <span className="q-guardou">{aviso}</span>}</span>
-      <button className={'q-marca' + (marcada ? ' marcado' : '')} onClick={() => { alternaMarcada(m, id); setAviso(marcada ? '' : `Guardada na página de ${infoMateria(m)?.nome || 'sua matéria'}`); }}
+      <button className={'q-marca' + (marcada ? ' marcado' : '')} onClick={() => { alternaMarcada(m, id); setAviso(marcada || mudo ? '' : `Guardada na página de ${infoMateria(m)?.nome || 'sua matéria'}`); }}
         aria-pressed={marcada} aria-label="Revisar depois" title={marcada ? 'Tirar a marca' : 'Revisar depois'}><Icone nome="marcador" /></button>
     </span>
   );
@@ -151,7 +151,7 @@ export function QuestaoTela() {
     if (ctx === 'marcadas') { // a lista das marcadas, na ordem da tela delas; tirar a marca não muda a sessão aberta
       const g = filaMarc.current;
       if (g && g.m === m && g.l.some((x) => x.id === q.id)) return g.l;
-      const v = marcadasPorTema(mc, pegaEstado().materias[m] || s).flatMap((x) => x.l), l = v.some((x) => x.id === q.id) ? v : [q, ...v];
+      const v = marcadasPorSituacao(mc, pegaEstado().materias[m] || s).flatMap((x) => x.l), l = v.some((x) => x.id === q.id) ? v : [q, ...v];
       filaMarc.current = { m, l };
       return l;
     }
@@ -575,7 +575,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
           <EnunciadoQuestao m={m} q={q}
             antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
             depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etq}</>}
-            acao={<Marcador key={q.id} m={m} id={q.id} marcada={!!eq?.rev} />} />
+            acao={<Marcador key={q.id} m={m} id={q.id} marcada={!!eq?.rev} mudo />} />
           {/* o pé da questão normal ("Sua resposta" + letras), com o rótulo "Questão indisponível" e uma linha no lugar das letras */}
           <div className={'q-resp q-indisp' + (questaoEmTexto(q, urlPrint(m, q.id)) ? ' com-texto' : '')}>
             <div className="q-bolhas" role="status" aria-label={q.indisponivel ? 'Questão indisponível' : ETIQUETA_OCULTO}><p className="q-indisp-txt">{q.indisponivel ? 'Erro no gabarito oficial, sem errata da banca. Apenas para consulta.' : `Oculta para o aluno: ${q.pendente || 'fora do ar'}.`}</p></div>
