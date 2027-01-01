@@ -63,7 +63,6 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pf5c77c88: UEL 2021, a imagem não parece ser a performance de Burden citada; a letra não muda
 - P6ebde10e: a certa diz que o desemprego "se torna conjuntural" e que as consequências são de longo prazo; redação contraditória da banca
 - P05d3c1cf: a certa fala em desigualdade que se acentua "no decorrer dos anos", mas os quadros só trazem 2017 e 2018
-- P58637efb: o gabarito aceita a III, que diz que o samba nasce da moda de viola; conferir
 
 ## Biologia
 
@@ -96,3 +95,13 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pd26f609f: 6,2 m/s só sai com π = 3; com 3,14 dá 6,9; a D continua a mais próxima
 - Paa60649c: relógio do satélite atrasa só pela relatividade especial; no GPS, com a gravidade, ele adianta; a letra não muda
 - P5ba9fd3e: a II põe a fonte em P no instante 2π/(3ω); pela figura seria 3π/(2ω); falsa de qualquer modo, a B se mantém
+- P1a87463f: a III não diz se o capacitor está isolado da bateria; só é verdadeira nesse caso, e o gabarito D supõe isso
+
+## Química
+
+- P222fb2e8: pede a incorreta (E: aquecer aumenta a velocidade e não altera a entalpia), que no ensino médio é aceita como verdadeira; pode ficar sem incorreta clara, conferir com prioridade
+- Pc88ff68b: o enunciado fala em sólido amorfo e o gabarito manda medir o ponto de fusão, que amorfo não tem definido; a letra continua a melhor
+- P84315738: o enunciado sublinha gás clorídrico (HCl), mas a alternativa do gabarito traz Cl2; o gás formado é mesmo o cloro
+- Pcbb7041a: diálise peritoneal, gabarito B (osmose de solução); a passagem das impurezas é difusão, não osmose; única letra possível; ver se a resolução avisa
+- P455ad18f: a certa diz três anéis aromáticos, mas o desenho da eritrosina mostra só dois benzênicos; C se sustenta por eliminação
+- P1b11ffe0: a certa chama o tiofeno de cadeia alicíclica, mas ele é aromático; única letra possível; a resolução poderia avisar
