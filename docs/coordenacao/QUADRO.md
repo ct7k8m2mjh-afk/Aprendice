@@ -15,10 +15,10 @@ Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints tirados de resolução de cursinho, trocados pelo caderno original (as 10 primeiras antes) |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3` no revisor (três títulos tirados de cadernos de verdade); depois `folha-caderno`: seis consertos nas dez páginas e as 283 (resposta em `tarefas/folha-caderno.md`); depois a ordem de 07/12 (aba Revisão sem questões) e `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados (01/01, 03h30). Dos outros 51: 9 com peças já geradas, 42 a gerar (63 créditos; 75,6 com folga). Autorizados dentro do teto: os 9 e os 11 que passaram na crítica. As outras 31 esperam a segunda crítica da coordenação. Gasto: 12 de 60 créditos. Antes, o fio claro do tema escuro |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados (01/01, 03h30). Dos outros 51: 9 com peças já geradas, 42 a gerar (63 créditos; 75,6 com folga). Autorizados dentro do teto: os 9 e os 11 que passaram na crítica. As outras 31 esperam a segunda crítica da coordenação. Gasto: 12 de 90 créditos. Antes, o fio claro do tema escuro |
 | Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | parada: entregou os 56 cartões, com link de referência em cada pergunta e cena (`21093e309`, junto ao ramo, fora do site) e o corretor (no ar). Próximo: segundo lote, depois dos desenhos do primeiro |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
@@ -40,8 +40,7 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- `slide-sem-olhar-2` (Ateliê, `8dcd76b88`): completar a frase do slide sem o texto à vista. Na página desde 01/01/2027, 00h.
-- `ideia-segunda-chance-2` (Ateliê, `37f80187c`): errou, ganha uma dica e só mais uma tentativa; conta como errada. Na página desde 01/01/2027, 00h31. Se vier o Aprovo: confere completo, DESIGN.md e a frase dele no CLAUDE.md.
+Nada: as três vagas estão livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), junto ao ramo do site; `slide-sem-olhar-2`, **Recuso** (03h49).
 
 ## Fila da página (três vagas; nesta ordem)
 
@@ -56,7 +55,6 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
 8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
 9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -64,7 +62,7 @@ Feitas em 31/12/2026, sem resposta ainda:
 1. Respondida em 01/01/2027: o repositório no GitHub **fica aberto por enquanto** ("Nao vou fechar por enquanto. Continue seu trabalho"). Não perguntar de novo; quem fecha é ele, na tela do GitHub (a ferramenta daqui não muda essa configuração). Se um dia fechar: o Vercel só publica, de repositório privado, commit de quem tem acesso ao projeto lá (vercel.com/docs/git), e os nossos são assinados por "Claude"; o commit de publicação terá de sair com a conta dele do GitHub (endereço noreply), como em `7d22b76ca`, ainda sem teste. Continuam à espera de limpeza 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos.
 2. As resoluções novas passam também pelo auditor, como na super revisão, mesmo ficando mais lentas? Muda a regra dele de 11/11/2026 ("sem rodadas extras").
 3. Abrir conversas novas para a Designer da revisão e para a Designer dos Flashcards (as atuais estão compridas, lentas e caras)?
-4. Subir de 60 para 90 o teto de créditos dos desenhos dos flashcards novos, para os 56 saírem com desenho (pergunta de 01/01/2027, 03h55). Sem resposta, param em 60.
+4. Respondida em 01/01/2027: o teto dos desenhos dos flashcards novos vai a 90 créditos ("Pode usar os creditos.").
 
 Na fila, uma de cada vez:
 - Resolução animada da questão: o botão Tocar/Pausar fica? (A ordem "sem pausa" de 29/12 foi aplicada na Revisão.)
@@ -73,7 +71,6 @@ Na fila, uma de cada vez:
 - 165 questões em que a própria prova cita Brasil Escola e parecidos: ficam?
 - Print da Unesp 2022 com a marca de um cursinho: fica?
 - Teoria de S01.7 (12 questões sem teoria).
-- Questões dentro do conteúdo da Revisão: o fim dos slides lista as que o aluno errou, a revisão geral abre o treino e a essencial traz uma Questão Aprendice. A regra de 07/12/2026 ("NAO VAI TER QUESTOES NA ABA REVISAO") vale para elas também?
 
 ## Entregas esperando publicação
 
@@ -88,7 +85,6 @@ Conferido em 01/01, 03h45, no commit `8c112b137`: 3.024 testes, telas nos dois t
 Pedidas ao Ateliê, sem pressa:
 - Trocar os prints tirados da resolução do cursinho (marca-d'água por cima, erro de cópia como o sinal de menos da Sírio-Libanês 2027 nº 15, `P9563ac2`) pelo print do caderno original da banca: 352 na primeira leva, as 10 primeiras antes; depois a Fatec. Caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
 - Cadernos que os sites recusam: UEMA 2020 e 2026, UFRR 2022 (cinco questões com print incompleto; dá para responder em todas).
-- Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (último item da fila).
 
 ## Da outra conta, sem resposta fechada
 

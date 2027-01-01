@@ -23,7 +23,7 @@ Fale com o dono do produto em português do Brasil, direto, passo a passo, sem a
 
 **Só computador, por enquanto (decisão do dono, 13/12/2026):** o trabalho no celular e no tablet está parado até o dono mandar retomar. Todas as sessões trabalham só na interface do computador (nas janelas do princípio 9), como se os outros aparelhos não existissem: nada de ajuste, design, conferência ou correção para celular ou tablet, nem de "não quebrar o celular". Por enquanto o site é acessado só pelo computador. Quando o computador estiver pronto, o celular e o tablet serão feitos de uma vez só, tendo o computador como referência.
 
-**Uma revisão de cada vez (decisão do dono, 26/12/2026):** a revisão de Matemática (as casas do tabuleiro e as páginas do livro) vem primeiro, até ficar perfeita. Nenhuma sessão começa o livro ou o tabuleiro de outra matéria sem a ordem dele.
+**Uma revisão de cada vez (decisão do dono, 26/12/2026):** a revisão de Matemática (as casas do tabuleiro e as páginas do livro) vem primeiro, até ficar perfeita. Nenhuma sessão começa o livro ou o tabuleiro de outra matéria sem a ordem dele. **Também não se cria outra revisão (dono, 01/01/2027):** "A revisao entra diretamente na aba de revisao na materia biologia. Não é criada uma nova. A revisao de biologia ainda nao foi iniciada e não sera ate minha ordem". Os slides de novembro das outras matérias ficam como estão e só recebem conserto de erro: nada de função, desenho, texto ou proposta nova neles.
 
 **A aba Revisão não tem questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"):** ela não pode ter questões. Só pode ter conteúdo teórico (texto, imagem, animação) e a entrada dos flashcards, que leva à aba Flashcards. As questões que voltam ficam no Início ("Revisão de hoje") e no "Revise seus erros" da matéria. O "Confira" do livro de Matemática, aprovado em 13/12/2026, continua. O que é livro, tabuleiro e cena: `docs/revisao/LEIA.md`. Falta só a lista das questões marcadas, que espera um lugar novo: ver `QUADRO.md`.
 
@@ -68,6 +68,8 @@ Depois de responder, o aluno vê só 4 blocos, nesta ordem:
 4. **Por que as outras estão erradas** — fechado; abre ao clicar.
 
 Os demais campos de `res/` (antes, checagem, essencial, alerta…) continuam nos dados, mas não ocupam a correção; podem aparecer só onde o dono pedir.
+
+**Uma última tentativa (aprovado pelo dono em 01/01/2027):** "A pessoa pode tentar mais uma vez apenas UMA vez, depois a questao entra como errada e fica salva como erros para o usuario rever" (31/12/2026). Quem erra vê a dica e tenta mais uma vez, antes da correção; acertando ou não, a questão conta como errada e fica nos erros. Vale na tela da questão, na revisão da matéria e na Revisão de hoje; no Treino geral e no simulado, a correção abre direto.
 
 ### Resolução animada (obrigatória só em Biologia, Química, Matemática e Física)
 **Decisão do dono (09/11/2026):** só Química, Matemática, Física e Biologia têm a resolução ilustrada como vídeo, animada, mostrando o que acontece e como. As outras matérias (Português, Geografia, História, Inglês, Filosofia e Sociologia) têm resolução só em texto, passo a passo; imagens da web só quando forem necessárias (com crédito, princípio 10).

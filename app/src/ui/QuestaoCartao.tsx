@@ -457,7 +457,8 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode;
+  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; jaFoi?: Letra | null; children?: ReactNode;
+  /** no alto do painel, sem rolar com as alternativas: a segunda chance */ topo?: ReactNode;
   /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
   /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
   const lista = useRef<HTMLDivElement>(null), dica = useRef<HTMLDivElement>(null);
@@ -493,9 +494,10 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
   }, [p.noPainel, p.q.id]);
   return (
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
+      {p.topo}
       <div className="q-bolhas" ref={lista}>
         {p.antes}
-        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} jaFoi={p.jaFoi} />
       </div>
       {p.depois && <div className="q-dica-aberta" role="status" ref={dica}>{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}
@@ -564,9 +566,10 @@ export function BotaoTelaCheia() {
 }
 
 /** Alternativas: letra + (quando não há print) o texto. Riscar com o botão direito ou Shift+letra. */
-export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto }: {
+export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto, jaFoi }: {
   q: Questao; escolhida: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean;
+  /** a letra que o aluno já marcou e errou (segunda chance): riscada, não responde mais */ jaFoi?: Letra | null;
 }) {
   const letras = LETRAS.filter((l) => q.alts[l] !== undefined || !Object.keys(q.alts).length);
   return (
@@ -574,15 +577,16 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
       {letras.map((l) => {
         const cls = ['alt'];
         if (escolhida === l) cls.push('sel');
-        if (riscadas.has(l)) cls.push('riscada');
+        if (l === jaFoi) cls.push('ja-foi'); else if (riscadas.has(l)) cls.push('riscada');
         if (revelado && l === q.gab) cls.push('certa');
         if (revelado && escolhida === l && l !== q.gab) cls.push('errada');
         return (
-          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado}
+          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado || l === jaFoi}
             onClick={() => aoEscolher(l)} onContextMenu={(e) => { e.preventDefault(); aoRiscar(l); }}
-            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${riscadas.has(l) ? ' (riscada)' : ''}`}>
+            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${l === jaFoi ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
             <span className="alt-l">{l}</span>
             {mostrarTexto && q.alts[l] && <span className="alt-t"><TextoBanca t={q.alts[l]!} /></span>}
+            {l === jaFoi && <i className="sc-risco" aria-hidden="true" />}
           </button>
         );
       })}
