@@ -31,7 +31,7 @@ Faça nesta ordem e não mude nenhum arquivo ainda.
    - `docs/mascote/VER.md` (o camaleão: abra e **olhe** cada folha de fotos)
    - `docs/revisao/LEIA.md` e `docs/revisao/FORMATO-LICAO.md` (o caderno, as cenas e como conferir)
    - `docs/revisao/mat/cenas/LEIA.md` (as animações; diz o que é regra e o que é só registro)
-   - `DESIGN.md`, só a seção "Revisão em livro de Matemática (folhas organizadas: dono, 22/12/2026, `rev-fichario-organizado`; `telas/RevisaoLivro.tsx`, `ui/revisao-livro/`, `estilo/folha.css`, `estilo/livro.css`, regras em `logica/folha.ts` e `logica/revisaoLivro.ts`)" (o arquivo é grande; não leia o resto agora)
+   - `DESIGN.md`, só a seção "Revisão em livro de Matemática" (o arquivo é grande; não leia o resto agora)
    - `docs/coordenacao/LEIA.md` e `docs/coordenacao/APRENDIZADOS.md` (o que o dono já aprovou e recusou)
    - `docs/revisao/caderno/da-coordenacao.md` (recados para você)
 3. **Use o caderno como aluno,** no site, no computador: abra três páginas, toque duas animações e anote onde você travou.
