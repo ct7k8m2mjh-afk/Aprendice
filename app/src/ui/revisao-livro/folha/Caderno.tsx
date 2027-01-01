@@ -174,7 +174,7 @@ function vazioDaFigura(fe: HTMLElement, f: FigFolha, H: number, s: number) {
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [t, setT] = useState<{ W: number; H: number; s: number } | null>(null);
+  const [t, setT] = useState<{ W: number; H: number; s: number; /** beirada vazia que não cabe na folha */ corta: number } | null>(null);
   const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
@@ -193,7 +193,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const larga = fe.clientWidth;
     const mede = () => {
-      fe.style.marginTop = ''; fe.style.marginBottom = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30;
+      fe.style.marginTop = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30;
       if (d > 1.6 && d < 28.4 && !fe.classList.contains('fo-topo0')) fe.style.marginTop = (d <= 10 ? 30 - d : 60 - d) + 'px';
       const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe;
       let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
@@ -203,26 +203,26 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
       return { H, s, livre };
     };
-    let o = mede();
+    let o = mede(), corta = 0; // a beirada vazia do desenho que passaria do pé da folha
     const h1 = fo.querySelector<HTMLElement>('h1.fo-tit');
     if (h1) {
       let antes: typeof o | null = null, vazio: { cima: number; baixo: number } | null = null;
       acertaTitulo(h1, M.k, () => {
-        o = mede(); if (!antes) { antes = o; return true; }
+        o = mede(); corta = 0; if (!antes) { antes = o; return true; }
         if (o.H === antes.H && Math.abs(o.s - antes.s) < 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre)) return true;
         // faltou espaço: o desenho é o mesmo e usa o vazio que já existe em volta dele, entre a regra e ele e no pé da folha
         if (fe.classList.contains('fo-topo0')) return false;
         vazio ??= vazioDaFigura(fe, f, antes.H, antes.s);
         const ant = fe.previousElementSibling as HTMLElement | null, y = fe.offsetTop, vao = y - (ant ? ant.offsetTop + ant.offsetHeight : 0) + vazio.cima - (pe ? 14 : 0); // na cena, um quadro sobe até 13 acima do último
-        const sobra = fo.clientHeight - resto - y - antes.H * antes.s - pe + (pe ? 0 : vazio.baixo), cima = [0, 30, 15, 45, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
+        const sobra = fo.clientHeight - resto - y - antes.H * antes.s - pe + (pe ? 0 : vazio.baixo), cima = [0, 30, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
         if (cima === undefined) return false;
         fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px';
-        fe.style.marginBottom = -Math.max(0, y - cima + Math.ceil(antes.H * antes.s / 30) * 30 + pe - (fo.clientHeight - resto)) + 'px';
+        corta = Math.max(0, y - cima + Math.ceil(antes.H * antes.s / 30) * 30 + pe - (fo.clientHeight - resto));
         o = { ...antes, livre: o.livre }; return true;
       });
     }
     const { H, s } = o;
-    const W = larga / s; setT((a) => (a && a.W === W && a.H === H && a.s === s ? a : { W, H, s }));
+    const W = larga / s; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.corta === corta ? a : { W, H, s, corta }));
   }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
@@ -241,11 +241,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     setAng((nota ?? g) % 360);
   };
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
+  const sai = t ? Math.max(0, t.corta - (M.m < 1 ? Math.ceil(t.H * t.s / 30) * 30 - t.H * t.s : 0)) : 0; // da beirada que não cabe, o que é do próprio desenho
   return (
-    <div className={kf('figura', c)} ref={ref} style={t ? { height: (M.m < 1 ? Math.ceil(t.H * t.s / 30) * 30 : t.H) + pe, ['--ff' as string]: 1 / (t.s * M.k) } : { height: 90 }}>
+    <div className={kf('figura', c)} ref={ref} style={t ? { height: (M.m < 1 ? Math.ceil(t.H * t.s / 30) * 30 : t.H) + pe - t.corta, ['--ff' as string]: 1 / (t.s * M.k) } : { height: 90 }}>
       {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} s={t.s} />}
       {t && !pe && (
-        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
+        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s - sai} viewBox={`0 0 ${t.W} ${t.H - sai / t.s}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
           {P && <circle className="f-alvo" cx={P.x} cy={P.y} r="16" tabIndex={0} role="slider" aria-label="Ponto P" aria-valuemin={0} aria-valuemax={360} aria-valuenow={Math.round(ang)} aria-valuetext={`${Math.round(ang)} graus`}
