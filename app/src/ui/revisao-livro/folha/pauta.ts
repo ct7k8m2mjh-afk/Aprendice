@@ -27,11 +27,13 @@ function bases(es: HTMLElement[], y0: number, k: number): { y: number; fr: boole
   s.forEach((x) => x.remove());
   return o;
 }
+/** a linha da tabela arredonda para o ponto da tela: no fim dela a folha volta para a pauta */
+export function fechaTabelas(f: HTMLElement, k: number): void {
+  f.querySelectorAll<HTMLElement>(':not(.fo-justa)>table').forEach((t) => { const h = t.getBoundingClientRect().height / k; t.style.marginBottom = (Math.round(h / PAUTA) * PAUTA - h).toFixed(2) + 'px'; });
+}
 export function assenta(f: HTMLElement, k: number): void {
   const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent && !e.closest('.fo-justa table')), y0 = f.getBoundingClientRect().top;
-  f.querySelectorAll<HTMLElement>(':not(.fo-justa)>table').forEach((t) => { // a linha da tabela arredonda para o ponto da tela: no fim dela a folha volta para a pauta
-    const h = t.getBoundingClientRect().height / k; t.style.marginBottom = (Math.round(h / PAUTA) * PAUTA - h).toFixed(2) + 'px';
-  });
+  fechaTabelas(f, k);
   es.forEach((e) => {
     e.style.top = '0px';
     if (e.matches('.fo-q,p')) { // a fração no meio do texto estica a linha 2 ou 3 px
@@ -179,7 +181,7 @@ export function tiraCartao(q: HTMLElement): void { q.classList.remove('fo-justa'
  */
 export function reparte(d: HTMLElement, k: number): void {
   const ol = d.querySelector<HTMLElement>('.fo-ex ol'), pe = d.querySelector<HTMLElement>('.fo-pe'), blocos = [...d.querySelectorAll<HTMLElement>('.fo-sec~.fo-sec,.fo-cuid')], ult = blocos[blocos.length - 1];
-  blocos.forEach((b) => { b.style.marginTop = ''; });
+  d.querySelectorAll<HTMLElement>('.fo-sec,.fo-cuid').forEach((b) => { b.style.marginTop = ''; }); // a página anterior usa os mesmos elementos
   d.classList.remove('fo-cheia', 'fo-sem-tab', 'fo-sem-enun', 'fo-junto', 'fo-corrido');
   if (!ol || !pe || !ult) return;
   const lis = [...ol.children] as HTMLElement[]; lis.forEach((l) => { l.style.marginTop = ''; });

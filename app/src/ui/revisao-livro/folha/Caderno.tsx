@@ -12,7 +12,7 @@ import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, reparte, tiraCartao, tocaNaTabela } from './pauta';
+import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, fechaTabelas, reparte, tiraCartao, tocaNaTabela } from './pauta';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -201,6 +201,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const larga = fe.clientWidth;
     const mede = () => {
+      fechaTabelas(fo, M.k);
       // a fórmula alta (fração dentro de fração, matriz) ocupa as linhas de que precisa
       fo.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => { g.style.height = ''; g.style.height = Math.ceil(g.offsetHeight / 30 - 0.1) * 30 + 'px'; });
       fe.style.marginTop = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30; // o desenho começa na linha seguinte à da regra
