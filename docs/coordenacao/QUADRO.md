@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 23h35.
+Atualizado em 31/12/2026, 23h50.
 
 CONTINUAR DE: pôr na página `ideia-segunda-chance-2`, `slide-sem-olhar-2` (fotos novas pedidas ao Ateliê às 23h22) e `titulo-caderno-2` (Designer da revisão), assim que chegarem; conferir cada uma antes.
 
@@ -19,7 +19,7 @@ Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site está à fre
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | corretor das frases dos slides: aceitar resposta certa dita de outro jeito (`docs/coordenacao/em-espera/nota-curta/`) |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
