@@ -83,18 +83,54 @@ function metrica(c: string, fonte: string) {
   if (!m) { TELA!.font = fonte; const t = TELA!.measureText(c); m = { fa: t.fontBoundingBoxAscent, fd: t.fontBoundingBoxDescent, a: t.actualBoundingBoxAscent, d: t.actualBoundingBoxDescent }; if (document.fonts.status === 'loaded') METRICA.set(ch, m); }
   return m;
 }
-/** o alto e o baixo da tinta de um bloco, em px da tela; com `risco`, conta o risco verde da resposta */
-export function tintaDe(e: Element, k: number, risco = true): { cima: number; baixo: number } {
-  let cima = Infinity, baixo = -Infinity; const r = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-  const soma = (a: number, b: number) => { cima = Math.min(cima, a); baixo = Math.max(baixo, b); };
+interface Letra { a: number; d: number; cima: number; baixo: number; /** a base dela */ y: number; res: boolean }
+/** a tinta de cada letra de um bloco, em px da tela */
+function letrasDe(e: Element): Letra[] {
+  const o: Letra[] = [], r = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
   if (TELA) for (let n: Node | null; (n = w.nextNode());) {
     const p = n.parentElement!; if (p.closest('.sr,.fo-toc')) continue;
-    const s = getComputedStyle(p), fonte = `${s.fontStyle} ${s.fontWeight} 100px ${s.fontFamily}`, t = n.nodeValue!;
-    for (let i = 0; i < t.length; i++) { if (!t[i].trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(), m = metrica(t[i], fonte), z = b.height / (m.fa + m.fd); if (b.height) soma(b.top + (m.fa - m.a) * z, b.top + (m.fa + m.d) * z); }
+    const s = getComputedStyle(p), fonte = `${s.fontStyle} ${s.fontWeight} 100px ${s.fontFamily}`, t = n.nodeValue!, res = !!p.closest('u.fo-r');
+    for (let i = 0; i < t.length; i++) {
+      if (!t[i].trim()) continue;
+      r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.height) continue;
+      const m = metrica(t[i], fonte), z = b.height / (m.fa + m.fd), y = b.top + m.fa * z;
+      o.push({ a: b.left, d: b.right, cima: y - m.a * z, baixo: y + m.d * z, y, res });
+    }
   }
+  return o;
+}
+/** o alto e o baixo da tinta de um bloco, em px da tela, com o risco verde da resposta */
+export function tintaDe(e: Element, k: number): { cima: number; baixo: number } {
+  let cima = Infinity, baixo = -Infinity; const soma = (a: number, b: number) => { cima = Math.min(cima, a); baixo = Math.max(baixo, b); };
+  letrasDe(e).forEach((l) => soma(l.cima, l.baixo));
   e.querySelectorAll('svg,.fo-mz').forEach((x) => { const b = x.getBoundingClientRect(); if (b.height && !x.closest('.fo-toc,button')) soma(b.top, b.bottom); });
-  if (risco) e.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => { const s = getComputedStyle(u, '::after'), b = u.getBoundingClientRect(); soma(b.bottom, b.bottom - (parseFloat(s.bottom) || 0) * k); });
+  e.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => { const s = getComputedStyle(u, '::after'), b = u.getBoundingClientRect(); soma(b.bottom, b.bottom - (parseFloat(s.bottom) || 0) * k); });
   return { cima, baixo };
+}
+/** alguma letra de baixo encosta em alguma de cima? */
+const tocam = (em: Letra[], de: Letra[], k: number, /** o respiro que precisa haver */ folga = 1) => em.some((x) => de.some((y) => x.a < y.d && y.a < x.d && y.cima - x.baixo < folga * k));
+/** as linhas de um texto, pela base das letras (o expoente e o índice ficam com a linha deles) */
+function linhas(ls: Letra[], k: number): Letra[][] {
+  const o: Letra[][] = []; let y = NaN;
+  for (const l of [...ls].sort((a, b) => a.y - b.y)) { if (Number.isNaN(y) || l.y - y > 20 * k) { o.push([]); y = l.y; } o[o.length - 1].push(l); }
+  return o;
+}
+/** a resposta grande na segunda linha da conta pula uma linha quando encostaria na de cima */
+export function abreConta(c: HTMLElement, k: number): void {
+  c.querySelectorAll('.fo-pula').forEach((x) => x.remove());
+  c.querySelectorAll('br').forEach((br) => {
+    const r = document.createRange(); r.setStart(c, 0); r.setEndBefore(br); const fim = r.getBoundingClientRect().bottom, ls = letrasDe(c);
+    const em = ls.filter((l) => l.y < fim), de = ls.filter((l) => l.y > fim - 2 * k && l.y < fim + 32 * k && !em.includes(l));
+    if (de.some((l) => l.res) && tocam(em, de, k)) { const s = document.createElement('span'); s.className = 'fo-pula'; br.after(s); }
+  });
+}
+/** a regra: o destaque grande precisa de uma linha livre em cima dele (embaixo do cabeçalho, entre as linhas de uma frase, antes da nota) */
+export function abreRegra(r: HTMLElement, k: number): void {
+  r.classList.remove('fo-cab', 'fo-aberta', 'fo-nota');
+  const q = (s: string) => r.querySelector<HTMLElement>(s), cab = q('thead'), um = q('tbody tr'), t = q('.fo-t'), n = q('.fo-n');
+  if (cab && um && tocam(letrasDe(cab), letrasDe(um), k, 6)) r.classList.add('fo-cab');
+  if (t) { const ls = linhas(letrasDe(t), k); if (ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k))) r.classList.add('fo-aberta'); }
+  const ant = n?.previousElementSibling; if (n && ant) { const u = ant.querySelector('tbody tr:last-child') || ant; if (tocam(letrasDe(u), letrasDe(n), k, 3)) r.classList.add('fo-nota'); }
 }
 /** respiro da tinta até a borda das caixas */
 const BORDA = 10;
@@ -107,7 +143,7 @@ export function fecha(f: HTMLElement, k: number): void {
 }
 /** as linhas da tabela se tocam? (o destaque grande passa da linha dele) */
 export function tocaNaTabela(t: HTMLElement, k: number): boolean {
-  const ls = [...t.querySelectorAll('tbody tr')].map((l) => tintaDe(l, k)); return ls.some((l, i) => i > 0 && l.cima - ls[i - 1].baixo < 5 * k);
+  const ls = [...t.querySelectorAll('tbody tr')], big = ls.map((l) => letrasDe(l)); return big.some((l, i) => i > 0 && (tocam(big[i - 1], l, k) || tintaDe(ls[i], k).cima - tintaDe(ls[i - 1], k).baixo < 5 * k));
 }
 
 /**

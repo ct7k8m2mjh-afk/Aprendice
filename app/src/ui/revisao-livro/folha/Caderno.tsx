@@ -12,7 +12,7 @@ import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { alinhaIguais, assenta, fecha, reparte, tocaNaTabela } from './pauta';
+import { abreConta, abreRegra, alinhaIguais, assenta, fecha, reparte, tocaNaTabela } from './pauta';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -141,7 +141,6 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       medeRisco(h);
     });
     if (raiz.current) acertaRegra(raiz.current);
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-ex ol').forEach((o) => alinhaIguais(o, k));
     raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => { assenta(d, k); reparte(d, k); });
     raiz.current?.querySelectorAll<HTMLElement>('.fo-folha').forEach((f) => { assenta(f, k); fecha(f, k); });
   });
@@ -214,7 +213,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
       return { H, s, livre };
     };
-    regra?.classList.remove('fo-folga');
+    regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota');
+    assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
     let o = mede(), corta = 0; // corta: a beirada vazia do desenho que passaria do pé da folha
     if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela: sempre que elas se tocariam, e nas outras se o desenho continuar grande
       assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k); regra.classList.add('fo-folga'); o = mede();
@@ -297,6 +297,8 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
         for (let t = parseFloat(getComputedStyle(u).fontSize) - 4; t >= 32 && (dir() - cx.current!.getBoundingClientRect().left) / M.k > fim; t -= 4) u.style.fontSize = t + 'px';
       });
     }
+    if (ref.current) alinhaIguais(ref.current, M.k);
+    ref.current?.querySelectorAll<HTMLElement>('.fo-conta').forEach((c) => abreConta(c, M.k));
     // cada passo ocupa linhas inteiras (matriz e fração dentro de fração não dão conta certa)
     ref.current?.querySelectorAll('li').forEach((l) => {
       l.style.height = ''; l.style.height = Math.max(1, Math.ceil(Math.max((l.children[1] as HTMLElement).offsetHeight, (l.children[2] as HTMLElement).offsetHeight) / 30 - 0.3)) * 30 + 'px';
