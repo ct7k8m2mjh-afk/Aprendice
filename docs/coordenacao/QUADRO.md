@@ -15,7 +15,7 @@ Commit `8e9de9bc1` (01/01/2027, 04h45 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints tirados de resolução de cursinho, trocados pelo caderno original (as 10 primeiras antes) |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-fatec-escritas-2`, uma entrega só: link da fonte das questões que trocaram de print, 34 da Fatec escritas e o negrito do enunciado e das alternativas à vista |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3` no revisor (três títulos tirados de cadernos de verdade); depois `folha-caderno`: seis consertos nas dez páginas e as 283 (resposta em `tarefas/folha-caderno.md`); depois a ordem de 07/12 (aba Revisão sem questões) e `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados (01/01, 03h30). Dos outros 51: 9 com peças já geradas, 42 a gerar (63 créditos; 75,6 com folga). Prontos e aprovados: 25 dos 56 (5 de teste e 20). As outras 31 cenas passaram pela segunda crítica (`critica-2.json`); doze já geradas, em conferência. Gasto: 49,5 de 90 créditos |
@@ -76,9 +76,11 @@ Na fila, uma de cada vez:
 
 Já no ramo do site:
 - 20 desenhos dos flashcards novos (`5aa69709c`), sem efeito até os textos entrarem. Com a próxima leva (12), juntar os textos dos 37 cartões prontos (`fabrica_saida/conteudo/flash-que-faltam/LEIA.md`, "Para pôr no site") e publicar.
+- Cinco questões da Fatec que eram print passam a aparecer escritas (`910b33f83`).
+- Três questões saem do ar porque a banca anulou ou aceitou duas letras: Famema 2022 nº 4, Fuvest 2024 (prova V) nº 48 e Fatec 2018/2 nº 34. Conferidas pela coordenação nos gabaritos oficiais. Vão junto os créditos da Fatec e da Vunesp em Configurações (`748759e6e`).
 
 Pedidas ao Ateliê, sem pressa:
-- Prints tirados da resolução de cursinho: 399 trocados pelo caderno original (no ar em 01/01). Faltam: o link da fonte dessas questões, que ainda leva ao PDF do cursinho; 85 da Fatec (as só de texto passam a aparecer escritas: 5 primeiro); 14 sem caderno achado (Famema 2022 e 2023, Fuvest 2023 e 2024).
+- Prints tirados da resolução de cursinho: 399 trocados pelo caderno original (no ar em 01/01). Faltam: o link da fonte dessas questões, que ainda leva ao PDF do cursinho; 85 da Fatec (das só de texto, 5 já escritas e 34 na próxima entrega); 14 sem caderno achado (Famema 2022 e 2023, Fuvest 2023 e 2024).
 - Cadernos que os sites recusam: UEMA 2020 e 2026, UFRR 2022 (cinco questões com print incompleto; dá para responder em todas).
 
 ## Da outra conta, sem resposta fechada
