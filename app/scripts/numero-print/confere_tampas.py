@@ -7,7 +7,7 @@
   palavra do enunciado. O leitor de texto não acusa palavra curta ("No", "A", "O"), e 18 enunciados foram ao ar sem ela (22/12/2026).
 - TINTA: a tampa extra (`x`) esconde tinta que não é risco reto: letra, rótulo de eixo, desenho.
 - LADO: a beira da tampa do lado (`e`, `d`) passa no meio de uma letra (desde 01/01/2027: uma comeu o fim de três linhas do enunciado
-  da URCA 2024-2 nº 86, outra o "D)" e o "E)" da Unitins 2022-1 nº 9, e a ferramenta não avisava).
+  da URCA 2024-2 nº 86, outra o "D)" e o "E)" da Unitins 2022-1 nº 9, e a ferramenta não avisava). Só vê letra: figura cortada no lado, só olhando.
 Completa o confere_escondido.py, que lê o que some; não substitui olhar as folhas: linha de tabela, de fração e de figura é
 risco reto, e só se vê olhando.
 """
@@ -49,6 +49,8 @@ def um(arg):
             l, a, b = v[lado] if isinstance(v[lado], list) else (v[lado], 0, 1)
             beira = int(np.ceil(l * w)) if lado == 'e' else w - int(np.ceil(l * w))
             z = im[max(y0, int(a * h)):min(y1, int(np.ceil(b * h)))] < 165
+            if not z.size:
+                continue
             # letra com um pedaço de cada lado da beira da tampa (o lado de fora é a coluna vizinha: palavra inteira lá é sobra mesmo)
             n = sum(5 <= s[0].stop - s[0].start <= 45 and s[1].stop - s[1].start <= 60 and s[1].start < beira - 1 and s[1].stop > beira + 1
                     for s in ndimage.find_objects(ndimage.label(z, np.ones((3, 3)))[0]))
