@@ -1591,7 +1591,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2018) | 51 | Pf4ed647 | 700x1848 | 1868x1665 | caderno original (fatec2018_2_prova): 20: 0,51,595,392; 20: 0,598,595,722 |
 | 2027-01-01 | protótipo (Fatec 2018) | 54 | Pffef164 | 760x914 | 1840x620 | caderno original (fatec2018_prova): 21: 0,537,595,722 |
 | 2027-01-01 | protótipo (Fatec 2019) | 54 | P7ee3116 | 700x2388 | 1866x2352 | caderno original (fatec2019_prova): 21: 0,56,595,374; 21: 0,374,595,722 |
-| 2027-01-01 | protótipo (Fatec 2016) | 33 | e0cedb17 | 745x769 | 718x1153 | caderno original (fatec2016_prova): 12: 363,413,595,724 (sem o pedaço da coluna vizinha) |
+| 2027-01-01 | protótipo (Fatec 2016) | 33 | e0cedb17 | 745x769 | 958x1153 | caderno original (fatec2016_prova): 12: 363,413,595,724 (sem o pedaço da coluna vizinha; branco à direita, para a letra ter o tamanho das outras) |
 | 2027-01-01 | protótipo (Fatec 2017) | 32 | b4e59de5 | 700x1560 | 1866x1617 | caderno original (fatec2017_prova): 14: 0,55,595,330; 14: 0,330,595,497 |
 | 2027-01-01 | protótipo (Fatec 2018/2) | 13 | 10a1dc7e | 700x994 | 1841x1206 | caderno original (fatec2018_2_prova): 8: 0,53,595,413 |
 | 2027-01-01 | protótipo (Fatec 2017/2) | 14 | b6ed856c | 745x739 | 1840x720 | caderno original (fatec2017_2_prova): 6: 0,508,595,722 |
