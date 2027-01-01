@@ -19,13 +19,15 @@ Referência: como se faz o título de uma página num caderno bonito? · a pesqu
 ## Medido nas 283 páginas
 | | 1440 x 900 | 1366 x 657 | 1280 x 720 |
 |---|---|---|---|
-| Em duas linhas, A · B · C (antes, na proposta retirada: 269 · 20 · 135) | 275 · 274 · 278 | 166 · 170 · 186 | 212 · 214 · 227 |
+| Em duas linhas, A · B · C (antes, na proposta retirada: 269 · 20 · 135) | 252 · 268 · 252 | 93 · 96 · 93 | 163 · 172 · 163 |
+| Menor respiro do ponto mais baixo do título (perna ou risco) até o texto, em px da tela, A · B · C | 15 · 12 · 15 | 15 · 12 · 15 | 14 · 12 · 14 |
+| Menor distância da letra mais alta até a borda da folha, A · B · C | 11 · 10 · 11 | 11 · 11 · 11 | 11 · 11 · 11 |
 | Linhas do título que se tocam, título que sai da folha ou encosta no texto | 0 | 0 | 0 |
 | Desenho que diminuiu | 0 | 0 | 0 |
 | Outra letra que mudou de tamanho (27.000 textos, na B) | 0 | 0 | 0 |
 
 - **As bases:** cada letra assenta 1 px acima da linha 1, 2, 3 ou 4 da pauta, nas três janelas (`folha/titulo.ts`, `baseDaLinha`).
-- **Janela baixa:** o título usa o vazio entre a tabela e o desenho. Onde nem assim cabe, as duas letras ficam lado a lado na linha 1.
+- **Janela baixa:** duas linhas só onde sobram duas pautas sem encolher desenho nem tabela (a tabela acima diz em quantas). Nas outras, as duas letras ficam lado a lado na linha 1, com respiro até o texto. Os títulos de uma palavra só (14 a 17 páginas) ficam grandes, sozinhos.
 - **Palavra de ligação** ("de", "e", "o que é"): reta e pequena na B e na C, também no meio da cursiva ("30°, 45° e 60°", "Regra de três"); na A a cursiva inteira é pequena.
 - **"bijetora":** o i ganhou um respiro antes do j, e os pingos não parecem mais trema.
 - **Verde:** no escuro a faixa e o risco baixam para 60% e ficam abaixo do contraste da cursiva (5,6 contra 5,9).
@@ -35,7 +37,7 @@ Referência: como se faz o título de uma página num caderno bonito? · a pesqu
 ## Diferente da tarefa, e por quê
 - **Onde o título se parte:** nos dois-pontos ("Matriz: / linhas e colunas"), sem separar o nome do adjetivo e sem mudar o sentido ("Distância / de ponto a reta", "Total menos / os casos ruins").
 - **C em "O que é logaritmo":** o começo fraco fica pequeno em cima, e a cursiva leva o assunto. Nos outros, a cursiva vem em cima, e a segunda linha tem uma pauta inteira.
-- **M06.3-1, só na A:** o "2" gigante do desenho continua 2 a 5% maior que o título, que já usa toda a altura até a borda da folha. Nas outras 285 páginas da A, e em todas da B e da C, o título é a maior letra.
+- **Título menor que outra letra:** em 283 páginas, no máximo três por opção e por janela. M06.3-1 (o "2" gigante do desenho), nas três opções em 1366 e na A nas outras; M01.3-1 e M14.1-1 na A (até 2%); M14.1-1 na B, em 1280 (1%); M08.4-1 e M08.5-1 na C, em 1280 (até 6%). Ali o respiro de 10 px até a borda e o acento não deixam a letra crescer mais.
 - **Risco da B por trás da perna:** em "função", "trapézio" e "bissetrizes" o risco passa por trás da perna da letra. A tarefa pedia sem cruzar; cortado, ele marcava a palavra errada ou virava um tracinho.
 
 Revisor independente: A, B e C passam (01/01/2027, terceira volta).
