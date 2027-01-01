@@ -6,7 +6,7 @@ export const letraDaTecla = (key: string): Letra | undefined => {
 };
 /** depois de confirmar, quanto tempo o Enter e o clique esperam: "Próxima" nasce no lugar de "Confirmar", e o segundo toque não pode pular a correção */
 export const ESPERA_DEPOIS_DE_CONFIRMAR = 900;
-/** clique duplo em "Próxima questão": até quando o segundo clique, no mesmo lugar, não vale na questão nova */
+/** clique duplo em "Próxima questão": até quando o segundo clique, no mesmo lugar, não vale na questão nova; no flashcard, até quando o segundo Enter não pula a correção */
 export const ESPERA_DO_CLIQUE_DUPLO = 600;
 /** A letra solta o botão clicado antes ("Tela cheia", o marcador, "Noite"…): senão o Enter apertava aquele botão de novo, e a resposta de quem usou o mouse
  *  e depois o teclado nunca era confirmada (01/01/2027). Com o foco já numa alternativa, ele passa para a da letra: o anel nunca fica na errada */

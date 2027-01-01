@@ -98,7 +98,10 @@ const diz = (nome, ok, viu = '') => { if (ok) certos++; else { errados++; consol
     if (c4) { const letras = (c4.verso.match(/\p{L}|\d/gu) || []).length, tracos = await p.locator('.fcard-forca .fcard-fp i').count(); diz(`${nome}: um traço por letra`, letras === tracos, `${tracos} traços, ${letras} letras (${c4.id})`); }
     await p.keyboard.type('zz'); diz(`${nome}: depois da pista, digita sem clicar`, (await p.locator('.fcard-cx-campo').inputValue()) === 'zz');
     if (tema === 'claro') await foto(p, `pista-${janela[0]}`);
-    await p.keyboard.press('Enter'); await correcao(p); await p.waitForTimeout(800); await p.keyboard.press('Enter'); await passa(5);
+    // dois Enter colados: o segundo não pula a correção
+    await p.keyboard.press('Enter'); await p.waitForTimeout(120); await p.keyboard.press('Enter'); await p.waitForTimeout(800);
+    diz(`${nome}: dois Enter seguidos param na correção`, await p.locator('.fcard-corr').count() === 1 && (await numero(p)) === 4, await texto(p, '.fcard-pe'));
+    await p.keyboard.press('Enter'); await passa(5);
     // 5. clique duplo em "Ver gabarito"
     await p.locator('.fcard-cx-gab').dblclick(); await correcao(p); await p.waitForTimeout(800);
     diz(`${nome}: clique duplo em Ver gabarito para na correção`, await p.locator('.fcard-corr').count() === 1);

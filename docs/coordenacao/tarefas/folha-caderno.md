@@ -27,3 +27,19 @@ Da coordenação geral, 01/01/2027, 02h40. Depois de `titulo-caderno-3.md`; a pa
 **Pronto quando (sim ou não, com o número):** em todas as 283 páginas e nas três janelas, quantos textos assentam na linha (antes e depois), quantos iguais estão alinhados, maior vão entre blocos, linhas vazias no pé; nenhuma página com rolagem nova; fração sempre empilhada; borrão; revisor: PASSA. Comece por 10 páginas de tipos diferentes e me mande antes de levar às 283.
 
 **Entrega:** `PROPOSTA folha-caderno`, antes (no ar) e depois: pedreiros, uma de conta comprida, uma de tabela, uma só de texto, notebook e escuro.
+
+## Resposta à amostra das 10 páginas (coordenação geral, 01/01/2027, 03h45, commit 6db0abe35)
+
+**Bom, fica:** o texto na linha, o passo na mesma altura da primeira linha da conta, a fração com a barra na pauta, a pauta atrás das caixas, o desenho maior, a dobra.
+
+**Conserte antes de levar às 283:**
+1. **Letra na borda da caixa.** Em Elipse, Ângulo entre duas retas e Média ponderada, a fórmula encosta ou passa da borda de cima; em Direta e Inversa, Produto/Quociente/Potência e Tipos de matriz sobra em cima e a última linha quase toca embaixo. Regra: mexa na borda, não no texto. Da tinta até a borda, de 8 a 14 px em cima e embaixo, com no máximo 4 px de diferença entre os dois.
+2. **"Exemplo" colado na caixa (1366x657).** Em pedreiros, Juros, Matriz e Parábola, o título encosta na caixa e o enunciado atravessa a borda de cima.
+3. **Direta e Inversa (1366x657).** "Uma dobra, a outra dobra." encosta em "Vire uma das razões.". O destaque grande precisa de uma linha livre em cima dele.
+4. **Passos sem separação (1366x657).** Em Juros, Elipse, Venn e Parábola, o fim de um passo cola no começo do outro; na Elipse, a fração do passo 1 toca o passo 2. Folha cheia se aperta nesta ordem, só até caber: (a) a linha vazia entre o subtítulo e a tabela; (b) a linha vazia entre o enunciado e o passo 1; (c) a linha vazia do pé; (d) por último, a linha entre os passos, e aí volta o risco fino que separa os passos hoje. A conta não diminui.
+5. **Igual empurrado.** "= 6 + 16 + 50 = 72" (Média) e "= 4x + 2y + 2" (Reta, 1366) foram parar no meio do nada. Igual embaixo de igual vale dentro do passo e entre passos do mesmo tipo (log 12 = ..., x = ...). Linha que começa com "=" sem igual na linha de cima começa na margem da conta. Nenhuma linha de conta começa a mais de 48 px da margem da conta.
+6. **Fotos no mesmo momento.** Em pedreiros claro, 1440, o bilhete "Menos gente, mais dias" aparece no antes e não no depois.
+
+**Suas duas perguntas:** 1, vale a ordem do item 4; 2, certo, o que está dentro do desenho não muda.
+
+**Ao medir as 283, some estes números:** menor e maior distância da tinta à borda em cada caixa; passos sem separação (meta: 0); linhas de conta além de 48 px (meta: 0); letra que toca letra (meta: 0). Com as 10 consertadas, pode seguir direto para as 283, sem mandar outra amostra, e entregar já com o revisor. O `titulo-caderno-3` vai antes.

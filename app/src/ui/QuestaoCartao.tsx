@@ -457,7 +457,8 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode;
+  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; jaFoi?: Letra | null; children?: ReactNode;
+  /** no alto do painel, sem rolar com as alternativas: a segunda chance */ topo?: ReactNode;
   /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
   /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
   const lista = useRef<HTMLDivElement>(null), dica = useRef<HTMLDivElement>(null);
@@ -469,7 +470,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
   const [vez, setVez] = useState({ id: p.q.id, corrigida: p.revelado, n: 0 });
   if (vez.id !== p.q.id || vez.corrigida !== p.revelado) setVez({ id: p.q.id, corrigida: p.revelado, n: vez.n + (vez.id !== p.q.id && vez.corrigida ? 1 : 0) });
   // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista; se nem assim couberem,
-  // ficam do tamanho normal e a lista rola. Com a dica aberta nada muda de tamanho
+  // ficam do tamanho normal e a lista rola. Com a dica aberta ou na última tentativa nada muda de tamanho
   useLayoutEffect(() => {
     const el = lista.current;
     if (!p.noPainel || !el) return;
@@ -477,7 +478,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
     const sinal = () => el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6);
     const mede = () => {
-      if (el.parentElement?.querySelector('.q-dica-aberta')) { sinal(); return; }
+      if (el.parentElement?.querySelector('.q-dica-aberta, .sc')) { sinal(); return; }
       el.classList.remove('juntas');
       if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
       sinal();
@@ -491,11 +492,27 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     mo.observe(el, { childList: true });
     return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', sinal); };
   }, [p.noPainel, p.q.id]);
+  // última tentativa em janela baixa: o aviso ocupa o alto do painel, e às vezes só sobrava à vista a letra que o aluno acabou de errar. Se
+  // nenhuma das abertas aparece inteira, a lista desce até a primeira delas (01/01/2027)
+  const aviso = !!p.noPainel && !!p.topo;
+  useLayoutEffect(() => {
+    const el = lista.current;
+    if (!aviso || !el) return;
+    let vivo = true;
+    const mostra = () => {
+      if (!vivo) return;
+      const c = el.getBoundingClientRect(), a = [...el.querySelectorAll('.alt:not([disabled])')].map((x) => x.getBoundingClientRect());
+      if (a.length && !a.some((r) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1)) el.scrollTop += a[0].top - c.top - 8;
+    };
+    mostra(); document.fonts?.ready.then(mostra);
+    return () => { vivo = false; };
+  }, [aviso, p.q.id]);
   return (
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
+      {p.topo}
       <div className="q-bolhas" ref={lista}>
         {p.antes}
-        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} jaFoi={p.jaFoi} />
       </div>
       {p.depois && <div className="q-dica-aberta" role="status" ref={dica}>{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}
@@ -564,9 +581,10 @@ export function BotaoTelaCheia() {
 }
 
 /** Alternativas: letra + (quando não há print) o texto. Riscar com o botão direito ou Shift+letra. */
-export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto }: {
+export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto, jaFoi }: {
   q: Questao; escolhida: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean;
+  /** a letra que o aluno já marcou e errou (segunda chance): riscada, não responde mais */ jaFoi?: Letra | null;
 }) {
   const letras = LETRAS.filter((l) => q.alts[l] !== undefined || !Object.keys(q.alts).length);
   return (
@@ -574,15 +592,16 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
       {letras.map((l) => {
         const cls = ['alt'];
         if (escolhida === l) cls.push('sel');
-        if (riscadas.has(l)) cls.push('riscada');
+        if (l === jaFoi) cls.push('ja-foi'); else if (riscadas.has(l)) cls.push('riscada');
         if (revelado && l === q.gab) cls.push('certa');
         if (revelado && escolhida === l && l !== q.gab) cls.push('errada');
         return (
-          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado}
+          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado || l === jaFoi}
             onClick={() => aoEscolher(l)} onContextMenu={(e) => { e.preventDefault(); aoRiscar(l); }}
-            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${riscadas.has(l) ? ' (riscada)' : ''}`}>
+            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${l === jaFoi ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
             <span className="alt-l">{l}</span>
             {mostrarTexto && q.alts[l] && <span className="alt-t"><TextoBanca t={q.alts[l]!} /></span>}
+            {l === jaFoi && <i className="sc-risco" aria-hidden="true" />}
           </button>
         );
       })}
