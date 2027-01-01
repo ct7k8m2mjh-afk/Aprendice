@@ -36,7 +36,30 @@ describe('origem do link da questão', () => {
     for (const m of ['bio', 'qui', 'mat', 'por']) for (const q of JSON.parse(readFileSync(`public/conteudo/${m}/banco.json`, 'utf8')) as { id: string; url: string }[]) url.set(q.id, q.url);
     expect(Object.entries(d.questoes).filter(([id, n]) => url.get(id) !== d.cadernos[n]).map(([id]) => id)).toEqual([]);
   });
+  // 01/01/2027: a cópia do cursinho traz a marca-d'água dele por cima do texto; só ficam as que não têm caderno achado
+  it('imagem no ar tirada da resolução de um cursinho: só as da lista, com o motivo', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    const d = JSON.parse(readFileSync('conteudo-fonte/copias-de-cursinho.json', 'utf8')) as { provas: Record<string, { porque: string; questoes: string[] }>; sem_marca: string[] };
+    const lista = Object.values(d.provas).flatMap((p) => p.questoes);
+    for (const [n, p] of Object.entries(d.provas)) expect(p.porque.length, n).toBeGreaterThan(40);
+    expect(d.sem_marca.filter((id) => !lista.includes(id))).toEqual([]);
+    if (!existsSync('public/conteudo/bio/banco.json')) return;
+    type Q = { id: string; url?: string; origem: string; print?: string; transcricao?: unknown; pendente?: string };
+    const noAr = ['bio', 'qui', 'mat', 'por'].flatMap((m) => JSON.parse(readFileSync(`public/conteudo/${m}/banco.json`, 'utf8')) as Q[])
+      .filter((q) => q.origem === 'prova' && !q.print && !q.transcricao && !q.pendente && origemDoLink(q.url ?? '').rotulo === 'PDF de resolução publicada, com a prova');
+    expect(noAr.map((q) => q.id).sort()).toEqual([...lista].sort());
+  });
   // dono, 27/11/2026: só o crédito básico da banca; quem publicou a cópia fica no registro (`nome`), nunca no rótulo do aluno
+  it('questão repetida: entre as que têm resolução, a que aparece é a do caderno oficial (P113600a, de um blog, escondia a da prova; 01/01/2027)', async () => {
+    const { readFileSync, readdirSync, existsSync } = await import('node:fs'), { join } = await import('node:path');
+    const dest = join(__dirname, '..', '..', 'public', 'conteudo'), erradas: string[] = [];
+    for (const m of readdirSync(dest).filter((x) => existsSync(join(dest, x, 'banco.json')))) {
+      const banco = JSON.parse(readFileSync(join(dest, m, 'banco.json'), 'utf8')) as { id: string; rep?: string; cr?: number; prova?: string; provaOficial?: string }[];
+      const por = new Map(banco.map((q) => [q.id, q])), oficial = (q: { prova?: string; provaOficial?: string }) => !!(q.prova || q.provaOficial);
+      for (const q of banco) { const d = q.rep && por.get(q.rep); if (d && q.cr && d.cr && oficial(q) && !oficial(d)) erradas.push(`${m}/${q.id} -> ${d.id}`); }
+    }
+    expect(erradas).toEqual([]);
+  });
   it('guarda o nome do cursinho e do site de terceiros só no registro, sem mostrar no rótulo', () => {
     expect(origemDoLink('https://cdn.blog.estrategiavestibulares.com.br/x/prova.pdf')).toEqual({ tipo: 'cursinho', nome: 'Estratégia', rotulo: 'PDF de resolução publicada, com a prova' });
     expect(origemDoLink('https://arquivos.qconcursos.com/prova/arquivo_prova/1/p.pdf')).toEqual({ tipo: 'terceiros', nome: 'Qconcursos', rotulo: 'Cópia da prova em site de terceiros' });

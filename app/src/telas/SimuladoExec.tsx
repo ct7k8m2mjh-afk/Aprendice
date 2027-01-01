@@ -1,6 +1,6 @@
 import { anteriorE } from '../logica/historico';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
@@ -398,7 +398,10 @@ export function SimuladoExec() {
   };
   /** rodada de "refazer": a próxima ainda sem resposta; com todas respondidas, volta ao resultado */
   const existe = (x: ItemSimulado) => !!questaoDoItem(x, prova, todas);
-  const segueRodada = () => { if (!sim) return; const j = proximaSemResposta(sim, existe); if (j < 0) termina(); else { vai(j); scrollTo(0, 0); } };
+  const segueRodada = () => { if (!sim) return; const j = proximaSemResposta(sim, existe); if (j < 0) termina(); else vai(j); };
+  // a questão nova abre do começo, venha de "Próxima", da seta, da folha ou do refazer: antes ela abria rolada no ponto em que a anterior ficou (01/01/2027)
+  const nDaVez = sim?.i;
+  useLayoutEffect(() => { scrollTo(0, 0); }, [nDaVez]);
   const ultimaDaRodada = direta && !!sim && proximaSemResposta(sim, existe) < 0;
   // a questão saiu do ar com a rodada já começada: passa para a próxima
   const sumiu = direta && !!it && !!todas && !q && (!it.p || !!prova);

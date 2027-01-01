@@ -80,7 +80,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-meta { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 36px; margin: 0; font-size: 14px; }
 .q-meta .etq { padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .q-meta .etq.cor { background: var(--sv); color: var(--t-texto); }
-.q-meta-acao { margin-left: auto; flex: none; display: flex; }
+.q-meta-acao { margin-left: auto; flex: none; display: flex; align-items: center; align-self: flex-start; min-height: 36px; gap: 8px; } /* no alto: o nome do conteúdo em duas linhas, depois da resposta, não empurra os botões */
 /* simulado de prova inteira: topo da questão (dono, 27/11/2026, "forma A"): número num quadradinho na cor da matéria;
    ao lado "Matéria · tema" (13px, lapis; matéria 600 na cor) e o conteúdo (15px 600, tinta). Nome inteiro, quebra de
    linha em vez de reticências. */
@@ -118,7 +118,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
   .q-meta-acao { position: absolute; right: -4px; top: -4px; }
 }
 
-/* print: a imagem é a página da prova (papel branco dela, não se mexe); o quadro em volta segue o cartão. Pé com "Ampliar" e a fonte */
+/* print: a imagem é a página da prova (papel branco dela, não se mexe); o quadro em volta segue o cartão. Pé só com a fonte; o "Ampliar" fica na linha de cima do cartão */
 /* --q-pw (QuestaoCartao: useLarguraPrint) estreita e centra o print quando ele cabe inteiro na tela; a resposta segue a largura dele */
 .q-print { width: 100%; max-width: var(--q-pw, 100%); margin: 14px auto 0; overflow: hidden; border: 0; border-radius: 12px; background: var(--folha); box-shadow: 0 0 0 1px var(--linha); cursor: auto; }
 .q-print-img { display: block; width: 100%; padding: 0; border: 0; background: #FFFFFF; cursor: zoom-in; }
@@ -135,14 +135,13 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .lupa-np { position: relative; display: inline-block; line-height: 0; max-width: min(1200px, 100%); }
 .lupa-np .np-caixa { display: inline-block; }
 .lupa-np img { max-width: 100%; max-height: calc(100dvh - 32px); background: #fff; border-radius: 8px; box-shadow: var(--sombra-alta); cursor: zoom-out; }
-/* print estreito: a fonte que não cabe ao lado de "Ampliar" desce para a linha de baixo, na largura toda (22/12/2026) */
 .q-print-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
-.q-print .q-amplia { position: static; opacity: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; }
-.q-print .q-amplia:hover { background: #E9E5DA; }
+.q-meta .q-amplia { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.q-meta .q-amplia:hover { background: #E9E5DA; }
 /* no escuro o pé segue o cartão, como o quadro (DESIGN.md; varredura de 05/12/2026: ficava uma faixa creme clara) */
 [data-theme='dark'] .q-print-pe { background: var(--folha); border-top-color: var(--linha); color: var(--lapis); }
-[data-theme='dark'] .q-print .q-amplia { background: var(--folha2); border-color: var(--linha); color: var(--tinta); }
-[data-theme='dark'] .q-print .q-amplia:hover { background: color-mix(in srgb, var(--tinta) 10%, var(--folha)); }
+[data-theme='dark'] .q-meta .q-amplia { background: var(--folha2); border-color: var(--linha); color: var(--tinta); }
+[data-theme='dark'] .q-meta .q-amplia:hover { background: color-mix(in srgb, var(--tinta) 10%, var(--folha)); }
 /* a linha única da fonte (dono, 02/12/2026): no pé do print, ou logo embaixo da questão quando ela é só de texto */
 .q-print-fonte { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; color: inherit; white-space: nowrap; }
 .q-print-fonte .q-lf-r { flex: none; font-weight: 500; }
@@ -636,7 +635,8 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .desemp-dir { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .desemp-dir > :last-child { flex: 1; }
 /* etiqueta do conteúdo (topo do cartão da questão): encolhe e desce de linha, nunca passa da borda do cartão */
-.q-meta .etq.q-sub { flex: 0 1 auto; min-width: 0; white-space: normal; }
+/* em duas linhas ela cabe nos 36 px da linha de cima: a imagem da questão não perde altura (01/01/2027) */
+.q-meta .etq.q-sub { flex: 0 1 auto; min-width: 0; white-space: normal; display: inline-flex; align-items: center; min-height: 25px; padding-block: 2px; line-height: 1.2; }
 
 /* ---------- faixa de temas: altura única, sem vazio (auditoria rodada 4, item 2) ----------
    Todo cartão da faixa tem a mesma altura em todas as matérias: ícone + espaço de duas linhas de nome + barra.
@@ -696,7 +696,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 /* alvo de toque de 44 × 44 px no celular (revisão de 19/11/2026, item 13; WCAG 2.5.5): o desenho fica igual, uma área
    invisível centrada em cada controle pequeno recebe o toque; listas ganham altura mínima */
 @media (pointer: coarse), (max-width: 700px) {
-  .q-volta, .q-pausa, .q-tela, .q-marca, .q-ant, .q-print .q-amplia, .q-lf-prova, .q-ver-txt, .q-dica, .ra-bt, .ra-link, .q-orig, .q-abas button { position: relative; }
+  .q-volta, .q-pausa, .q-tela, .q-marca, .q-ant, .q-meta .q-amplia, .q-lf-prova, .q-ver-txt, .q-dica, .ra-bt, .ra-link, .q-orig, .q-abas button { position: relative; }
   .q-volta::before, .q-pausa::before, .q-tela::before, .q-marca::before, .q-ant::before, .q-amplia::before, .q-lf-prova::before, .q-ver-txt::before,
   .q-dica::before, .ra-bt::before, .ra-link::before, .q-orig::before {
     content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }

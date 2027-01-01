@@ -190,15 +190,14 @@ export function adiantaPrintMedido(url: string | null | undefined): void {
 }
 
 /** O tamanho em que cada imagem ficou, em cada janela, antes e depois da resposta. Fica na aba, como a resposta da visita: quem recarrega ou volta por
- *  "Questão anterior" encontra a imagem igual, sem refazer a conta (que dependia de a imagem já ter chegado; 31/12/2026). `w` 0: a largura toda. `vista`: o que
- *  aparecia sem rolar — 0, a questão; 1, também o pé ("Ampliar" e "Fonte"); 2, também "Ver em texto". */
-interface LarguraDada { w: number; inteiro: boolean; vista: number }
+ *  "Questão anterior" encontra a imagem igual, sem refazer a conta (que dependia de a imagem já ter chegado; 31/12/2026). `w` 0: a largura toda. */
+interface LarguraDada { w: number; inteiro: boolean }
 const LARGURAS = 'aprendice.larguras';
 const larguras = (): Record<string, LarguraDada> => { try { return JSON.parse(sessionStorage.getItem(LARGURAS) || '{}') || {}; } catch { return {}; } };
 function lembraLargura(k: string, v: LarguraDada): void {
   try {
     const t = larguras(), d = t[k];
-    if (d && d.w === v.w && d.inteiro === v.inteiro && d.vista === v.vista) return;
+    if (d && d.w === v.w && d.inteiro === v.inteiro) return;
     delete t[k]; t[k] = v;
     for (const velha of Object.keys(t).slice(0, -120)) delete t[velha];
     sessionStorage.setItem(LARGURAS, JSON.stringify(t));
@@ -212,7 +211,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const img = pr?.querySelector('img');
     if (!pr || !cartao || !img) return;
     let respMax = 0, atual = 0, voltas = 0, medida = '', inteiro = false, mediuSem = false, wAntes = 0;
-    let vista = 0, chave = '', certa = false, cede = 0;   // `certa`: a largura desta janela e deste momento já está decidida
+    let chave = '', certa = false, cede = 0;   // `certa`: a largura desta janela e deste momento já está decidida
     let refazer = -1;   // -1: a imagem ainda não chegou
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const poe = (w: number) => { if (w) { atual = w; cartao.style.setProperty('--q-pw', w + 'px'); } else tira(); };
@@ -249,7 +248,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
         chave = nova;
         const l = nova && !respondeuAgora && (fixa || feita) ? larguras()[nova] : undefined;
         certa = !!l;
-        if (l) { poe(l.w); wAntes = l.w || col; inteiro = l.inteiro; vista = l.vista; mediuSem = true; }
+        if (l) { poe(l.w); wAntes = l.w || col; inteiro = l.inteiro; mediuSem = true; }
       }
       if (certa) { respiro(); return; }
       // tamanho natural: o dos dados (prova completa, atributos da imagem), que vale antes de ela chegar; senão, o da imagem
@@ -271,7 +270,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       let depois = 0;
       if (fixa) for (let e = pr.nextElementSibling as HTMLElement | null; e; e = e.nextElementSibling as HTMLElement | null) depois += e.offsetHeight + (parseFloat(getComputedStyle(e).marginTop) || 0);
       const chao = fixa ? cartao.getBoundingClientRect().bottom + scrollY - depois - 6 : innerHeight;
-      const cabe = (chao - topo - baixo) * ar, cabePe = cabe + (fixa ? depois + 6 : 0) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
+      const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 55% da escala de
       // leitura (com 40%, até 30/12/2026, a letra ficava com 7 a 8 px; 30% com a resposta ao lado, no simulado).
       // Com as letras no painel (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`) sobra a altura delas: o que já cabia fica maior, e o que não cabia só
@@ -284,7 +283,6 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // quebra em duas linhas quando ele estreita, e a largura iria e voltaria
       const fundo = (fixa ? cartao.getBoundingClientRect().bottom + scrollY : innerHeight) - (resp && !lado ? respMax : 0) - (pr.querySelector('.np-topo') ? 6 : 0);
       const cabeQuestao = (fundo - topo + 3) * ar;
-      const oQueSeVe = (w: number, folga = 0) => (w <= cabe + folga + 14 * ar ? 2 : w <= cabePe + folga + 8 * ar ? 1 : 0);   // sem os respiros da conta
       const pisoAntigo = Math.max(320, Math.min(alvo, 0.55 * nw));   // a que cabia com as letras embaixo (138 px) continua inteira
       if (cedeu && !mediuSem) {
         // a questão já abriu respondida (F5, "Questão anterior") ou a janela mudou depois da resposta: refaz a conta de antes dela, para a
@@ -293,7 +291,6 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
         inteiro = antes >= pisoSem || antes - 136 * ar >= pisoAntigo;
         voltas = 0;
         wAntes = Math.min(col, Math.round(inteiro ? Math.min(alvo, Math.max(Math.min(pisoSem, Math.floor(antes) - 2), cabe + (respMax + 4) * ar)) : Math.max(pisoSem, 0.8 * nw)));
-        vista = oQueSeVe(wAntes, (respMax + 4) * ar);
         mediuSem = medida1; atual = 0;
         if (!inteiro) poe(wAntes < col - 1 ? wAntes : 0);
       }
@@ -302,27 +299,15 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       inteiro = serve && voltas < 2;
       if (semLetras) mediuSem = true;
       if (cedeu) {
-        // Legível primeiro (coordenação, 01/01/2027): o print que aparecia inteiro cede a altura da linha da resposta, mas nunca passa de 55% da escala
-        // de leitura para baixo. Entre o que estava à vista, sai primeiro "Ver em texto", depois o pé ("Ampliar" e "Fonte"), que ficam a uma rolagem
-        // curta; se nem a questão sozinha cabe a 55%, ele não muda de tamanho e rola. O pé quebra em duas linhas quando o print estreita: mede de novo
+        // Legível primeiro (coordenação, 01/01/2027): o print que aparecia inteiro cede só a altura da linha da resposta, e nunca passa de 55% da
+        // escala de leitura para baixo; a fonte e o "Ver em texto", embaixo dele, ficam a uma rolagem curta. Se nem assim a questão cabe, ele não
+        // muda de tamanho e rola
         const de = atual;
         if (inteiro) {
-          const partida = Math.min(wAntes, atual || col), altoPe = pe ? pe.offsetHeight : 0, minimo = Math.min(wAntes, 0.55 * nw);
-          let coube = false;
-          for (let v = vista; v >= 0 && !coube; v--) {
-            let w = partida, alto = altoPe, folga = v === 2 ? cabe : v === 1 ? cabePe : cabeQuestao - 2;
-            poe(w < col - 1 ? w : 0);
-            for (let i = 0; i < 4; i++) {
-              const alvoW = Math.round(Math.min(w, Math.max(minimo, folga)));
-              poe(alvoW < col - 1 ? alvoW : 0);
-              const h = pe ? pe.offsetHeight : 0;
-              if (alvoW === w && h === alto) break;
-              if (v) folga -= (h - alto) * ar;
-              w = alvoW; alto = h;
-            }
-            coube = folga >= minimo - 1 - (v === 2 ? 14 : v ? 8 : 0) * ar;   // no limite, vale sem os respiros da conta (como em oQueSeVe)
-          }
-          if (!coube) { inteiro = false; poe(wAntes < col - 1 ? wAntes : 0); }
+          const minimo = Math.min(wAntes, 0.55 * nw);
+          inteiro = cabeQuestao - 2 >= minimo - 1;
+          const w = inteiro ? Math.round(Math.min(wAntes, atual || col, Math.max(minimo, cabeQuestao - 2))) : wAntes;
+          poe(w < col - 1 ? w : 0);
         }
         const para = atual;
         if (respondeuAgora && de !== para && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -331,7 +316,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
           cartao.classList.add('cede'); poe(para);
           cede = window.setTimeout(() => { cede = 0; cartao.classList.remove('cede'); respiro(); ajusta(); }, 320);
         } else respiro();
-        if (medida1) { certa = true; lembraLargura(chave, { w: para, inteiro, vista }); }
+        if (medida1) { certa = true; lembraLargura(chave, { w: para, inteiro }); }
         return;
       }
       if (semLetras) wAntes = atual || col;
@@ -342,11 +327,9 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       if (fixa) respiro();
       if (semLetras) {
         wAntes = atual || col;
-        const fim = cartao.getBoundingClientRect().bottom - cartao.scrollTop, aVista = (e?: Element | null) => !e || e.getBoundingClientRect().bottom <= fim;
-        vista = !aVista(pe) ? 0 : aVista(pr.parentElement?.lastElementChild) ? 2 : 1;
-        if (medida1) lembraLargura(chave, { w: atual, inteiro, vista });
+        if (medida1) lembraLargura(chave, { w: atual, inteiro });
       }
-      if (umaCol && feita && medida1) lembraLargura(chave, { w: atual, inteiro, vista });
+      if (umaCol && feita && medida1) lembraLargura(chave, { w: atual, inteiro });
       if (refazer > 0) { refazer--; ajusta(); }
     };
     ajusta();
@@ -384,8 +367,8 @@ export function LinhaFonte({ q, noPe }: { q: Questao; noPe?: boolean }) {
   return noPe ? <span className="q-print-fonte">{conteudo}</span> : <p className="q-fonte-linha">{conteudo}</p>;
 }
 
-/** Print fiel da questão original. Sistema do protótipo: etiquetas no topo do cartão (nível, conteúdo) com o marcador à
- *  direita; o print em papel branco com o pé "Ampliar" e a linha da fonte (link do site oficial da banca).
+/** Print fiel da questão original. Sistema do protótipo: etiquetas no topo do cartão (nível, conteúdo) com "Ampliar" e o marcador à
+ *  direita; o print em papel branco com a linha da fonte no pé (link do site oficial da banca).
  *  `fonteEmBaixo`: quem chama põe a linha da fonte embaixo das alternativas (questão com alternativas em texto); sem ele,
  *  a linha vai no pé do print ou logo abaixo do texto. `semFonte` (simulado): sem a linha embaixo do texto. */
 export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo, semPergunta }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean; semPergunta?: boolean }) {
@@ -394,11 +377,17 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
   // a transcrição que fala do termo sublinhado sem a marcação perderia o destaque da banca: abre no print (item 4)
   const soNoPrint = !!src && perdeDestaque(q.transcricao);
-  const [original, setOriginal] = useState(soNoPrint);
+  // trocou de questão: texto ou imagem se decide já no primeiro desenho. Num efeito, a nova aparecia por um instante como a anterior, e o painel media errado
+  const qual = `${q.id}|${soNoPrint}`;
+  const [visto, setVisto] = useState({ qual, original: soNoPrint });
+  if (visto.qual !== qual) setVisto({ qual, original: soNoPrint });
+  const original = visto.qual === qual ? visto.original : soNoPrint, setOriginal = (v: boolean) => setVisto({ qual, original: v });
   const [prEl, setPrEl] = useState<HTMLDivElement | null>(null);
-  useEffect(() => setOriginal(soNoPrint), [q.id, soNoPrint]);
   useLarguraPrint(prEl, src);
   const aprendice = ehQuestaoAprendice(q);
+  // a imagem é da página de quem publicou a resolução, e não do caderno: não é "print da prova"
+  const deOutroSite = origemDoLink(q.url, q.origem).rotulo === 'Resolução publicada por cursinho';
+  const naImagem = !!src && !(q.transcricao && !original);
   // o número da questão dentro do print (e no texto dele) só aparece no simulado da prova inteira (dono, 07/12/2026)
   const comNumero = useNumeroDaProva();
   const alt = useMemo(() => textoAlternativo(q, comNumero), [q, comNumero]);
@@ -414,7 +403,13 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
         {antes}
         {aprendice && <span className="etq cor">Questão Aprendice</span>}
         {depois}
-        {acao && <span className="q-meta-acao">{acao}</span>}
+        {/* na linha de cima do cartão o "Ampliar" está à vista em qualquer janela sem cobrir a questão; no pé da imagem, sumia (01/01/2027) */}
+        {(naImagem || acao) && (
+          <span className="q-meta-acao">
+            {naImagem && <button className="q-amplia" onClick={() => setLupa(true)}><Icone nome="lupa" tam={14} /> Ampliar</button>}
+            {acao}
+          </span>
+        )}
       </div>
       {/* gabarito do Aprendice (princípio 2): o aviso aparece já antes de responder, não só na correção */}
       {avisoGabarito(q) && <p className="q-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
@@ -422,18 +417,15 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
         <>
           <EnunciadoTexto q={q} semPergunta={semPergunta} />
           {linhaTexto}
-          {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> Ver a questão original (print da prova)</button>}
+          {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> {deOutroSite ? 'Ver a imagem da questão' : 'Ver a questão original (print da prova)'}</button>}
         </>
       ) : src ? (
         <div className="q-print" ref={setPrEl}>
           <button className="q-print-img" onClick={() => setLupa(true)} aria-label="Ampliar a questão">
             <ImgPrint src={src} alt={alt} np={npTela} dim={q.dim} />
           </button>
-          <div className="q-print-pe">
-            <button className="q-amplia" onClick={() => setLupa(true)}><Icone nome="lupa" tam={14} /> Ampliar</button>
-            {/* a linha única da fonte (crédito de direito autoral com o site oficial da banca; dono, 27/11 e 02/12/2026) */}
-            {!fonteEmBaixo && <LinhaFonte q={q} noPe />}
-          </div>
+          {/* a linha única da fonte (crédito de direito autoral com o site oficial da banca; dono, 27/11 e 02/12/2026) */}
+          {!fonteEmBaixo && !aprendice && <div className="q-print-pe"><LinhaFonte q={q} noPe /></div>}
         </div>
       ) : (
         <div className="q-texto" aria-label="Texto da questão">
@@ -484,6 +476,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
       sinal();
     };
     el.addEventListener('scroll', sinal, { passive: true });
+    el.scrollTop = 0;   // a questão nova começa do alto
     mede();
     document.fonts?.ready.then(mede);
     if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', sinal);
