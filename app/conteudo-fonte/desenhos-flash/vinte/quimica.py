@@ -26,6 +26,8 @@ grava(T,'qui-d076-c.png')
 # --- seta curva (qui-d012) e seta reta (qui-d026)
 l,n=nd.label(d12[...,3]>60); k=l[round(523-430):round(524-430)+1,300:312]; k=np.bincount(k[k>0]).argmax(); sc=d12.copy(); sc[~nd.binary_dilation(l==k,iterations=2),3]=0; ys,xs=np.nonzero(sc[...,3]>20); sc=sc[ys.min():ys.max()+1,xs.min():xs.max()+1]; print('seta curva',sc.shape)
 l,n=nd.label(d26[...,3]>60); k=l[209,300]; sr=d26.copy(); sr[l!=k,3]=np.where(nd.binary_dilation(l==k,iterations=1)[l!=k],sr[l!=k,3],0); ys,xs=np.nonzero(sr[...,3]>20); sr=sr[ys.min():ys.max()+1,xs.min():xs.max()+1]; print('seta reta',sr.shape)
+def lisa(im,cor,k=6,s=.55): # contorno liso: o recorte pequeno é ampliado, suavizado e só então preenchido
+    m=np.pad(nd.binary_fill_holes(np.pad(im[...,3]>90,2)),4).astype(float); u=nd.gaussian_filter(nd.zoom(m,k,order=1),k*s); a=np.clip((u-.45)*k*1.2+.5,0,1); a=np.array(Image.fromarray((a*255).astype('uint8')).resize((m.shape[1]*3,m.shape[0]*3),Image.LANCZOS)).astype(float); return np.dstack([np.full_like(a,c) for c in cor]+[a])
 def gira(im,g,k=1.,esp=False):
     q=im.copy(); q[...,:3]*=q[...,3:]/255; q=Image.merge('RGBA',[Image.fromarray(q[...,i].clip(0,255).astype('uint8')) for i in range(4)])
     if esp: q=q.transpose(Image.FLIP_LEFT_RIGHT)
@@ -39,7 +41,7 @@ for a,b in H: T.risco([a,b],VC,E*.95)
 for c in(C1,C2,C3): po(T,CARB,c,46*E)
 for a,b in H: po(T,BRAN,b,26*E)
 po(T,BRAN,z(168,66),26*E); po(T,CL,z(298,52),40*E)
-ch=nd.binary_fill_holes(np.pad(sc[...,3]>90,2))[2:-2,2:-2]; sc3=sc.copy(); sc3[ch&(sc[...,3]<250),3]=255; sc3[...,:3]=np.median(sr[sr[...,3]>250][:,:3],0); sd=gira(sc3,-112,1.25*E); pm(T,sd,z(179,170)); sd=gira(sc3,-112,1.25*E); pm(T,sd,z(309,170)); grava(T,'qui-d077-c.png')
+TS=(58,38,27); sc3=lisa(sc,TS); sd=gira(sc3,-112,1.25*E/3); pm(T,sd,z(179,170)); sd=gira(sc3,-112,1.25*E/3); pm(T,sd,z(309,170)); grava(T,'qui-d077-c.png')
 # --- qui-d070: balança (lado direito de mat-d054 e o espelho dele), sem as bolinhas amarelas
 m=d54[:,:482].copy(); X=243.5; dir_=m[:,244:482].copy()
 cx=381.5-244
@@ -82,5 +84,5 @@ def esfera(R): # disco sem contorno + contorno de 3,2 px na escala final; o bril
 def cola(T,a,c):
     o_=np.argwhere(a[...,3]>0); (y0,x0),(y1,x1)=o_.min(0),o_.max(0)+1; y,x=round(c[1]-a.shape[0]/2)+y0,round(c[0]-a.shape[1]/2)+x0; z=np.zeros_like(T.a); z[y:y+y1-y0,x:x+x1-x0]=a[y0:y1,x0:x1]; T.por(z)
 T=Tela(480*E,450*E); G,M=z(140,178),z(386,346); cola(T,esfera(128),G); cola(T,esfera(77),M)
-h_=nd.binary_fill_holes(np.pad(sc[...,3]>90,2))[2:-2,2:-2]; sc2=sc.copy(); sc2[h_&(sc[...,3]<250),3]=255; TS=np.median(sr[sr[...,3]>250][:,:3],0); sc2[...,:3]=TS; sr2=sr.copy(); sr2[...,:3]=TS
-ELET=bola(d12,(411,46),19.5); po(T,ELET,z(352,38),20*E); pm(T,gira(sc2,-4,1.05*E),z(286,64)); g=math.degrees(math.atan2(M[1]-G[1],M[0]-G[0])); uu=np.array([math.cos(math.radians(g)),math.sin(math.radians(g))]); d0=128+12; d1=np.hypot(M[0]-G[0],M[1]-G[1])/E-77-12; pm(T,gira(sr2,-g,(d1-d0)/sr.shape[1]*E),np.array(G)+uu*(d0+d1)/2*E); grava(T,'qui-d068-c.png')
+sc2=lisa(sc,TS); sr2=lisa(sr,TS,s=.9)
+ELET=bola(d12,(411,46),19.5); po(T,ELET,z(360,42),26*E); pm(T,gira(sc2,-4,1.05*E/3),z(283,66)); g=math.degrees(math.atan2(M[1]-G[1],M[0]-G[0])); uu=np.array([math.cos(math.radians(g)),math.sin(math.radians(g))]); d0=128+12; d1=np.hypot(M[0]-G[0],M[1]-G[1])/E-77-12; pm(T,gira(sr2,-g,(d1-d0)/sr.shape[1]*E/3),np.array(G)+uu*(d0+d1)/2*E); grava(T,'qui-d068-c.png')

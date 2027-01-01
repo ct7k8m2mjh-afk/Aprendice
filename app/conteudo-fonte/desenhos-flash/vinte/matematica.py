@@ -39,7 +39,7 @@ T2=st;
 def troca(im,de,para,esc=(43,35,30)):
     de,para,esc=map(lambda v:np.array(v,float),(de,para,esc)); v=de-esc; t=np.clip(((im[...,:3]-esc)@v)/(v@v),0,1.05)[...,None]; o=im.copy(); o[...,:3]=esc+t*(para-esc); return o
 sel=l[bx]==np.bincount(l[bx].ravel())[1:].argmax()+1; st[~nd.binary_dilation(sel,iterations=2),3]=0
-T.peca(troca(st,(244,112,88),amar),120,6,370,112)
+se=np.pad(troca(st,(244,112,88),amar),((5,5),(5,5),(0,0))); dt=nd.distance_transform_edt(se[...,3]<=128); k_=se.shape[1]/370; f_=np.clip((1.7*k_-dt)+.5,0,1); base=np.dstack([np.full_like(f_,c) for c in BR]+[f_*255]); T.peca(base,120-5/k_,6-5/k_,370+10/k_,112+10/k_); T.peca(se,120-5/k_,6-5/k_,370+10/k_,112+10/k_)
 for cx,cy in((8+52,yb-2*s-gp+52),(8+3*(s+gp)+44+52,yb-3*s-2*gp+52)): T.ponto((cx,cy),17,amar)
 T.grava('mat-d075-c.png')
 # --- mat-d076: a mão com o lápis de mat-d073, recortada lisa; a folha refeita com a cor e o contorno dela; os quadrados de mat-d007

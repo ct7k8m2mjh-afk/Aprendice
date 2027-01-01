@@ -14,6 +14,9 @@ d=np.hypot(xx-cx,yy-cy); ref=r.copy(); verde=np.abs(r-bg).sum(-1)<70
 for p,q in(((488,566),(537,460)),((519,631),(672,712))):
     D,n_=seg(p,q); m=(D<4.8)&(d>R+1.2)&(r.sum(-1)<400)|(D<6)&(d>R+1.5)&(np.abs(r-bg).sum(-1)<200); r[m]=bg
 ang=np.degrees(np.arctan2(yy-cy,xx-cx)); RC=313-2.6*np.cos(2*np.radians(ang))+1.9; arco=((np.abs(ang)>150)|((ang>105)&(ang<150)))&(np.abs(d-RC)<7); q1=np.clip(RC-d+.5,0,1)[...,None]; q2=np.clip(2.1-np.abs(d-RC)+.5,0,1)[...,None]; CRE=np.array([245,239,216.]); lente=CRE*q1+bg*(1-q1); lente=lente*(1-q2)+TR*q2; so=arco&((d>RC)|(np.abs(r-CRE).sum(-1)>60)); r[so]=lente[so]
+# o rabo do peixe ganha de volta o contorno que a linha antiga comia, em cima e na ponta de baixo
+m=Image.new('L',(W*K,H*K)); ImageDraw.Draw(m).polygon([(x*K,y*K) for x,y in((479,584),(479,569),(486,568.5),(489.5,567),(485,573),(482,583))],fill=255); m=(np.array(m.resize((W,H),Image.LANCZOS))/255.)[...,None]; r=r*(1-m)+bg*m
+for p,q in(((481.6,584),(484,575)),((484,575),(489,568)),((489,568),(498.5,561.3)),((516.2,626),(513.6,631.4))): D,_=seg(p,q); m=np.clip(2.1-D+.5,0,1)[...,None]; r=r*(1-m)+TR*m
 # o tentáculo passa inteiro na frente do rabo do peixe
 CT=np.median(ref[500:520,425:450][(np.abs(ref[500:520,425:450]-np.array([248,122,98])).sum(-1)<50)],0); pt=[(460.5,538),(466,552),(470.6,566),(473.6,580),(475.2,594),(475.6,608),(475,622),(473.4,636)]; D=np.min([seg(a,b)[0] for a,b in zip(pt,pt[1:])],0)
 for w_,c_ in((6.1,TR),(4.1,CT)): m=(np.clip(w_-D+.5,0,1)*(yy>541)*(yy<633))[...,None]; r=r*(1-m)+c_*m

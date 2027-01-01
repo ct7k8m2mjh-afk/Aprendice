@@ -30,8 +30,12 @@ base[...,:3]=C3
 # três raios saindo do centro do sol, todos começando à mesma distância dele e com a mesma abertura, por trás do lagarto e da pedra
 SX,SY,RS=146,130,84; an=np.degrees(np.arctan2(yy-SY,xx-SX)); di=np.hypot(xx-SX,yy-SY); ra=np.zeros((H,W))
 velhos=nd.binary_dilation(raio|sol,iterations=7); A[velhos&(A<.55)&(r.sum(-1)>330)]=0
-for c_,fim,meia in((32,700,4.6),(52,700,4.9),(75,700,4.9)): d_=np.radians(np.abs(an-c_)-meia)*di; ra=np.maximum(ra,np.clip(.5-d_,0,1)*np.clip(di-(RS+20)+.5,0,1)*np.clip((fim-di)/60,0,1)*(np.abs(an-c_)<30))
-a=ra*.62*(1-A); na=A+a; c=(C3*A[...,None]+np.array([255,192,70.])*a[...,None])/np.maximum(na,1e-3)[...,None]; base=np.dstack([c,na*255])
+corpo=A>.9; gr=np.arange(15,95,.1); rr_=np.arange(RS+30,900,1.); bate=[]
+for g_ in gr:
+    X_,Y_=(SX+rr_*np.cos(np.radians(g_))).round().astype(int),(SY+rr_*np.sin(np.radians(g_))).round().astype(int); ok_=(X_<W)&(Y_<H); h_=corpo[Y_[ok_],X_[ok_]]; bate.append(rr_[ok_][h_.argmax()] if h_.any() else 0)
+bate=np.array(bate); print('primeiro ângulo que encosta no lagarto',gr[bate>0][0]); fim_=np.interp(an,gr,bate)
+for c_,meia in((gr[bate>0][0]+5.6,4.6),(52,4.9),(75,4.9)): fim=fim_+7; d_=np.radians(np.abs(an-c_)-meia)*di; ra=np.maximum(ra,np.clip(.5-d_,0,1)*np.clip(di-(RS+20)+.5,0,1)*(di<fim)*(np.abs(an-c_)<30))
+a=ra*(1-A); na=A+a; c=(C3*A[...,None]+np.array([248,213,116.])*a[...,None])/np.maximum(na,1e-3)[...,None]; base=np.dstack([c,na*255])
 l_,n_=nd.label(base[...,3]>6); tm=np.bincount(l_.ravel()); base[(tm<300)[l_],3]=0
 im=Image.fromarray(base.clip(0,255).round().astype('uint8')); 
 g=Image.open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..','..','public','ilustracoes','flash2d','')+'geo-d016.webp').convert('RGBA'); w=np.array(g); ys,xs=np.nonzero((w[...,3]>40)&(np.mgrid[:g.height,:g.width][1]<130)&(np.mgrid[:g.height,:g.width][0]<130)); print(g.size,xs.min(),xs.max(),ys.min(),ys.max())

@@ -2,7 +2,7 @@
 
 Designer dos Flashcards, 01/01/2027. Nada foi gerado. Por cartão: se já temos peça gerada que sirva, a foto ou o esquema real que foi aberto, a cena escrita e a crítica de um segundo leitor, que tentou derrubar cada cena. Tudo (pedido em inglês, referências com link, riscos) está em `desenhos-51.json`.
 
-- **Situação em 01/01/2027, 7h40:** prontos 20, com 19,5 créditos (31,5 somando os cinco de teste; teto 60). Sem gasto: `por-d077`, `qui-d068`, `qui-d070`, `qui-d076`, `qui-d077`, `mat-d067`, `mat-d070`, `mat-d075`, `mat-d076`. Gerados: `bio-d065`, `bio-d067`, `bio-d073`, `bio-d074`, `bio-d075`, `bio-d076`, `bio-d077`, `por-d071`, `por-d081`, `qui-d071`, `qui-d072`. Os outros 31 esperam a resposta sobre o teto; a cena final deles está em `critica-2.json`.
+- **Situação em 01/01/2027, 7h40:** prontos 20, com 19,5 créditos (31,5 somando os cinco de teste). O dono subiu o teto: "Pode usar os creditos." (90 no total). Sem gasto: `por-d077`, `qui-d068`, `qui-d070`, `qui-d076`, `qui-d077`, `mat-d067`, `mat-d070`, `mat-d075`, `mat-d076`. Gerados: `bio-d065`, `bio-d067`, `bio-d073`, `bio-d074`, `bio-d075`, `bio-d076`, `bio-d077`, `por-d071`, `por-d081`, `qui-d071`, `qui-d072`. Os outros 31 estão liberados, com a cena final em `critica-2.json`; vão em levas de 5 ou 6.
 - **Reaproveitar peça já gerada:** 7. **Gerar:** 44. **Créditos:** 66, ou 79.2 com 20% de folga.
 - O crítico derrubou 34 das 51 cenas e reescreveu cada uma; no arquivo já está a versão corrigida. As nove de Matemática trocaram a figura geométrica por cena do mundo real e ainda não passaram por crítica.
 - Antes de gerar cada um, ler a cena de novo ao lado da pergunta e abrir a referência.

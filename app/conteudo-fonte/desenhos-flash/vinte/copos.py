@@ -8,7 +8,7 @@ r=np.array(Image.open('qui-d072.png').convert('RGB')).astype(float)[100:790,110:
 L=lambda y:173.5+(y-340)*30.4/360; D=lambda y:514.2-(y-340)*31/360; lis=r[int(400-100)]; n=600; u=np.linspace(0,1,n); x0=np.linspace(L(400)+1,D(400)-1,n)-110; faixa=np.stack([np.interp(x0,np.arange(W),lis[:,k]) for k in range(3)],1); base=np.median(faixa[200:430],0); print('água',base,'brilho',faixa[100:110].mean(0),'sombra',faixa[560:580].mean(0))
 lum=faixa.sum(1)-base.sum(); hb=np.clip(lum/55,0,1)[:,None]; hs=np.clip(-lum/45,0,1)[:,None]; COR=np.array([244,121,96.]); cor=COR*(1-.42*hb)+np.array([255,214,200.])*.42*hb; cor=cor*(1-.13*hs)
 U=np.clip((xx-L(yy))/(D(yy)-L(yy)),0,1)*(n-1); fx=lambda f:np.stack([np.interp(U,np.arange(n),f[:,k]) for k in range(3)],-1)
-fundo=np.where(yy<=703,(xx>L(yy)+1)&(xx<D(yy)-1),(((xx-343.6)/140)**2+((yy-703)/28.5)**2)<1)
+fundo=np.where(yy<=703,(xx>L(yy)+1)&(xx<D(yy)-1),(((xx-343.6)/141.6)**2+((yy-703)/31.3)**2)<1)
 yc=570.; a,b=(D(yc)-L(yc))/2+.5,28.5; xc=(D(yc)+L(yc))/2; e=np.sqrt(np.clip(1-((xx-xc)/a)**2,0,1)); frente,tras=yc+b*e,yc-b*e
 o=r.copy(); ag=fundo&(yy>436); o[ag]=fx(faixa)[ag]
 m=np.clip(yy-tras+.5,0,1)*fundo; topo=np.array([249,148,124.]); c=np.where((yy<frente)[...,None],topo*(1-.1*(U>n*.86)[...,None])+0,fx(cor)); o=o*(1-m[...,None])+c*m[...,None]

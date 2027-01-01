@@ -15,6 +15,7 @@ aE=np.clip((nd.gaussian_filter(emb.astype(float),1.8)-.56)*3+.5,0,1); P=r.copy()
 laco=pol([(485,469),(478,461),(460,456),(440,459),(426,478),(426,502),(437,508.5),(447,525.5),(455,519.5),(461,515.5),(465,500),(473,482)]); aE=aE*(1-laco)
 for c_,q_ in(((489,469),6.5),((478,489),6)): m=np.clip(q_-np.hypot(xx-c_[0],yy-c_[1])+.5,0,1)[...,None]; P=P*(1-m)+PELE*m
 b_=[(499,455),(489,463),(480,474),(472,488),(466.5,502),(463,517)]; m=Image.new('L',(W*K,H*K)); g=ImageDraw.Draw(m); g.line([(x*K,y*K) for x,y in b_],fill=255,width=17,joint='curve'); l_=np.array(m.resize((W,H),Image.LANCZOS))/255.; P=P*(1-l_[...,None])+TR*l_[...,None]; aE=np.maximum(aE,l_)
+c_=[(466,608.3),(480,609.4),(494,609),(508,607),(522,603.4),(536,598.4)]; m=Image.new('L',(W*K,H*K)); g=ImageDraw.Draw(m); g.polygon([(x*K,y*K) for x,y in c_+[(536,570),(466,570)]],fill=255); aE=np.maximum(aE,np.array(m.resize((W,H),Image.LANCZOS))/255.); m=Image.new('L',(W*K,H*K)); g=ImageDraw.Draw(m); g.line([(x*K,y*K) for x,y in c_],fill=255,width=19,joint='curve'); l_=np.array(m.resize((W,H),Image.LANCZOS))/255.; P=P*(1-l_[...,None])+TR*l_[...,None]; aE=np.maximum(aE,l_)
 # contorno de fora limpo, sem azul
 fora=(aE>.001)&(nd.distance_transform_edt(aE>.5)<2.2); P[fora]=TR; P[aE<=.5]=TR
 ESC=float(sys.argv[2]) if len(sys.argv)>2 else .8; OX,OY=(float(v) for v in(sys.argv[3:5] if len(sys.argv)>4 else (481,424)))

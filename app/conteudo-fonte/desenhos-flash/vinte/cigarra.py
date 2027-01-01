@@ -38,7 +38,7 @@ cam=[(fim(topo(301)),topo(301)-0)]+[p for p in P[::-1] if p[0]<fim(70)-2]+[(le[y
 cam=[(x,y) for x,y in cam]; g.line([(x*K,y*K) for x,y in cam],fill=255,width=18,joint='curve'); tr=np.array(l.resize((W,H),Image.LANCZOS))/255.
 fora=xx<460; casca=np.where(fora,casca*lim,casca); cF,cA=junta(F,casca,np.broadcast_to(TC,F.shape),tr)
 # a rachadura: a beirada rasgada da casca passa por cima do abdome que sai dela
-L_=[(553,358),(566,366),(575,378),(567,388),(581,401),(571,413),(579,428),(566,437),(569,452),(556,461),(556,476),(543,484),(533,500),(520,470),(535,420),(540,380)]
+L_=[(553,358),(563,364),(573,381),(565,391),(586,406),(577,421),(566,427),(574,443),(561,451),(562,468),(553,479),(543,485),(533,500),(520,470),(535,420),(540,380)]
 m=Image.new('L',(W*K,H*K)); ImageDraw.Draw(m).polygon([(x*K,y*K) for x,y in L_],fill=255); lp=np.array(m.resize((W,H),Image.LANCZOS))/255.; m=Image.new('L',(W*K,H*K)); ImageDraw.Draw(m).line([(x*K,y*K) for x,y in L_[:13]],fill=255,width=19,joint='curve'); ll=np.array(m.resize((W,H),Image.LANCZOS))/255.
 velha=pol([(545,366),(572,366),(572,440),(560,470),(545,488),(528,505),(524,500),(540,470),(552,435),(554,395)]); k_=(velha>.5)&(cF.sum(-1)<330); cF[k_]=PE; cF,cA=junta(cF,cA,np.broadcast_to(PE,F.shape),lp); cF,cA=junta(cF,cA,np.broadcast_to(TC,F.shape),ll)
 o,a=junta(C,A,cF,cA); im=Image.fromarray(np.dstack([o.clip(0,255),a*255]).round().astype('uint8')); im.save('bio-d074-c.png')
