@@ -15,7 +15,7 @@ Commit `a79086d1e` (01/01/2027, 13h41 de Brasília): título do caderno "Cursiva
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` aprovada e junta. **Parado até a coordenação chamar.** |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` aprovada e junta. Agora: a proposta `meta-dias-de-estudo`. Só ela |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `folha-caderno` | a folha com duas linhas de espaço, em entrega para o site (o título aprovado já está no ar); depois a proposta `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
@@ -51,9 +51,8 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 1. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
 2. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da entrega da folha.
 3. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-4. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-5. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-6. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+4. `meta-dias-de-estudo` (Ateliê, pedida em 01/01/2027, 14h11): o aluno escolhe os dias em que estuda e a meta do dia se divide por eles (pedido do dono de 03/12/2026).
+5. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
