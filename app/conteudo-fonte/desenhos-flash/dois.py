@@ -26,14 +26,17 @@ for i,s in enumerate(nd.find_objects(l2),1):
 barra=nd.binary_opening(tr,structure=np.ones((13*K,13*K))); barra=nd.binary_dilation(barra,iterations=2)&tr
 novo=dentro|risco|barra; idx=nd.distance_transform_edt(tr,return_distances=False,return_indices=True); cor=saida[idx[0],idx[1]]; cor[novo]=T; C=np.array([np.array(c,float) for c in CH.values()]); C[T]=TC
 # o bloco verde tinha um degrau no canto, que parecia defeito, e o contorno saía com pontinhos: blocos, bolinhas e barra são refeitos nas mesmas
-# medidas, com contorno de 4 px e uma cor só; a barra da ligação cai de 41 para 24 px. A molécula de água e os riscos são os do original
+# medidas, com contorno de 4 px e uma cor só; a barra da ligação cai de 41 para 32 px, com o
+# miolo creme (toda escura, sumia no tema escuro, e ela é a resposta da pergunta). Os lados ganham uma ondulação de até 1,5 px, de traço à mão. A molécula de água e os riscos são os do original
 k=6; E=C[cor].astype('uint8'); base=Image.fromarray(E).resize((W*3,H*3),Image.LANCZOS); g=ImageDraw.Draw(base); z3=lambda *v:[round(x*3) for x in v]; tc=tuple(int(v) for v in TC); col=lambda n:tuple(int(v) for v in CH[n])
 g.rectangle(z3(100,300,1100,780),fill=tuple(int(v) for v in fb))
 risc=np.array(Image.fromarray(E).resize((W*3,H*3),Image.LANCZOS)); mm=np.zeros((H*3,W*3),bool); mm[290*3:470*3,575*3:684*3]=True; mm[440*3:,650*3:]=False; dr=np.sqrt(((risc.astype(float)-fb)**2).sum(-1))>12; l,_=nd.label(dr&mm); t=np.bincount(l.ravel()); t[0]=0; gr=np.isin(l,np.where(t>300)[0])
 def bloco(x0,y0,x1,y1,n): g.rounded_rectangle(z3(x0,y0,x1,y1),radius=3*68,fill=tc); g.rounded_rectangle(z3(x0+4,y0+4,x1-4,y1-4),radius=3*64,fill=col(n))
 def bola(x,y,rr,n): g.ellipse(z3(x-rr,y-rr,x+rr,y+rr),fill=tc); g.ellipse(z3(x-rr+4,y-rr+4,x+rr-4,y+rr-4),fill=col(n))
-bloco(125,324,507,751,'amarelo'); bloco(693,324,1075,751,'verde'); g.rectangle(z3(500,520.5,700,544.5),fill=tc); bola(467.5,532.5,80,'cinza'); bola(732,532.5,80,'azul')
-o=np.array(base); o[gr&(np.mgrid[:H*3,:W*3][1]<690*3)]=risc[gr&(np.mgrid[:H*3,:W*3][1]<690*3)]; Image.fromarray(o).resize((W,H),Image.LANCZOS).save('qui-d078-pronto.png')
+bloco(125,324,507,751,'amarelo'); bloco(693,324,1075,751,'verde'); g.rectangle(z3(500,516.5,700,548.5),fill=tc); g.rectangle(z3(500,520.5,700,544.5),fill=(245,238,214)); bola(467.5,532.5,80,'cinza'); bola(732,532.5,80,'azul')
+o=np.array(base); o[gr&(np.mgrid[:H*3,:W*3][1]<690*3)]=risc[gr&(np.mgrid[:H*3,:W*3][1]<690*3)]; 
+rg=np.random.default_rng(7); ond=[nd.zoom(rg.normal(size=(8,10)),(H*3/8,W*3/10),order=3)[:H*3,:W*3] for _ in'xy']; ond=[v/np.abs(v).max()*1.5*3 for v in ond]; yy3,xx3=np.mgrid[:H*3,:W*3]
+o=np.dstack([nd.map_coordinates(o[...,c].astype(np.float32),[yy3+ond[0],xx3+ond[1]],order=1,mode='nearest') for c in range(3)]).clip(0,255).astype('uint8'); Image.fromarray(o).resize((W,H),Image.LANCZOS).save('qui-d078-pronto.png')
 # bio-d070: o tronco ia até a borda da imagem e acabava cortado reto: ganha um corte arredondado em cima e embaixo; sai um risquinho solto na face do coral
 b=Image.open('bio-d070.png').convert('RGB'); W,H=b.size; a=np.array(b).astype(float); fb=np.median(a[:60,:60].reshape(-1,3),0); K=4
 def masc(f): m=Image.new('L',(W*K,H*K),0); f(ImageDraw.Draw(m)); return np.array(m.resize((W,H),Image.LANCZOS))[...,None]/255.
