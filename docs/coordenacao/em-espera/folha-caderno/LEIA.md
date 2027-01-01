@@ -11,7 +11,7 @@ Linha para o fim de `const P` (fotos `fcA-*` e `fcD-*` desta pasta, em `img/`):
 
 Referência: como se organizam as linhas e a conta num caderno de verdade? · cadernos de professora, guia de universidade e a pesquisa da coordenação, fotos abertas por mim · passos em linhas seguidas e resultado marcado, blocos com uma linha vazia: https://mathequalslove.net/adding-and-subtracting-polynomials-notes/ ; uma linha vazia entre passos, número na margem e iguais na mesma coluna: https://www.colorado.edu/amath/appm-homework-style-guide ; título, caixa com a pauta passando por trás: https://i.ytimg.com/vi/Os6RB-_lw4A/maxresdefault.jpg
 
-Recomendo juntar por cima de `titulo-caderno-3`: os dois mexem na folha da esquerda. Na junção, rodar de novo `titulo_maior.cjs`, porque o desenho cresce.
+Recomendo juntar por cima de `titulo-caderno-3`: os dois mexem na folha da esquerda. Na junção, rodar de novo `titulo_maior.cjs`, porque o desenho cresce. Rodar também o borrão (hoje a regra, 50, é maior que o título, 35, em M09.4; quem resolve é o título) e virar a folha em algumas páginas, porque os dois mexem na esquerda.
 
 ## O que muda
 - **Uma linha por linha.** Texto, passo, conta e tabela ocupam linhas inteiras; a fração ocupa duas, com o traço em cima da pauta.
