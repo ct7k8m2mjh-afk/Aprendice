@@ -67,6 +67,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P58637efb: o gabarito aceita a III, que diz que o samba nasce da moda de viola; conferir
 - P43950bac: a certa chama o Texto 1 de dialético, mas o trecho impresso só elogia a modernidade; "positiva e negativa" também se defende, conferir com prioridade
 - P3edd3ca5: a própria resolução já diz que a "submissão" é discutível
+- P94d98839: a certa é "a crise ambiental é também crise cultural", mas o texto puxa também para a D, "nossa dependência dos processos naturais"; conferir com o oficial
 
 ## Biologia
 
@@ -116,3 +117,4 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P3bb5d46e: 100 contaminam outras 120 em 24 h; 250 só fecha lendo 1,2 como fator sobre o grupo (100 x 1,2^5); lendo como pessoas novas acumuladas a conta é outra, conferir com prioridade
 - 021d9373: o enunciado diz ângulo agudo, mas à 1h54 os ponteiros fazem 93 graus; o gabarito (31 cm) fecha com 93, erro de palavra da prova
 - ab40744f: a figura marca 6 m em ME e o enunciado diz 6 cm; o gabarito fecha com cm
+- 2025497c: lida ao pé da letra, a conta dá 170 em 1000 (17%), que não está nas alternativas; os 20% do gabarito só saem dividindo pelos 850 que opinaram
