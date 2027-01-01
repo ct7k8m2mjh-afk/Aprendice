@@ -8,7 +8,7 @@ CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta d
 
 ## No ar
 
-Commit `25aac946d` (01/01/2027, 07h47 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `2f574535d` (01/01/2027, 08h13 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -19,7 +19,7 @@ Commit `25aac946d` (01/01/2027, 07h47 de Brasília). O ramo do site está à fre
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: três consertos do revisor; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Agora: `his-d068` e `qui-d044` gerados de novo (3 dos 7,5 créditos que sobram do teto de 90) |
-| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês e Geografia no ar; Filosofia e Sociologia junta; Biologia em leitura. O segundo lote de flashcards vem depois |
+| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia e Filosofia e Sociologia no ar; Biologia lida, na conferência da Fábrica; depois Física, Química e Matemática. O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -76,9 +76,7 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- 167 desenhos dos flashcards corrigidos por programa (Designer dos Flashcards, leitura às cegas dos 532 antigos): fato errado, objeto trocado, resposta à vista, traço que sumia num dos temas. 18 descrições acertadas.
-- Dicas de Filosofia e Sociologia: 1.126 refeitas pela Fábrica, mais 127 nas outras quatro matérias fechadas, e 28 trocadas na leitura cega da coordenação.
+Nenhuma.
 
 Pedidas ao Ateliê, sem pressa:
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
@@ -101,6 +99,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 
 ## Abertos sem data
 
+- **Limite de uso da semana no aviso** (visto em 01/01/2027, 08h20; renova em 07/01, 01h de Brasília). Até lá a Revisão de Matemática vem na frente; leitura em volume, só do mais suspeito (`tarefas/dicas-que-entregam.md`).
 - Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e da Emescam 2022/1 (60 questões; o resultado dos recursos não está no site da Emescam nem no da Fundep). As outras sete provas já têm o oficial (01/01/2027).
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.

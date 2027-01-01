@@ -50,3 +50,7 @@ Não entrega, e fica como está: citar dado do enunciado que todo aluno usa, o c
 
 **Não muda:** gabarito, resolução, enunciado, nem outro campo.
 **Pronto quando:** `dicas-lidas.json` tem todas as questões no ar das nove matérias. A varredura em `VARREDURAS.md` fecha aí.
+
+## Ordem até 07/01/2027
+
+O limite de uso da semana da conta está no aviso e renova em 07/01, 01h de Brasília. Até lá, em Física, Química e Matemática lê-se só o mais suspeito: as dicas que terminam em pergunta (Física 1.092, Matemática 1.097, Química 847), as que `dicas_palavra.py` acusa e as 327 de Matemática sem dica. As outras, cerca de 5.400, ficam para depois. Em `dicas-lidas.json` entra só o que foi lido de verdade.
