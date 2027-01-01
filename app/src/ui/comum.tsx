@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type KeyboardEvent as TeclaReact, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as TeclaReact, type MouseEvent as CliqueReact, type ReactNode } from 'react';
 import { LOGO, RISCO } from './logo-path';
 import { MATERIAS, type Tons } from '../dados/materias';
 
@@ -46,6 +46,17 @@ export function EstiloMaterias() {
 /** Enter segurado: a repetição da tecla não aciona o botão (onKeyDown dos botões que corrigem ou avançam). O foco fica no botão,
  *  e um toque só não pode passar por várias partes, questões ou cartões (30/12/2026). */
 export const seguraEnter = (e: TeclaReact) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); };
+
+/** Clique duplo: o segundo clique só vale no mesmo botão do primeiro. Se o primeiro trocou o que estava ali, o segundo caía no que nasceu no lugar
+ *  ("Não lembro: mostrar" virava "Não lembrei", "Confirmar" virava "Próxima questão"). Dois cliques rápidos no mesmo botão continuam valendo. */
+export function useCliqueNoMesmoBotao() {
+  const antes = useRef<Element | null>(null);
+  return (ev: CliqueReact<HTMLElement>) => {
+    const b = ev.target instanceof Element ? ev.target.closest('button, a, summary, [role="button"]') : null;
+    if (ev.detail > 1 && b !== antes.current) { ev.stopPropagation(); ev.preventDefault(); return; }
+    antes.current = b;
+  };
+}
 
 export function Carregando({ texto = 'Carregando' }: { texto?: string }) {
   return <div className="carregando" role="status"><div className="giro" /><span className="sr">{texto}</span></div>;

@@ -342,7 +342,11 @@ export function SimuladoExec() {
     setVista(chaveQ); setEscolha(r?.letra || null); setRiscadas(new Set());
     setRevelado(sim.modo === 'treino' && viuCorrecao(sim, r));
   }
-  useEffect(() => { tQ.current = Date.now(); }, [chaveQ]);
+  useEffect(() => {
+    tQ.current = Date.now();
+    // as letras são as mesmas peças na questão seguinte: o anel ficava na que o aluno clicou antes, e o Espaço a marcava de novo (01/01/2027)
+    document.activeElement?.closest<HTMLElement>('.q-resp [role="radio"]')?.blur();
+  }, [chaveQ]);
   useEffect(() => { if (q && it?.m && !it.p && sim?.modo === 'treino') carregaResolucoes(it.m, q.sub).then(setRes); }, [q, sim?.modo, it]);
 
   // o print da próxima questão chega antes, enquanto o aluno resolve esta (a questão em texto não usa o print)
