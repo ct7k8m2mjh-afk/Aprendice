@@ -133,6 +133,8 @@ function beirada(fe: HTMLElement, f: FigPronta, H: number, g = 1) {
   v.remove();
   return { larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), junto };
 }
+/** quantos nomes o desenho tem nesta altura: a versão baixa de alguns perde a frase de explicação, e não pode entrar no lugar da inteira */
+const nomes = (f: FigFolha, H: number) => (f.tipo === 'svg' ? (f as FigPronta).svgs.find((x) => x.alt === H)?.svg.split('<text').length || 0 : 0);
 /** quanto o desenho pode passar do tamanho que já tinha */
 const CRESCE = 1.4;
 
@@ -254,7 +256,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     const h1 = fo.querySelector<HTMLElement>('h1');
     if (h1) {
       let antes: typeof o | null = null; // o desenho não diminui nem passa do pé por causa do título
-      acertaTitulo(h1, () => { o = mede(); antes ??= o; return o.H * o.s >= antes.H * antes.s - 0.5 && o.s >= antes.s - 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre); });
+      acertaTitulo(h1, () => { o = mede(); antes ??= o; return nomes(f, o.H) >= nomes(f, antes.H) && o.H * o.s >= antes.H * antes.s - 0.5 && o.s >= antes.s - 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre); });
     }
     // o desenho ocupa as pautas que sobraram no pé (dono, 31/12/2026); a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s;
@@ -262,10 +264,10 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       const cabe = Math.floor(o.livre / 30) * 30;
       fe.style.setProperty('--ff', String(1 / (s0 * M.k)));
       if (!pe && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
-        const de = beirada(fe, f as FigPronta, o.H); let area = de.w * de.h * o.s * o.s * 1.01;
+        const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H); let area = de.w * de.h * o.s * o.s * 1.01;
         for (const { alt } of (f as FigPronta).svgs) {
           const b = beirada(fe, f as FigPronta, alt), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
-          if (s < s0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || (!de.junto && beirada(fe, f as FigPronta, alt, s / s0).junto)) continue;
+          if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || (!de.junto && beirada(fe, f as FigPronta, alt, s / s0).junto)) continue;
           area = b.w * b.h * s * s; o = { ...o, H: alt, s };
         }
       }
