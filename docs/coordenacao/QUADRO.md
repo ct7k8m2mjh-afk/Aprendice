@@ -2,13 +2,13 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 02h05.
+Atualizado em 01/01/2027, 02h30.
 
 CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
 
 ## No ar
 
-Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -76,15 +76,11 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- Descrição de 154 fotos dos slides, para quem ouve a página (`69eb9c607`): falavam do roteiro da animação, não da foto.
-- Corretor dos flashcards (`f5466543b`): o artigo na frente da resposta ("a metáfora", "uma hemólise") não dá mais "Você errou".
-
-A caminho, erro que está no ar: a resposta certa com complemento da pergunta ("parede celular da bactéria") dá "Você errou" em 71 de 495 testes. Com a Fábrica. A próxima publicação espera este conserto.
+Já no ramo do site: nada que o aluno veja.
 
 Pedidas ao Ateliê, sem pressa:
-- Print do protótipo com o número da questão no meio do texto (cerca de 220).
-- Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`) e dos prints que esperam caderno.
+- Os 520 prints antigos do mesmo cursinho, comparados linha a linha com o PDF (texto cortado); caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
+- Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`): achado em 01/01, na folha anterior do mesmo PDF; vem na próxima entrega com a resolução reconferida. E dos prints que esperam caderno.
 - Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (último item da fila).
 
 ## Da outra conta, sem resposta fechada
@@ -105,7 +101,6 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 ## Abertos sem data
 
 - Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e da Emescam 2022/1 (60 questões; o resultado dos recursos não está no site da Emescam nem no da Fundep). As outras sete provas já têm o oficial (01/01/2027).
-- 224 prints com o número no meio.
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.
 - Flashcards: 225 de 618 conteúdos sem nenhum (22% das questões). Primeiro lote, os 57 que mais caem, com a Fábrica (01/01/2027). Depois, os outros 168 e os que têm um só. Medida: `ferramentas/fabrica/flash_lacunas.py`.
