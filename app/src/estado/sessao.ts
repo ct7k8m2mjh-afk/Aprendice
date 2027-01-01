@@ -20,6 +20,8 @@ import { inscreve, limpaAparelho, pegaEstado, salvaAgora, substituiSemMarcar } f
 import { estadoDaNuvem, mesclaEstados, paraNuvem } from './mescla';
 import { chaveConta, dasOutrasContas, voltaAConta } from './conta';
 import { defineAdmin } from '../dados/modoAdmin';
+import { esqueceVisita } from '../logica/historico';
+import { guardaSessao } from '../logica/revisaoDoDia';
 import { estadoVazio, type Estado, type Perfil } from './tipos';
 
 export type FaseConta = 'local' | 'carregando' | 'fora' | 'dentro' | 'nova-senha';
@@ -246,6 +248,7 @@ function fechaConta(aviso = '') {
   defineAdmin(false);
   // as cópias de segurança antigas do aparelho saem junto quando tudo já está na nuvem
   limpaAparelho(!(uid && conta.sinc !== 'ok'));
+  esqueceVisita(); guardaSessao([]);
   muda({ fase: 'fora', uid: null, email: null, papel: 'aluno', sinc: 'ok', aviso });
 }
 

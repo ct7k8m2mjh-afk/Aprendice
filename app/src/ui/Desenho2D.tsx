@@ -136,13 +136,18 @@ export function Desenho2D({ dados, alt, anima, semente = '', escala = 1 }: { dad
         </filter>
         ) : (
         <filter id="fcard-contorno" x="-4%" y="-6%" width="108%" height="112%" colorInterpolationFilters="sRGB">
-          {/* a mancha do desenho, alisada (sombra e brilho suaves têm ruído: sem alisar, o fio saía picotado) */}
+          {/* a mancha do desenho, alisada (sombra e brilho suaves têm ruído: sem alisar, o fio saía picotado), com a borda suave em
+              vez de corte seco: numa reta que cai no meio de um ponto da tela, o fio não pula de uma linha para a outra */}
           <feGaussianBlur in="SourceAlpha" stdDeviation={+(raio * 0.6).toFixed(2)} result="s" />
-          <feComponentTransfer in="s" result="a"><feFuncA type="discrete" tableValues="0 1 1 1 1 1" /></feComponentTransfer>
+          <feComponentTransfer in="s" result="a"><feFuncA type="linear" slope={4.5} intercept={-0.54} /></feComponentTransfer>
           <feMorphology in="a" operator="dilate" radius={raio} result="d" />
-          {/* o fio fica só fora de tudo o que tem tinta (mais de 1/12 de opacidade), colado na borda do desenho */}
+          {/* o fio é a mancha engordada menos ela mesma: a mesma mancha dos dois lados, para nunca faltar pedaço (antes o corte era por
+              outra, a da tinta, que às vezes ia 1 ponto além e comia o fio de uma reta inteira; 01/01/2027) */}
+          <feComposite in="d" in2="a" operator="out" result="anel0" />
+          {/* dentro de brilho, sombra e fumaça, que têm tinta (mais de 1/12 de opacidade) bem além da borda, ele não entra */}
           <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1" /></feComponentTransfer>
-          <feComposite in="d" in2="t" operator="out" result="anel" />
+          <feMorphology in="t" operator="erode" radius={raio} result="miolo" />
+          <feComposite in="anel0" in2="miolo" operator="out" result="anel" />
           <feFlood className="fcard-d2-fio" result="cor" />
           <feComposite in="cor" in2="anel" operator="in" result="fio" />
           <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>

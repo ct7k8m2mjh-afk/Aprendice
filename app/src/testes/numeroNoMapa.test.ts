@@ -18,10 +18,11 @@ describe.skipIf(!existsSync(join(DEST, 'por', 'banco.json')))('número da quest�
     const fora = qs.filter(({ q }) => !q.transcricao && !q.pendente && !q.anuladaAprendice && !q.np && !SEM_NUMERO.has(q.id));
     expect(fora.map(({ m, q }) => `${m} ${q.id} (${q.escola} ${q.ano}, nº ${q.n})`)).toEqual([]);
   });
-  it('o número grande no meio do print do Objetivo fica coberto, e o traço dele também', () => {
+  it('o número no meio do print do caderno fica coberto, com a faixa inteira', () => {
     const np = qs.find(({ q }) => q.id === 'Pbe4a169')!.q.np!;
-    expect(np.m![1]).toBeLessThan(0.768); // "11", de 0,768 a 0,791 da altura
-    expect(np.m![3]).toBeGreaterThan(0.791);
-    expect(np.x).toHaveLength(1);
+    expect(np.m![1]).toBeLessThan(0.7547); // "QUESTÃO 11", de 0,7547 a 0,7825 da altura no print do caderno original (01/01/2027)
+    expect(np.m![3]).toBeGreaterThan(0.7825);
+    expect(np.m![0]).toBeLessThan(0.02);
+    expect(np.m![2]).toBeGreaterThan(0.98);
   });
 });

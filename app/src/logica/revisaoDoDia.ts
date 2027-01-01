@@ -16,8 +16,8 @@ import { vencidasComData } from './estatisticas';
 import { iniDia, type Agenda } from './revisao';
 import { soDaRegiao, type RegiaoId } from './regiao';
 
-/** `letra`: a resposta dada nesta sessão (só na sessão aberta) */
-export interface ItemRevisao { m: MateriaId; id: string; letra?: Letra }
+/** `letra`: a resposta dada nesta sessão (só na sessão aberta); `chance` e `seg`: a última tentativa de quem errou (logica/historico.ts) */
+export interface ItemRevisao { m: MateriaId; id: string; letra?: Letra; chance?: boolean; seg?: Letra }
 interface Vencida extends ItemRevisao { vence: number }
 
 /** As vencidas de todas as matérias, na ordem em que entram na sessão do dia. */
@@ -74,8 +74,8 @@ export function sessaoAberta(): ItemRevisao[] {
 
 /** A resposta fica junto da questão, na sessão: "Questão anterior" e F5 a reabrem corrigida, sem pedir outra resposta. A
  *  sessão nova começa sem respostas; por isso não serve a resposta da visita (logica/historico.ts), que pode ser de ontem. */
-export function anotaResposta(m: MateriaId, id: string, letra: Letra): void {
-  guardaSessao(sessaoAberta().map((x) => (x.m === m && x.id === id ? { ...x, letra } : x)));
+export function anotaResposta(m: MateriaId, id: string, letra: Letra, mais?: Pick<ItemRevisao, 'chance' | 'seg'>): void {
+  guardaSessao(sessaoAberta().map((x) => (x.m === m && x.id === id ? { ...x, letra, ...mais } : x)));
 }
 
 /** Endereço de uma questão da sessão do dia (`seguir` é a marca dela; sem a marca, a revisão é só da matéria). */
