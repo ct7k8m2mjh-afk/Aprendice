@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 22h35.
+Atualizado em 31/12/2026, 22h40.
 
 CONTINUAR DE: receber a ENTREGA do Ateliê (`atelie-print-consertos`), a única que falta; juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
 
@@ -16,7 +16,7 @@ Commit `dc1445d0d` (31/12/2026). O ramo do site (`app-prototipo-completo`) está
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | último conserto de `atelie-print-consertos`: depois da resposta a imagem nunca fica abaixo de 55% da escala de leitura |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | tira da aba Revisão o que o dono mandou em 07/12; espera a resposta de `titulo-caderno` |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
 | Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
@@ -40,22 +40,23 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- `titulo-caderno` (Designer da revisão, `a4b29e29a`): só o título da página do caderno ficou maior. Na página desde 31/12.
+Nada. `titulo-caderno` respondida em 31/12, 22h22: Peço mudanças; volta como `titulo-caderno-2`.
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `ideia-segunda-chance-2` (Ateliê): errou, ganha uma dica e só mais uma tentativa; depois conta como errada. Pacote pronto. Entra depois da próxima publicação, porque o "antes" tem de ser o site no ar.
-2. `slide-sem-olhar-2` (Ateliê, `atelie-slide-lembrar` `4ffc1011f`): completar a frase sem o texto à vista. Pacote pronto. Entra depois da próxima publicação, pelo mesmo motivo.
-3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno`.
-5. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
-6. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu nada do que o aluno escreveu.
+1. `titulo-caderno-2` (Designer da revisão): título em duas linhas, com a letra atual e a cursiva, e as linhas do pé usadas. Tarefa: `docs/coordenacao/tarefas/titulo-caderno-2.md`.
+2. `ideia-segunda-chance-2` (Ateliê): errou, ganha uma dica e só mais uma tentativa; depois conta como errada. Pacote pronto. Entra depois da próxima publicação, porque o "antes" tem de ser o site no ar.
+3. `slide-sem-olhar-2` (Ateliê, `atelie-slide-lembrar` `4ffc1011f`): completar a frase sem o texto à vista. Pacote pronto. Entra depois da próxima publicação, pelo mesmo motivo.
+4. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+5. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno-2`.
+6. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
+7. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+8. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+9. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+10. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+11. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu nada do que o aluno escreveu.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
