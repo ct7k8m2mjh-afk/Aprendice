@@ -7,10 +7,10 @@ sem cartão**, com o motivo. Nada daqui está no site: cada cartão espera o des
 |---|---|
 | `cartoes.txt` | onde se edita: um cartão por linha, com as duas questões e a cena do desenho |
 | `cartoes.json` | o que `monta.py` gera, no formato do site; os campos com `_` são anotação e não vão ao ar |
-| `fontes.json` | a fonte de cada cartão, aberta pela lente de fatos |
+| `fontes.json` | por cartão: a fonte do fato, a referência da pergunta (quem de fora pergunta aquilo, e como) e a da cena (a pergunta exata, onde se procurou, o que se tirou e o link) |
 | `sem-cartao.json` | os 9 conteúdos sem cartão e o motivo |
 | `ajustes-ao-juntar.json` | 11 cartões antigos em que sai um item de `quase`, porque ele vira a resposta de um cartão novo |
-| `lentes/` | fatos, leitores às cegas e as 1.120 respostas de teste |
+| `lentes/` | os 66 achados da coordenação (`coordenacao.json`), fatos, leitores às cegas e as 1.120 respostas de teste |
 | `prova.sh`, `mede.ts` | somam os cartões aos do site numa cópia, rodam os testes e medem o corretor |
 
 ## Para pôr no site (depois do desenho)
@@ -18,7 +18,7 @@ sem cartão**, com o motivo. Nada daqui está no site: cada cartão espera o des
 2. Somar a `flash` de cada matéria os cartões, sem os campos `_`: Biologia, Química, Matemática e Português em
    `app/conteudo-fonte/flash/`; Física, História e Geografia em `app/conteudo-fonte/materias/`.
 3. Aplicar `ajustes-ao-juntar.json`. Nenhum cartão antigo muda de pergunta, resposta ou id.
-4. O commit do corretor tem de estar junto: sem ele, "endotérmicos" vale como certo em bio-d076.
+4. No `.txt` de origem de cada desenho, pôr a linha `Referência:` com a cena de `fontes.json` (o `confere.sh` reprova sem ela).
 5. Rodar `converte.py`, `confere_flash.ts` e os testes `flash*`.
 
 ## Conteúdos sem nenhum cartão, antes e depois (projetado)

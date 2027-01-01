@@ -194,3 +194,9 @@ questões e nenhum cartão tem prioridade nas trocas.
 - Erro apontado em um cartão é procurado em todos antes da entrega (princípio 3 do `CLAUDE.md`).
 - **Nas frases dos slides, o que se confere é o texto que o aluno lê**, nunca o roteiro da animação: o texto do slide ou, no
   "Para levar", os textos do conteúdo (coordenação, 01/01/2027).
+- **Nas respostas de teste, todo cartão leva a resposta certa com um complemento natural** ("X da Y", "X nas CNTP"), escrita por
+  quem não viu o corretor; o teste `flashComplemento.test.ts` cobre o complemento tirado da pergunta (coordenação, 01/01/2027).
+- **A cena do desenho tem lente própria**, de quem procura só duas coisas: dá para responder sem estudar? puxa para o erro comum?
+  Cena com contagem ou posição exata, que o gerador erra, também volta (20 de 56 cenas mudaram por isso; coordenação, 01/01/2027).
+- **Referência antes de escrever** (dono, 01/01/2027: "Voce precisa ser especifico atras da busca de referencias"): cada pergunta nova
+  leva o link de um lugar de fora em que um bom professor, livro ou prova pergunta aquilo, e cada cena, o da coisa de verdade.
