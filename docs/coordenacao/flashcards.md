@@ -19,7 +19,7 @@ Endereços: `?m=bio&so=venc`, `novos` ou `treino` abre a sessão; `&mod=B08`, um
 
 ## 2. Onde fica cada coisa
 - **Cartão:** `ui/Cartoes.tsx` (cartão, leque, correção), `ui/CartaoVitrine.tsx` (o dos botões), `ui/Desenho2D.tsx` (desenho), `ui/PistaForca.tsx` (pista).
-- **Estilo:** `estilo/flashcard.css` e `estilo/baralho.css`. Tudo é medida × `--fk` (1,2; 1,06 até 1360 px de largura e, só no baralho, também até 820 de altura).
+- **Estilo:** `estilo/flashcard.css` e `estilo/baralho.css`. Tudo é medida × `--fk` (1,2; 1,06 até 1360 px de largura ou 720 de altura; no baralho, 820 de altura).
 - **Cores:** `logica/corCartao.ts` (o tom forte de cada matéria, só do cartão; a paleta do site não muda).
 - **Corretor:** `logica/correcao.ts` (certo, quase, errado) e `logica/grafia.ts` (acento e letra trocada).
 - **Sessão e revisão:** `logica/sessaoFlash.ts`, `logica/revisao.ts`, `estado/notaFlash.ts`, `estado/tirados.ts` (os do "Não").

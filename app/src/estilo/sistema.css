@@ -1110,9 +1110,11 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-resp.no-painel:not(.com-texto) .q-bolhas > .q-antes { order: -1; margin: 0 0 16px; }
 .q-resp.no-painel:not(.com-texto) .q-bolhas::before { content: 'Sua resposta'; display: block; margin: 0 0 12px; }
 .q-resp.no-painel:not(.com-texto) .q-bolhas .alt { height: 58px; font-size: 19px; }
-.q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: 0 1 auto; margin: 16px 20px; padding: 0; }
+.q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: none; margin: 16px 20px; padding: 0; overflow: visible; scroll-margin-block: 16px; }
+.q-resp.no-painel:not(.com-texto) { overflow-y: auto; scrollbar-width: thin; }   /* dica comprida em janela baixa: o painel rola até ela */
 .questao-tela.q-fixa .q-resp.no-painel:not(.com-texto) .q-acoes { border: 0; padding: 0; }
-@media (prefers-reduced-motion: no-preference) { .q-fixa .q-grade.respondida:not(.em-texto) .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); } }
+/* só no momento da resposta (.cede, useLarguraPrint): ao recarregar ou voltar, a imagem já chega do tamanho dela */
+.q-fixa .q-cartao.cede .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); }
 /* depois de responder, o print continua grande: as letras, com a marcada e a certa, dividem uma linha só com "Próxima questão" */
 .q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-block: 14px 12px; }
 .q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-bolhas { order: 1; }

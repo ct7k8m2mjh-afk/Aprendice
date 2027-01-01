@@ -9,7 +9,7 @@
  * 1. Rodada inteira até o fim, nas três janelas do princípio 9, claro e escuro: só teclado, Enter segurado e clique duplo em cada botão.
  * 2. Baralho: abre um tema e volta ao mesmo lugar; tira um cartão com "Não", traz de volta e desfaz.
  * 3. Com a pasta, fotografa os seis lugares do cartão (4 desenhados e 2 copiados); com os cartões, a frente e a correção de cada um.
- * ERRO faz o programa sair com 1. AVISO é o que se mede e se conta na entrega (ex.: botão abaixo da dobra).
+ * ERRO faz o programa sair com 1: também é erro um botão do cartão, da correção ou do fim da rodada fora da janela, com a página no alto.
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -23,7 +23,6 @@ const DIA = 864e5, VENCIDOS = 7;
 if (pasta) fs.mkdirSync(pasta, { recursive: true });
 
 let certos = 0, errados = 0;
-const avisos = new Set();
 const diz = (nome, ok, viu = '') => { if (ok) certos++; else { errados++; console.log('ERRO ', nome, '|', String(viu).slice(0, 200)); } };
 
 (async () => {
@@ -64,30 +63,30 @@ const diz = (nome, ok, viu = '') => { if (ok) certos++; else { errados++; consol
   const correcao = (p) => p.waitForSelector('.fcard-corr', { timeout: 6000 });
   const segura = async (p, ms = 1400) => { for (let t = 0; t < ms; t += 40) { await p.keyboard.down('Enter'); await p.waitForTimeout(40); } await p.keyboard.up('Enter'); };
   const foto = (p, nome) => (pasta ? p.screenshot({ path: `${pasta}/${nome}.png` }) : null);
-  // o que se mede em cada frente: nada passa da tela para o lado e os botões da resposta ficam à vista
-  const mede = async (p, onde) => {
-    const r = await p.evaluate(() => {
-      const a = document.querySelector('.fcard-cx-acoes').getBoundingClientRect(), pe = document.querySelector('.fcard-pe');
-      const chao = pe && getComputedStyle(pe).position === 'sticky' ? pe.getBoundingClientRect().top : innerHeight;
-      return { lado: document.documentElement.scrollWidth - innerWidth, falta: Math.round(a.bottom - chao) };
-    });
+  // nada passa da tela para o lado, a pergunta não corta e os botões (da caixa, da correção ou do fim) cabem na janela
+  const mede = async (p, onde, sel = '.fcard-cx-acoes') => {
+    const r = await p.evaluate((s) => {
+      const a = document.querySelector(s).getBoundingClientRect(), q = document.querySelector('.fcard-perg');
+      return { lado: document.documentElement.scrollWidth - innerWidth, falta: Math.round(a.bottom + scrollY - innerHeight), corta: q ? Math.max(q.scrollWidth - q.clientWidth, 0) : 0 };
+    }, sel);
     diz(`${onde}: sem rolagem lateral`, r.lado <= 0, r.lado + ' px');
-    return r.falta;
+    diz(`${onde}: a pergunta cabe`, r.corta <= 1, r.corta + ' px');
+    diz(`${onde}: os botões cabem na janela`, r.falta <= 0, `${r.falta} px abaixo`);
   };
 
   const rodada = async (janela, tema) => {
     const nome = `rodada ${janela.join('×')} ${tema}`, p = await abre('/flashcards?m=bio&so=venc', janela, tema);
-    const faltas = [], passa = async (n) => { await p.waitForFunction((k) => new RegExp(`Cartão ${k} `).test(document.querySelector('.fcard-pe')?.innerText.replace(/\s+/g, ' ') || ''), n, { timeout: 5000 }).catch(() => {}); await frente(p); diz(`${nome}: chegou ao cartão ${n}, sem pular`, (await numero(p)) === n, await texto(p, '.fcard-pe')); faltas.push(await mede(p, `${nome}, cartão ${n}`)); };
+    const passa = async (n) => { await p.waitForFunction((k) => new RegExp(`Cartão ${k} `).test(document.querySelector('.fcard-pe')?.innerText.replace(/\s+/g, ' ') || ''), n, { timeout: 5000 }).catch(() => {}); await frente(p); diz(`${nome}: chegou ao cartão ${n}, sem pular`, (await numero(p)) === n, await texto(p, '.fcard-pe')); await mede(p, `${nome}, cartão ${n}`); };
     await passa(1);
     // 1. só teclado: o cursor já está no campo
     diz(`${nome}: o cursor começa no campo`, await p.evaluate(() => !!document.activeElement.closest('.fcard-caixa')));
     const q = await pergunta(p), c1 = conteudo.bio.find((c) => c.frente.replace(/\s+/g, ' ') === q);
     await p.keyboard.type(c1 ? c1.verso : 'hemólise'); await p.keyboard.press('Enter'); await correcao(p);
     diz(`${nome}: resposta certa`, /Você acertou/.test(await texto(p, '.fcard-ver')), await texto(p, '.fcard-ver'));
-    await p.waitForTimeout(800); await p.keyboard.press('Enter'); await passa(2);
+    await p.waitForTimeout(800); await mede(p, `${nome}, acertou`, '.fcard-curt'); await p.keyboard.press('Enter'); await passa(2);
     // 2. Enter segurado corrige e para na correção
     await p.keyboard.type('zzzz'); await segura(p); await p.waitForTimeout(300);
-    diz(`${nome}: Enter segurado não pula a correção`, /Você errou/.test(await texto(p, '.fcard-ver')));
+    diz(`${nome}: Enter segurado não pula a correção`, /Você errou/.test(await texto(p, '.fcard-ver'))); await mede(p, `${nome}, errou`, '.fcard-curt');
     await p.keyboard.press('Enter'); await passa(3);
     // 3. clique duplo em "Enviar resposta" e no botão do próximo
     await p.keyboard.type('zzzz'); await p.locator('.fcard-cx-enviar').dblclick(); await correcao(p); await p.waitForTimeout(800);
@@ -111,11 +110,10 @@ const diz = (nome, ok, viu = '') => { if (ok) certos++; else { errados++; consol
       await segura(p, 700); await p.waitForTimeout(700);
     }
     diz(`${nome}: a rodada termina, e o Enter segurado não pula o fim`, await p.locator('.ffim').count() === 1, await texto(p, '.fcard-pe'));
-    await p.waitForTimeout(900); await foto(p, `fim-${janela[0]}-${tema}`);
+    await p.waitForTimeout(900); await foto(p, `fim-${janela[0]}-${tema}`); await mede(p, `${nome}, fim`, '.ffim-acoes');
     await p.keyboard.press('Enter'); await p.waitForTimeout(900);
     diz(`${nome}: do fim ao baralho pelo teclado`, await p.locator('.bar-capa').count() === 1, p.url());
     diz(`${nome}: console limpo`, !p.erros.length, p.erros.join(' | '));
-    const pior = Math.max(...faltas); if (pior > 0) avisos.add(`${janela.join('×')}: os botões da resposta ficam até ${pior} px abaixo da janela (${faltas.filter((x) => x > 0).length} de ${faltas.length} cartões vistos)`);
     await p.context().close();
   };
 
@@ -157,7 +155,6 @@ const diz = (nome, ok, viu = '') => { if (ok) certos++; else { errados++; consol
   const fila = PARTE === 'fotos' ? [] : [...JANELAS.flatMap((j) => ['claro', 'escuro'].map((t) => () => pega(rodada(j, t), `rodada ${j[0]} ${t}`))), () => pega(baralho(), 'baralho')];
   if (pasta && PARTE !== 'uso') fila.push(...JANELAS.flatMap((j) => ['claro', 'escuro'].map((t) => () => pega(lugares(j, t), `lugares ${j[0]} ${t}`))));
   await Promise.all(Array.from({ length: PARTE === 'tudo' ? 4 : PARTE === 'uso' ? 7 : 2 }, async () => { while (fila.length) await fila.shift()(); }));
-  avisos.forEach((a) => console.log('AVISO', a));
-  console.log(`USO DOS FLASHCARDS: ${errados ? 'FALHOU' : 'OK'} (${certos} certos, ${errados} errados, ${avisos.size} avisos)`);
+  console.log(`USO DOS FLASHCARDS: ${errados ? 'FALHOU' : 'OK'} (${certos} certos, ${errados} errados)`);
   await b.close(); process.exit(errados ? 1 : 0);
 })();
