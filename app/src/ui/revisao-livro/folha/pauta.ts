@@ -29,6 +29,9 @@ function bases(es: HTMLElement[], y0: number, k: number): { y: number; fr: boole
 }
 export function assenta(f: HTMLElement, k: number): void {
   const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent && !e.closest('.fo-justa table')), y0 = f.getBoundingClientRect().top;
+  f.querySelectorAll<HTMLElement>(':not(.fo-justa)>table').forEach((t) => { // a linha da tabela arredonda para o ponto da tela: no fim dela a folha volta para a pauta
+    const h = t.getBoundingClientRect().height / k; t.style.marginBottom = (Math.round(h / PAUTA) * PAUTA - h).toFixed(2) + 'px';
+  });
   es.forEach((e) => {
     e.style.top = '0px'; if (!e.matches('.fo-cel')) return;
     e.style.height = ''; const h = e.offsetHeight; if (h > PAUTA + 1) e.style.height = Math.max(1, Math.ceil(h / PAUTA - 0.55)) * PAUTA + 'px'; // a raiz e a fração não dão conta certa
@@ -142,7 +145,7 @@ export function fecha(f: HTMLElement, k: number): void {
   for (const c of f.querySelectorAll<HTMLElement>('.fo-regra,.fo-ex,.fo-tab,.fo-cuid')) {
     const t = tintaDe(c, k), b = c.getBoundingClientRect(); if (!Number.isFinite(t.cima)) continue;
     if (c.classList.contains('fo-justa')) { // o cartão: a borda é a da tabela
-      const q = c.querySelector('table')!.getBoundingClientRect(), n = c.querySelector('.fo-n'); t.cima = q.top + (BORDA - 2) * k; if (!n) t.baixo = q.bottom - (BORDA - 2) * k;
+      const q = c.querySelector('table')!.getBoundingClientRect(), n = c.querySelector('.fo-n'), d = (BORDA - (c.querySelector('thead') ? 2 : 4)) * k; t.cima = q.top + d; if (!n) t.baixo = q.bottom - d;
     }
     c.style.setProperty('--cima', ((t.cima - b.top) / k - BORDA).toFixed(1) + 'px'); c.style.setProperty('--baixo', ((b.bottom - t.baixo) / k - BORDA).toFixed(1) + 'px');
   }
