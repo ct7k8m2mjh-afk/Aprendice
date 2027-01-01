@@ -49,11 +49,14 @@ for pz,k in(([(545,147),(577,147),(571,160),(545,161)],None),([(819,130),(856,12
 n_[fora&~mm,3]=0; fo=traco(Image.fromarray(n_),PF+PF[:1],4.5,TC); fo=np.array(fo); fo[mm]=n_[mm]; im=Image.fromarray(fo)
 # a imagem acabava no alto: o lápis ganha a ponta de trás, com borracha, e o punho ganha o canto
 AL=70; n_=np.array(im); im=Image.fromarray(np.vstack([np.zeros((AL,W,4),n_.dtype),n_])); K=4; G=Image.new('RGBA',(W*K,im.height*K)); g=ImageDraw.Draw(G); z=lambda p:[(x*K,(y+AL)*K) for x,y in p]
-u=np.array([.43,-.903]); n=np.array([.903,.43]); c0=np.array([729.2,4.5]); w=11.9; bd=lambda a,b,w=w:[tuple(c0+u*a-n*w),tuple(c0+u*b-n*w),tuple(c0+u*b+n*w),tuple(c0+u*a+n*w)]
+u=np.array([.427,-.904]); n=np.array([.904,.427]); c0=np.array([730.9,3.6]); w=11.3; bd=lambda a,b,w=w:[tuple(c0+u*a-n*w),tuple(c0+u*b-n*w),tuple(c0+u*b+n*w),tuple(c0+u*a+n*w)]
 for a0,b0,corp in((-9,20,(252,183,46)),(20,31,(188,194,196)),(31,47,(240,128,128))): p=bd(a0,b0); g.polygon(z(bd(a0,b0,w-1)),fill=corp); g.line(z(p[1:3]),fill=TC,width=5*K)
-for t in(-1,1): g.line(z([tuple(c0+u*-10+n*w*t),tuple(c0+u*47+n*w*t)]),fill=TC,width=5*K)
+for t in(-1,1): g.line(z([tuple(c0+u*-10+n*w*t),tuple(c0+u*47+n*w*t)]),fill=TC,width=round(4.6*K))
 for q_ in bd(47,47)[1:3]: g.ellipse([*[v*K-10 for v in(q_[0],q_[1]+AL)],*[v*K+10 for v in(q_[0],q_[1]+AL)]],fill=TC)
-g.polygon(z([(793,2),(811,-14),(815,-14),(834,12),(800,9)]),fill=(63,124,76)); g.line(z([(806,15),(817,6),(829,1)]),fill=TC,width=4*K,joint='curve'); g.line(z([(791,2),(793,0),(810,-14),(815,-14),(838,15)]),fill=TC,width=5*K,joint='curve')
+g.polygon(z([(793,2),(811,-14),(815,-14),(834,12),(800,9)]),fill=(63,124,76)); g.line(z([(806,15),(817,6),(829,1)]),fill=TC,width=4*K,joint='curve'); g.line(z([(792.2,3.2),(796,0),(811,-13),(815,-14),(838,15)]),fill=TC,width=5*K,joint='curve')
+# o canto vivo do punho fica redondo, como os outros três
+P=np.array([893.,93.]); d1=np.array([-.585,-.811]); d2=np.array([-.846,.533]); ap=Image.new('L',im.size,0); ImageDraw.Draw(ap).polygon([(x,y+AL) for x,y in(P+d1*13,P+5*(d1+d2)/1.2,P+d2*13,P+d2*6+np.array([6,8]),P+np.array([9,4]),P+d1*13+np.array([8,-5]))],fill=255); n_=np.array(im); n_[np.array(ap)>0,3]=0; im=Image.fromarray(n_)
+cur=[tuple((1-t)**2*(P+d1*14-np.array([2.,0]))+2*t*(1-t)*(P-np.array([2.5,0]))+t*t*(P+d2*14-np.array([2.2,3.6]))) for t in np.linspace(0,1,12)]; g.polygon(z(cur),fill=(45,92,55)); g.line(z(cur),fill=TC,width=5*K,joint='curve')
 im=Image.alpha_composite(im,G.resize(im.size,Image.LANCZOS))
 bb=im.getchannel('A').point(lambda v:255 if v>30 else 0).getbbox(); im=im.crop(bb); f=Image.new('RGBA',(im.width+20,im.height+20)); f.paste(im,(10,10)); f.save('mat-d073-cheio.png'); print(f.size)
 
@@ -68,21 +71,28 @@ b=Image.fromarray(b); olho(b,484,329,1,1); olho(b,740,302,-1,1); b.save('bio-d07
 
 # o desenho era largo demais (2,2 por 1) e enchia menos da metade do quadro: cada pássaro gira 20 graus em volta da fruta, com o seu lado do galho, e
 # fica mais em pé. A fruta fica inteira (a mordida parecia de dente e longe dos
-# bicos), ganha cabo e fica na frente do galho (parecia equilibrada em cima dele); os bicos voltam por cima
+# bicos), e o galho acaba num cabo curto que segura a fruta (parecia equilibrada em cima dele); os bicos voltam por cima
 r=np.array(Image.open('bio-d070-uma.png').convert('RGB')).astype(float); H,W=r.shape[:2]; fb=np.median(r[:60,:60].reshape(-1,3),0); CX,CY,RX,RY=598.3,426.2,73.7,75.8; K=4; yy,xx=np.mgrid[:H,:W]; ANG=20
 def suave(f): m=Image.new('L',(W*K,H*K),0); f(ImageDraw.Draw(m)); return np.array(m.resize((W,H),Image.LANCZOS))/255.
 def rgba(cor,masc): a=np.clip((np.sqrt(((cor-fb)**2).sum(-1))-22)/48,0,1); c=(cor-(1-a[...,None])*fb)/np.maximum(a[...,None],.05); return Image.fromarray(np.dstack([c.clip(0,255),a*masc*255]).astype('uint8'))
 ql=lambda p:[(x*K,y*K) for x,y in p]; el=suave(lambda g:g.ellipse([(CX-RX)*K,(CY-RY)*K,(CX+RX)*K,(CY+RY)*K],fill=255))
 bA=suave(lambda g:g.polygon(ql([(524,327),(530.5,331),(550.5,365),(553,371),(552,376.5),(547,376.5),(506,372.5)]),fill=255)); bC=suave(lambda g:g.polygon(ql([(599.5,371.5),(600,368),(601.5,363),(605,355),(610,347),(620,336),(650,336),(650,342),(632,350),(624,354),(617.5,358.5),(610,364.5),(604.5,371.5)]),fill=255))
 el2=suave(lambda g:g.ellipse([(CX-RX-3)*K,(CY-RY-3)*K,(CX+RX+3)*K,(CY+RY+3)*K],fill=255)); fr=r.copy(); amb=np.median(r[395:440,570:620].reshape(-1,3),0); tapa=suave(lambda g:(g.polygon(ql([(532,356),(560,352),(560,368),(552,382),(542,384),(536,378)]),fill=255),g.polygon(ql([(580,358),(594,344),(646,344),(628,362),(622,377),(580,377)]),fill=255),g.polygon(ql([(638,362),(690,350),(690,437),(640,437)]),fill=255)))[...,None]; fr=fr*(1-tapa)+amb*tapa
-esp=fr[:,np.clip(np.round(2*CX-np.arange(W)).astype(int),0,W-1)]; lim=xx>646.5; fr[lim]=esp[lim]; arco=suave(lambda g:g.arc([(CX-RX)*K,(CY-RY)*K,(CX+RX)*K,(CY+RY)*K],0,360,fill=255,width=round(4.3*K)))[...,None]; fr=fr*(1-arco)+np.array(TC)*arco
-cab=suave(lambda g:(g.line(ql([(582,367),(589,370.5),(597,371.5),(605,370.5),(611,367.5)]),fill=255,width=round(4*K),joint='curve'),[g.ellipse([(x-2)*K,(y-2)*K,(x+2)*K,(y+2)*K],fill=255) for x,y in((582,367),(611,367.5))]))[...,None]; fr=fr*(1-cab)+np.array(TC)*cab
-fruta=rgba(fr,el); fa=np.array(fruta); fa[el>.5,3]=np.maximum(fa[el>.5,3],255); cabo=suave(lambda g:(g.line(ql([(597,370),(595,357),(589,343)]),fill=255,width=round(6.5*K),joint='curve'),g.ellipse([(589-3.3)*K,(343-3.3)*K,(589+3.3)*K,(343+3.3)*K],fill=255)))[...,None]
-fa=fa.astype(float); na=np.maximum(fa[...,3:]/255,cabo); fa[...,:3]=fa[...,:3]*(1-cabo)+np.array([64,40,30.])*cabo; fa[...,3:]=na*255; fruta=Image.fromarray(fa.astype('uint8')); SOBE,JUNTA=20,14; amar=(r[...,0]>170)&(r[...,1]>110)&(r[...,2]<80)&(el2>.01); bA=bA*~nd.binary_dilation(amar); bC=bC*~nd.binary_dilation(amar)
+esp=fr[:,np.clip(np.round(2*CX-np.arange(W)).astype(int),0,W-1)]; lim=(xx>646.5)|((xx>CX)&(yy>430)); fr[lim]=esp[lim]; arco=suave(lambda g:g.arc([(CX-RX)*K,(CY-RY)*K,(CX+RX)*K,(CY+RY)*K],0,360,fill=255,width=round(4.3*K)))[...,None]; fr=fr*(1-arco)+np.array(TC)*arco
+fruta=rgba(fr,el); fa=np.array(fruta); fa[el>.5,3]=np.maximum(fa[el>.5,3],255); fruta=Image.fromarray(fa); SOBE,JUNTA=-4,2; amar=(r[...,0]>170)&(r[...,1]>110)&(r[...,2]<80)&(el2>.01); bA=bA*~nd.binary_dilation(amar); bC=bC*~nd.binary_dilation(amar)
 tela=Image.new('RGBA',(W,H+120),tuple(int(v) for v in fb)+(255,)); cima=[]
 for lado,bico,ang in((xx<CX,bA,ANG),(xx>=CX,bC,-ANG)):
-    c=rgba(r,np.maximum((1-el2)*lado,bico)); c=c.rotate(ang,Image.BICUBIC,center=(CX,CY)); sh=JUNTA if ang>0 else -JUNTA; c=np.array(c.transform(c.size,Image.AFFINE,(1,0,-sh,0,1,SOBE-5*(ang>0)))); g2=c.copy(); g2[~lado,3]=0; tela.alpha_composite(Image.fromarray(g2)); c[yy>CY-4,3]=0; c[~((np.abs(xx-CX)<110))|(yy<CY-130),3]=0; cima.append(Image.fromarray(c))
-tela.alpha_composite(fruta); [tela.alpha_composite(c) for c in cima]; tela.convert('RGB').save('bio-d070-pe.png')
+    c=rgba(r,np.maximum((1-el2)*lado,bico)); c=c.rotate(ang,Image.BICUBIC,center=(CX,CY)); sh=JUNTA if ang>0 else -JUNTA; c=np.array(c.transform(c.size,Image.AFFINE,(1,0,-sh,0,1,SOBE))); g2=c.copy(); g2[~lado,3]=0; tela.alpha_composite(Image.fromarray(g2)); c[yy>CY-4,3]=0; c[~((np.abs(xx-CX)<110))|(yy<CY-130),3]=0; cima.append(Image.fromarray(c))
+GA=(85,66,54); poe=lambda f,cor_:tela.alpha_composite(Image.fromarray(np.dstack([np.zeros((tela.height,W,3))+np.array(cor_,float),suave2(f)*255]).astype('uint8')))
+def suave2(f): m=Image.new('L',(W*K,tela.height*K),0); f(ImageDraw.Draw(m)); return np.array(m.resize((W,tela.height),Image.LANCZOS))
+def risco(pts,l): return lambda g:(g.line(ql(pts),fill=255,width=round(l*K),joint='curve'),[g.ellipse([(x-l/2)*K,(y-l/2)*K,(x+l/2)*K,(y+l/2)*K],fill=255) for x,y in(pts[0],pts[-1])])
+suave2_=suave2; suave2=lambda f:suave2_(f)/255.
+# a forquilha do galho: um vértice só embaixo, e em cima o cabo curto até a fruta
+poe(lambda g:g.polygon(ql([(587,512),(591.5,497),(605,497),(609,512),(614,526),(614,533),(598.5,523.5),(583,533),(583,526)]),fill=255),GA); poe(risco([(582,535.5),(598.5,525.5),(615,537)],4.5),TC); poe(risco([(585.5,510.5),(589.5,505),(591.5,497)],4.5),TC); poe(risco([(610.5,511),(607,505.5),(605,497)],4.5),TC)
+tela.alpha_composite(fruta); d_=np.array(cima[1]); d_[xx<643,3]=0; cima[1]=Image.fromarray(d_); [tela.alpha_composite(c) for c in cima]
+# a ponta do bico coral afina até a fruta (o recorte deixava caroços) e o contorno da asa, que vinha aberto, fecha
+poe(lambda g:g.polygon(ql([(647,356),(639,360.5),(629,367.5),(617.5,378.5),(618.5,380.5),(631,375),(641,372),(647,371)]),fill=255),TC); poe(lambda g:g.polygon(ql([(648,359.5),(641,363.3),(633,368.5),(641,367),(648,364)]),fill=255),(214,172,162)); poe(risco([(844.5,444.5),(853,450.8),(862,458.8)],4.5),TC)
+tela.convert('RGB').save('bio-d070-pe.png')
 
 # qui-d078: a gota parecia cair na junção (o contrário da pergunta) e o elo parecia duas peças só encostadas. A gota vira com a ponta para a junção e
 # voa para longe, com três riscos atrás; o risco do meio do elo sai, e o elo é uma peça só

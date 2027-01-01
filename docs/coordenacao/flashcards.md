@@ -24,7 +24,7 @@ Endereços: `?m=bio&so=venc`, `novos` ou `treino` abre a sessão; `&mod=B08`, um
 - **Corretor:** `logica/correcao.ts` (certo, quase, errado) e `logica/grafia.ts` (acento e letra trocada).
 - **Sessão e revisão:** `logica/sessaoFlash.ts`, `logica/revisao.ts`, `estado/notaFlash.ts`, `estado/tirados.ts` (os do "Não").
 - **Texto dos cartões:** `app/conteudo-fonte/flash/<matéria>.json` (Bio, Mat, Por, Quí) e `app/conteudo-fonte/materias/<matéria>.json` (as outras). Trocou o fato, id novo; só a pergunta, mesmo id.
-- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo; `conserta.py`, `pecas.py`, `rede.py`, `cidade.py` e `novos.py` mostram como tirar, repetir ou montar peças de desenhos que já temos, sem gastar crédito.
+- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo; `fecha.py`, logo depois, devolve a cor ao que a chave deixou meio transparente dentro do desenho (marrom em História); `conserta.py`, `pecas.py`, `rede.py`, `cidade.py` e `novos.py` mostram como tirar, repetir ou montar peças de desenhos que já temos, sem gastar crédito.
 - **Testes** (`testes/`): `flash*`, `baralhoMateria`, `cartaoVitrine`, `corCartao`, `correcao20`, `fimRodada`, `grafia`, `menuMaterias`, `pistaForca`, `previasFlash`. Conteúdo: `app/scripts/confere_flash.ts`.
 
 ## 3. O que não muda sem Aprovo
