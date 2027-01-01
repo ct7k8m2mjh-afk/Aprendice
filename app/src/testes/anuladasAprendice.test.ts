@@ -16,7 +16,8 @@ const PUB = join(APP, 'public', 'conteudo');
 const MATERIAS: MateriaId[] = ['bio', 'qui', 'mat', 'por', 'fis', 'geo', 'his', 'fs', 'ing'];
 const ler = <T,>(p: string): T => JSON.parse(readFileSync(p, 'utf-8')) as T;
 const montado = existsSync(join(PUB, 'fs', 'banco.json')) && existsSync(join(PUB, 'provas', 'indice.json'));
-const LISTA = ler<{ questoes: Record<string, { questao: string; motivo: string; decisao: string }> }>(
+interface Anulada { questao: string; motivo: string; decisao: string; oficial?: string; professores?: string[]; caso?: 1 | 2 | 3 | 'banca'; fonte?: string }
+const LISTA = ler<{ questoes: Record<string, Anulada> }>(
   join(APP, 'conteudo-fonte', 'anuladas-aprendice.json')).questoes;
 const IND = existsSync(join(APP, 'conteudo-fonte', 'indisponiveis.json'))
   ? ler<{ questoes: Record<string, unknown> }>(join(APP, 'conteudo-fonte', 'indisponiveis.json')).questoes : {};
@@ -32,6 +33,50 @@ describe('lista de anuladas pelo Aprendice', () => {
       // a decisão cita o dono ou a regra que ele deu em 30/12/2026 ("Voce sabe quando se deve anular, nao me pergunte"), escrita no LEIA.md da coordenação
       expect(v.decisao, id).toMatch(/dono|docs\/coordenacao\/LEIA\.md/);
     }
+  });
+});
+
+// Lição que virou teste (31/12/2026): o motivo sozinho não dizia a que letra cada professor chegou nem onde se procurou. Linha nova diz; as antigas
+// estão em anuladasAntigas.json, que só diminui
+const ANTIGAS = ler<{ ids: string[] }>(join(__dirname, 'anuladasAntigas.json')).ids, TETO = 357;
+/** o que falta na linha, em palavras; vazio se está completa */
+function falta(v: Anulada): string[] {
+  const f: string[] = [], letra = /^(nenhuma|[A-E]( e [A-E])*)$/;
+  if (v.caso === 'banca') {
+    if (v.oficial !== 'anulada') f.push('oficial: "anulada"');
+    if (!/https?:\/\//.test(v.fonte || '')) f.push('fonte: o link do gabarito definitivo');
+    return f;
+  }
+  const fora = (v.professores || []).filter((l) => l !== v.oficial).length, n = v.professores?.length || 0;
+  if (!/^[A-E]$/.test(v.oficial || '')) f.push('oficial: a letra da banca');
+  if (n < 2 || n > 3 || !v.professores!.every((l) => letra.test(l))) f.push('professores: duas ou três letras, às cegas ("A", "A e E" ou "nenhuma")');
+  if (![1, 2, 3].includes(v.caso as number)) f.push('caso: 1, 2 ou 3 (docs/coordenacao/LEIA.md, seção 1)');
+  else if (n && (v.caso === 1 ? fora > 0 : v.caso === 2 ? n !== 3 : fora * 2 <= n)) f.push(`caso ${v.caso} não combina com as letras: 1 = os dois na oficial; 2 = um na oficial e outro não, com um terceiro; 3 = a maioria fora dela`);
+  if (!/https?:\/\/|procurei e não achei/.test(v.fonte || '')) f.push('fonte: o link que prova o motivo, ou "procurei e não achei"');
+  return f;
+}
+
+describe('a linha da anulada diz como se chegou à decisão', () => {
+  it('linha nova traz a letra oficial, a de cada professor, o caso e a fonte', () => {
+    const antigas = new Set(ANTIGAS);
+    const ruins = Object.entries(LISTA).filter(([id]) => !antigas.has(id)).map(([id, v]) => [id, falta(v)] as const).filter(([, f]) => f.length);
+    expect(ruins.map(([id, f]) => `${id} (${LISTA[id].questao}): falta ${f.join('; ')}`)).toEqual([]);
+  });
+  it('a lista das antigas só diminui: sem id novo, repetido, já completo ou que saiu da lista de anuladas', () => {
+    expect(ANTIGAS.length, 'não suba o TETO: linha nova vem completa').toBeLessThanOrEqual(TETO);
+    expect(new Set(ANTIGAS).size).toBe(ANTIGAS.length);
+    expect(ANTIGAS.filter((id) => !LISTA[id] || !falta(LISTA[id]).length), 'tire estes ids de anuladasAntigas.json').toEqual([]);
+  });
+  it('o conferente da linha recusa o que falta e aceita a completa', () => {
+    const base = { questao: 'x', motivo: 'y', decisao: 'z' }, ok = { ...base, oficial: 'E', professores: ['A', 'A'], caso: 3 as const, fonte: 'procurei e não achei' };
+    expect(falta(ok)).toEqual([]);
+    expect(falta({ ...base, oficial: 'C', professores: ['C', 'A e C', 'A e C'], caso: 2, fonte: 'https://exemplo.br/norma' })).toEqual([]);
+    expect(falta({ ...base, oficial: 'anulada', caso: 'banca', fonte: 'https://exemplo.br/gabarito.pdf' })).toEqual([]);
+    expect(falta(base)).toHaveLength(4);
+    expect(falta({ ...ok, professores: ['E', 'E'] })).toEqual([expect.stringMatching(/^caso 3 não combina/)]);
+    expect(falta({ ...ok, caso: 1 })).toEqual([expect.stringMatching(/^caso 1 não combina/)]);
+    expect(falta({ ...ok, professores: ['A'] })).toEqual([expect.stringMatching(/^professores/)]);
+    expect(falta({ ...base, oficial: 'anulada', caso: 'banca', fonte: 'site da banca' })).toEqual([expect.stringMatching(/link/)]);
   });
 });
 

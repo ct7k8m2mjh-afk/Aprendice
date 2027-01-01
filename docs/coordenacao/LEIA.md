@@ -57,7 +57,8 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
      (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020 q86): a prova vai para a resolução.
 
   A super revisão da matéria anula e registra o motivo em `app/conteudo-fonte/anuladas-aprendice.json`: cada linha diz a letra
-  oficial, a de cada professor e quem julgou. A letra não se troca e nada se apaga.
+  oficial (`oficial`), a de cada professor (`professores`), o caso (`caso`), a fonte (`fonte`) e quem julgou (`decisao`); o teste
+  `anuladasAprendice` recusa linha nova sem isso. A letra não se troca e nada se apaga.
 
 - **Erro achado se procura em todas** (dono, 30/12/2026: "Precisa verificar as questoes que ja foram publicadas, isso deve ser regra. Se
   for achado algum erro que pode ter sido cometido anteriormente tem que ser revisado todas novamente para corrigilo"): quem acha um erro
