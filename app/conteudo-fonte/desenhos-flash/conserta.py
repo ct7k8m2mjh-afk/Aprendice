@@ -28,7 +28,7 @@ for i in range(4):
     n=round((ac[-1]+14)/(12+14)); e=(ac[-1]+14)/n
     for k in range(n): traco([p for p,c in zip(t,ac) if k*e<=c<=k*e+e-14])
 arco=arco.resize((L,A),Image.LANCZOS)
-for x,y in bolas: arco.alpha_composite(g,(round(x-(cx-480)),round(y-(cy-120))))
+for x,y in bolas: arco.alpha_composite(g,(math.floor(x-(cx-480)+.5),math.floor(y-(cy-120)+.5)))
 salva(arco,'novo-fis-d006.webp')
 # mat-d053: a pergunta fala em 2k e 7k; a pilha da direita passa de 3 para 7 blocos, e o bloco solto fica em cima da menor
 b=Image.open('mat-d053.webp').convert('RGBA'); b=b.resize((b.width*2,b.height*2),Image.LANCZOS)
