@@ -8,7 +8,7 @@ import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias'
 import { useEstado, useMateriaEstado } from '../estado/loja';
 import { cartoesAtivos, progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { feita, ultimaResposta } from '../logica/respostas';
-import { agendaDe, diasEntre, filaDe, SAIDA, type Agenda } from '../logica/revisao';
+import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { conteudoMarcada, marcadasDe, rotaMarcadas } from '../logica/marcadas';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
@@ -241,7 +241,7 @@ export function Materia() {
           </Link>
           )}
           <BotaoErros key={mc.id} mc={mc} s={s} ag={agendaDe(e)} />
-          <BlocoMarcadas mc={mc} s={s} ag={agendaDe(e)} />
+          <BlocoMarcadas mc={mc} s={s} />
         </nav>
       </div>
       )}
@@ -253,7 +253,7 @@ export function Materia() {
  *  livro, com a ponta colorida para fora e o assunto escrito na parte clara. Cada fita é uma questão e abre nela; o título e a seta abrem a lista.
  *  Sem nenhuma marcada, o bloco não existe. */
 const FITAS = 3;
-function BlocoMarcadas({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
+function BlocoMarcadas({ mc, s }: { mc: MateriaCarregada; s: EstadoMateria }) {
   const l = useMemo(() => marcadasDe(mc, s), [mc, s]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   if (!l.length) return null;
@@ -265,7 +265,7 @@ function BlocoMarcadas({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; 
       </Link>
       <ul className="mc-folha">
         {l.slice(0, FITAS).map((q) => {
-          const eq = s.q[q.id], sub = conteudoMarcada(q, eq, nomeSub.get(q.sub), !!filaDe(eq, ag));
+          const eq = s.q[q.id], sub = conteudoMarcada(q, eq, nomeSub.get(q.sub));
           return <li key={q.id}><Link to={`/m/${mc.id}/q/${q.id}?ctx=marcadas`} className="mc-fita"><b>{fonteDaQuestao(q)}</b>{sub && <span>{sub}</span>}</Link></li>;
         })}
       </ul>

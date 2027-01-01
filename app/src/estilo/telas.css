@@ -1056,6 +1056,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 [data-theme='dark'] .mc-folha li:nth-child(3) .mc-fita { --tom: color-mix(in srgb, var(--t-texto) 48%, var(--folha)); }
 .mc-fita b { flex: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
 .mc-fita span { min-width: 0; font-size: var(--fs-info); color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-theme='dark'] .mc-fita span { color: color-mix(in srgb, var(--tinta) 84%, var(--folha)); }
 @media (hover: hover) { .mc-fita:hover { transform: translateX(5px); } }
 /* a lista */
 .mc-tema + .mc-tema { margin-top: 16px; }
@@ -1063,12 +1064,15 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .mc-tema ul { margin: 0; padding: 0; list-style: none; }
 .mc-tema li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--linha); }
 .mc-tema li:last-child { border-bottom: 0; }
-.mc-tema .linha-lista { flex: 1; min-width: 0; border-bottom: 0; }
+.mc-tema .linha-lista { flex: 1; min-width: 0; padding-inline: 0; border-bottom: 0; }
+.vazio p > svg.ic { vertical-align: -3px; }
 .mc-errou { color: var(--errado); }
-.mc-tema .mc-fora .linha-lista { opacity: .55; }
+.mc-tema .mc-fora .tit { font-weight: 500; color: var(--lapis); }
 @media (prefers-reduced-motion: reduce) { .mc-fita { transition: none; } }
 /* ao marcar: onde a questão fica guardada, ao lado do marcador */
 .q-marca-lugar { position: relative; display: inline-flex; }
 .q-guardou { position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); z-index: 3; padding: 7px 12px; border-radius: 10px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; animation: q-guardou .18s ease-out; }
+/* depois de responder, o aviso fica no lugar da etiqueta do conteúdo, que volta quando ele sai */
+.q-cartao:has(.q-guardou) .q-sub { visibility: hidden; }
 @keyframes q-guardou { from { opacity: 0; transform: translate(6px, -50%); } }
 @media (prefers-reduced-motion: reduce) { .q-guardou { animation: none; } }

@@ -2,8 +2,6 @@
 import type { MateriaCarregada } from '../dados/conteudo';
 import type { MateriaId, Questao } from '../dados/tipos';
 import type { EstadoMateria } from '../estado/tipos';
-import { rotuloNaFila } from './escada';
-import { fonteDaQuestao } from './numeroProva';
 import { feita, ultimaResposta } from './respostas';
 
 export const rotaMarcadas = (m: MateriaId | string) => `/m/${m}/marcadas`;
@@ -13,19 +11,25 @@ export function marcadasDe(mc: Pick<MateriaCarregada, 'banco'>, s: Pick<EstadoMa
   return mc.banco.filter((q) => s.q[q.id]?.rev).sort((a, b) => (s.q[b.id].revEm || 0) - (s.q[a.id].revEm || 0));
 }
 
-/** As marcadas separadas por tema, na ordem em que os temas aparecem na lista (o da última marcada primeiro). */
-export function marcadasPorTema(mc: Pick<MateriaCarregada, 'banco' | 'conteudo'>, s: Pick<EstadoMateria, 'q'>): { id: string; nome: string; l: Questao[] }[] {
-  const g = new Map<string, Questao[]>();
-  for (const q of marcadasDe(mc, s)) g.set(q.modulo, [...(g.get(q.modulo) || []), q]);
-  return [...g].map(([id, l]) => ({ id, nome: mc.conteudo.modulos.find((x) => x.id === id)?.nome || '', l }));
+/** O nome do tema diz a alternativa certa? "Literatura: do Barroco ao Simbolismo" numa questão cuja certa é "barroco" (a palavra, ou a família dela). */
+const sem = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function temaEntrega(q: Pick<Questao, 'alts' | 'gab'>, nome: string): boolean {
+  const raiz = (x: string | undefined) => (sem(x || '').match(/[a-z]{6,}/g) || []).map((p) => p.slice(0, 6)), t = raiz(nome), outras = Object.entries(q.alts || {}).filter(([l]) => l !== q.gab).flatMap(([, x]) => raiz(x));
+  return raiz(q.alts?.[q.gab]).some((p) => t.includes(p) && !outras.includes(p));
 }
 
-/** O conteúdo da marcada: só depois de respondida (antes, o nome pode dizer a resposta) e nunca quando ele entrega a certa de uma questão que
- *  espera ser refeita. Vazio: a tela mostra só a prova. */
-export function conteudoMarcada(q: Questao, eq: EstadoMateria['q'][string] | undefined, nome: string | undefined, naFila: boolean): string {
-  if (!nome || !feita(eq)) return '';
-  const r = rotuloNaFila(q, 1, nome.charAt(0).toUpperCase() + nome.slice(1), naFila);
-  return r === fonteDaQuestao(q) ? '' : r;
+/** As marcadas separadas por tema, na ordem em que os temas aparecem na lista (o da última marcada primeiro). A que o nome do tema entregaria vai
+ *  para o fim, sem ele. */
+export function marcadasPorTema(mc: Pick<MateriaCarregada, 'banco' | 'conteudo'>, s: Pick<EstadoMateria, 'q'>): { id: string; nome: string; l: Questao[] }[] {
+  const g = new Map<string, Questao[]>(), nome = (id: string) => mc.conteudo.modulos.find((x) => x.id === id)?.nome || '', fim: Questao[] = [];
+  for (const q of marcadasDe(mc, s)) if (temaEntrega(q, nome(q.modulo))) fim.push(q); else g.set(q.modulo, [...(g.get(q.modulo) || []), q]);
+  return [...[...g].map(([id, l]) => ({ id, nome: nome(id), l })), ...(fim.length ? [{ id: 'outras', nome: g.size ? 'Outras' : '', l: fim }] : [])];
+}
+
+/** O conteúdo da marcada: só depois de respondida (antes, o nome pode dizer a resposta) e nunca quando ele entrega a certa: toda marcada abre em
+ *  branco, para refazer, acertada ou não. Vazio: a tela mostra só a prova. */
+export function conteudoMarcada(q: Questao, eq: EstadoMateria['q'][string] | undefined, nome: string | undefined): string {
+  return !nome || !feita(eq) || (q.ent || 0) & 1 ? '' : nome.charAt(0).toUpperCase() + nome.slice(1);
 }
 
 /** O que aconteceu na última vez: é o que ajuda a escolher por onde começar. */
