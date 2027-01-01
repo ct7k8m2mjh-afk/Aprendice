@@ -299,14 +299,14 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       inteiro = serve && voltas < 2;
       if (semLetras) mediuSem = true;
       if (cedeu) {
-        // o print inteiro cede só a altura da linha da resposta, e o que estava à vista continua à vista: a questão e o pé ("Ampliar" e "Fonte")
-        // sempre; "Ver em texto", enquanto a letra não passa de 50% da escala de leitura para baixo (daí em diante ele fica a uma rolagem curta).
-        // O que rola não muda de tamanho. O pé quebra em duas linhas quando o print estreita: mede de novo
+        // Legível primeiro (coordenação, 01/01/2027): o print que aparecia inteiro cede a altura da linha da resposta, mas nunca passa de 55% da escala
+        // de leitura para baixo. Entre o que estava à vista, sai primeiro "Ver em texto", depois o pé ("Ampliar" e "Fonte"), que ficam a uma rolagem
+        // curta; se nem a questão sozinha cabe a 55%, ele não muda de tamanho e rola. O pé quebra em duas linhas quando o print estreita: mede de novo
         const de = atual;
         if (inteiro) {
-          const partida = Math.min(wAntes, atual || col), altoPe = pe ? pe.offsetHeight : 0;
-          for (const v of vista === 2 ? [2, 1] : [vista]) {
-            const minimo = v === 2 ? Math.min(wAntes, 0.5 * nw) : 0.5 * wAntes;
+          const partida = Math.min(wAntes, atual || col), altoPe = pe ? pe.offsetHeight : 0, minimo = Math.min(wAntes, 0.55 * nw);
+          let coube = false;
+          for (let v = vista; v >= 0 && !coube; v--) {
             let w = partida, alto = altoPe, folga = v === 2 ? cabe : v === 1 ? cabePe : cabeQuestao - 2;
             poe(w < col - 1 ? w : 0);
             for (let i = 0; i < 4; i++) {
@@ -317,8 +317,9 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
               if (v) folga -= (h - alto) * ar;
               w = alvoW; alto = h;
             }
-            if (folga >= minimo - 1) break;
+            coube = folga >= minimo - 1;
           }
+          if (!coube) { inteiro = false; poe(wAntes < col - 1 ? wAntes : 0); }
         }
         const para = atual;
         if (respondeuAgora && de !== para && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

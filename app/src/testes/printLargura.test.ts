@@ -11,9 +11,9 @@ const q = (id: string, dif: number, dim: [number, number], enun = '') => ({ id, 
   modulo: 'M14', sub: 'M14.1', dif, degrau: 0, conceito: '', pista: '', url: '', origem: 'prova', figura: true, rg: 'nac' });
 const res = { antes: [], passos: [{ faz: 'Some.', conta: '1 + 1 = 2', porque: '' }], resposta: 'Alternativa B: 2.', erradas: { A: 'Esqueceu uma parcela.' }, armadilha: '' };
 const ARQ: [RegExp, unknown][] = [
-  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?'), q('PQ4', 4, [700, 640])]],
+  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?'), q('PQ4', 4, [700, 640]), q('PQ5', 5, [700, 740])]],
   [/mat\/materia\.json/, { id: 'mat', modulos: [{ id: 'M14', nome: 'Estatística', subs: [{ id: 'M14.1', nome: 'Médias' }], cartoes: [] }], areas: [], glossario: [], dic: [], flash: [], flashImg: [], essencial: { abc: [], completar: [] }, nome: 'Matemática' }],
-  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res, PQ4: res }],
+  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res, PQ4: res, PQ5: res }],
 ];
 const COL = 580, TOPO = 180, FIM = 640, PE = 43, RESP = 80, VER = 44;
 let raiz: Root | null = null, onde = '', chegou = true, linha = 0;
@@ -75,7 +75,7 @@ async function abre(id = 'PQ1', f5 = false) {
 }
 
 describe('tamanho da imagem da questão', () => {
-  it('a imagem cede só a linha da resposta, e "Ampliar" e "Fonte" continuam à vista', async () => {
+  it('a imagem que cabe com o pé a 55% da escala de leitura cede só a linha da resposta, e "Ampliar" e "Fonte" continuam à vista', async () => {
     const t = await abre(), antes = largura(t.pr());
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM);
     t.tecla('a'); t.tecla('Enter'); await espera(400);
@@ -83,13 +83,31 @@ describe('tamanho da imagem da questão', () => {
     expect(largura(t.pr())).toBeLessThan(antes);
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
   });
-  it('"Ver em texto" não faz a letra passar de 50% da escala de leitura para baixo: ele fica para rolar, e "Ampliar" e "Fonte" continuam à vista', async () => {
+  // a escala de leitura destas imagens é 700 px: o piso de 55% são 385
+  it('legível primeiro: "Ver em texto" fica para rolar antes de a letra passar de 55% da escala de leitura para baixo', async () => {
     const t = await abre('PQ3'), ver = () => fundo(t.el.querySelector('.q-ver-txt')!);
     expect(ver()).toBeLessThanOrEqual(FIM);
     t.tecla('a'); t.tecla('Enter'); await espera(400);
-    expect(largura(t.pr())).toBeGreaterThanOrEqual(350);   // a escala de leitura desta imagem é 700 px
+    expect(largura(t.pr())).toBeGreaterThanOrEqual(385);
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
     expect(ver()).toBeGreaterThan(FIM - RESP);
+  });
+  it('legível primeiro: se com o pé não cabe a 55%, a questão aparece inteira e "Ampliar" e "Fonte" ficam para rolar', async () => {
+    const t = await abre('PQ4'), antes = largura(t.pr());
+    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM);
+    t.tecla('a'); t.tecla('Enter'); await espera(400);
+    expect(largura(t.pr())).toBeLessThan(antes);
+    expect(largura(t.pr())).toBeGreaterThanOrEqual(385);
+    expect(fundo(t.el.querySelector('.q-print-img')!)).toBeLessThanOrEqual(FIM - RESP + 2);
+    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeGreaterThan(FIM - RESP);
+  });
+  it('legível primeiro: se nem a questão cabe a 55%, a imagem não muda de tamanho e o cartão rola', async () => {
+    const t = await abre('PQ5'), antes = largura(t.pr());
+    expect(fundo(t.el.querySelector('.q-print-img')!)).toBeLessThanOrEqual(FIM);
+    t.tecla('a'); t.tecla('Enter'); await espera(400);
+    expect(t.el.querySelector('.q-cartao .q-resp')).toBeTruthy();
+    expect(largura(t.pr())).toBe(antes);
+    expect(largura((await abre('PQ5', true)).pr())).toBe(antes);   // e continua igual ao recarregar
   });
   it('recarregar a questão respondida mostra a imagem do mesmo tamanho, mesmo antes de ela chegar', async () => {
     linha = 40;
