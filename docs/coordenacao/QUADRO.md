@@ -16,7 +16,7 @@ Commit `ea9fa01cc` (01/01/2027, 10h44 de Brasília). O ramo do site está à fre
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` é a próxima a entrar na página. **Parado até a coordenação chamar.** |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`, `folha-caderno` e `questoes-marcadas-casa` entregues e na página; espera as respostas; depois `letras-fixas-3` |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | o título aprovado (B) em entrega; depois a proposta `folha-caderno-2`; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
@@ -40,20 +40,17 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- `questoes-marcadas-casa` (Designer da revisão, posta em 01/01/2027, 06h26): a questão marcada em "Revisar depois" ganha lugar na página da matéria. Com o Aprovo, juntar o ramo `questoes-marcadas-casa` (b76107437) e acertar a linha 424 do `DESIGN.md`.
-- `titulo-caderno-3` (Designer da revisão, posta em 01/01/2027, 07h25): três títulos tirados de cadernos reais; recomendação B, "Cursiva grande". Com a escolha, juntar o ramo `titulo-caderno-3` (7153f319a) só com a opção escolhida, tirar as outras duas do código e resolver M06.3-1 no notebook, em que o "2" do desenho ficou 17% maior que o título.
+- `trecho-no-painel` (Ateliê, `0fdcf3966`, posta em 01/01/2027, 12h55): em texto longo, a pergunta e o trecho citado sobem para cima das alternativas. Com o Aprovo, juntar o ramo e atualizar "Questão em texto no computador" no `DESIGN.md`.
 
-- `folha-caderno` (Designer da revisão, posta em 01/01/2027, 09h58): tudo escrito em cima da linha. Com o Aprovo, juntar o ramo `folha-caderno` (2ba165ce0) depois de `titulo-caderno-3`, rodar `titulo_maior.cjs` e o borrão, e virar a folha em algumas páginas. A cena dos pedreiros continua com linhas vazias no pé em 1440: ver "Abertos sem data".
-
-Sem vaga livre. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
+Duas vagas livres: uma é de `folha-caderno-2`. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), junta; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), com a Designer da revisão; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `trecho-no-painel` (Ateliê, `0fdcf3966`): pronta, com PASSA do revisor, e conferida; é a próxima a entrar.
+1. `folha-caderno-2` (Designer da revisão): a folha com duas linhas vazias entre o título e o texto, em cima do título aprovado.
 2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `folha-caderno-2`.
 4. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
 5. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
 6. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
@@ -77,7 +74,8 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Nenhuma.
+Já no ramo do site:
+- Questões marcadas na página da matéria (aprovado às 12h43).
 
 Pedidas ao Ateliê, sem pressa:
 - Ao fechar a imagem ampliada, o foco do teclado volta ao "Ampliar" (acessibilidade).

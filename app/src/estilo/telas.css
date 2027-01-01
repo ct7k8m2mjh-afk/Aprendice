@@ -1036,7 +1036,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 /* sugestão das notas (Errei, Quase, Acertei) da frase para completar: só o contorno, sem o selo "sugerido" */
 .nota-sug { display: none; }
 
-/* ===== Questões marcadas em "Revisar depois", na página da matéria (proposta `questoes-marcadas-casa`). A folha é a mesma do "Revise seus erros";
+/* ===== Questões marcadas em "Revisar depois", na página da matéria (aprovado pelo dono em 01/01/2027, `questoes-marcadas-casa`). A folha é a mesma do "Revise seus erros";
    cada questão é uma fita adesiva colada na borda: a parte clara com a prova e o conteúdo, a ponta colorida para fora, em tons da matéria. ===== */
 .mc-bloco { grid-column: 1 / -1; min-height: 0; gap: 40px; align-items: stretch; }
 .mc-bloco:hover { transform: none; }
@@ -1068,7 +1068,9 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .mc-tema .mc-fora .tit { font-weight: 500; color: var(--lapis); }
 @media (prefers-reduced-motion: reduce) { .mc-fita { transition: none; } }
 /* ao marcar: onde a questão fica guardada, ao lado do marcador */
-.q-marca-lugar { position: relative; display: inline-flex; }
+/* o aviso se mede pela linha dos botões, para ficar à esquerda do "Ampliar" e não em cima dele (01/01/2027) */
+.q-meta-acao { position: relative; }
+.q-marca-lugar { display: inline-flex; }
 .q-guardou { position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); z-index: 3; padding: 7px 12px; border-radius: 10px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; animation: q-guardou .18s ease-out; }
 /* depois de responder, o aviso fica no lugar da etiqueta do conteúdo, que volta quando ele sai */
 .q-cartao:has(.q-guardou) .q-sub { visibility: hidden; }
