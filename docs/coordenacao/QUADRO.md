@@ -18,8 +18,8 @@ Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à fre
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | parada: entregou as frases e o corretor em 01/01 |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | espera os textos da Fábrica para desenhar os cartões novos (teto de 60 créditos) |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | flashcards dos 57 conteúdos que mais caem e não têm nenhum: `tarefas/flashcards-que-faltam.md` |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -104,7 +104,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 - 224 prints com o número no meio.
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.
-- Lacunas de flashcards: Biologia (proporções F2 de epistasia e ligação, zoologia, rim e ADH), Química (polímeros de condensação, Le Châtelier com temperatura, estrutura com imagem), Matemática (leitura de gráfico e tabela), Português (expressão idiomática, união de orações, literatura contemporânea).
+- Flashcards: 225 de 618 conteúdos sem nenhum (22% das questões). Primeiro lote, os 57 que mais caem, com a Fábrica (01/01/2027). Depois, os outros 168 e os que têm um só. Medida: `ferramentas/fabrica/flash_lacunas.py`.
 - CSS sem uso de telas que saíram.
 - "Volta em…": os slides prometem uma data para rever o conteúdo, e a lista "Conteúdos para rever" não tem link em nenhuma tela. Depois da Matemática.
 - Cubo, cone e gráfico da Revisão ainda sem o camaleão.
