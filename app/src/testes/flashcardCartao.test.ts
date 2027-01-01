@@ -125,8 +125,13 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
   let raiz: Root | null = null;
   let el: HTMLDivElement;
   const notas: [string, string][] = [];
+  /** o aluno olha a correção antes de seguir: até 600 ms depois dela, o segundo Enter (ou clique) não conta */
+  let passou = 0;
+  const espera = () => { passou += 700; };
   beforeEach(() => {
     notas.length = 0;
+    const agora = performance.now.bind(performance);
+    vi.spyOn(performance, 'now').mockImplementation(() => agora() + passou);
     // "reduzir movimento": o Próximo cartão vai direto (sem esperar a animação)
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }));
     atualiza((e) => ({ ...e, materias: { ...e.materias, bio: estadoMateriaVazio() } }));
@@ -137,7 +142,7 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
       m: 'bio', c: HEMO, todos: BIO, proximos: [{ m: 'qui' }, { m: 'mat' }], resto: 7, aoNotar: (n: string, o: string) => { notas.push([n, o]); },
     }))));
   });
-  afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.unstubAllGlobals(); });
+  afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.unstubAllGlobals(); vi.restoreAllMocks(); });
   const escreve = (t: string) => {
     const inp = el.querySelector<HTMLInputElement>('.fcard-linha')!;
     act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(inp, t); inp.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -177,7 +182,7 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(seta().getAttribute('aria-keyshortcuts')).toBe('Enter');
     expect(el.querySelector('.fcard-seg, .fcard-pos')).toBeNull();
     expect(document.activeElement).toBe(seta());
-    act(() => seta().click());
+    espera(); act(() => seta().click());
     expect(notas).toEqual([['a', 'local']]);
   });
   it('quase: "Foi quase", "Revise este conteúdo"; sem "Discordo da correção" (saiu, dono 17/12/2026); a tecla 3 não muda a nota', () => {
@@ -188,7 +193,7 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(el.textContent).not.toContain('Discordo');
     expect(el.querySelector('.fcard-nota')).toBeNull();
     act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true, cancelable: true })); });
-    act(() => seta().click());
+    espera(); act(() => seta().click());
     expect(notas).toEqual([['q', 'local']]);
   });
   it('Pedir pista: um traço por letra, sem escrever nada da resposta e sem corrigir; campo vazio não envia', () => {
@@ -222,12 +227,22 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(el.querySelector('.fcard-px + .fcard-pxv')?.textContent).toBe('Volta hoje');
     act(() => botao('Não').click());
     expect(pegaEstado().materias.bio?.flg[HEMO.id]?.g).toBe(-1);
-    act(() => seta().click());
+    espera(); act(() => seta().click());
     expect(notas).toEqual([['e', 'nao-sei']]);
+  });
+  it('dois Enter (ou cliques) colados: o segundo não pula a correção; depois de um instante, passa', () => {
+    escreve('Auxina');
+    act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
+    act(() => seta().click());
+    expect(notas).toEqual([]);
+    expect(el.querySelector('.fcard-ver')?.textContent).toBe('Você errou');
+    espera(); act(() => seta().click());
+    expect(notas).toEqual([['e', 'local']]);
   });
   it('Enter fora de botão, na correção, passa ao próximo (como o clique na seta); no Treino geral a seta se chama "Continuar"', () => {
     escreve('Auxina');
     expect(notas).toEqual([]);
+    espera();
     act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
     expect(notas).toEqual([['e', 'local']]);
     act(() => raiz!.render(createElement(MemoryRouter, null, createElement(FlashcardView, {

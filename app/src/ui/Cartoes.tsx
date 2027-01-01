@@ -16,6 +16,7 @@ import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
 import { Protecao } from './Protecao';
+import { ESPERA_DO_CLIQUE_DUPLO } from '../logica/teclas';
 import { seguraEnter } from './comum';
 
 export type Nota = 'a' | 'q' | 'e';
@@ -562,6 +563,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   const prox = useRef<HTMLButtonElement>(null);
   const art = useRef<HTMLElement>(null);
   const notou = useRef(false);
+  /** a hora em que a correção apareceu: um segundo Enter (ou clique) colado no primeiro não pula a correção */
+  const virou = useRef(0);
   const palRef = useRef<HTMLParagraphElement>(null);
   /** o aviso de grafia em cima da letra que faltou, com setinha (aprovado pelo dono em 21/12/2026) */
   const notaRef = useRef<HTMLDivElement>(null);
@@ -591,6 +594,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
     const el = art.current;
     if (el && el.querySelector('.fcard-faixa') && !reduzMovimento()) passagem.current = el.getBoundingClientRect().height;
     if (ns) { setNaoSei(true); setCor(null); } else setCor(corrige(c, resp));
+    virou.current = performance.now();
     setFase('verso');
   };
 
@@ -713,7 +717,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaDa, origem); };
   // "Próximo cartão": o respondido sai e só no fim dele o próximo sobe da pilha (nunca dois textos juntos)
   const proximo = () => {
-    if (fase !== 'verso' || saindo) return;
+    if (fase !== 'verso' || saindo || performance.now() - virou.current < ESPERA_DO_CLIQUE_DUPLO) return;
     if (reduzMovimento()) { nota1(); return; }
     setSaindo(true);
   };
