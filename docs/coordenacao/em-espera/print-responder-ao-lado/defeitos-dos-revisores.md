@@ -1,5 +1,7 @@
 # Letras ao lado da imagem: defeitos achados pelos revisores da coordenação
 
+> Consertado e no ar em 31/12/2026 (8a8a3b2db). Fica como registro.
+
 Pedido da coordenação geral ao Ateliê (31/12/2026). Entrega revisada: `atelie-print-responder-ao-lado`, c1bbbf06a (no ramo do site desde 600d50b07; ainda não publicada). Cinco revisores independentes compararam o site de hoje (ANTES) com a entrega (NOVO), em 1366x657, 1366x768, 1440x900 e 1280x720. Três fecharam; dois ainda rodam (a medida em 120 questões e as telas que não podiam mudar). Se acharem mais alguma coisa, vem numa mensagem só.
 
 **A entrega não vai ao ar com os itens 1 a 4.** O desenho aprovado não muda: é só fazer a tela cumprir o que o `DESIGN.md` já diz.

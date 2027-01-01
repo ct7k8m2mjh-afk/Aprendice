@@ -2,20 +2,20 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 22h33.
+Atualizado em 31/12/2026, 23h30.
 
-CONTINUAR DE: receber a ENTREGA do Ateliê (`atelie-print-consertos`), a única que falta; juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
+CONTINUAR DE: pôr na página `ideia-segunda-chance-2`, `slide-sem-olhar-2` (fotos novas pedidas ao Ateliê às 23h22) e `titulo-caderno-2` (Designer da revisão), assim que chegarem; conferir cada uma antes.
 
 ## No ar
 
-Commit `dc1445d0d` (31/12/2026). O ramo do site (`app-prototipo-completo`) está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site só está à frente dele em documentos.
 
 ## Sessões
 
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | último conserto de `atelie-print-consertos`: depois da resposta a imagem nunca fica abaixo de 55% da escala de leitura |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | fotos novas de `ideia-segunda-chance-2` e `slide-sem-olhar-2` |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
@@ -76,17 +76,12 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- Frases de memória dos slides de Biologia, Inglês, História, Geografia, Física, Filosofia e Sociologia: pedem o que a prova cobra (`4f51eb83d` e `d185d0218`).
-- Nota sugerida mais justa nos slides (`cfd21443a`).
-- Alternativas não marcadas de volta a 45% (`33c0cd1d4`).
-- Nota sugerida que reconhece a resposta curta (`e9426891f`): em 480 respostas erradas escritas de propósito, "Lembrei" caiu de 345 para 11.
-- Gabarito oficial em sete provas (`59479d6c9` e `8e8a76a0a`): 362 questões perdem o aviso "Gabarito do Aprendice"; três anuladas pela banca saem.
-- Cartão `bio-d012` e testes do critério dos flashcards (`a83596f70`).
-- Letras ao lado da imagem (`c1bbbf06a`), aprovada pelo dono, com seis defeitos achados pelos revisores da coordenação: lista em `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`. Só publica com o conserto.
+Nada junto sem publicar.
 
-Esperando a ENTREGA:
-- `atelie-print-consertos` (Ateliê): os defeitos da lista acima. Recarregar, voltar, clique duplo e dica passaram na prova da coordenação; falta a imagem não ficar ilegível depois da resposta. Segura a publicação.
+Pedidas, para a próxima:
+- Designer dos Flashcards: `geo-d038` (o desenho entrega a resposta) e a peneira dos outros 14 cartões trocados em 31/12. Teto de 2 créditos.
+- Fábrica: busca nas 2.184 frases das que pedem o que o texto do slide não diz (o roteiro da animação o aluno não vê).
+- Ateliê, erro sem pressa: "Tela cheia" com o mouse e depois letra e Enter sai da tela cheia; em uma coluna (1280x720 com o menu aberto), recarregar a questão respondida muda a imagem (17 de 212).
 
 ## Da outra conta, sem resposta fechada
 
@@ -113,8 +108,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 - CSS sem uso de telas que saíram.
 - "Volta em…": os slides prometem uma data para rever o conteúdo, e a lista "Conteúdos para rever" não tem link em nenhuma tela. Depois da Matemática.
 - Cubo, cone e gráfico da Revisão ainda sem o camaleão.
-- Cartões para consertar: `geo-d042` e `geo-d044` (o desenho contradiz a resposta: Designer dos Flashcards) e 15 em que a pergunta traduz a resposta (Fábrica, lista em `fabrica_saida/conteudo/flash-perguntas/leitura-traducao.json`).
-- 127 notas de pista aberta nos slides, do Ateliê para a Fábrica: `docs/revisao-site/atelie/entrega-6/pistas-abertas.md`.
+- Cartão para consertar: `geo-d038` (o desenho entrega a resposta: Designer dos Flashcards).
 - Cartão de ficha do mascote (`docs/mascote/README.md`) existe nos dois ramos com o mesmo nome: a do ramo do mascote muda para `docs/mascote/FICHA.md` quando for junta.
 - Prints para refazer: `P5a880439` e `P6388b9ba`. Questão `P4db2bbce`.
 - `docs/resolucoes/o-que-falta.json` desatualizado.
