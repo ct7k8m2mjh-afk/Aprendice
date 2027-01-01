@@ -1,6 +1,6 @@
 # Mascote do Aprendice: o camaleão
 
-Uma página com o que o dono já decidiu. **A ficha completa e o laboratório não estão neste ramo:** ficam no ramo da sessão do mascote, `claude/compassionate-galileo-r6foxn`, na pasta `docs/mascote/` (lá a ficha tem este mesmo nome, `README.md`; ao juntar os ramos, uma não pode apagar a outra). Ele ainda não tem nome: a escolha é do dono.
+Uma página com o que o dono já decidiu. **Para ver o camaleão e trabalhar nele, abra `VER.md`:** as folhas de foto, o laboratório e como pedir cada movimento. A ficha completa do personagem é a `FICHA.md`, e o jeito de ele se mexer, com os tempos de cada gesto, está em `direcao-de-movimento.md`. Tudo veio do ramo da sessão do mascote, `claude/compassionate-galileo-r6foxn`, onde ele continua a ser feito. Ele ainda não tem nome: a escolha é do dono.
 
 ## O que o dono já decidiu (palavras dele)
 | Data | Decisão | Frase |

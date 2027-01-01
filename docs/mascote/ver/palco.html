@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Palco do camaleão</title>
+<!-- O menor palco possível: o motor do laboratório, um papel creme e nada mais.
+     É o que fotografa.cjs fotografa, e serve de exemplo para pôr o camaleão em outra página.
+     No navegador: dentro de docs/mascote, python3 -m http.server 8000, e abrir http://localhost:8000/ver/palco.html -->
+<style>
+  html, body { margin: 0; background: #F6F1E4; }
+  #palco { position: relative; width: 760px; height: 470px; overflow: hidden; background: #F6F1E4; }
+  .mascote-balao { position: absolute; left: 0; top: 0; max-width: 300px; padding: 10px 14px; border-radius: 14px; background: #fff; font: 600 19px/1.3 system-ui, sans-serif; color: #17181C; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  .mascote-balao p { margin: 0; } .mascote-balao-palavra { opacity: 0; } .mascote-balao-palavra[data-dita="sim"] { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script type="module">
+  import { Mascote, CONTROLES, EXPRESSOES } from '../laboratorio/mascote.js';
+  import { GESTOS } from '../laboratorio/gestos.js';
+  const m = new Mascote(document.getElementById('palco'), { midia: '../laboratorio/midia/', largura: 640 });
+  await m.carrega();
+  m.poe(350, 420);                // o ponto do chão embaixo do meio do corpo, em px do palco
+  m.expressao('simpatico');       // o rosto de todo dia
+  m.pisca = 0;                    // ele nasce de olho fechado
+  m.olhaFrente();                 // olha para o aluno
+  Object.assign(window, { m, GESTOS, CONTROLES, EXPRESSOES, pronto: true });
+</script>
+</body>
+</html>
