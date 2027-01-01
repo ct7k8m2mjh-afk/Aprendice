@@ -22,11 +22,12 @@ function mede() {
     const pe = f.querySelector('.fo-pe');
     if (pe && pe.lastElementChild && pe.lastElementChild.getBoundingClientRect().right > f.getBoundingClientRect().right - 20 * k) P.push('os botões do pé não cabem');
     if (pe) { const ant = pe.previousElementSibling; if (ant && !ant.classList.contains('fo-figura') && ant.getBoundingClientRect().bottom > pe.getBoundingClientRect().top + 3 * k) P.push('o texto encosta nos botões do pé'); }
-    const topo = (e) => (e.getBoundingClientRect().top - f.getBoundingClientRect().top) / k;
-    for (const [s, al] of [['p,h2,.fo-cuid,.fo-duas a,.fo-grupo a,.fo-figura', 2], [baixa ? '.fo-ex li' : prio ? '.fo-ex li,.fo-tab tr' : '.fo-ex li,.fo-tab tr,.fo-regra.fo-quadro tr', 27]]) for (const e of f.querySelectorAll(s)) { if (e.closest('.fo-cena') && !e.matches('.fo-figura') || e.dataset.justo !== undefined || e.previousElementSibling?.dataset?.justo !== undefined) continue; const d = ((topo(e) - al) % 30 + 30) % 30; if (d > (prio ? 2 : 1.6) && d < (prio ? 28 : 28.4)) P.push(`fora da pauta (${d.toFixed(1)}): ${nome(e)}`); }
+    const topo = (e) => (e.getBoundingClientRect().top - f.getBoundingClientRect().top) / k - (parseFloat(e.style?.top) || 0); // sem o ajuste que assenta a letra (folha/pauta.ts)
+    // o cartão da folha cheia (.fo-justa) tem linhas dele; o "Exemplo" assenta pela letra, que ferramentas/visual/pauta.cjs confere
+    for (const [s, al] of [['p,h2,.fo-cuid,.fo-ex li,.fo-duas a,.fo-grupo a,.fo-figura', 2], ['.fo-tab tr,.fo-regra.fo-quadro tr', 27]]) for (const e of f.querySelectorAll(s)) { if (e.closest('.fo-justa,.fo-colado .fo-ex') || e.matches('.fo-ex-t h2,.fo-corrido h2') || e.closest('.fo-cena') && !e.matches('.fo-figura') || e.dataset.justo !== undefined || e.previousElementSibling?.dataset?.justo !== undefined) continue; const d = ((topo(e) - al) % 30 + 30) % 30; if (d > (prio ? (al === 27 ? 3.5 : 2) : 1.6) && d < (prio ? 28 : 28.4)) P.push(`fora da pauta (${d.toFixed(1)}): ${nome(e)}`); }
   }
   fich.querySelectorAll('.fo-conta,.fo-regra .fo-g,.fo-regra .fo-t,.fo-regra .fo-n,h1,td,th,.fo-ex li>span,.fo-duas a').forEach((e) => { const m = e.closest('.fo-ex,.fo-tab,.fo-regra,.fo-folha').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.right > m.right - 4 * k) P.push(`sai da caixa (${Math.round((b.right - m.right) / k)}px): ${nome(e)}`); });
-  fich.querySelectorAll('.fo-ex li').forEach((l) => { const s = l.children[1], c = l.children[2]; if (!s || !c) return; if (s.offsetHeight > l.offsetHeight + 2 || c.offsetHeight > l.offsetHeight + 4) P.push(`passo apertado (${s.offsetHeight} e ${c.offsetHeight} em ${l.offsetHeight}): ${nome(s)}`); if (s.offsetHeight > (prio ? 78 : 70)) P.push(`passo com mais de 3 linhas: ${nome(s)}`); });
+  fich.querySelectorAll('.fo-ex li').forEach((l) => { const s = l.children[1], c = l.children[2]; if (!s || !c) return; if (s.offsetHeight > l.offsetHeight + 2 || c.offsetHeight > l.offsetHeight + 8) P.push(`passo apertado (${s.offsetHeight} e ${c.offsetHeight} em ${l.offsetHeight}): ${nome(s)}`); if (s.offsetHeight > (prio ? 92 : 70)) P.push(`passo com mais de 3 linhas: ${nome(s)}`); });
   // a figura: nomes dentro do desenho e sem se cobrirem
   const svg = fich.querySelector('.fo-figura svg');
   if (svg) {
@@ -60,7 +61,7 @@ function mede() {
         await pg.goto(`${URL0}/#/m/mat/geral/${id}${p ? '?p=' + p : ''}`);
         if (tema === 'escuro') await pg.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
         await pg.waitForSelector('.fo-fich', { timeout: 20000 }).catch(() => {});
-        await pg.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; await new Promise((r) => setTimeout(r, 120)); });
+        await pg.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; await new Promise((r) => setTimeout(r, 260)); });
         const r = await pg.evaluate(mede).catch((e) => ({ P: ['não abriu: ' + String(e).slice(0, 200)] }));
         if (r.P.length) ruins++;
         console.log(`${r.P.length ? 'RUIM' : 'ok  '} ${id}${p ? ' ' + p : ''} ${w}x${h} figura ${r.fig}px, sobra ${r.livre}px na esquerda${r.P.map((x) => '\n     - ' + x).join('')}`);

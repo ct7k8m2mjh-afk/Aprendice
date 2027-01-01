@@ -15,11 +15,11 @@ export function Tabela({ t, toks, regra }: { t: TabFolha; toks?: string[]; regra
   const mao = !t.txt, temConta = (l: string[]) => l.some((x, i) => (i > 0 || !!t.sem1) && !eFala(x));
   return (
     <table className={t.sem1 ? 'fo-sem1' : undefined}>
-      {t.cab && t.cab.length > 0 && <thead><tr>{t.cab.map((x, i) => <T key={i} tag="th" t={x} scope="col" />)}</tr></thead>}
+      {t.cab && t.cab.length > 0 && <thead><tr>{t.cab.map((x, i) => <th key={i} scope="col"><T c="cel" t={x} /></th>)}</tr></thead>}
       <tbody>
         {t.lin.map((l, j) => (
           <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
-            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : mao && eFala(x) && (!regra || temConta(l)) ? 'fala' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+            {l.map((x, i) => (i || t.sem1 ? <td key={i} className={kf(/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : mao && eFala(x) && (!regra || temConta(l)) && 'fala') || undefined}><T c="cel" t={x} mao={mao} toks={toks} /></td> : <th key={i} scope="row"><T c="cel" t={x} toks={toks} /></th>))}
           </tr>
         ))}
       </tbody>

@@ -13,9 +13,9 @@ const reta = (alto: number) => Math.round(alto * PAUTA / 0.727 * 2) / 2, cursiva
 /** um tamanho do título: pautas que ele ocupa (o texto começa na linha seguinte), a linha em que cada letra assenta e a altura dela em linhas */
 interface Degrau { ocupa: number; reta?: [linha: number, alto: number]; cur: [linha: number, alto: number]; /** a palavra de ligação antes da cursiva */ liga?: number }
 /** do maior para o menor; o último cabe no lugar que o título já tinha (as duas letras na linha 1) */
-const DUAS: Degrau[] = [{ ocupa: 5, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 4, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 2, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }];
+const DUAS: Degrau[] = [{ ocupa: 6, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 5, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 3, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }];
 /** título de uma palavra só: a cursiva sozinha */
-const UMA: Degrau[] = [{ ocupa: 4, cur: [3, 2.7] }, { ocupa: 3, cur: [2, 2.3] }, { ocupa: 2, cur: [1, 1.8] }];
+const UMA: Degrau[] = [{ ocupa: 5, cur: [3, 2.7] }, { ocupa: 4, cur: [2, 2.3] }, { ocupa: 3, cur: [1, 1.8] }];
 
 /** o menor respiro entre as duas linhas; na tela, da letra mais alta até a borda da folha (o título começa 32 abaixo dela) e do ponto mais baixo do
  *  título (a perna ou o risco) até o topo das maiúsculas do texto */
@@ -45,7 +45,7 @@ const aperto = (em: Tinta[], de: Tinta[], /** quanto as letras podem estar de la
 
 /** põe o título neste degrau; falso quando a perna da cursiva encostaria no texto de baixo, mesmo um pouco menor */
 function poe(h: HTMLElement, d: Degrau, k: number): boolean {
-  const q = (s: string) => h.querySelector<HTMLElement>(s), cur = q('.fo-tc')!, ret = q('.fo-tr'), lado = d.ocupa === 2, P = h.style;
+  const q = (s: string) => h.querySelector<HTMLElement>(s), cur = q('.fo-tc')!, ret = q('.fo-tr'), lado = !!d.reta && d.reta[0] === d.cur[0], P = h.style;
   const larg = h.clientWidth;
   h.classList.toggle('fo-lado', lado);
   P.height = d.ocupa * PAUTA + 'px';
@@ -96,12 +96,22 @@ function risca(h: HTMLElement, todas: Tinta[], bc: number, sc: number): void {
 }
 
 /**
- * O maior degrau em que o resto da folha continua inteiro. `cabe()` mede a folha com o título daquele tamanho; a primeira medida é com ele no
- * lugar que já tinha.
+ * O maior título em que o desenho continua do mesmo tamanho. `mede()` arruma a folha com o título daquele tamanho e diz o tamanho do desenho (0: não
+ * coube). As duas linhas livres antes do texto são a última coisa a ceder (dono, 01/01/2027): antes, o desenho diminui até MENOS do que tinha.
  */
-export function acertaTitulo(h: HTMLElement, k: number, cabe: () => boolean): void {
-  const ds = h.querySelector('.fo-tr') ? DUAS : UMA, menor = ds[ds.length - 1];
-  poe(h, menor, k); cabe();
-  for (const d of ds.slice(0, -1)) if (poe(h, d, k) && cabe()) return;
-  poe(h, menor, k); cabe();
+const MENOS = 0.8;
+export function acertaTitulo(h: HTMLElement, k: number, mede: () => number, /** como a tabela da regra ficou: o título não aperta as linhas dela */ jeito: () => string = () => ''): void {
+  const ds = h.querySelector('.fo-tr') ? DUAS : UMA, menor = ds[ds.length - 1], justo = { ...menor, ocupa: menor.ocupa - 1 };
+  // cada tamanho é calculado uma vez; voltar a ele é só vestir de novo
+  const pecas = [h, ...h.querySelectorAll<HTMLElement>('.fo-tr,.fo-tc')], feitos = new Map<Degrau, { css: string[]; lado: boolean; ok: boolean }>();
+  const veste = (d: Degrau) => {
+    const f = feitos.get(d); if (f) { pecas.forEach((e, i) => { e.style.cssText = f.css[i]; }); h.classList.toggle('fo-lado', f.lado); return f.ok; }
+    const ok = poe(h, d, k); feitos.set(d, { css: pecas.map((e) => e.style.cssText), lado: h.classList.contains('fo-lado'), ok }); return ok;
+  };
+  veste(justo); const antes = mede();
+  veste(menor); const agora = mede(), como = jeito();
+  if (!agora || agora < antes * MENOS) { veste(justo); mede(); return; }
+  if (como.includes('fo-justa')) return; // folha cheia: um título maior apertaria a tabela
+  for (const d of ds.slice(0, -1)) if (veste(d) && mede() >= agora * 0.995 && jeito() === como) return;
+  veste(menor); mede();
 }
