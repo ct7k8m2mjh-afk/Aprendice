@@ -16,7 +16,7 @@ Commit `c9179ecd5` (01/01/2027, 09h34 de Brasília). O ramo do site está à fre
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-camilo-escritas`: o "Ampliar" na linha de cima do cartão, sempre à vista; cinco da São Camilo escritas; `trecho-no-painel` entregue, na fila da página |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: falta só a letra que escorrega da linha de medida quando o desenho cresce; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`, `folha-caderno` e `questoes-marcadas-casa` entregues e na página; espera as respostas; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
@@ -43,20 +43,21 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 - `questoes-marcadas-casa` (Designer da revisão, posta em 01/01/2027, 06h26): a questão marcada em "Revisar depois" ganha lugar na página da matéria. Com o Aprovo, juntar o ramo `questoes-marcadas-casa` (b76107437) e acertar a linha 424 do `DESIGN.md`.
 - `titulo-caderno-3` (Designer da revisão, posta em 01/01/2027, 07h25): três títulos tirados de cadernos reais; recomendação B, "Cursiva grande". Com a escolha, juntar o ramo `titulo-caderno-3` (7153f319a) só com a opção escolhida, tirar as outras duas do código e resolver M06.3-1 no notebook, em que o "2" do desenho ficou 17% maior que o título.
 
-Uma vaga livre. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
+- `folha-caderno` (Designer da revisão, posta em 01/01/2027, 09h58): tudo escrito em cima da linha. Com o Aprovo, juntar o ramo `folha-caderno` (2ba165ce0) depois de `titulo-caderno-3`, rodar `titulo_maior.cjs` e o borrão, e virar a folha em algumas páginas. A cena dos pedreiros continua com linhas vazias no pé em 1440: ver "Abertos sem data".
+
+Sem vaga livre. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `folha-caderno` (Designer da revisão): as linhas da folha organizadas como num caderno de verdade. Tarefa: `tarefas/folha-caderno.md`.
-2. `trecho-no-painel` (Ateliê, `0fdcf3966`): pronta, com PASSA do revisor, e conferida; entra na vaga livre se `folha-caderno` demorar.
-3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
-5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-6. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-7. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-8. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+1. `trecho-no-painel` (Ateliê, `0fdcf3966`): pronta, com PASSA do revisor, e conferida; é a próxima a entrar.
+2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
+4. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+5. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+6. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+7. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -107,6 +108,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 - CSS sem uso de telas que saíram.
 - "Volta em…": os slides prometem uma data para rever o conteúdo, e a lista "Conteúdos para rever" não tem link em nenhuma tela. Depois da Matemática.
 - Cubo, cone e gráfico da Revisão ainda sem o camaleão.
+- Cena dos pedreiros (M02.2) maior, para usar o pé da folha da esquerda em 1440: a gente e o muro podem crescer até 30%, mas a fila e os 60 blocos têm de continuar contando certo (`cena-muro.test.ts`). Designer das animações, depois do título aprovado: se ele for em duas linhas, sobra menos.
 - Cartão de ficha do mascote (`docs/mascote/README.md`) existe nos dois ramos com o mesmo nome: a do ramo do mascote muda para `docs/mascote/FICHA.md` quando for junta.
 - Prints para refazer: `P5a880439` e `P6388b9ba`. Questão `P4db2bbce`.
 - `docs/resolucoes/o-que-falta.json` desatualizado.
