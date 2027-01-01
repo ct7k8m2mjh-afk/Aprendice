@@ -137,3 +137,13 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P5b9be279: a C (baixa locomoção dificulta migrar) também é fator real, ao lado da A
 - Pa118b465: o enunciado chama a acondroplasia de recessiva (é autossômica dominante); a letra não muda; ver se a resolução avisa
 - P37a68aae: a D (respiração precisa de mais O2 que a fermentação) pode ser lida como verdadeira, ao lado da E
+- P8067dca1: a II só é falsa por omitir a migração; discutível
+- Pdd13ff3c: a C (mpox por via sexual e materiais contaminados) também é verdadeira, só incompleta
+- P8e5acced: a E (reduzir fumo, álcool e medicamentos) também pode ser lida como recomendação adequada
+- P00540818: o enunciado chama a água de "substância orgânica"; erro da prova, a letra não muda
+- Pd6040cf7: a figura da prova rotula AA como q² e aa como p²; a letra não muda
+- P15367bf9: gabarito B (totipotentes), mas as pluripotentes (E) também formam qualquer célula do adulto; duas defensáveis
+- P2c2d0d84: pede a incorreta, gabarito B; a E (roedores nascem sem pelos e cegos) também é falsa para as preás; duas incorretas, conferir com prioridade
+- Pd4a52feb: pede a incorreta, certa E; a C ("lamarckismo inicialmente defendido por Darwin") também é incorreta ao pé da letra, conferir com prioridade
+- P5ba9c5ab: certa C (só b presente); no gráfico a clorofila a não fica em zero acima de 480 nm; o gabarito só fecha pelas cores que passam dos 100 m
+- Pf9c1cdfa: a B (hipótese heterotrófica) também é aceita em muitos livros; certa D
