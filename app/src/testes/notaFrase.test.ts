@@ -98,6 +98,7 @@ describe('nota sugerida na frase dos slides', () => {
       ['Sentido de ‘take after’: puxar a (parecer com) alguém, como o filho que puxa ao pai.', 'parecer com'],
       ['PSD e PTB varguistas; UDN antivarguista.', 'udn anti-varguista'],
       ['Em anúncio e tirinha, procure o duplo sentido.', 'procurar o duplo sentido'],
+      ['Receptor: U = ε\' + r\'·i; rendimento ε\' dividido por U.', 'U = E\' + r\'i'],
       ['Telomerase repõe as pontas em células germinativas e tumorais.', 'as pontas'],
     ]) expect(nota(frase, escrito), escrito).toBe('a');
   });

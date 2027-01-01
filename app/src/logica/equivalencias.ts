@@ -48,7 +48,7 @@ export function padrao(x: string): string {
   let t = x.toLowerCase().replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080)).replace(/²/g, '2').replace(/³/g, '3').replace(/(\p{L})\d?[⁺+](?![\p{L}\d/])/gu, '$1').replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/[‐‑–—]/g, '-')
     // o "é" fica com acento: sem ele vira o "e" que separa os itens de uma lista
     .split(/(?<![\p{L}])(é)(?![\p{L}])/u).map((p) => (p === 'é' ? p : SEM_ACENTO(p))).join('')
-    .replace(/(\p{L})['’‘`](?=\p{L})/gu, '$1').replace(PREFIXO, '$1').replace(/(\p{L}{2})-(?=\p{L}{2})/gu, '$1 ').replace(/(^|[\s+(])-(?=\p{L}{2})/gu, '$1');
+    .replace(/(\p{L}{2})['’‘`](?=\p{L})|(\p{L})['’‘`](?=\p{L}{2})/gu, '$1$2').replace(PREFIXO, '$1').replace(/(\p{L}{2})-(?=\p{L}{2})/gu, '$1 ').replace(/(^|[\s+(])-(?=\p{L}{2})/gu, '$1');
   for (const [de, para] of TROCAS) t = t.replace(de, para);
   for (const [de, para] of UNIDADES) t = t.replace(de, para);
   // a barra da conta é uma coisa à parte ("GM/R²"); entre duas palavras ela vale "ou" ("was/were")
