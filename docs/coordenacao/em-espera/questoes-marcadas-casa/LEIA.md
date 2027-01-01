@@ -18,9 +18,9 @@ Na tela "A lista", o "antes" é a lista antiga, que só abre para quem digita o 
 
 ## Como funciona
 - **Cliques até a lista:** um, da página da matéria; dois, de qualquer tela (a matéria no menu e a seta). Até uma das três últimas marcadas, o mesmo, direto na fita.
-- **0 marcadas:** o bloco não aparece. **3:** três fitas. **40:** as três últimas e "40 para rever"; a lista separa por tema.
+- **0 marcadas:** o bloco não aparece. **3:** três fitas. **Muitas** (fotos com 39): as três últimas e "39 para rever"; a lista separa por tema.
 - **Ao marcar:** hoje só muda a cor do ícone. Agora aparece ao lado, por 3 segundos, "Guardada na página de Matemática".
-- **Na lista:** a prova, o conteúdo (só depois de respondida, para não entregar a resposta) e como foi a última vez. O marcador tira a marca ali mesmo, e a linha fica até sair da tela, para poder voltar atrás.
+- **Na lista:** a prova, o conteúdo (só depois de respondida, e nunca quando o nome dele entrega a resposta: nesse caso fica só a prova) e como foi a última vez. O marcador tira a marca ali mesmo, e a linha fica até sair da tela, para poder voltar atrás.
 - **Aberta pela lista**, a questão anda pelas marcadas ("1 de 3") e o Voltar retorna à lista.
 - **Dados:** nada se perde. A marcação nova guarda também a data (`revEm`, opcional), para a última vir primeiro; as antigas ficam no fim.
 - **Endereço antigo** (`/revisao?aba=marcadas`): leva à matéria com mais marcadas; sem nenhuma, às matérias.
