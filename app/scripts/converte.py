@@ -262,6 +262,12 @@ def bool_(v):
     return str(v).strip().lower() in ('true', '1', 'sim')
 
 
+# quem fez a prova, onde o banco antigo trazia outra banca (01/01/2027): 135 da Fatec apareciam como "© Vunesp", com o link
+# dela, e uma da Famema 2022 também; 11 das 23 do Sírio-Libanês, feitas pela Vunesp (concursos HSLI2501, HSLI2505 e HSLI2604),
+# levavam o nome da faculdade. Chave: escola, ou (escola, ano); vale só para as questões antigas
+BANCA_CERTA = {'Fatec': 'Centro Paula Souza', 'Sírio-Libanês': 'Vunesp', ('Famema', '2022'): 'FGV'}
+
+
 def questao(q):
     escola = ESCOLA_NORMAL.get(q.get('escola', ''), q.get('escola', ''))
     tipo = q.get('tipo') or 'prova'
@@ -270,7 +276,7 @@ def questao(q):
         'escola': escola,
         'ano': str(q.get('ano', '')),
         'n': str(q.get('n', '')),
-        'banca': q.get('banca') or '',
+        'banca': BANCA_CERTA.get((escola, str(q.get('ano', '')))) or BANCA_CERTA.get(escola) or q.get('banca') or '',
         'fase': FASE_NORMAL.get((q.get('fase') or '').strip(), (q.get('fase') or '').strip()),
         'enun': q.get('enun') or '',
         'alts': q.get('alts') or {},
@@ -288,6 +294,14 @@ def questao(q):
         # princípio 1: sem link da fonte a questão não vai ao ar (fica no arquivo, escondida no app)
         **({'pendente': 'sem link da fonte'} if not (q.get('url') or '').startswith('http') else {}),
     }
+
+
+def url_do_caderno(banco):
+    """Questão antiga cujo print saiu do caderno original: a url é a do caderno, não a da resolução do cursinho (01/01/2027)."""
+    d = ler(os.path.join(APP, 'conteudo-fonte', 'cadernos-originais.json'))
+    for q in banco:
+        if q['id'] in d['questoes']:
+            q['url'] = d['cadernos'][d['questoes'][q['id']]]
 
 
 # o PDF perde o º: "3.o parágrafo", "1o verso", "(3.0 parágrafo)" (28 questões de Português, 01/01/2027)
@@ -322,6 +336,7 @@ def banco_antigo(m, d=None):
             c = corr_enun.get(q['id'])
             if c:
                 q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao', 'conceito')})
+    url_do_caderno(banco)
     for q in banco:
         q['enun'] = ordinais(q['enun'])
         q['alts'] = {k: ordinais(v) for k, v in q['alts'].items()}

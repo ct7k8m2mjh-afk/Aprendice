@@ -2,24 +2,24 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 02h30.
+Atualizado em 01/01/2027, 05h.
 
-CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), a conta dos 51 desenhos e o fio do tema escuro (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
+CONTINUAR DE: `questoes-marcadas-casa` espera a resposta do dono na página; `titulo-caderno-3` volta com o respiro da janela de notebook e vai para a página na hora; `folha-caderno` no revisor; dicas de História e Inglês na amostra cega; leitura às cegas dos 532 desenhos antigos (Designer dos Flashcards, sem crédito).
 
 ## No ar
 
-Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `141423ce2` (01/01/2027, 06h24 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints tirados de resolução de cursinho, trocados pelo caderno original (as 10 primeiras antes) |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3` no revisor (três títulos tirados de cadernos de verdade); depois `folha-caderno`: seis consertos nas dez páginas e as 283 (resposta em `tarefas/folha-caderno.md`); depois a ordem de 07/12 (aba Revisão sem questões) e `letras-fixas-3` |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-marca-no-print`: contar e trocar as imagens de prova com a marca d'água de um cursinho por cima do texto (ex.: `d463edb8`); depois, proposta do trecho citado no painel, junto da pergunta |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`: falta só o respiro entre o título e o texto na janela de notebook; `folha-caderno`: sete consertos do revisor; `questoes-marcadas-casa` entregue e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados (01/01, 03h30). Dos outros 51: 9 com peças já geradas, 42 a gerar (63 créditos; 75,6 com folga). Autorizados dentro do teto: os 9 e os 11 que passaram na crítica. As outras 31 esperam a segunda crítica da coordenação. Gasto: 12 de 90 créditos. Antes, o fio claro do tema escuro |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | parada: entregou os 56 cartões, com link de referência em cada pergunta e cena (`21093e309`, junto ao ramo, fora do site) e o corretor (no ar). Próximo: segundo lote, depois dos desenhos do primeiro |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os 56 desenhos do lote estão prontos, aprovados e no ramo do site (82,5 de 90 créditos). Agora: leitura às cegas dos 532 desenhos antigos ("o que você vê em dois segundos?"), para achar leitura maliciosa, objeto trocado ou fato errado; conserto por programa, e lista com custo do que só sai gerando de novo |
+| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português no ar; História e Inglês entregues; Geografia em leitura. O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -40,7 +40,9 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-Nada: as três vagas estão livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), junto ao ramo do site; `slide-sem-olhar-2`, **Recuso** (03h49).
+- `questoes-marcadas-casa` (Designer da revisão, posta em 01/01/2027, 06h26): a questão marcada em "Revisar depois" ganha lugar na página da matéria. Com o Aprovo, juntar o ramo `questoes-marcadas-casa` (b76107437) e acertar a linha 424 do `DESIGN.md`.
+
+Duas vagas livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
 
 ## Fila da página (três vagas; nesta ordem)
 
@@ -75,15 +77,10 @@ Na fila, uma de cada vez:
 ## Entregas esperando publicação
 
 Já no ramo do site:
-- Caderno da Revisão: a pauta vai até a última linha do pé e a dobra aparece em toda janela (`c86677a75`).
-- Três flashcards antigos com a lista de respostas acertada (`21093e309`).
-- Flashcards: dois Enter colados não pulam mais a correção (`d901852af`).
-- Sete questões de volta ao ar (cinco da Fatec, Einstein 2027 nº 7, UPE 2022 nº 69) e 41 imagens que não mostravam o texto comum, a última linha ou a figura, refeitas pelo caderno original (`3f4e8e9eb`).
-
-Conferido em 01/01, 03h45, no commit `8c112b137`: 3.024 testes, telas nos dois temas, dois Enter nas três janelas, Lighthouse 100, 100 e 100. Publicar de manhã, a partir das 8h, com o que mais chegar: uma publicação só (o que entrar depois pede nova conferência).
+- Dicas de História e de Inglês: 3.023 refeitas pela Fábrica (`289ebba0d`) e 63 trocadas na amostra cega da coordenação.
 
 Pedidas ao Ateliê, sem pressa:
-- Trocar os prints tirados da resolução do cursinho (marca-d'água por cima, erro de cópia como o sinal de menos da Sírio-Libanês 2027 nº 15, `P9563ac2`) pelo print do caderno original da banca: 352 na primeira leva, as 10 primeiras antes; depois a Fatec. Caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
+- 56 questões que continuam com o print do cursinho, todas com figura ou de prova que não deixa baixar: 46 da Fatec e 10 da Famema 2023, com o texto já conferido com o caderno.
 - Cadernos que os sites recusam: UEMA 2020 e 2026, UFRR 2022 (cinco questões com print incompleto; dá para responder em todas).
 
 ## Da outra conta, sem resposta fechada

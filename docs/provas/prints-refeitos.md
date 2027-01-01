@@ -1570,3 +1570,44 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2019/2) | 10 | a3814d09 | 745x722 | 897x910 | caderno original (fatec2019_2_prova): 6: 0,61,298,332 |
 | 2027-01-01 | protótipo (Fatec 2016) | 10 | 86d8ea24 | 745x794 | 923x927 | caderno original (fatec2016_prova): 5: 0,60,298,331 |
 | 2027-01-01 | protótipo (Fatec 2017) | 53 | P996fe42 | 785x841 | 926x1954 | caderno original (fatec2017_prova): 21: 298,16,595,343; 21: 298,343,595,551 |
+| 2027-01-01 | protótipo (Fatec 2016) | 6 | P43bdc69 | 700x2316 | 1869x2127 | caderno original (fatec2016_2_prova): 2: 0,77,595,459; 3: 0,509,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 21 | Pe0c25dd | 700x1736 | 1866x2074 | caderno original (fatec2016_prova): 9: 0,63,595,442; 9: 298,442,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 51 | P784699b | 700x1999 | 950x2585 | caderno original (fatec2017_prova): 20: 303,209,595,722; 21: 0,264,298,448 |
+| 2027-01-01 | protótipo (Fatec 2017) | 53 | Pcc544c9 | 700x1664 | 1866x1616 | caderno original (fatec2017_2_prova): 21: 0,25,595,313; 21: 0,438,595,588 |
+| 2027-01-01 | protótipo (Fatec 2015) | 32 | 5210190a | 700x1269 | 1864x1022 | caderno original (fatec2015_prova): 13: 0,29,595,313 |
+| 2027-01-01 | protótipo (Fatec 2014) | 47 | Pad87be3 | 700x1152 | 1841x831 | caderno original (fatec2014_2_prova): 18: 0,475,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 46 | P196ae41 | 700x859 | 1840x713 | caderno original (fatec2015_prova): 18: 0,29,595,229 |
+| 2027-01-01 | protótipo (Fatec 2016) | 47 | P20d1f9b | 700x991 | 1840x762 | caderno original (fatec2016_2_prova): 19: 0,500,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 49 | P1e322e7 | 700x1068 | 1841x829 | caderno original (fatec2016_prova): 19: 0,468,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 46 | P5e6ece7 | 700x1803 | 1867x1570 | caderno original (fatec2017_prova): 19: 0,302,595,500; 19: 298,500,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 47 | P012b0e5 | 787x801 | 1840x587 | caderno original (fatec2018_prova): 19: 0,32,595,198 |
+| 2027-01-01 | protótipo (Fatec 2019) | 48 | Pe7e28aa | 760x896 | 1841x715 | caderno original (fatec2019_prova): 18: 0,39,595,235 |
+| 2027-01-01 | protótipo (Fatec 2017) | 8 | P57884d2 | 700x1218 | 1840x1173 | caderno original (fatec2017_prova): 5: 0,30,595,354 |
+| 2027-01-01 | protótipo (Fatec 2019) | 2 | Pab1f01a | 785x714 | 1840x583 | caderno original (fatec2019_2_prova): 2: 0,330,595,503 |
+| 2027-01-01 | protótipo (Fatec 2014) | 50 | Pff3c449 | 700x2587 | 1860x2285 | caderno original (fatec2014_2_prova): 20: 0,76,595,549; 20: 0,549,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 52 | Pf5fd9d0 | 700x3201 | 1867x3019 | caderno original (fatec2015_prova): 20: 0,54,595,722; 21: 0,413,298,569 |
+| 2027-01-01 | protótipo (Fatec 2016) | 51 | P5365146 | 700x2319 | 1868x2756 | caderno original (fatec2016_2_prova): 20: 0,339,595,590; 21: 0,53,298,552 |
+| 2027-01-01 | protótipo (Fatec 2018) | 50 | P82f1490 | 700x2267 | 1868x1971 | caderno original (fatec2018_2_prova): 20: 0,51,595,392; 20: 0,392,595,596 |
+| 2027-01-01 | protótipo (Fatec 2018) | 51 | Pf4ed647 | 700x1848 | 1868x1665 | caderno original (fatec2018_2_prova): 20: 0,51,595,392; 20: 0,598,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 54 | Pffef164 | 760x914 | 1840x620 | caderno original (fatec2018_prova): 21: 0,537,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 54 | P7ee3116 | 700x2388 | 1866x2352 | caderno original (fatec2019_prova): 21: 0,56,595,374; 21: 0,374,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 33 | e0cedb17 | 745x769 | 958x1153 | caderno original (fatec2016_prova): 12: 363,413,595,724 (sem o pedaço da coluna vizinha; branco à direita, para a letra ter o tamanho das outras) |
+| 2027-01-01 | protótipo (Fatec 2017) | 32 | b4e59de5 | 700x1560 | 1866x1617 | caderno original (fatec2017_prova): 14: 0,55,595,330; 14: 0,330,595,497 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 13 | 10a1dc7e | 700x994 | 1841x1206 | caderno original (fatec2018_2_prova): 8: 0,53,595,413 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 14 | b6ed856c | 745x739 | 1840x720 | caderno original (fatec2017_2_prova): 6: 0,508,595,722 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 2 | 2c968302 | 745x705 | 1840x745 | caderno original (fatec2014_2_prova): 2: 0,302,595,523 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 5 | 489813f1 | 700x2002 | 1869x1970 | caderno original (fatec2016_2_prova): 2: 0,77,595,459; 3: 0,345,595,509 |
+| 2027-01-01 | protótipo (Fatec 2019) | 1 | 96db967f | 745x980 | 1851x634 | caderno original (fatec2019_prova): 2: 0,53,595,221 (sem o cabeçalho da questão 02) |
+| 2027-01-01 | protótipo (Fatec 2019) | 32 | 9056628e | 745x713 | 1868x859 | caderno original (fatec2019_prova): 13: 0,39,595,285 |
+| 2027-01-01 | protótipo (Fatec 2017) | 14 | 5e050bbc | 745x622 | 1841x578 | caderno original (fatec2017_prova): 7: 0,558,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 12 | acf66a41 | 745x858 | 1841x765 | caderno original (fatec2017_2_prova): 6: 0,33,595,254 |
+| 2027-01-01 | protótipo (Fatec 2019/2) | 30 | dec763bd | 745x1119 | 1841x1163 | caderno original (fatec2019_2_prova): 13: 0,77,595,405 |
+| 2027-01-01 | protótipo (Fatec 2015/2) | 12 | 3d72a078 | 745x605 | 1840x479 | caderno original (fatec2015_2_prova): 5: 0,464,595,602 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 14 | dce44dbc | 745x1224 | 1840x981 | caderno original (fatec2018_2_prova): 8: 0,413,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 2 | d3f6deb4 | 700x2203 | 1869x2322 | caderno original (fatec2016_2_prova): 2: 0,77,595,459; 2: 298,459,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 10 | 5d886d41 | 745x936 | 1870x773 | caderno original (fatec2017_2_prova): 5: 0,239,595,453 |
+| 2027-01-01 | protótipo (Fatec 2018) | 14 | a2a7359d | 745x566 | 1841x540 | caderno original (fatec2018_prova): 8: 0,566,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 10 | 6e5a1f26 | 745x989 | 1868x785 | caderno original (fatec2018_2_prova): 7: 0,53,595,272 |
+| 2027-01-01 | protótipo (Fatec 2017) | 13 | 74a9f71e | 745x816 | 1841x823 | caderno original (fatec2017_prova): 7: 0,310,595,558 |
+| 2027-01-01 | protótipo (Fuvest 2023) | 57 | Paa70e00 | print do cursinho | 531x768 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 57) |
+| 2027-01-01 | protótipo (Fuvest 2023) | 80 | P3208cd3 | print do cursinho | 539x918 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 80) |

@@ -106,7 +106,8 @@ const IRMAS: Record<string, string[]> = {
  *  a grafia de um termo ("este" não é "éster"). Valem só quando a palavra digitada é exatamente uma delas (trava a). */
 export const PALAVRAS_COMUNS = ('este esta esse essa isso isto aquele aquela aquilo eles elas como quando onde quais para pela pelo pelos '
   + 'pelas sobre entre mais menos muito muita pouco pouca tudo nada todo toda cada outro outra mesmo mesma ainda sempre nunca agora antes '
-  + 'depois assim tambem porque pois entao logo apenas seus suas nosso nossa dele dela deles delas qual qualquer').split(' ');
+  + 'depois assim tambem porque pois entao logo apenas seus suas nosso nossa dele dela deles delas qual qualquer '
+  + 'tipo meio tres uso').split(' ');
 
 /** Palavras em que trocar o fim (o/a/e) dá OUTRA palavra, não a concordância da mesma: "menina" não é erro de digitação de
  *  "Meninos", nem "modo" de "Moda" (revisão dos 559 cartões, 22/12/2026). Vale quando a resposta é essa palavra sozinha (ou
