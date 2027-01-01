@@ -296,7 +296,7 @@ def banco_antigo(m, d=None):
     # comando 21: as questões de sites didáticos ficam só em app-atual/ (não vão ao site)
     banco = [questao(q) for q in d['banco'] if (q.get('tipo') or 'prova') != 'site']
     # super revisão SR-T (03/12/2026): texto da prova (enunciado/alternativas) corrigido contra o print, para as questões
-    # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?, pista?}});
+    # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?, pista?, conceito?}});
     # a pista entrou em 31/12/2026: três dicas antigas entregavam a letra certa; a transcrição também, para a questão só de
     # texto cujo print saiu sem o poema: ela aparece escrita, como as das provas completas
     # a dica da questão antiga fica no banco, e o site mostra essa antes da que está na resolução: quando a super revisão
@@ -313,7 +313,7 @@ def banco_antigo(m, d=None):
         for q in banco:
             c = corr_enun.get(q['id'])
             if c:
-                q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao')})
+                q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao', 'conceito')})
     return banco
 
 
