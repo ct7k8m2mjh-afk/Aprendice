@@ -20,7 +20,7 @@ const DUAS: Record<Mistura, Degrau[]> = {
   // "Tutorial de / Lettering" (Nathalia Prado) e "HAND / Lettering" (Staedtler): a cursiva com quase o dobro da reta
   b: [{ ocupa: 5, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 4, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 2, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }],
   // "Circulação / fetal" (Nathalia Prado): a cursiva em cima, com sombra, e a reta pequena embaixo
-  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1.2], liga: 0.8 }],
+  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [1, 1.6], reta: [3, 1.25], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1.2], liga: 0.8 }],
 };
 /** C, quando o começo é só ligação: ele fica pequeno em cima */
 const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3], liga: 0.9 }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9], liga: 0.8 }];
