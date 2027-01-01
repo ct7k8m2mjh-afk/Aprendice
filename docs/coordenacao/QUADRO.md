@@ -78,6 +78,7 @@ Já no ramo do site:
 - 20 desenhos dos flashcards novos (`5aa69709c`), sem efeito até os textos entrarem. Com a próxima leva (12), juntar os textos dos 37 cartões prontos (`fabrica_saida/conteudo/flash-que-faltam/LEIA.md`, "Para pôr no site") e publicar.
 - Cinco questões da Fatec que eram print passam a aparecer escritas (`910b33f83`).
 - Três questões saem do ar porque a banca anulou ou aceitou duas letras: Famema 2022 nº 4, Fuvest 2024 (prova V) nº 48 e Fatec 2018/2 nº 34. Conferidas pela coordenação nos gabaritos oficiais. Vão junto os créditos da Fatec e da Vunesp em Configurações (`748759e6e`).
+- Dicas de Português: 4.738 lidas, 1.931 que entregavam a resposta refeitas (`0d1640756`). História lida, na última conferência; Inglês começou.
 
 Pedidas ao Ateliê, sem pressa:
 - Prints tirados da resolução de cursinho: 399 trocados pelo caderno original (no ar em 01/01). Faltam: o link da fonte dessas questões, que ainda leva ao PDF do cursinho; 85 da Fatec (das só de texto, 5 já escritas e 34 na próxima entrega); 14 sem caderno achado (Famema 2022 e 2023, Fuvest 2023 e 2024).
