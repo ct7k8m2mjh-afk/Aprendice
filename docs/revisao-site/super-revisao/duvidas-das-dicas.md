@@ -65,6 +65,8 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P6ebde10e: a certa diz que o desemprego "se torna conjuntural" e que as consequências são de longo prazo; redação contraditória da banca
 - P05d3c1cf: a certa fala em desigualdade que se acentua "no decorrer dos anos", mas os quadros só trazem 2017 e 2018
 - P58637efb: o gabarito aceita a III, que diz que o samba nasce da moda de viola; conferir
+- P43950bac: a certa chama o Texto 1 de dialético, mas o trecho impresso só elogia a modernidade; "positiva e negativa" também se defende, conferir com prioridade
+- P3edd3ca5: a própria resolução já diz que a "submissão" é discutível
 
 ## Biologia
 
