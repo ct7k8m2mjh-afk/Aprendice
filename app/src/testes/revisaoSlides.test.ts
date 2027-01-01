@@ -212,7 +212,8 @@ describe('ciclo de 5 tempos', () => {
   it('conferência da lacuna: quem escreve o contrário não lembrou', () => {
     expect(confereLacuna('não é formado por células.', 'é formado por células')).toBe('q');
     expect(confereLacuna('não é formado por células.', 'sem células, não formado')).toBe('a');
-    expect(confereLacuna('toda célula vem de outra.', 'toda célula não vem de outra')).toBe('q');
+    // até 01/01/2027 era "Quase": na resposta de uma ou duas palavras, negar é dizer o contrário
+    expect(confereLacuna('toda célula vem de outra.', 'toda célula não vem de outra')).toBe('e');
     // o contraste do aluno e o "não" que já está na pista não contam como contrário
     expect(confereLacuna('vem de outra.', 'vem de outra célula, não do nada', 'Toda célula')).toBe('a');
     expect(confereLacuna('tem fosfato; nucleotídeo tem.', 'não tem fosfato, nucleotídeo tem', 'Nucleosídeo não')).toBe('a');

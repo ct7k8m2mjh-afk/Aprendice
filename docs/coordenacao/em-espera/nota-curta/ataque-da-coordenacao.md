@@ -42,3 +42,27 @@ Da leitura das frases que o slide não dizia (01/01/2027), conferido no corretor
 - **"Não lembrei" e devia ser "Lembrei":** H02.9#4 ("pelo ocidente" para "o oeste"); I01.4#2 ("pelo menos" para "no mínimo"); G10.8#2 ("ZEEs" para "Zonas Econômicas Especiais"); I01.9#3 ("metaphor" para "metáfora"); F07.2#5 ("pressão atmosférica"); I02.3#1 ("parecer com" para "puxar a (parecer com)").
 - **"Não lembrei" e devia ser "Quase":** G10.5#5 ("exército e paramilitares").
 - **"Quase" e devia ser "Não lembrei" (diz o contrário):** F01.5#7 ("não tem onda"); F01.5#5 ("absorve um fóton" para "emite um fóton"); I04.6#4 ("verbo com -ing" para "verbo puro").
+
+## Rodada do corretor (01/01/2027, ramo `corretor-das-frases`)
+
+Regras em `app/src/logica/equivalencias.ts` (número, símbolo, unidade, sigla, sinônimo que vale em qualquer frase, palavras contrárias) e `notaFrase.ts`.
+
+| conjunto | medida | antes | depois |
+|---|---|---|---|
+| 960 desta pasta | certas com "Lembrei" | 422 de 480 | 450 |
+| | certas com "Não lembrei" | 2 | 0 |
+| | erradas com "Lembrei" | 11 de 480 | 5 |
+| prova cega 1 (`respostas-cegas.json`), aberta com a regra fechada | certas com "Lembrei" | 4 de 100 | 8 |
+| | certas com "Não lembrei" | 40 | 34 |
+| | erradas com "Lembrei" | 0 de 100 | 0 |
+| prova cega 2, frases novas, aberta com a regra final fechada | certas com "Lembrei" | 4 de 100 | 3 |
+| | certas com "Não lembrei" | 32 | 28 |
+| | erradas com "Lembrei" | 0 de 100 | 0 |
+
+A prova 1 serviu depois para ampliar os sinônimos: hoje dá 15 e 23, mas esse número não é mais cego. Na prova 2 só se corrigiu um defeito (o apóstrofo de "r'i"), e a certa perdida voltou: 4 e 28.
+
+**O que não resolve:** resposta certa reescrita com outras palavras ("ajuda a indústria a crescer", para "favorecer a industrialização"). Comparar palavras não alcança isso; mais sinônimos ajudam pouco (a prova 2 mostra).
+
+Casos desta página que continuam: F07.2#5 ("a pressão do ar" e "pressão atmosférica", para "o ar", recebem "Quase": só serviria a uma frase) e I04.6#4 ("verbo com -ing", para "verbo puro", recebe "Quase": o site não sabe que é o contrário).
+
+Erradas que ainda recebem "Lembrei" (5): F03.5/10/2, G05.3/10/1, F09.6/6/0, F10.3/2/0 e I04.2/5/0.
