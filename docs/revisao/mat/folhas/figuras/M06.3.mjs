@@ -1,7 +1,8 @@
 import { texto, caminho } from './ferramentas.mjs';
 export const desc = '2 ao cubo é igual a 8, em cima, ligado a logaritmo de 8 na base 2 igual a 3, embaixo. O expoente 3 vira o resultado do logaritmo; o 8 vira o número de dentro; o 2 continua sendo a base.';
 export const alturas = [360, 330, 300, 270];
-const g = (x, y, s, c = '', t = 56) => `<text class="f-t t-m${c}" style="font-size:${t}px" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
+// na janela baixa o título da página é menor: a conta desce junto (--conta, folha.css), para ele continuar sendo a maior letra
+const g = (x, y, s, c = '', t = 56) => `<text class="f-t t-m${c}" style="font-size:calc(${t}px*var(--conta,1))" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
 export const desenho = (H) => {
   const ya = 96 + (H - 270) / 6, yb = H - 60, m = (ya + yb) / 2;
   const liga = (x1, y1, x2, y2, c, st = '') => caminho(`M${x1} ${y1}C${x1} ${y1 + (y2 - y1) * .55} ${x2} ${y2 - (y2 - y1) * .55} ${x2} ${y2}`, c).replace('fill:none', 'fill:none;' + st);

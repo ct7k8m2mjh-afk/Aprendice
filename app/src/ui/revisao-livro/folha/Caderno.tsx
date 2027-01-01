@@ -6,13 +6,13 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCiclo } from './figura';
-import { FRACA, parteTitulo, PEQUENA, sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
+import { parteTitulo, PEQUENA, sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { acertaTitulo, MISTURA } from './titulo';
+import { acertaTitulo } from './titulo';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -70,19 +70,18 @@ export interface Aba { rot: string; dica?: string; atual?: boolean; lida?: boole
 /** "bijetora" na cursiva: os pingos do i e do j, colados, parecem um trema; o i antes do j ganha um respiro */
 const ij = (x: string) => x.split(/(?<=[^i])(?=ij)|(?<=i)(?=j)/);
 /**
- * O título da página: a letra dos títulos e a cursiva do nome da matéria (dono, 31/12/2026). Quem parte é `parteTitulo`; tamanho, lugar e enfeite,
- * em titulo.ts. Dentro da cursiva grande (B e C), a palavra de ligação fica na letra reta, pequena. Na mistura C a cursiva vem em cima, menos quando
- * o começo é só ligação ("O que é / logaritmo"): aí ele fica pequeno em cima e a cursiva leva o assunto (fo-inv).
+ * O título da página: a letra dos títulos em cima e a cursiva do nome da matéria, grande, embaixo ("Cursiva grande", dono, 01/01/2027). Quem parte é
+ * `parteTitulo`; tamanho, lugar e risco, em titulo.ts. Dentro da cursiva, a palavra de ligação fica na letra reta, pequena.
  */
 export function Titulo({ t, toks }: { t: string; toks?: string[] }) {
-  const C = MISTURA === 'c', [a, b] = parteTitulo(t, C), fraca = a !== '' && a.split(' ').every((x) => PEQUENA.test(x) || FRACA.test(x)), emCima = C && !fraca;
-  const cur = (x: string) => {
-    const g: { liga: boolean; v: string }[] = [];
-    for (const w of x.split(' ')) { const liga = MISTURA !== 'a' && a !== '' && PEQUENA.test(w), u = g[g.length - 1]; if (u && u.liga === liga) u.v += ' ' + w; else g.push({ liga, v: w }); }
-    return <span className="fo-tc">{g.map((y, i) => <span key={i} className={y.liga ? 'fo-tl' : undefined}>{i > 0 && ' '}{y.liga ? <T t={y.v} toks={toks} /> : ij(y.v).map((z, j, v) => <T key={j} t={z} toks={toks} c={j < v.length - 1 && z.endsWith('i') ? 'ti' : undefined} />)}</span>)}</span>;
-  };
-  const ret = (x: string) => <T t={x} toks={toks} c="tr" />;
-  return <h1 className={kf('tit', 'm' + MISTURA, C && fraca && 'inv')}>{!a ? cur(b) : emCima ? <>{cur(a)}{' '}{ret(b)}</> : <>{ret(a)}{' '}{cur(b)}</>}</h1>;
+  const [a, b] = parteTitulo(t), g: { liga: boolean; v: string }[] = [];
+  for (const w of b.split(' ')) { const liga = a !== '' && PEQUENA.test(w), u = g[g.length - 1]; if (u && u.liga === liga) u.v += ' ' + w; else g.push({ liga, v: w }); }
+  return (
+    <h1 className={kf('tit')}>
+      {a && <><T t={a} toks={toks} c="tr" />{' '}</>}
+      <span className="fo-tc">{g.map((y, i) => <span key={i} className={y.liga ? 'fo-tl' : undefined}>{i > 0 && ' '}{y.liga ? <T t={y.v} toks={toks} /> : ij(y.v).map((z, j, v) => <T key={j} t={z} toks={toks} c={j < v.length - 1 && z.endsWith('i') ? 'ti' : undefined} />)}</span>)}</span>
+    </h1>
+  );
 }
 
 /** a letra da regra, do tamanho que cabe. A Figura chama antes de medir: a altura da regra decide o espaço do título e do desenho */
