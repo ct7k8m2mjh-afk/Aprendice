@@ -1,37 +1,52 @@
-# Entrega 7: os sete defeitos da questão com as letras ao lado da imagem
+# Entrega 7: os defeitos da questão com as letras ao lado da imagem
 
-Lista de origem: `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`. Ramo `atelie-print-consertos`.
-Antes = `c1bbbf06a` (a entrega com os defeitos). Depois = este ramo. Fotos lado a lado: `claro.jpg` e `escuro.jpg` (1366x657).
+Lista de origem: `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`, com a regra do item 4 mudada pela coordenação em 01/01/2027
+("legível primeiro") e o caso das larguras diferentes a cada carga. Ramo `atelie-print-consertos`. Antes = `c1bbbf06a` (a entrega com os
+defeitos). Depois = `3411bec21`. Fotos lado a lado: `claro.jpg` e `escuro.jpg` (1366x657).
 
-## Medida, com as mesmas questões nos dois sites
+## Medida
 
-30 de Matemática e 10 de cada outra matéria (109 medidas; a 110ª conferida à mão). Cada número é "antes → depois".
+109 questões (30 de Matemática, 9 ou 10 de cada outra matéria), as mesmas nos dois sites. O "antes" foi medido com a barra de rolagem escondida; o "depois", com ela
+à vista, como nos computadores comuns (é o caso mais difícil: com a barra à vista apareceu um tremor que os testes de sempre não mostravam).
 
 | O que acontecia | 1366x657 | 1366x768 | 1440x900 | 1280x720, menu fechado |
 |---|---|---|---|---|
 | Recarregar muda a largura (mais de 3 px) | 4 → 0 | 1 → 0 | 4 → 0 | 3 → 0 |
 | Voltar por "Questão anterior" muda a largura | 4 → 0 | 4 → 0 | 1 → 0 | 5 → 0 |
-| Ao voltar, a imagem aparece de um tamanho e se mexe (de 90) | 71 → 0 | 75 → 0 | 75 → 0 | 76 → 0 |
-| "Ampliar" e "Fonte" à vista antes e escondidos depois da resposta | 16 de 41 → 0 | 19 de 61 → 0 | 12 de 84 → 0 | 13 de 47 → 0 |
-| "Ver em texto" à vista antes e escondido depois | 13 → 4 | 14 → 5 | 23 → 0 | 16 → 6 |
-| Questão inteira antes e cortada depois | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Ao voltar, a imagem aparece de um tamanho e se mexe (de 90) | 71 → 2 | 75 → 2 | 75 → 1 | 76 → 1 |
+| A imagem treme depois de recarregar | 0 | 0 | 0 | 0 |
 
-- Clique duplo em "Próxima questão" (90, 130 e 250 ms, 1366x657 e 1440x900): agia na questão nova em 37 de 84; agora em 0 de 84. O clique normal continua valendo.
-- Dica mais comprida (`mat P870bab7`, 1366x657, com o aviso "Você já respondeu"): mostrava 183 de 220 px; agora os 220, com letras e "Confirmar resposta" à vista.
-- Classe `sem-respiro`: a questão seguinte não herda mais. Tecla `H`, letra e Enter: confirma (antes reabria a Teoria).
+As que ainda se mexem ao voltar são as da largura da coluna inteira: 10 px, uma vez só, quando a barra do cartão aparece (580 → 570).
 
-## O que custa
+## Depois da resposta: legível primeiro
 
-Para "Ampliar" e "Fonte" nunca sumirem, a imagem encolhe um pouco mais depois da resposta (`fis P4bd9fa8f`, 1366x657: 288 → 229 px). A regra
-também diz "até 50% da escala de leitura", e as duas frases nem sempre cabem juntas. A escolha:
+| Escala depois da resposta | 1366x657 | 1366x768 | 1440x900 | 1280x720 |
+|---|---|---|---|---|
+| Abaixo de 55% | 15 | 15 | 8 | 8 |
+| ... e que não estava assim antes de responder | 0 | 0 | 0 | 0 |
+| "Ampliar" e "Fonte" à vista antes | 41 | 61 | 86 | 47 |
+| ... e a uma rolagem curta depois | 11 | 12 | 6 | 7 |
+| Questão inteira antes, e rolando no mesmo tamanho depois (nem a 55% caberia) | 7 | 9 | 3 | 8 |
 
-- "Ver em texto" só fica à vista enquanto a letra está em 50% ou mais; daí em diante ele fica a uma rolagem de 24 px.
-- "Ampliar" e "Fonte" ficam sempre, mesmo quando a letra passa de 50% para baixo. Isso acontece em poucas: de 150 questões por janela, 9 em
-  1366x657 (a pior, `qui P3d452da7`, para em 41%), 4 em 1366x768, 6 em 1280x720 e nenhuma em 1440x900. Com a letra pequena, o botão que
-  amplia é justamente o que não pode sumir.
-- Outras imagens já abrem abaixo de 50% antes da resposta, porque são largas demais para a coluna (`qui Paf67083b`, 39%). Isso é anterior a esta entrega.
+Prova de que nada some à toa: nas 71 medidas em que "Ver em texto", o pé ou parte da questão ficou para rolar, a imagem foi posta a 55% na página aberta. Em nenhuma caberia.
+
+As 15 e as 8 abaixo de 55% já abriam assim: são imagens largas demais para a coluna (`qui Paf67083b`, 39%). Não é desta entrega.
+
+## O resto
+
+- Clique duplo em "Próxima questão" (90, 130 e 250 ms, duas janelas): agia na questão nova em 37 de 84; agora em 0 de 84.
+- Dica mais comprida com o aviso "Você já respondeu" (`mat P870bab7`, 1366x657): mostrava 183 de 220 px; agora inteira, com letras e "Confirmar resposta" à vista.
+- A mesma largura em toda carga: `his P4274fd73`, 1280x720 com o menu fechado, 475 px em todas (a 60% ela precisaria de 356 px, e cabem 352: rola, como no ar).
+- `sem-respiro` não passa para a questão seguinte. Tecla `H`, letra e Enter: confirma.
+- Percurso de aluno em 13 questões, três janelas: Enter preso, recarregar, Teoria e voltar, trocar o tema, seta, sair e voltar, tela cheia. Sobra uma diferença:
+  `fis P5a8e1671`, responder e só depois abrir a tela cheia dá outro tamanho (408 em vez de 492 px em 1440x900), as duas legíveis.
 
 ## Testes
 
-`app/src/testes/printLargura.test.ts`, 5 testes: o pé continua à vista, "Ver em texto" não passa do piso, recarregar mantém a largura mesmo antes de a imagem
-chegar, a questão nova não herda nada da anterior, e o clique duplo não age nela. Quatro falham no código com os defeitos; o do piso falha na primeira versão do conserto.
+`app/src/testes/printLargura.test.ts`, 9 testes: os três casos de "legível primeiro", o pé à vista quando cabe, a barra de rolagem, recarregar antes de a imagem chegar,
+a mesma largura em toda carga, nada herdado da questão anterior e o clique duplo.
+
+## Borrão e auditoria
+
+`borrao.jpg` (`fis P4d26913b`, 1366x657, depois de responder). Prioridade para o aluno: 1. a resposta correta; 2. por que errei; 3. a questão; 4. "Ampliar" e "Fonte".
+No borrão aparecem primeiro o botão laranja "Ver a resposta" e o bloco "Por que eu errei"; esta entrega não mexe neles. Lighthouse: 100 em acessibilidade, antes e depois de responder.
