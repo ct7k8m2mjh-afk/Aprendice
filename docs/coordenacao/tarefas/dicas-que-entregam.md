@@ -42,6 +42,10 @@ Não entrega, e fica como está: citar dado do enunciado que todo aluno usa, o c
 
 **Dica falsa (coordenação, 01/01/2027, 06h):** numa amostra cega de 360 de Português, as refeitas passaram (2 de 240 ainda entregavam com clareza), mas **3 das 120 que ninguém refez diziam algo errado**: o verso que não é aquele ("há um só verso sem verbo", e há dois), a palavra antes do travessão que não é a retomada, o primeiro verso no lugar do segundo. Quem segue uma dica dessas perde a última tentativa. Então a leitura passa a ter duas perguntas: *entrega?* e *é verdade nesta questão?* (o trecho, o verso, a palavra, o número e a conta que a dica cita existem e levam ao caminho certo). Vale já nas próximas matérias. Em Português, ler só por essa pergunta as que ficaram como eram (cerca de 3.250), depois de Inglês. As 27 da amostra já foram trocadas pela coordenação.
 
+**Reler 939 da primeira leitura (coordenação, 01/01/2027, 07h):** na amostra cega de Inglês, 6 de 12 dicas que a coordenação tinha lido e mantido ainda entregavam com clareza, contra 3 de 42 das lidas pela Fábrica. As 939 estão em `docs/revisao-site/super-revisao/dicas-reler.json`, por matéria, e valem como não lidas: leia junto com a matéria da vez (Geografia, Filosofia e Sociologia, Biologia, Física, Química, Matemática) e, em Português, História e Inglês, junto com a segunda pergunta. Ao gravar, tire da lista as lidas.
+
+**O padrão é não mexer.** A dica que só é simples, mas dá um passo e é verdadeira, fica. A que só repete a pergunta do enunciado pode ser trocada.
+
 **Dicas que faltam:** 327 questões antigas de Matemática, com resolução, não têm dica: o botão nem aparece, e quem erra não ganha a última tentativa. Com a leitura de Matemática, escreva a dica de cada uma pela regra acima; elas entram em `correcoes-res/mat.json`, no campo `pista`. Lista em `docs/revisao-site/super-revisao/mat-sem-dica.json`.
 
 **Não muda:** gabarito, resolução, enunciado, nem outro campo.
