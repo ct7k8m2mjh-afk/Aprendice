@@ -11,12 +11,12 @@ const q = (id: string, dif: number, dim: [number, number], enun = '') => ({ id, 
   modulo: 'M14', sub: 'M14.1', dif, degrau: 0, conceito: '', pista: '', url: '', origem: 'prova', figura: true, rg: 'nac' });
 const res = { antes: [], passos: [{ faz: 'Some.', conta: '1 + 1 = 2', porque: '' }], resposta: 'Alternativa B: 2.', erradas: { A: 'Esqueceu uma parcela.' }, armadilha: '' };
 const ARQ: [RegExp, unknown][] = [
-  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?'), q('PQ4', 4, [700, 640]), q('PQ5', 5, [700, 740])]],
+  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?'), q('PQ4', 4, [700, 640]), q('PQ5', 5, [700, 740]), q('PQ6', 6, [700, 608])]],
   [/mat\/materia\.json/, { id: 'mat', modulos: [{ id: 'M14', nome: 'Estatística', subs: [{ id: 'M14.1', nome: 'Médias' }], cartoes: [] }], areas: [], glossario: [], dic: [], flash: [], flashImg: [], essencial: { abc: [], completar: [] }, nome: 'Matemática' }],
-  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res, PQ4: res, PQ5: res }],
+  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res, PQ4: res, PQ5: res, PQ6: res }],
 ];
 const COL = 580, TOPO = 180, FIM = 640, PE = 43, RESP = 80, VER = 44;
-let raiz: Root | null = null, onde = '', chegou = true, linha = 0, barra = 0;
+let raiz: Root | null = null, onde = '', chegou = true, linha = 0, barra = 0, umaColuna = false;
 function Onde() { onde = useLocation().pathname; return null; }
 const espera = (ms = 0) => act(() => new Promise<void>((r) => { setTimeout(r, ms); }));
 const largura = (pr: Element) => parseFloat(pr.closest<HTMLElement>('.q-cartao')!.style.getPropertyValue('--q-pw')) || COL;
@@ -38,13 +38,13 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
   const original = window.getComputedStyle.bind(window);
   vi.spyOn(window, 'getComputedStyle').mockImplementation((e: Element, p?: string | null) => new Proxy(original(e, p), { get: (t, k) => {
-    if (k === 'gridTemplateColumns' && e.classList.contains('q-grade')) return '620px 400px';
+    if (k === 'gridTemplateColumns' && e.classList.contains('q-grade')) return umaColuna ? '620px' : '620px 400px';
     if ((k === 'paddingLeft' || k === 'paddingRight') && e.classList.contains('q-cartao')) return '20px';
     const v = Reflect.get(t, k); return typeof v === 'function' ? v.bind(t) : v;
   } }));
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-cartao') ? COL + 40 - (this.querySelector('.q-resp') ? barra : 0) : 0; });
   vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-cartao') ? COL + 42 : 0; });
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-print-pe') ? PE : this.classList.contains('q-resp') ? RESP : this.classList.contains('q-ver-txt') ? VER : 0; });
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-print-pe') ? PE : this.classList.contains('q-resp') ? (umaColuna ? (this.closest('.respondida') ? 158 : 138) : RESP) : this.classList.contains('q-ver-txt') ? VER : 0; });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) { return { top: this.matches('.q-print') ? TOPO : 0, bottom: document.querySelector('.q-print') ? fundo(this) : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON() {} } as DOMRect; });
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => chegou);
   vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(function (this: HTMLImageElement) { return chegou ? Number(this.getAttribute('width')) || 700 : 0; });
@@ -55,7 +55,7 @@ beforeEach(() => {
     for (let y = 0; y < H; y++) if (y % linha < linha / 2) data.fill(0, y * W * 4, (y + 1) * W * 4);
     return { data };
   } })) as never);
-  sessionStorage.clear(); chegou = true; linha = 0; barra = 0;
+  sessionStorage.clear(); chegou = true; linha = 0; barra = 0; umaColuna = false;
 });
 afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -118,6 +118,16 @@ describe('tamanho da imagem da questão', () => {
     const w = largura(t.pr());
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
     expect(largura((await abre('PQ1', true)).pr())).toBe(w);
+  });
+  it('em uma coluna, a linha das letras cresce depois da resposta, e recarregar ou voltar mantém o tamanho em que o aluno deixou a imagem', async () => {
+    umaColuna = true;
+    const t = await abre('PQ6', true);
+    expect(t.el.querySelector('.q-fixa')).toBeNull();
+    t.tecla('a'); t.tecla('Enter'); await espera(100);
+    act(() => { dispatchEvent(new Event('resize')); });   // o cartão cresceu: no navegador, quem avisa é o ResizeObserver
+    const w = largura(t.pr());
+    expect(w).toBeLessThan(COL);
+    expect(largura((await abre('PQ6', true)).pr())).toBe(w);
   });
   it('recarregar a questão respondida mostra a imagem do mesmo tamanho, mesmo antes de ela chegar', async () => {
     linha = 40;

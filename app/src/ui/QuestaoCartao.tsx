@@ -242,10 +242,12 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const tela = `${Math.round(fixa ? cartao.offsetWidth : col)}x${innerHeight}`;
       if (tela !== medida) { medida = tela; voltas = 0; if (resp) mediuSem = false; }
       const semLetras = fixa && !resp, cedeu = fixa && !!resp;
-      const nova = fixa ? `${src}|${tela}|${cedeu ? 'd' : 'a'}` : '', respondeuAgora = cedeu && chave === `${src}|${tela}|a`;
+      // em uma coluna (1280 com o menu aberto) a linha das letras cresce depois da resposta, e a conta feita do zero dava outro tamanho: também se lembra
+      const umaCol = !fixa && !lado, feita = cedeu || (umaCol && !!cartao.closest('.respondida'));
+      const nova = lado ? '' : `${src}|${tela}|${feita ? 'd' : 'a'}`, respondeuAgora = feita && chave === `${src}|${tela}|a`;
       if (nova !== chave) {
         chave = nova;
-        const l = nova && !respondeuAgora ? larguras()[nova] : undefined;
+        const l = nova && !respondeuAgora && (fixa || feita) ? larguras()[nova] : undefined;
         certa = !!l;
         if (l) { poe(l.w); wAntes = l.w || col; inteiro = l.inteiro; vista = l.vista; mediuSem = true; }
       }
@@ -344,6 +346,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
         vista = !aVista(pe) ? 0 : aVista(pr.parentElement?.lastElementChild) ? 2 : 1;
         if (medida1) lembraLargura(chave, { w: atual, inteiro, vista });
       }
+      if (umaCol && feita && medida1) lembraLargura(chave, { w: atual, inteiro, vista });
       if (refazer > 0) { refazer--; ajusta(); }
     };
     ajusta();
