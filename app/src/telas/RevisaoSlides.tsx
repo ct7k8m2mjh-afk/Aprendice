@@ -14,7 +14,7 @@ import {
 import { agendaDe, emDias } from '../logica/revisao';
 import { materiaDoCodigo } from '../logica/fracao';
 import { nivelDe, nomeNivel } from '../logica/nivel';
-import { Carregando, cap, plural, useTitulo } from '../ui/comum';
+import { Carregando, cap, plural, useCliqueNoMesmoBotao, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { BotaoTelaCheia, EnunciadoQuestao, LinhaFonte, RespostaCartao, questaoEmTexto } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
@@ -22,7 +22,7 @@ import { fonteDaQuestao } from '../logica/numeroProva';
 import { urlPrint } from '../dados/conteudo';
 import { registraTentativa } from './Questao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
-import { ESPERA_DEPOIS_DE_CONFIRMAR } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, focoDaLetra, letraDaTecla } from '../logica/teclas';
 import { filtraRegiao } from '../logica/regiao';
 import { Lacuna, SlideRevisao } from '../ui/revisao/SlideRevisao';
 
@@ -54,6 +54,7 @@ export function RevisaoSlides() {
   const and = rev?.and || null;
   // resumo da sessão que acabou de fechar (tempo 5)
   const [fechada, setFechada] = useState<number | null>(null);
+  const mesmoBotao = useCliqueNoMesmoBotao();
   const tick = useRef(Date.now());
 
   // aberta pela tela Revisão (?de=revisao), o Voltar leva de volta a ela, não ao tema (revisão de caminhos, 02/12)
@@ -132,7 +133,7 @@ export function RevisaoSlides() {
   const fase = fechada ? 4 : and ? and.fase : -1;
 
   return (
-    <div className={`questao-tela rv-tela m-${m}` + (MATERIAS_ANIMADAS.has(m) ? '' : ' sem-anima')}>
+    <div className={`questao-tela rv-tela m-${m}` + (MATERIAS_ANIMADAS.has(m) ? '' : ' sem-anima')} onClickCapture={mesmoBotao}>
       <div className="q-barra">
         <button className="q-volta" onClick={() => nav(voltar)} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
@@ -253,11 +254,11 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
     const f = (e: KeyboardEvent) => {
       const alvo = e.target as HTMLElement;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toUpperCase();
-      const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
-      const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
-      if (l && !feita) { e.preventDefault(); if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else setEscolha(l); }
-      else if (e.key === 'Enter' && (alvo?.tagName !== 'BUTTON')) { e.preventDefault(); if (e.repeat) return; if (!feita) confirma(); else if (Date.now() - feitaEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) segue(); }
+      // igual à tela da questão: o Enter num botão é dele, menos numa alternativa; e a letra solta o botão clicado antes (01/01/2027: quem clicava na
+      // letra com o mouse e apertava Enter não confirmava nunca)
+      const l = letraDaTecla(e.key);
+      if (l && !feita) { e.preventDefault(); if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else { setEscolha(l); focoDaLetra(l, alvo); } }
+      else if (e.key === 'Enter' && !alvo?.closest?.('button:not([role="radio"]), a, summary, [role="button"]')) { e.preventDefault(); if (e.repeat) return; if (!feita) confirma(); else if (Date.now() - feitaEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) segue(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -290,11 +291,10 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
             aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
             mostrarTexto={emTexto}>
             {!feita ? (
-              <>
-                <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
-              </>
+              // key: "Próxima questão" é outro botão, e não este com outro nome (o foco e o clique duplo passavam de um para o outro)
+              <button key="confirma" className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
             ) : (
-              <button className="btn btn-conf" onClick={segue}>{ultima ? (fase === 0 ? <>Ver os slides <Icone nome="direita" /></> : <>Concluir <Icone nome="direita" /></>) : <>Próxima questão <Icone nome="direita" /></>}</button>
+              <button key="proxima" className="btn btn-conf" onClick={segue}>{ultima ? (fase === 0 ? <>Ver os slides <Icone nome="direita" /></> : <>Concluir <Icone nome="direita" /></>) : <>Próxima questão <Icone nome="direita" /></>}</button>
             )}
           </RespostaCartao>
           {emTexto && <LinhaFonte q={q} />}
