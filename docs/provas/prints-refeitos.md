@@ -1156,6 +1156,21 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | cmmg-2022-1 | 6 | — | 958x1033 | 958x1019 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 1 | — | 984x1328 | 984x1314 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 2 | — | 955x1302 | 955x1288 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 3 | — | 977x1315 | 977x1301 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 4 | — | 999x1619 | 999x1605 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 5 | — | 1000x1317 | 1000x1303 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 6 | — | 955x1269 | 955x1255 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 7 | — | 999x1325 | 999x1311 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 8 | — | 955x1268 | 955x1254 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 9 | — | 982x1348 | 982x1334 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 10 | — | 998x1047 | 998x1033 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2024-2 | 1 | — | 1000x1315 | 1000x1303 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 2 | — | 1000x1664 | 1000x1651 | vão em branco de 13 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 6 | — | 1000x729 | 1000x717 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 21 | — | 1000x802 | 1000x790 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
 | 2027-01-01 | protótipo (Albert Einstein 2019) | 26 | P0a240e7 | 785x545 | 958x625 | caderno original (alberteinstein2019_prova): 11: 0,378,297,567 |
 | 2027-01-01 | protótipo (Albert Einstein 2019) | 28 | P4f909ea | 785x787 | 958x904 | caderno original (alberteinstein2019_prova): 11: 299,24,595,291 |
 | 2027-01-01 | protótipo (Albert Einstein 2019) | 29 | P36d0b87 | 700x1320 | 958x1608 | caderno original (alberteinstein2019_prova): 11: 299,291,595,811 |
@@ -1272,7 +1287,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Famema 2018) | 11 | 997a85b7 | 745x794 | 958x893 | caderno original (famema2018_prova): 18: 0,23,297,298 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 11 | 907bcd2a | 746x953 | 958x1009 | caderno original (siriolibanes2025_2_prova): 5: 299,23,595,323 |
 | 2027-01-01 | protótipo (Unesp 2015/2) | 87 | 081b01af | 700x1474 | 958x2009 | caderno original (unesp2015_2_1fase_prova): 30: 299,22,595,811 |
-| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 79 | deb002c4 | 700x1604 | 959x1843 | caderno original (santacasa2018_2dia_prova): 29: 0,18,297,279; 29: 0,279,297,322; 29: 299,24,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 79 | deb002c4 | 700x1604 | 959x1822 | caderno original (santacasa2018_2dia_prova): 29: 0,18,297,322; 29: 299,24,595,811 |
 | 2027-01-01 | protótipo (Unesp 2016/2) | 83 | 02199bcc | 745x941 | 958x1037 | caderno original (unesp2016_2_1fase_prova): 27: 299,22,595,331 |
 | 2027-01-01 | protótipo (Famema 2017) | 11 | 2eba8a7e | 745x644 | 958x738 | caderno original (famema2017_prova): 17: 0,23,297,244 |
 | 2027-01-01 | protótipo (Unesp 2016) | 84 | cfdb1b41 | 745x972 | 907x1038 | caderno original (unesp2016_1fase_prova): 31: 285,22,567,749 |
@@ -1555,18 +1570,3 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2019/2) | 10 | a3814d09 | 745x722 | 897x910 | caderno original (fatec2019_2_prova): 6: 0,61,298,332 |
 | 2027-01-01 | protótipo (Fatec 2016) | 10 | 86d8ea24 | 745x794 | 923x927 | caderno original (fatec2016_prova): 5: 0,60,298,331 |
 | 2027-01-01 | protótipo (Fatec 2017) | 53 | P996fe42 | 785x841 | 926x1954 | caderno original (fatec2017_prova): 21: 298,16,595,343; 21: 298,343,595,551 |
-| 2027-01-01 | cmmg-2022-1 | 6 | — | 958x1033 | 958x1019 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 1 | — | 984x1328 | 984x1314 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 2 | — | 955x1302 | 955x1288 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 3 | — | 977x1315 | 977x1301 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 4 | — | 999x1619 | 999x1605 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 5 | — | 1000x1317 | 1000x1303 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 6 | — | 955x1269 | 955x1255 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 7 | — | 999x1325 | 999x1311 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 8 | — | 955x1268 | 955x1254 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 9 | — | 982x1348 | 982x1334 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2023-1 | 10 | — | 998x1047 | 998x1033 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2024-2 | 1 | — | 1000x1315 | 1000x1303 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2026-2 | 2 | — | 1000x1664 | 1000x1651 | vão em branco de 13 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2026-2 | 6 | — | 1000x729 | 1000x717 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
-| 2027-01-01 | cmmg-2026-2 | 21 | — | 1000x802 | 1000x790 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
