@@ -116,3 +116,22 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 
 - P016bbe3a: Gramsci, letra C diz que a hegemonia é representada pela sociedade política/Estado, o que contraria o trecho, conferir o gabarito publicado
 - P99321ba3: a afirmativa II põe a transfobia como crime no Código Civil; a punição vem da decisão do STF (Lei do Racismo), conferir
+- P68367da8: gabarito C (substancialização), mas o enunciado descreve a D (institucionalização); a própria resolução admite, conferir
+- Pc52badcf: pela definição do texto, II e III não são direitos políticos; I, II e III só sai por eliminação, conferir
+- P7283c45f: a foto da luta por moradia também pede redistribuição, não só a do MST, conferir
+- P3b93b94a: UFSM 2025, a certa (E) atribui a "ativistas ambientais" a pichação do Guernica; a legenda fala em "artista"; a letra se sustenta por exclusão
+- Pf5c77c88: UEL 2021, a imagem não parece ser a performance de Burden citada; a letra não muda
+- P6ebde10e: a certa diz que o desemprego "se torna conjuntural" e que as consequências são de longo prazo; redação contraditória da banca
+- P05d3c1cf: a certa fala em desigualdade que se acentua "no decorrer dos anos", mas os quadros só trazem 2017 e 2018
+
+## Biologia
+
+- P1ba4d126: chama as sudoríparas de apócrinas; a maioria é écrina (merócrina), conferir
+- Pe3e796c5: enunciado chama Guillain-Barré de síndrome genética e a certa (B) diz "paralisia cerebral", conferir
+- Pb7c0d58: 5.000 AA, 2.000 Aa, 3.000 aa não está em Hardy-Weinberg, como a questão diz; a conta da prole dá 0,84 mesmo assim
+- Pa87ef723: a D ("a via aeróbica inicia no citoplasma e termina na mitocôndria") também se defende ao lado da C, conferir
+- P3d76abc5: o enunciado diz "recessiva ligada ao sexo", mas o heredograma tem filhas afetadas de pai normal e a certa (A) dá "Aa" a um homem; só fecha como autossômica recessiva, conferir com prioridade
+- P2e6711fc: a E (isolamento geográfico com pressões seletivas diferentes) também descreve a especiação alopátrica, ao lado da A
+- P5b9be279: a C (baixa locomoção dificulta migrar) também é fator real, ao lado da A
+- Pa118b465: o enunciado chama a acondroplasia de recessiva (é autossômica dominante); a letra não muda; ver se a resolução avisa
+- P37a68aae: a D (respiração precisa de mais O2 que a fermentação) pode ser lida como verdadeira, ao lado da E
