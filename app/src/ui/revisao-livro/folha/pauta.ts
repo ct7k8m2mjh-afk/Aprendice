@@ -118,21 +118,21 @@ function linhas(ls: Letra[], k: number): Letra[][] {
   for (const l of [...ls].sort((a, b) => a.y - b.y)) { if (Number.isNaN(y) || l.y - y > 20 * k) { o.push([]); y = l.y; } o[o.length - 1].push(l); }
   return o;
 }
-/** a resposta grande na segunda linha da conta pula uma linha quando encostaria na de cima */
+/** a segunda linha da conta pula uma linha quando encostaria na de cima: a resposta grande, ou o expoente embaixo da perna de uma letra */
 export function abreConta(c: HTMLElement, k: number): void {
   c.querySelectorAll('.fo-pula').forEach((x) => x.remove());
   c.querySelectorAll('br').forEach((br) => {
     const r = document.createRange(); r.setStart(c, 0); r.setEndBefore(br); const fim = r.getBoundingClientRect().bottom, ls = letrasDe(c);
     const em = ls.filter((l) => l.y < fim), de = ls.filter((l) => l.y > fim - 2 * k && l.y < fim + 32 * k && !em.includes(l));
-    if (de.some((l) => l.res) && tocam(em, de, k)) { const s = document.createElement('span'); s.className = 'fo-pula'; br.after(s); }
+    if (tocam(em, de, k, de.some((l) => l.res) ? 1 : 0)) { const s = document.createElement('span'); s.className = 'fo-pula'; br.after(s); }
   });
 }
 /** a regra: o destaque grande precisa de uma linha livre em cima dele (embaixo do cabeçalho, entre as linhas de uma frase, antes da nota) */
 export function abreRegra(r: HTMLElement, k: number): void {
   r.classList.remove('fo-cab', 'fo-aberta', 'fo-nota');
   const q = (s: string) => r.querySelector<HTMLElement>(s), cab = q('thead'), um = q('tbody tr'), t = q('.fo-t'), n = q('.fo-n');
-  if (cab && um && tocam(letrasDe(cab), letrasDe(um), k, 6)) r.classList.add('fo-cab');
-  if (t) { const ls = linhas(letrasDe(t), k); if (ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k))) r.classList.add('fo-aberta'); }
+  if (cab && um && tintaDe(um, k).cima - tintaDe(cab, k).baixo < 4 * k) r.classList.add('fo-cab');
+  if (t) { const ls = linhas(letrasDe(t), k); if (ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 8))) r.classList.add('fo-aberta'); }
   const ant = n?.previousElementSibling; if (n && ant) { const u = ant.querySelector('tbody tr:last-child') || ant; if (tocam(letrasDe(u), letrasDe(n), k, 3)) r.classList.add('fo-nota'); }
 }
 /** respiro da tinta até a borda das caixas */
@@ -180,7 +180,7 @@ export function reparte(d: HTMLElement, k: number): void {
   if (!cabe(1) && d.querySelector('.fo-sec>h2+.fo-tab')) d.classList.add('fo-sem-tab');
   if (!cabe(1)) d.classList.add('fo-sem-enun');
   // a resposta grande do primeiro passo encostaria no enunciado: a linha dele fica, e quem se aperta são os passos
-  const q = d.querySelector('.fo-ex .fo-q'); if (q && d.classList.contains('fo-sem-enun') && tocam(letrasDe(q), letrasDe(lis[0]), k, 2)) d.classList.remove('fo-sem-enun');
+  const q = d.querySelector('.fo-ex .fo-q'); if (q && d.classList.contains('fo-sem-enun') && tocam(letrasDe(q), letrasDe(lis[0]), k, 5)) d.classList.remove('fo-sem-enun');
   if (!cabe(0)) {
     d.classList.add('fo-junto');
     // o passo que encostaria no de cima continua com a linha dele: motivo com motivo, conta com conta
