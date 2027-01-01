@@ -313,3 +313,4 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - 01/01/2027 — **A pergunta e o trecho ao lado das alternativas: aprovado** (dono, página, `trecho-no-painel`, 13h31, **Aprovo**, sem comentário). Em texto longo, a pergunta que fala de um trecho citado sobe com ele para cima das alternativas.
 - 01/01/2027 — **Publicado às 14h22** (commit 61f510611): a pergunta e o trecho citado em cima das alternativas.
 - 01/01/2027 — Proposta na página de aprovação (14h55): `meta-dias-de-estudo` (Ateliê, afc8a224c), o pedido dele de 03/12: a meta da semana dividida pelos dias em que o aluno estuda. Versão da página: 1798826110-1310.
+- 01/01/2027 — **Publicado às 17h42** (commit ea8276a68): no caderno de Matemática, duas linhas livres entre o título e o texto e tudo escrito em cima da linha. Cumpre o pedido dele das 12h46.
