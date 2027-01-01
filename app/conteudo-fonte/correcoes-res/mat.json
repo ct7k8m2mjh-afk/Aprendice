@@ -738,7 +738,7 @@
    {
     "faz": "Passe o comprimento para quilômetros",
     "conta": "(2,1 × 10⁶)/1 000 = 2,1 × 10³ = 2 100 km",
-    "porque": "1 km = 1 000 m, então dividir por 10³ subtrai 3 do expoente: 6 − 3 = 3. Como as cigarras ocupam a estrada totalmente, o valor é exato — o 'menor valor de N' só avisa que não se deve arredondar para cima.",
+    "porque": "1 km = 1 000 m, então dividir por 10³ subtrai 3 do expoente: 6 − 3 = 3. Como as cigarras ficam lado a lado, sem espaço sobrando entre elas, essa é a menor extensão possível: o menor valor de N.",
     "tipo": "concluir"
    }
   ],
@@ -26003,7 +26003,7 @@
    "B": "Usou 4/3 direto como razão dos raios, sem tirar a raiz quadrada: 1,333 − 1 = 0,333, ou seja, 33,3%, que é superior a 18%. Esse 33,3% é o aumento do volume de cada cilindro, não do raio.",
    "C": "Tirou raiz cúbica em vez de raiz quadrada, como se o volume crescesse com o cubo do raio (o que vale para a esfera, não para o cilindro de altura fixa): a raiz cúbica de 1,333 é 1,1006, que daria cerca de 10 %.",
    "D": "Inverteu a razão e escreveu R²/r² = 3/4: a raiz é √(3/4) ≈ 0,866, e 1 − 0,866 = 0,134 dá 13,4%, que está entre 12% e 15%. Mas isso seria uma redução do raio; com menos cilindros para o mesmo volume total, o raio tem de aumentar: R²/r² = 4/3.",
-   "E": "Inferior a 9 % não confere: com 3 cilindros no lugar de 4, cada um cresce 4/3 em volume, e o raio cresce √(4/3) ≈ 1,155, isto é, 15,5 %."
+   "E": "Inferior a 9 % não confere: com 3 cilindros no lugar de 4, o volume de cada um passa a 4/3 do antigo, e o raio passa a √(4/3) ≈ 1,155 vez o antigo, isto é, cresce 15,5 %."
   },
   "armadilha": "O raio aparece elevado ao quadrado no volume. Quem vê que o volume de cada cilindro cresce 33% e responde que o raio cresceu 33% marca \"superior a 18%\" (alternativa B): esqueceu a raiz quadrada, que leva o aumento para perto de 15%.",
   "alerta": "",
@@ -29620,7 +29620,7 @@
   "checagem": "Teste a regra num tamanho que dá para contar na mão: 2 pixels com 3 cores dão 3 × 3 = 9 imagens, e não 2 × 2 × 2 = 8. Ou seja, base = número de cores, expoente = número de pixels. O problema grande tem exatamente esse esqueleto.",
   "erradas": {
    "A": "Lida como 255 elevado a 256, traz dois erros somados: base e expoente trocados (o 256 virou número de casas) e 255 cores em vez de 256, erro de quem conta 'de 0 a 255' e esquece que isso são 256 valores, porque o zero conta.",
-   "B": "127²⁵ acerta o expoente e erra a base: cada pixel tem 256 opções, sem descarte, e o total é 256²⁵.",
+   "B": "127²⁵ acerta o expoente e erra a base: 127 é só o código do cinza intermediário. Cada pixel tem 256 opções, e o total é 256²⁵.",
    "C": "Lida como 25 elevado a 25, usa o número de pixels nos dois lugares e perde a informação das cores. A base tem de ser o número de opções por pixel, que é 256.",
    "E": "Lida como 0 elevado a 256, que vale 0, porque toda potência de base zero com expoente positivo dá zero. Dizer que existem zero matrizes é um absurdo: pintar os 25 pixels todos da mesma cor já é uma matriz válida, e só aí já são 256 matrizes diferentes. É a alternativa de descarte da prova, feita para ser eliminada de imediato."
   },
@@ -33368,7 +33368,7 @@
    {
     "faz": "Confira pelo caminho das combinações",
     "conta": "C(6,1) + C(6,2) + C(6,3) + C(6,4) + C(6,5) + C(6,6) = 6 + 15 + 20 + 15 + 6 + 1 = 63",
-    "porque": "C(6, k) é o número de grupos de k cilindros escolhidos entre 6, sem ordem. Somar os grupos de 1, 2, …, 6 cilindros ligados é a mesma contagem feita de outro jeito: é a linha do 6 no triângulo de Pascal sem o primeiro 1, que representa justamente o caso de nenhum cilindro ligado. No enunciado, essa linha aparece com 10 no lugar do segundo 15; ela é simétrica: 1, 6, 15, 20, 15, 6, 1.",
+    "porque": "C(6, k) é o número de grupos de k cilindros escolhidos entre 6, sem ordem. Somar os grupos de 1, 2, …, 6 cilindros ligados é a mesma contagem feita de outro jeito: é a linha do 6 no triângulo de Pascal sem o primeiro 1, que representa justamente o caso de nenhum cilindro ligado. No triângulo do enunciado, é a última linha: 1, 6, 15, 20, 15, 6, 1.",
     "tipo": "calcular"
    }
   ],
@@ -33381,7 +33381,7 @@
    "E": "72 não confere: passa de 2⁶ = 64, o total de jeitos de ligar ou desligar 6 cilindros, então é impossível. O engano mais próximo é não descartar a configuração com tudo desligado (64, alternativa C)."
   },
   "armadilha": "Contar também a configuração com todos os cilindros desligados: 2⁶ = 64, alternativa C. Ela não é motorização: o motor estaria parado.",
-  "alerta": "A última linha do triângulo de Pascal impressa na prova traz 1 6 15 20 10 6 1; o quinto número deveria ser 15, já que a linha é simétrica. O erro não atrapalha a resolução, porque o caminho usado é 2⁶ − 1.",
+  "alerta": "",
   "nota_dif": "",
   "essencial": {
    "pede": "Quantas opções de motorização o motor oferece, ligando ou desligando seus cilindros.",

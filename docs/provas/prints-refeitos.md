@@ -1124,7 +1124,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2017) | 31 | 278973d0 | 745x480 | 700x1846 | texto comum do grupo, que faltava |
 | 2027-01-01 | protótipo (Fatec 2016/2) | 5 | 489813f1 | 745x377 | 700x2002 | texto comum do grupo, que faltava |
 | 2027-01-01 | protótipo (Fatec 2017/2) | 32 | 865aa9f8 | 745x566 | 700x1796 | texto comum do grupo, que faltava |
-| 2027-01-01 | protótipo (Unesp 2021) | 59 | Pd553662 | 700x1961 | 700x2257 | texto comum do grupo, que faltava |
+| 2027-01-01 | protótipo (Unesp 2021) | 59 | Pd553662 | 700x1961 | 700x1719 | texto comum do grupo, que faltava; refeito pelo caderno original (o PDF do cursinho trazia 10 no lugar de 15 no triângulo de Pascal) |
 | 2027-01-01 | protótipo (Unesp 2021) | 58 | Pf440dfb | 785x865 | 700x1328 | texto comum do grupo, que faltava |
 | 2027-01-01 | protótipo (Fatec 2017) | 30 | b4a718ae | 745x763 | 700x2117 | texto, gráfico ou figura do grupo, que faltavam (a questão estava fora do ar) |
 | 2027-01-01 | protótipo (Fatec 2017) | 32 | b4e59de5 | 745x527 | 700x1534 | texto comum do grupo, que faltava |
@@ -1149,3 +1149,10 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Unesp 2015) | 18 | Pf5c512a | 700x3020 | 700x2932 | última linha da folha, que estava cortada ou raspada na emenda |
 | 2027-01-01 | protótipo (Fatec 2015) | 52 | Pf5fd9d0 | 771x505 | 700x3209 | texto comum do grupo, que faltava |
 | 2027-01-01 | protótipo (Fatec 2014) | 50 | Pff3c449 | 700x2731 | 700x2587 | última linha da folha, que estava cortada ou raspada na emenda |
+| 2027-01-01 | upe-ssa3-2022 | 69 | P475c2bc7 | 1000x265 | 1000x295 | 15: 40,591,552,723; 15: 40,723,530,741 |
+| 2027-01-01 | ufu-2026 | 3 | P24cf47ff | 1000x654 | 1000x647 | 4: 26,447,572,800 |
+| 2027-01-01 | unicamp-2021-exh | 20 | P39098eda | 548x1800 | 1000x3108 | 8: 25,685,288,813; 8: 311,64,588,797 |
+| 2027-01-01 | ueg-2022-2 | 19 | P5586d5f8 | 1000x285 | 1000x287 | 13: 40,210,571,362 |
+| 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
+| 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
+| 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
