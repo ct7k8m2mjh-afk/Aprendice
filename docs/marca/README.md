@@ -1,12 +1,14 @@
 # Marca do Aprendice
 
+> **Aviso de 31/12/2026.** Registro de 02/11/2026. Não é estado de hoje. O logo, o ícone e as cores oficiais saem de `docs/identidade-visual/` (dono, 13/12/2026).
+
 Logotipo e animação de abertura usados no protótipo, separados do app para servir de referência.
 
 **Fonte de verdade no código:** `app-atual/design/marca/logo.json`:
 - `d` é o contorno preenchido do logotipo, com o miolo do "A" e do "d" preenchidos;
 - `t` são os traços da caneta usados na animação.
 
-O código da animação fica em `app-atual/design/shell.html`, no bloco "logotipo Aprendice". A arte original (letra cursiva) está em `app-atual/design/marca/aprendice.png`. O vetor redesenhado é a versão oficial.
+O código da animação fica em `app-atual/design/shell.html`, no bloco "logotipo Aprendice". A arte original (letra cursiva) está em `app-atual/design/marca/aprendice.png`. O vetor redesenhado é a versão oficial do protótipo. Desde 13/12/2026 (regra do dono, pasta IDENTIDADE VISUAL), o logo, o ícone e as cores oficiais do Aprendice saem de `docs/identidade-visual/`; esta pasta fica como referência do protótipo.
 
 ## Arquivos
 

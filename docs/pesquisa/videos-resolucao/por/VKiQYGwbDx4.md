@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=VKiQYGwbDx4 | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Questões  de  Verbos - Parte III
 
+> Nota de 22/12/2026: na Questão 47, "vires" é o futuro do subjuntivo de **ver** ("Se o vires, avisa-me"); de "vir" seria "vieres". A letra está certa.
+
 - Canal: Professor Victor Terra
 - Link: https://www.youtube.com/watch?v=VKiQYGwbDx4
 - Duração: 22 min

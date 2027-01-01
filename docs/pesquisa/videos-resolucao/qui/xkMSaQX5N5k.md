@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=xkMSaQX5N5k | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # RADIOATIVIDADE - FISSÃO e FUSÃO - Exercício Resolvido 01
 
+> Nota de 22/12/2026: só a bomba de Hiroshima era de urânio-235; a de Nagasaki era de plutônio-239. Nas duas houve fissão nuclear.
+
 - Canal: Exatasmente - Química com Prof. Bruno Carvalho
 - Link: https://www.youtube.com/watch?v=xkMSaQX5N5k
 - Duração: 6 min

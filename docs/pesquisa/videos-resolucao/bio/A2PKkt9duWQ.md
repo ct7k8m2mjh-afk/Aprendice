@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=A2PKkt9duWQ | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # exercicios sobre segunda lei de Mendel
 
+> Nota de 22/12/2026: há dois erros abaixo. Questão 9 (e "Teoria mobilizada"): pais afetados com filho normal indicam característica **dominante**, não recessiva; os pais são Aa, a visão normal é aa, e a conta 1/2 × 1/4 = 1/8 está certa. Questão 16: mãe aa × pai Aa dá 1/2 de visão normal, não 3/4; a conta certa é 1/2 × 1/2 × 3/4 = 3/16.
+
 - Canal: Como é bom ser nerd - Pura Física
 - Link: https://www.youtube.com/watch?v=A2PKkt9duWQ
 - Duração: 22 min

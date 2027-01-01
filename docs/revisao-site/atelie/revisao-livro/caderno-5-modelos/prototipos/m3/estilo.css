@@ -1,0 +1,480 @@
+/* Modelo 3 — Caderno Cornell (livro de revisão de Matemática do Aprendice). Protótipo: só computador (1280 a 1440), claro e escuro.
+   Tokens: os do site (app/src/estilo/base.css e a paleta da Matemática). Pauta de 30px em toda a folha:
+   toda linha de texto tem 30px de altura e desce o que falta para a linha de base cair em cima da pauta
+   (top = meia pauta − k × tamanho da letra; k vem das medidas de cada fonte). */
+@property --des { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:root {
+  --p: #1F3FA6; --c: #1F3FA6; --ink: #FFFFFF; --t: #1F3FA6; --s: #EEF4FF;
+  --tinta: #17181C; --lapis: #585B64; --fraco: #62656F; --campo-borda: #878A93;
+  --certo: #0A7550; --errado: #B3302A; --aviso: #8A6200;
+  --papel: color-mix(in srgb, var(--p) 3%, #FDFBFA); --folha: color-mix(in srgb, var(--p) 2.5%, #FFFEFC);
+  --folha2: color-mix(in srgb, var(--folha) 30%, var(--papel));
+  --linha: color-mix(in srgb, var(--tinta) 11%, var(--folha)); --borda2: color-mix(in srgb, var(--tinta) 18%, var(--folha));
+  --quadro: color-mix(in srgb, #3F7FD6 6%, var(--papel));
+  --cos: #B4501E; --sen: var(--c); --lima: #B6D312; --lima-tinta: #17181C;
+  --marca: color-mix(in srgb, var(--lima) 62%, transparent); --marca-cheia: color-mix(in srgb, var(--lima) 62%, var(--folha));
+  --mao-tinta: #1C2F74;
+  --toque: color-mix(in srgb, var(--tinta) 7%, transparent); --toque2: color-mix(in srgb, var(--tinta) 12%, transparent);
+  /* o caderno */
+  --pauta-cor: color-mix(in srgb, var(--tinta) 12%, var(--folha));
+  --pauta-forte: color-mix(in srgb, var(--tinta) 24%, var(--folha));
+  --fio: color-mix(in srgb, var(--c) 52%, var(--folha)); --veu: color-mix(in srgb, var(--c) 4.5%, var(--folha));
+  --capa: color-mix(in srgb, var(--p) 84%, #0A0B0E); --capa-borda: color-mix(in srgb, var(--p) 60%, #0A0B0E);
+  --linha-costura: color-mix(in srgb, var(--c) 78%, var(--folha)); --furo: color-mix(in srgb, var(--tinta) 42%, var(--folha));
+  --tira: color-mix(in srgb, var(--c) 5%, var(--folha)); --tira-borda: color-mix(in srgb, var(--c) 24%, var(--folha));
+  --tira-traco: color-mix(in srgb, var(--c) 13%, var(--folha)); --tira-pauta: color-mix(in srgb, var(--tinta) 11%, var(--tira));
+  --fonte: 'Familjen Grotesk', 'Inter Tight Grego', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --titulo: 'Inter Tight', 'Inter Tight Grego', 'Familjen Grotesk', system-ui, sans-serif;
+  --mao: 'Kalam', 'Caveat', 'Segoe Print', cursive;
+  --escrita: 'Dancing Script', var(--fonte);
+  /* medidas da folha */
+  --pauta: 30px; --y0: 42px; --pe: 46px;
+  --deixa: 236px; --mg-f: 22px; --mg-d: 30px;
+  --fs: 17px; --fs-perg: 19.5px; --fs-deixa: 15.5px; --fs-apoio: 14.5px; --fs-tit: 25px; --fs-mao: 28px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --c: #6B93F6; --ink: #17181C; --t: #6B93F6; --s: #1D2C51;
+  --tinta: #EDEEF1; --lapis: #A3A6B0; --fraco: #8C8F99; --campo-borda: #666A74;
+  --certo: #2FD39A; --errado: #FF7B6B; --aviso: #F5C451;
+  --papel: color-mix(in srgb, var(--p) 4%, #0A0B0E); --folha: color-mix(in srgb, var(--p) 5%, #121417);
+  --folha2: color-mix(in srgb, var(--tinta) 4%, var(--folha));
+  --linha: color-mix(in srgb, var(--tinta) 7%, var(--folha)); --borda2: color-mix(in srgb, var(--tinta) 13%, var(--folha));
+  --quadro: color-mix(in srgb, #8DB4E2 4%, var(--papel));
+  --cos: #F0A06A; --marca: color-mix(in srgb, var(--lima) 38%, transparent); --marca-cheia: color-mix(in srgb, var(--lima) 38%, var(--folha));
+  --mao-tinta: color-mix(in srgb, var(--c) 50%, var(--tinta));
+  --fio: color-mix(in srgb, var(--c) 58%, var(--folha)); --veu: color-mix(in srgb, var(--c) 6%, var(--folha));
+  --capa: color-mix(in srgb, var(--p) 46%, #0A0B0E); --capa-borda: color-mix(in srgb, var(--p) 62%, #0A0B0E);
+  --tira: color-mix(in srgb, var(--c) 9%, var(--folha)); --tira-borda: color-mix(in srgb, var(--c) 32%, var(--folha));
+  --tira-traco: color-mix(in srgb, var(--c) 22%, var(--folha)); --tira-pauta: color-mix(in srgb, var(--tinta) 9%, var(--tira));
+  color-scheme: dark;
+}
+@media (max-width: 1399px) {
+  :root { --deixa: 182px; --mg-f: 18px; --mg-d: 24px; --fs: 16px; --fs-perg: 18px; --fs-deixa: 15px; --fs-tit: 23px; --fs-mao: 27px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--tinta);
+  background-color: var(--papel);
+  background-image: linear-gradient(to right, var(--quadro) 1px, transparent 1px), linear-gradient(to bottom, var(--quadro) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+  font: 400 var(--fs)/1.5 var(--fonte); -webkit-font-smoothing: antialiased; font-synthesis: none;
+}
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ol, ul { list-style: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.sr { position: absolute; width: 0; height: 0; overflow: hidden; white-space: nowrap; }
+::selection { background: color-mix(in srgb, var(--c) 28%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--borda2) transparent; }
+
+/* ================= topo (56px, como o livro que está no ar) ================= */
+.topo { height: 56px; flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 440px) minmax(0, 1fr); align-items: center; gap: 24px; padding: 0 28px; border-bottom: 1px solid var(--linha); background: var(--papel); position: relative; z-index: 30; }
+@media (max-width: 1399px) { .topo { grid-template-columns: minmax(0, 1fr) minmax(240px, 360px) 360px; gap: 18px; } }
+.trilha { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; color: var(--lapis); white-space: nowrap; }
+.trilha a { text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: 8px; }
+.trilha a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.trilha svg { flex: none; width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trilha .sep { stroke: var(--fraco); }
+.trilha .nome { font-family: var(--escrita); font-weight: 700; font-size: 27px; line-height: 1; color: var(--t); position: relative; top: 1px; }
+.trilha .fim { color: var(--tinta); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.busca { position: relative; display: flex; align-items: center; }
+.busca > svg { position: absolute; left: 13px; width: 17px; height: 17px; fill: none; stroke: var(--lapis); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.busca input { width: 100%; height: 40px; padding: 0 42px 0 40px; border: 1px solid var(--borda2); border-radius: 10px; background: var(--folha); color: var(--tinta); font: 500 15px var(--fonte); }
+.busca input::placeholder { color: var(--fraco); }
+.busca input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.busca kbd { position: absolute; right: 11px; font: 600 13.5px/1 var(--fonte); color: var(--fraco); border: 1px solid var(--borda2); border-radius: 5px; padding: 3px 7px; pointer-events: none; }
+.ferr { display: flex; justify-content: flex-end; gap: 8px; position: relative; }
+.bt { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--borda2); border-radius: 10px; background: transparent; font: 600 14.5px var(--fonte); color: var(--tinta); white-space: nowrap; text-decoration: none; }
+.bt:hover { border-color: var(--tinta); }
+.bt-tema { color: var(--lapis); }
+.sumario { position: absolute; top: 48px; right: 0; width: 372px; background: var(--folha); border: 1px solid var(--borda2); border-radius: 12px; padding: 8px 0; z-index: 40; }
+.sumario h2 { padding: 10px 18px 4px; font: 600 13.5px/1.2 var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--t); }
+.sumario button { display: grid; grid-template-columns: 58px 1fr; gap: 0 4px; align-items: baseline; width: 100%; padding: 9px 18px; border: 0; background: none; text-align: left; }
+.sumario button:hover, .sumario button[aria-current='true'] { background: var(--toque); }
+.sumario .n { font: 800 15px/1 var(--titulo); color: var(--c); font-variant-numeric: tabular-nums; }
+.sumario b { font: 700 16.5px/1.25 var(--titulo); letter-spacing: -.01em; }
+.sumario small { grid-column: 2; font-size: 13.5px; line-height: 1.35; color: var(--lapis); }
+
+/* ================= mesa, caderno e abas ================= */
+.palco { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px 12px; outline: 0; }
+.mesa { display: flex; align-items: flex-start; width: 100%; max-width: 1460px; }
+.caderno {
+  position: relative; flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 4px 6px 5px; border-radius: 9px; background: var(--capa); border: 1px solid var(--capa-borda);
+  --fx: 4; --alt: calc(var(--y0) + var(--n) * var(--pauta) + var(--fx) * var(--pauta) + var(--pe));
+}
+.abas { flex: none; width: 50px; margin-left: 10px; padding: 14px 0 0; display: flex; flex-direction: column; gap: 3px; }
+.aba { position: relative; flex: none; height: 38px; width: 38px; border: 1px solid var(--borda2); border-left: 0; border-radius: 0 9px 9px 0; background: var(--folha2); color: var(--lapis); font: 700 15px/1 var(--titulo); padding: 0; font-variant-numeric: tabular-nums; transition: width .16s; }
+.aba.txt { height: auto; padding: 10px 0; }
+.aba.txt > span { writing-mode: vertical-rl; font: 600 13.5px/1 var(--fonte); }
+.aba:hover { width: 44px; color: var(--tinta); }
+.aba.ok { background: var(--s); color: var(--t); border-color: color-mix(in srgb, var(--c) 40%, var(--borda2)); }
+.aba.dep { color: var(--cos); border-color: var(--cos); }
+.aba[aria-current='true'] { width: 48px; background: var(--c); color: var(--ink); border-color: var(--c); }
+.aba[aria-disabled='true'] { cursor: default; }
+.aba-sep { flex: none; height: 8px; }
+.baixa .abas { padding-top: 6px; gap: 2px; }
+.baixa .aba:not(.txt) { height: 29px; }
+.baixa .aba.txt { padding: 6px 0; }
+.baixa .aba-sep { height: 4px; }
+
+/* ================= a folha Cornell ================= */
+.pag {
+  --pauta: 30px; --pauta-y0: 42px;
+  position: relative; min-width: 0; height: var(--alt); display: flex; flex-direction: column; background: var(--folha);
+}
+.pag.esq { border-radius: 4px 0 0 4px; }
+.pag.dir { border-radius: 0 4px 4px 0; }
+/* fio do cabeçalho (é a 1.ª pauta: o título senta nele) e fio vertical da coluna das perguntas */
+.pag::before { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: var(--y0); height: 1.5px; background: var(--fio); pointer-events: none; }
+.pag::after { content: ''; position: absolute; z-index: 3; top: var(--y0); height: calc(var(--n) * var(--pauta)); width: 1.5px; background: var(--fio); pointer-events: none; }
+.pag.esq::after { left: calc(var(--deixa) - 1px); }
+.pag.dir::after { right: calc(var(--deixa) - 1px); }
+/* a coluna das perguntas leva um véu um pouco mais forte da matéria: as três regiões ficam nítidas sem precisar de caixa */
+.pag .veu { position: absolute; z-index: 0; top: calc(var(--y0) + 1px); height: calc(var(--n) * var(--pauta) - 1px); width: calc(var(--deixa) - 1px); background: var(--veu); pointer-events: none; }
+.pag.esq .veu { left: 0; } .pag.dir .veu { right: 0; }
+/* página que rola: a última pauta fica para o "continua". A janela mostra 8px abaixo da última linha à vista (a perna do g e o
+   denominador da fração da frase cabem) e a rolagem total fica múltipla da pauta (a caixa da última linha não passa do rolo) */
+.corpo.rola { height: calc((var(--n) - 1) * var(--pauta) + 8px); margin-bottom: calc(var(--pauta) - 8px); }
+.corpo.rola .rolo { padding-bottom: 8px; overflow-y: clip; }
+/* o que ficaria partido na dobra (conta com fração, linha alta da tabela) some até caber inteiro */
+.na-dobra { visibility: hidden; }
+
+.cab { flex: none; height: var(--y0); padding: 12px var(--mg-d) 0 var(--mg-f); display: flex; align-items: flex-start; gap: 16px; }
+.dir .cab { padding: 12px var(--mg-f) 0 var(--mg-d); }
+.cab > .t { white-space: nowrap; }
+.cab .cresce { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cab .livre { margin-left: auto; display: flex; align-items: center; gap: 8px; height: 30px; flex: none; }
+
+.corpo {
+  flex: none; height: calc(var(--n) * var(--pauta) + 10px); margin-bottom: -10px; z-index: 1; overflow-x: hidden; overflow-y: auto; position: relative; outline-offset: -3px;
+  background-image: linear-gradient(to bottom, var(--pauta-cor) 0, var(--pauta-cor) 1px, transparent 1px);
+  background-size: 100% var(--pauta); background-attachment: local; scrollbar-width: none;
+}
+.corpo::-webkit-scrollbar { display: none; }
+.rolo { padding-bottom: 10px; }
+.mais { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--fx) * var(--pauta) + var(--pe) + 1.5px); transform: translateX(-50%); height: 20px; padding: 0 11px 0 9px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borda2); border-radius: 999px; background: var(--folha); font: 600 13.5px/1 var(--fonte); color: var(--tinta); }
+.mais svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.esq .mais { margin-left: calc(var(--deixa) / 2); }
+.dir .mais { margin-left: calc(var(--deixa) / -2); }
+
+/* um par: a deixa (pergunta, palavra-chave, rótulo) e a anotação dela */
+.par { position: relative; display: grid; grid-template-columns: var(--deixa) minmax(0, 1fr); }
+.dir .par { grid-template-columns: minmax(0, 1fr) var(--deixa); }
+.dir .par > .deixa { order: 2; }
+.deixa { min-width: 0; padding: 0 14px 0 var(--mg-f); }
+.dir .deixa { padding: 0 var(--mg-f) 0 15px; }
+.nota { min-width: 0; padding: 0 var(--mg-d) 0 17px; }
+.dir .nota { padding: 0 16px 0 var(--mg-d); }
+.par.fio::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--pauta-forte); pointer-events: none; }
+/* bloco logo embaixo de uma figura sem folga: o fio fica só na coluna das perguntas (o círculo encosta na pauta comum, não no fio) */
+.esq .par.fio.sob-fig::before { right: auto; width: var(--deixa); }
+.dir .par.fio.sob-fig::before { left: auto; width: var(--deixa); }
+.vago, .lin { height: var(--pauta); }
+.junto .vago, .junto-d .deixa .vago { display: none; }
+.pn { font-family: var(--titulo); font-weight: 800; color: var(--c); margin-right: .55em; font-variant-numeric: tabular-nums; }
+.aqui { font: 400 var(--fs-apoio) var(--fonte); color: var(--lapis); letter-spacing: 0; }
+.viz { color: var(--lapis); }
+
+/* faixa do resumo (4 pautas) e pé */
+.faixa {
+  flex: none; height: calc(var(--fx) * var(--pauta)); position: relative; display: grid; grid-template-columns: var(--deixa) minmax(0, 1fr);
+  background-image: linear-gradient(to bottom, var(--pauta-cor) 0, var(--pauta-cor) 1px, transparent 1px); background-size: 100% var(--pauta);
+}
+.dir .faixa { grid-template-columns: minmax(0, 1fr) var(--deixa); }
+.dir .faixa > .fx-rot { order: 2; }
+.faixa::before { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 6.5px; border-top: 1.5px solid var(--fio); border-bottom: 1.5px solid var(--fio); pointer-events: none; }
+.fx-rot { min-width: 0; padding: 0 14px 0 var(--mg-f); }
+.dir .fx-rot { padding: 0 var(--mg-f) 0 15px; }
+.fx-c { min-width: 0; padding: 0 var(--mg-d) 0 17px; position: relative; }
+.dir .fx-c { padding: 0 16px 0 var(--mg-d); }
+.pe { flex: none; height: var(--pe); position: relative; padding: 0 var(--mg-d) 0 var(--mg-f); display: flex; align-items: flex-start; gap: 14px; }
+.dir .pe { padding: 0 var(--mg-f) 0 var(--mg-d); }
+.pe::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--pauta-cor); }
+.pe > .t { white-space: nowrap; }
+.pe > * { flex-shrink: 0; }
+.pe .livre { display: flex; align-items: center; gap: 10px; height: var(--pe); }
+.pe .empurra { margin-left: auto; }
+
+/* ================= costura (o meio do caderno): um fio fino e os pontos da linha, sem sombra ================= */
+.costura { position: absolute; z-index: 6; left: 50%; top: 4px; bottom: 5px; width: 14px; margin-left: -7px; pointer-events: none; }
+.costura svg { display: block; width: 14px; height: 100%; overflow: visible; }
+.costura .dobra { stroke: var(--borda2); stroke-width: 1; }
+.costura .ponto { stroke: var(--linha-costura); stroke-width: 2.2; stroke-linecap: round; }
+.costura .furo { fill: var(--furo); }
+
+/* ================= texto na pauta ================= */
+/* Onde a linha de base cai dentro de uma linha de 30px: o navegador arredonda a subida (a) e a descida (d) da fonte para px
+   inteiros e põe a metade de baixo da sobra da entrelinha (medido nas três fontes, de 13,5 a 28px: bate em todos os tamanhos).
+   --assenta é o que falta descer para a base encostar na pauta. Sem round() no navegador, vale a conta aproximada (k). */
+.t, .campo { --lh: var(--pauta); --assenta: calc(var(--lh) / 2 - var(--k) * 1em); }
+@supports (top: round(down, 1px, 1px)) {
+  .t, .campo { --sobe: round(calc(var(--a) * 1em), 1px); --desce: round(calc(var(--d) * 1em), 1px);
+    --assenta: calc(var(--lh) - round(down, calc((var(--lh) - var(--sobe) - var(--desce)) / 2), 1px) - var(--sobe)); }
+}
+.t { margin: 0; line-height: var(--lh); position: relative; top: var(--assenta); --des: calc(var(--pauta) / 2 - var(--k) * 1em); }
+.t * { line-height: 0; }   /* nada dentro da linha abre a entrelinha: quem manda é a pauta */
+.ft { font-family: var(--fonte); --k: .40; --a: 1.025; --d: .225; }
+.fi { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; }
+.fm { font-family: var(--mao); --k: .33; --a: .96; --d: .30; font-weight: 500; font-size: var(--fs-mao); color: var(--mao-tinta); font-variant-numeric: normal; white-space: nowrap; }
+.tx { font-size: var(--fs); color: var(--tinta); text-wrap: pretty; }
+.tx b { font-weight: 700; }
+.tit { font-size: var(--fs-tit); font-weight: 800; letter-spacing: -.022em; color: var(--tinta); }
+.tit .num { color: var(--c); margin-right: .42em; font-variant-numeric: tabular-nums; }
+.perg { font-size: var(--fs-perg); font-weight: 600; letter-spacing: -.012em; color: var(--tinta); text-wrap: pretty; }
+/* a pergunta (letra grande) pode usar 5px da margem de dentro da coluna: "sen 150°" fica junto sem pedir uma linha a mais */
+.deixa > .perg { margin-right: -5px; }
+.chave { font-size: var(--fs-deixa); font-weight: 600; color: var(--tinta); text-wrap: pretty; }
+.chave .n { font-family: var(--titulo); font-weight: 800; color: var(--c); margin-right: .5em; font-variant-numeric: tabular-nums; }
+.apoio { font-size: var(--fs-apoio); color: var(--lapis); text-wrap: pretty; }
+.apoio b, .apoio strong { color: var(--tinta); font-weight: 600; }
+.apoio b.pn { font-weight: 800; color: var(--c); }   /* o número do passo do exemplo é igual aos outros números de lista */
+.rot { font-size: 13.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--t); }
+.rot.alerta { color: var(--errado); }
+.rot .lapis-ic { display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.folio { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 800; font-size: 15px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.forte { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 700; font-size: calc(var(--fs) + .5px); letter-spacing: -.01em; color: var(--tinta); }
+.formula { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 800; font-size: 23px; letter-spacing: -.01em; color: var(--tinta); white-space: nowrap; }
+.guarde { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 700; font-size: calc(var(--fs) + 1.5px); letter-spacing: -.012em; color: var(--tinta); text-wrap: pretty; }
+.marca { background: var(--marca); padding: 0 .14em; margin: 0 -.14em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cor-cos { color: var(--cos); } .cor-sen { color: var(--sen); }
+.liga { text-decoration: underline; text-decoration-color: var(--borda2); text-underline-offset: 4px; cursor: pointer; border-radius: 3px; }
+.liga:hover { text-decoration-color: currentColor; }
+a.cheio { text-decoration: none; display: block; border-radius: 3px; }
+a.cheio:hover .forte { text-decoration: underline; text-underline-offset: 4px; }
+
+/* letra à mão dentro de uma frase */
+.mao { font-family: var(--mao); font-weight: 500; font-size: calc(var(--fs-mao) - 2px); color: var(--mao-tinta); white-space: nowrap; font-variant-numeric: normal; padding: 0 .08em; }
+.gl { display: inline-block; width: .54em; height: .46em; vertical-align: -.02em; margin: 0 .04em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; overflow: visible; }
+.sobre { position: relative; }
+.sobre::after { content: ''; position: absolute; left: .02em; right: .02em; top: .25em; border-top: 2px solid currentColor; border-radius: 1px; }
+
+/* fração empilhada. Na frase: pequena (0,78 do texto, nunca menor que 13,5px), com a barra no eixo do "=" e do "−" da letra
+   em volta, como na fração impressa: o numerador fica por cima e o denominador desce abaixo da linha de base como a perna do
+   g ou do p (uns 7px), sem encostar na linha de baixo. Caixa de altura zero: não abre a entrelinha, quem manda é a pauta.
+   --eixo é a altura do eixo na letra de quem tem a fração (Familjen 0,325em; Inter Tight 0,295em), medida em px nesse
+   elemento e herdada pela fração; 1,9px é onde o meio da barra cai, sem deslocamento, em relação à linha de base. */
+@property --eixo { syntax: '<length>'; inherits: true; initial-value: 5px; }
+.ft, .apoio, .leit, .ang small { --eixo: .325em; }
+.fi, .forte, .guarde, .formula, .ang, .folio { --eixo: .295em; }
+.fr { --fr-l: .92; display: inline-flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 0; vertical-align: baseline; position: relative; top: calc(-1 * var(--eixo) - 1.9px); margin: 0 .2em; font-size: max(.78em, 13.5px); line-height: var(--fr-l); white-space: nowrap; font-weight: inherit; }
+.fr > span { display: block; padding: 0 .2em; line-height: var(--fr-l); }
+.apoio .fr, .ang small .fr { font-size: max(.93em, 13.5px); }
+.leit .fr { font-size: max(.87em, 13.5px); }
+.guarde .fr, .forte .fr { font-size: 13.5px; }
+/* raiz dentro da fração da frase: sem margem negativa (cabe na linha justa). Na conta à mão a raiz mantém a margem dela
+   (as barras de 1/2 e de √3/2 ficam na mesma altura e o sublinhado da resposta passa por baixo dos denominadores) */
+.fr:not(.fm .fr, .mao .fr) .rz { margin-top: 0; margin-bottom: 0; } .fr:not(.fm .fr, .mao .fr) .rz > span:not(.rz-l) { padding-top: .02em; line-height: .84; }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; }
+/* o denominador desce sobre a pauta: a linha para atrás dele (como um fio interrompido pelo texto), em vez de riscá-lo.
+   --fundo é a cor do papel embaixo: a folha nas anotações e na faixa, o véu na coluna das perguntas */
+.fr:not(.fm .fr, .mao .fr, .tab .fr) { z-index: 1; }   /* fica por cima do fio do par de baixo, que também para atrás dele */
+.fr:not(.fm .fr, .mao .fr, .tab .fr) > span:last-child { background: var(--fundo, var(--folha)); }
+.corpo .deixa { --fundo: var(--veu); }
+/* fração no marca-texto (Guarde): pintada inteira, num bloco só, na mesma cor do marca-texto sobre a folha. O --fundo do denominador
+   (a regra de cima, que ganha por especificidade) passa a ser a própria cor do marca-texto: nada de buraco da cor do papel na faixa */
+.marca { --fundo: var(--marca-cheia); }
+.marca .fr { align-items: stretch; }
+.marca .fr > span { text-align: center; background: var(--marca-cheia); }
+.marca .fr > span:first-child { border-radius: 2px 2px 0 0; padding-top: 1px; margin-top: -1px; }
+.marca .fr > span:last-child { border-radius: 0 0 2px 2px; padding-bottom: 1px; }
+/* Na conta à mão: duas pautas. O numerador senta na pauta junto com o resto da conta, a barra é traçada em cima da pauta e o
+   denominador fica logo abaixo. O apoio .st abre exatamente uma pauta a mais na linha que tem fração. */
+.fm .fr, .mao .fr { justify-content: flex-start; vertical-align: baseline; top: 0; margin: 0 .12em; font-size: .94em; line-height: 1; }
+.fm .fr > span, .mao .fr > span { padding: 0 .16em; }
+.fm .fr > span:first-child, .mao .fr > span:first-child { line-height: .66em; border-bottom: 2px solid currentColor; }
+.fm .fr > span:last-child, .mao .fr > span:last-child { line-height: 1; margin-top: -.1em; }
+.st { display: inline-block; width: 0; height: calc(2 * var(--pauta)); vertical-align: top; }
+/* raiz: o traço de cima sai da ponta do sinal */
+.rz { display: inline-flex; align-items: stretch; white-space: nowrap; vertical-align: baseline; margin: -.5em .05em; line-height: 1; }
+.rz-s { width: .5em; height: auto; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.rz-s path { vector-effect: non-scaling-stroke; }
+.rz > span:not(.rz-l) { align-self: baseline; border-top: 1.5px solid currentColor; padding: .1em .12em 0 .05em; line-height: .9; }
+.fm .rz-s, .mao .rz-s, .fm .rz > span:not(.rz-l), .mao .rz > span:not(.rz-l) { stroke-width: 2; border-top-width: 2px; }
+.rz-l { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ================= tiras de papel (anotação coberta) ================= */
+.bl { position: relative; }
+/* A tira é uma faixa de papel por cima da anotação: a pauta da folha continua passando por ela (alinhada com a da página), e um
+   "Abrir" discreto fica sempre no canto, sentado na 1.ª linha. Não é caixa vazia: é papel pautado dobrado sobre o que está escrito. */
+.tira { display: none; position: absolute; z-index: 2; inset: 7px -8px 3px -9px; border: 1px solid var(--tira-borda); border-radius: 2px; padding: 0 12px; flex-direction: row-reverse; align-items: flex-start; justify-content: flex-start; gap: 7px;
+  background-color: var(--tira); background-origin: border-box; background-repeat: repeat;
+  background-image: linear-gradient(to bottom, var(--tira-pauta) 0, var(--tira-pauta) 1px, transparent 1px); background-size: 100% var(--pauta); background-position: 0 calc(var(--pauta) - 7px);
+  font: 600 13.5px/1 var(--fonte); color: var(--lapis); }
+.tira svg { width: 16px; height: 16px; flex: none; margin-top: 10.5px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tira span { margin-top: 9.75px; }   /* linha de base na 1.ª pauta da tira (23px abaixo do topo dela) */
+.tira:hover, .tira:focus-visible { border-color: var(--c); color: var(--t); }
+/* tira de uma pauta só (fórmula, resposta de uma linha, Guarde): a faixa de papel tem 20px; o "Abrir" fica no meio dela */
+.tira.uma { align-items: center; } .tira.uma span, .tira.uma svg { margin-top: 0; }
+/* a tira do Guarde já tem o botão "Comparar" ao lado: o rótulo dela só aparece com o mouse em cima ou no foco */
+.bl.g > .tira span, .bl.g > .tira svg { opacity: 0; transition: opacity .12s; }
+.bl.g > .tira:hover span, .bl.g > .tira:focus-visible span, .bl.g > .tira:hover svg, .bl.g > .tira:focus-visible svg { opacity: 1; }
+.bl.coberta > .tira { display: flex; }
+/* bloco logo embaixo de uma linha com fração de frase (o denominador desce uns 7px abaixo da pauta): a tira começa 5px mais abaixo,
+   para não encostar no denominador; o "Abrir" e a pauta da tira continuam no mesmo lugar da página */
+.par.sob-frac > .nota > .bl > .tira { top: 12px; background-position: 0 calc(var(--pauta) - 12px); }
+.par.sob-frac > .nota > .bl > .tira:not(.uma) span { margin-top: 4.75px; }
+.par.sob-frac > .nota > .bl > .tira:not(.uma) svg { margin-top: 5.5px; }
+.par.sob-frac > .nota > .bl > .tira.uma { top: 11px; }
+/* o Guarde coberto ocupa uma pauta só (a tira não conta quantas linhas ele tem): o resumo do aluno fica com pelo menos 2 linhas,
+   também na janela baixa, em que a faixa tem 3 pautas. No Comparar, o Guarde abre as linhas dele. */
+.bl.g.coberta { height: var(--pauta); }
+.bl.coberta > :not(.tira) { visibility: hidden; }
+.par.tem-tira > .deixa { cursor: pointer; }
+.caderno:not(.lembrar) .par:has(> .nota > .bl.coberta) .dica { visibility: hidden; }
+.par.tem-tira > .deixa:focus-visible { outline: 2px solid var(--tinta); outline-offset: -3px; }
+.par.tem-tira > .deixa:hover .chave, .par.tem-tira > .deixa:hover .perg, .par.tem-tira > .deixa:hover .apoio { text-decoration: underline; text-decoration-color: var(--borda2); text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bl.abre > :not(.tira) { animation: surge .34s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes surge { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+
+/* ================= campos na pauta ================= */
+.campo { display: block; position: relative; z-index: 1; width: 100%; height: calc(var(--lin, 3) * var(--pauta) + 10px); margin: 0 0 -10px; border: 0; border-radius: 3px; resize: none; background: transparent; overflow: hidden;
+  font: 400 var(--fs)/var(--pauta) var(--fonte); --k: .40; --a: 1.025; --d: .225; color: var(--tinta); padding: var(--assenta) 2px 0; outline-offset: 2px; }
+.campo::placeholder { color: var(--fraco); opacity: 1; }
+#resumo { overflow-y: hidden; padding-bottom: 2px; }   /* 2px a mais: a rolagem de pauta em pauta alcança a última linha */
+.campo:focus-visible { outline: 2px solid var(--tinta); }
+
+/* ================= botões ================= */
+.bt-ir { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--c); color: var(--ink); font: 600 15.5px/1 var(--fonte); white-space: nowrap; text-decoration: none; transition: background .15s; }
+.bt-ir svg { width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+.bt-ir:hover { background: color-mix(in srgb, var(--c) 86%, var(--tinta)); }
+.bt-ir:hover svg { transform: translateX(3px); }
+.bt-2 { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px; border: 0; border-radius: 10px; background: var(--toque); font: 600 15px/1 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.bt-2:hover { background: var(--toque2); }
+.mini { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid var(--borda2); border-radius: 9px; background: var(--folha); font: 600 13.5px/1 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.mini:hover { border-color: var(--tinta); }
+.mini svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mini#esconder[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: var(--ink); }
+.nq { white-space: nowrap; }
+.lk { border: 0; background: none; padding: 0; font: 500 14.5px/1 var(--fonte); color: var(--lapis); text-decoration: underline; text-decoration-color: var(--borda2); text-underline-offset: 4px; white-space: nowrap; }
+.lk:hover { color: var(--tinta); text-decoration-color: var(--tinta); }
+.tecla { display: inline-flex; align-items: center; gap: 6px; font: 600 13.5px/1 var(--fonte); color: var(--fraco); white-space: nowrap; }
+.tecla kbd { font: inherit; border: 1px solid var(--borda2); border-radius: 5px; padding: 4px 7px; display: inline-flex; align-items: center; }
+.tecla kbd svg { width: 12px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* trilho dos passos e miniatura do mapa */
+.trilho { display: inline-flex; align-items: center; gap: 4px; }
+.trilho i { width: 9px; height: 4px; border-radius: 2px; background: var(--borda2); }
+.trilho i.feito { background: color-mix(in srgb, var(--c) 55%, var(--folha)); }
+.trilho i.atual { width: 18px; background: var(--c); }
+.minimapa { display: block; overflow: visible; }
+.minimapa path { fill: none; stroke: var(--borda2); stroke-width: 1.5; }
+.minimapa a circle { fill: var(--folha); stroke: color-mix(in srgb, var(--tinta) 45%, var(--folha)); stroke-width: 1.4; }
+.minimapa a.ok circle { fill: color-mix(in srgb, var(--c) 55%, var(--folha)); stroke: var(--c); }
+.minimapa a.atual circle { fill: var(--c); stroke: var(--tinta); stroke-width: 2; }
+.minimapa a:hover circle { stroke: var(--tinta); }
+
+/* ================= figuras ================= */
+.fig { position: relative; display: block; }
+.fig svg { display: block; overflow: visible; }
+.ciclo svg { -webkit-user-select: none; user-select: none; }
+.ciclo.arrastavel svg { cursor: grab; touch-action: none; }
+.c-eixo { stroke: color-mix(in srgb, var(--tinta) 44%, var(--folha)); stroke-width: 1.5; }
+.c-circ { fill: none; stroke: var(--tinta); stroke-width: 2.4; }
+.c-quad { fill: transparent; transition: fill .3s; } .c-quad.on { fill: color-mix(in srgb, var(--c) 13%, transparent); }
+.c-t { font: 600 14px var(--fonte); fill: var(--lapis); }
+.c-t.c-cos { fill: var(--cos); } .c-t.c-sen { fill: var(--sen); }
+.c-q { font-size: 14.5px; fill: var(--fraco); } .c-n { font-size: 13.5px; }
+.c-not circle { fill: var(--lapis); }
+.c-arco { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; } .c-arco.c-grosso { stroke-width: 7; opacity: .75; } .c-arcoR { stroke: var(--lima); stroke-width: 8; }
+.c-raio { stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; }
+.c-tri { fill: color-mix(in srgb, var(--c) 11%, transparent); stroke: none; }
+.c-lcos { stroke: var(--cos); stroke-width: 5.5; stroke-linecap: round; } .c-lsen { stroke: var(--sen); stroke-width: 5.5; stroke-linecap: round; }
+.c-pj { stroke: var(--lapis); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.c-P { fill: var(--c); stroke: var(--folha); stroke-width: 3; } .c-P:focus { outline: none; } .c-P:focus-visible { outline: none; stroke: var(--tinta); }
+.c-A { fill: var(--tinta); }
+.c-rp { font: 700 16px var(--titulo); fill: var(--tinta); } .c-um { font: 700 15px var(--titulo); fill: var(--tinta); }
+.c-esp line { stroke: var(--lapis); stroke-width: 2; stroke-dasharray: 3 5; } .c-esp circle { fill: var(--folha); stroke: var(--lapis); stroke-width: 2.5; } .c-esp .c-liga { stroke: var(--lima); stroke-width: 2.5; stroke-dasharray: none; }
+.ang { font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 700; font-size: 22px; letter-spacing: -.01em; color: var(--tinta); white-space: nowrap; }
+.ang small { font: 400 var(--fs-apoio) var(--fonte); color: var(--lapis); letter-spacing: 0; }
+.leit { font-size: 15.5px; color: var(--lapis); white-space: nowrap; }
+.leit b { color: var(--tinta); font-weight: 700; }
+.leit.cor-cos, .leit.cor-cos b { color: var(--cos); } .leit.cor-sen, .leit.cor-sen b { color: var(--sen); }
+/* sem a pauta vaga embaixo da legenda (janela baixa, legenda de 5 linhas), "Tocar de novo" fica no canto de baixo da figura, à direita
+   do círculo, na última pauta do desenho (longe do fio do cabeçalho e do botão "Esconder as anotações") */
+.fig .mini.tocar { position: absolute; right: -6px; bottom: 2px; height: 26px; padding: 0 9px; border-radius: 8px; }
+.fig .mini.tocar svg { width: 15px; height: 15px; }
+.p-fig > .deixa { position: relative; }
+.tocar-lin { position: absolute; height: var(--pauta); display: flex; align-items: center; }
+.tocar-lin .mini.tocar { position: static; height: 26px; padding: 0 9px; border-radius: 8px; }
+.tocar-lin .mini.tocar svg { width: 15px; height: 15px; }
+
+/* barra de frações (tópico) */
+.barra { display: flex; align-items: flex-start; gap: 14px; height: var(--pauta); }
+.barra svg { flex: none; }
+.barra .cel { fill: var(--folha); stroke: color-mix(in srgb, var(--tinta) 55%, var(--folha)); stroke-width: 1.2; }
+.barra .a { fill: var(--c); stroke: var(--folha); } .barra .b { fill: var(--cos); stroke: var(--folha); } .barra .d { fill: color-mix(in srgb, var(--tinta) 62%, var(--folha)); stroke: var(--folha); }
+.barra .moldura { fill: none; stroke: var(--tinta); stroke-width: 1.6; }
+.cor-a { color: var(--c); } .cor-b { color: var(--cos); } .cor-d { color: color-mix(in srgb, var(--tinta) 78%, var(--folha)); }
+.pt { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; background: currentColor; }
+
+/* níveis das questões */
+.niveis { display: inline-flex; gap: 3px; vertical-align: 1px; margin-right: 10px; }
+.niveis i { height: 8px; border-radius: 2px; background: var(--c); }
+.niveis i:nth-child(2) { background: color-mix(in srgb, var(--c) 62%, var(--folha)); } .niveis i:nth-child(3) { background: color-mix(in srgb, var(--c) 34%, var(--folha)); }
+
+/* tabela na pauta */
+.tab { display: grid; }
+.tab .t { text-align: center; white-space: nowrap; font-size: 16px; }
+.tab .cabc { font-weight: 600; color: var(--lapis); }
+.tab .rotl { text-align: left; font-weight: 700; color: var(--t); }
+.tab .on { color: var(--t); font-weight: 700; }
+.tab .alta { padding-bottom: var(--pauta); }
+/* na tabela, a linha com fração tem duas pautas: a fração fica centrada na altura do x e o denominador desce para a pauta de baixo */
+.tab .fr { --fr-l: 1.12; justify-content: center; vertical-align: middle; top: 0; font-size: .92em; }
+.tab-fio { grid-column: 1 / -1; height: 0; border-top: 1.5px solid var(--tinta); }
+
+/* caminho das paradas (mapa do capítulo) */
+.cam { position: relative; padding: 0 0 var(--pauta) 46px; }
+.junto-n .cam { padding-bottom: 0; } .junto-n .cam.solto { padding-bottom: var(--pauta); }
+.cam::before { content: ''; position: absolute; left: 16px; top: 0; bottom: 0; width: 3px; background: color-mix(in srgb, var(--tinta) 30%, var(--folha)); }
+.cam.pri::before { top: 24px; } .cam.ult::before { bottom: calc(100% - 24px); }
+.cam.ult { padding-bottom: 0; }
+.cam .no { position: absolute; left: 3px; top: 10px; width: 29px; height: 29px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--tinta) 55%, var(--folha)); background: var(--folha); }
+.cam.aqui .no { background: var(--c); border-color: var(--c); box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--lima); }
+.cam.fim .no { box-shadow: inset 0 0 0 3px var(--folha), inset 0 0 0 5px color-mix(in srgb, var(--tinta) 55%, var(--folha)); }
+.cam .nn { position: absolute; left: 3px; width: 29px; text-align: center; font-family: var(--titulo); --k: .364; --a: .969; --d: .241; font-weight: 800; font-size: 15px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cam.aqui .nn { color: var(--ink); }
+.cam a { text-decoration: none; display: block; }
+.cam a:hover .forte { text-decoration: underline; text-underline-offset: 4px; }
+.cam.vai::after { content: ''; position: absolute; left: 12px; bottom: 1px; width: 11px; height: 11px; border-right: 3px solid color-mix(in srgb, var(--tinta) 30%, var(--folha)); border-bottom: 3px solid color-mix(in srgb, var(--tinta) 30%, var(--folha)); transform: rotate(45deg); transform-origin: center; }
+.cam.vai::before { bottom: 4px; }
+.cam.vem::before { top: -1px; }
+.nv { display: inline-block; width: 40px; margin-right: 8px; vertical-align: 1px; }
+@media (max-width: 1399px) { .nv { width: 28px; margin-right: 6px; } }
+.nv i { display: block; height: 8px; border-radius: 2px; background: var(--c); }
+.segue { display: none; position: absolute; left: 27px; bottom: -13px; width: 15px; height: 12px; fill: none; stroke: color-mix(in srgb, var(--tinta) 45%, var(--folha)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* comparação do resumo com o Guarde */
+.fx-duas { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 18px; height: 100%; }
+.fx-duas.cmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.fx-duas.cmp > .fx-g { position: relative; padding-left: 18px; }
+.fx-duas.cmp > .fx-g::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 8px; border-left: 1.5px dashed var(--fio); }
+.fx-rot .livre { display: flex; align-items: center; height: var(--pauta); }
+.fx-rot .mini { height: 26px; padding: 0 9px; border-radius: 8px; }
+.fx-rot .mini svg { width: 15px; height: 15px; }
+.aviso-ic { display: inline-block; width: 15px; height: 14px; vertical-align: -1px; margin-right: 7px; fill: none; stroke: var(--errado); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* movimento reduzido: sem transição nenhuma (uma duração mínima ligaria transição em todas as propriedades, e uma medida
+   feita logo depois de trocar um estilo leria o valor antigo) */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* resposta do exemplo: sublinhado na cor da matéria; fórmula: faixa suave de uma pauta */
+.resp { width: fit-content; padding-right: 8px; }
+.resp.uma::after { bottom: calc(var(--des) - 8px); }
+.resp::after { content: ''; position: absolute; left: -3px; right: -3px; bottom: calc(var(--des) + 5px); height: 2.5px; border-radius: 2px; background: var(--c); }
+.bl[data-b='f']::before { content: ''; position: absolute; z-index: -1; inset: 1px -9px 0 -9px; border-radius: 2px; background: var(--s); }
+.bl[data-b='f'].coberta::before { display: none; }
+/* (reserva: quadro da fórmula logo embaixo de uma linha com fração de frase, sem pauta vaga entre eles: o quadro começa abaixo do
+   denominador. O arranjo dá a pauta vaga sempre que pode; nas telas conferidas este caso não acontece) */
+.par.sob-frac > .nota > .bl[data-b='f']::before { top: 9px; }
+.palp .rot { color: var(--t); }

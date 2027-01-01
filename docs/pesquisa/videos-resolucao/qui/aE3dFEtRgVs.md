@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=aE3dFEtRgVs | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # LEIS PONDERAIS - LAVOISIER E PROUST
 
+> Nota de 22/12/2026: a resposta da Questão 2 (56 + 6 = 62 g) está errada. A proporção é 28 g de nitrogênio : 6 g de hidrogênio : 34 g de amônia; com 56 g de nitrogênio e 6 g de hidrogênio formam-se 34 g de amônia e sobram 28 g de nitrogênio.
+
 - Canal: NA
 - Link: https://www.youtube.com/watch?v=aE3dFEtRgVs
 - Duração: 15 min

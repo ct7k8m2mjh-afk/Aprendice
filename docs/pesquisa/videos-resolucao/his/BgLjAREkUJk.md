@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=BgLjAREkUJk | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM - History Practice Questions - MIDDLE AGES
 
+> Nota de 22/12/2026: relógios mecânicos de torre já funcionavam em cidades europeias no século XIV, então "não havia relógio na Idade Média" está errado. Na Questão 2, a letra B cai porque o calendário mostra o trabalho de cada mês, e não as horas do dia.
+
 - Canal: Profa Anelize
 - Link: https://www.youtube.com/watch?v=BgLjAREkUJk
 - Duração: 13 min

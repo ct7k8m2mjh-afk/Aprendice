@@ -1,0 +1,803 @@
+{
+ "Pd3b2ceb0": {
+  "n": "43",
+  "conceito": "Ponto de equilíbrio de uma terceira carga entre duas cargas de mesmo sinal: as forças se igualam e o sinal da terceira carga não importa.",
+  "equivocos": {
+   "A": "F11.2:sinal-da-terceira-carga-importa",
+   "C": "F11.2:sinal-da-terceira-carga-importa",
+   "D": "F11.2:razao-de-distancias-mal-dividida",
+   "E": "F11.2:razao-de-distancias-mal-dividida"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "C fica em repouso onde as forças de A e de B sobre ela têm mesmo módulo e sentidos opostos. Entre duas cargas de mesmo sinal isso acontece num ponto entre elas, mais perto da carga menor. A carga de C cancela dos dois lados da igualdade, então o sinal dela não muda nada: se trocar o sinal, as duas forças trocam de sentido juntas.",
+    "formulas": [
+     "F = k × |Q × q|/d²",
+     "equilíbrio: k × Q_A × q/x² = k × Q_B × q/(1 − x)²"
+    ],
+    "simbolos": [
+     [
+      "x",
+      "distância de C até A (origem), em metro"
+     ],
+     [
+      "1 − x",
+      "distância de C até B"
+     ],
+     [
+      "Q_A, Q_B",
+      "cargas fixas, com Q_B = 16 Q_A"
+     ]
+    ]
+   },
+   "pista": "Iguale as duas forças sobre C e veja o que se cancela antes de fazer conta.",
+   "passos": [
+    {
+     "faz": "Iguale as forças sobre C",
+     "conta": "F = (k × |Q| × |q|)/d² | (k × Q_A × q)/x² = (k × 16Q_A × q)/(1 − x)² → 1/x² = 16/(1 − x)²",
+     "porque": "Lei de Coulomb: k é constante e q, a carga de C. Cargas de mesmo sinal se repelem; de sinais opostos se atraem. Como A e B têm o mesmo sinal, só entre elas as forças sobre C são opostas; iguais, elas se anulam. C está a x de A e a 1 − x de B, em metro. O k, o Q_A e o q se cancelam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Decida o sinal de C",
+     "conta": "q se cancela: qualquer sinal",
+     "porque": "Se C for trocada de sinal, as duas repulsões viram duas atrações: as duas forças se invertem juntas e continuam se anulando. Saem A, C e E.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Tire a raiz dos dois lados",
+     "conta": "(1 − x)² = 16x² → 1 − x = 4x",
+     "porque": "Multiplique em cruz. A raiz de 16 é 4, e entre as cargas x e 1 − x são positivos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole x",
+     "conta": "1 = 4x + x → 1 = 5x → x = 1/5 → x = 0,2 m → x = 20 cm",
+     "porque": "O −x passa para o outro lado somando, e o 5 passa dividindo. C fica mais perto de A, a carga menor: alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — carga de qualquer sinal, a 20 cm da origem.",
+   "checagem": "Substitua x = 0,2 m: k × Q_A/0,04 = 25kQ_A e k × 16Q_A/0,64 = 25kQ_A. As duas forças batem, e C está mais perto de A, a carga menor, como esperado.",
+   "erradas": {
+    "A": "Quem marca A acerta a distância, mas acha que C precisa ser repelida pelas duas cargas. Se ela for negativa, as duas forças trocam de sentido juntas e continuam se anulando.",
+    "C": "Quem marca C acerta a distância, mas acha que só atrações deixam C parada. Com carga positiva, as duas forças trocam de sentido juntas e também se anulam.",
+    "D": "Sai de dividir a distância pela raiz de 16: (1,0 m)/4 = 25 cm. A razão das distâncias é x : (1 − x) = 1 : 4, então x é 1/5 do total, 20 cm.",
+    "E": "Erra o sinal (qualquer sinal serve) e a distância: 25 cm sai de (1,0 m)/4, mas a razão 1 : 4 divide o metro em 5 partes."
+   },
+   "armadilha": "Ver a razão 1 para 4 entre as distâncias e dividir o metro por 4 dá 25 cm e leva à D. São 1 + 4 = 5 partes: 100/5 = 20 cm.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Onde pôr uma terceira carga entre A e B (Q_B = 16 Q_A, a 1,0 m) para ficar em repouso, e com que sinal.",
+    "chave": "kQ_A/x² = 16kQ_A/(1 − x)² → 1 − x = 4x → x = 0,2 m; a carga de C cancela.",
+    "cuidado": "A razão das distâncias é 1 : 4, que dá 1/5 do total, não 1/4."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "por proporção",
+    "ideia": "As distâncias são proporcionais à raiz das cargas: 1 : √16 = 1 : 4; o metro se divide em 5 partes e C fica a 1/5 m = 20 cm de A."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "1/x² = 16/(1 − x)²",
+    "nota": "k, Q_A e q se cancelam"
+   },
+   {
+    "linha": "q se cancela: qualquer sinal",
+    "nota": "as duas forças se invertem juntas"
+   },
+   {
+    "linha": "1 − x = 4x",
+    "nota": "raiz dos dois lados"
+   },
+   {
+    "linha": "x = 20 cm",
+    "nota": "a partir de A"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0063"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P00460503": {
+  "n": "44",
+  "conceito": "Campo elétrico resultante: as duas cargas positivas simétricas se anulam em P e sobra o campo da carga negativa, que aponta para ela.",
+  "equivocos": {
+   "B": "F11.2:sentido-do-campo-de-carga-negativa",
+   "C": "F11.2:esqueceu-uma-das-cargas",
+   "D": "F11.2:simetria-nao-cancela",
+   "E": "F11.2:simetria-nao-cancela"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O campo de uma carga positiva aponta para longe dela; o de uma negativa aponta para ela. As duas cargas positivas estão à mesma distância de P, uma de cada lado, e a figura as mostra iguais: seus campos em P têm mesmo módulo e sentidos opostos e se cancelam. Fica só o campo da carga negativa, que está acima de P.",
+    "formulas": [
+     "campo de carga +: aponta para longe dela",
+     "campo de carga −: aponta para ela",
+     "E = k × |Q|/d²"
+    ],
+    "simbolos": [
+     [
+      "E",
+      "campo elétrico"
+     ],
+     [
+      "P",
+      "ponto onde se calcula o campo"
+     ]
+    ]
+   },
+   "pista": "Desenhe em P a seta do campo de cada carga, uma de cada vez.",
+   "passos": [
+    {
+     "faz": "Desenhe os campos das positivas",
+     "conta": "+ da esquerda: E para a direita | + da direita: E para a esquerda",
+     "porque": "O campo de carga positiva aponta para longe dela.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some os dois horizontais",
+     "conta": "E(esquerda) − E(direita) = 0",
+     "porque": "O campo é E = k × |Q|/d² (k constante, Q a carga, d a distância). As duas positivas são iguais e estão à mesma distância de P (figura): campos do mesmo tamanho e em sentidos opostos se anulam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Desenhe o campo da negativa",
+     "conta": "carga − acima de P: E para cima",
+     "porque": "O campo de carga negativa aponta para a própria carga.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Feche o resultado",
+     "conta": "E em P: só o da carga −, vertical para cima",
+     "porque": "Sobra só o campo da negativa: alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — aponta verticalmente para cima.",
+   "checagem": "Teste com uma carga de prova positiva em P: as duas positivas a empurram para lados opostos com a mesma força, e a negativa a puxa para cima. A força resultante, e portanto o campo, aponta para cima.",
+   "erradas": {
+    "B": "Sai de tratar o campo da carga negativa como se apontasse para longe dela, como o de uma positiva; o campo de carga negativa aponta para a carga.",
+    "C": "Sai de cancelar os dois campos horizontais e esquecer a carga negativa, que fica acima de P e produz campo ali.",
+    "D": "Quem marca D vê só a positiva da esquerda, que cria campo para a direita, e esquece a da direita. As duas têm campos iguais e opostos em P: não sobra nada na horizontal.",
+    "E": "Quem marca E vê só a positiva da direita, que cria campo para a esquerda, e esquece a da esquerda. As duas têm campos iguais e opostos em P: não sobra nada na horizontal."
+   },
+   "armadilha": "Achar que o campo da carga negativa aponta para longe dela (para baixo, alternativa B): ele aponta para a própria carga, que está acima de P.",
+   "alerta": "A questão não dá os valores das cargas; a resposta considera, como a figura indica, as duas cargas positivas iguais e simétricas em relação a P.",
+   "essencial": {
+    "pede": "A direção e o sentido do campo resultante em P.",
+    "chave": "As positivas iguais e simétricas se anulam; sobra o campo da negativa, que aponta para ela, para cima.",
+    "cuidado": "Campo de carga negativa aponta para a carga."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "carga de prova",
+    "ideia": "Ponha uma carga positiva em P: as positivas a empurram para lados opostos igualmente e a negativa a puxa para cima."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "+ da esquerda: E para a direita",
+    "nota": "para longe da carga"
+   },
+   {
+    "linha": "+ da direita: E para a esquerda",
+    "nota": ""
+   },
+   {
+    "linha": "E(esquerda) − E(direita) = 0",
+    "nota": "as positivas se anulam"
+   },
+   {
+    "linha": "carga − acima de P: E para cima",
+    "nota": "para a própria carga"
+   },
+   {
+    "linha": "E em P: só o da carga −, vertical para cima",
+    "nota": "alternativa A"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0063"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P314296b9": {
+  "n": "47",
+  "conceito": "Indução de Faraday: só há corrente induzida enquanto o fluxo magnético varia, e o sentido se inverte quando o fluxo passa a diminuir (Lenz).",
+  "equivocos": {
+   "A": "F12.4:corrente-constante-induz",
+   "B": "F12.4:desligar-faz-oscilar",
+   "C": "F12.4:ponteiro-fica-desviado-apos-desligar",
+   "D": "F12.4:desligar-faz-oscilar"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No experimento de Faraday, a bobina B1 magnetiza o anel de ferro e o campo passa por dentro da bobina B2. O galvanômetro só acusa corrente enquanto o fluxo que atravessa B2 está mudando. Corrente constante em B1 dá fluxo constante em B2, e aí a corrente induzida é zero. O trabalho da questão é separar três momentos: ligar, manter ligado e desligar.",
+    "formulas": [
+     "ε = −ΔΦ/Δt (só há f.e.m. induzida se o fluxo varia)",
+     "Lenz: a corrente induzida se opõe à variação do fluxo"
+    ],
+    "simbolos": [
+     [
+      "Φ",
+      "fluxo magnético: quanto campo atravessa a bobina"
+     ],
+     [
+      "ΔΦ/Δt",
+      "rapidez com que o fluxo muda"
+     ],
+     [
+      "ε",
+      "força eletromotriz induzida"
+     ],
+     [
+      "galvanômetro",
+      "medidor de correntes pequenas; o ponteiro vai para um lado ou para o outro conforme o sentido"
+     ],
+     [
+      "ferro doce",
+      "ferro que se magnetiza e desmagnetiza com facilidade; leva o campo de B1 até B2"
+     ]
+    ]
+   },
+   "pista": "Pergunte, em cada momento, se o fluxo dentro de B2 está mudando ou parado.",
+   "passos": [
+    {
+     "faz": "Entenda o que move o ponteiro",
+     "conta": "ε = (ΔΦ)/(Δt) | Φ constante: ε = 0",
+     "porque": "É a lei de Faraday. Φ é o fluxo: o campo magnético de B1 que chega a B2 pelo anel de ferro. Só quando ele varia surge a tensão ε, e a corrente move o ponteiro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Veja a chave fechando",
+     "conta": "corrente em B1 sobe: Φ aumenta | ponteiro se desloca",
+     "porque": "A corrente leva um instante para ir de zero ao valor final. Nesse instante o fluxo varia.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Preencha a lacuna I",
+     "conta": "corrente em B1 constante: Φ constante | ponteiro volta ao centro",
+     "porque": "A bateria tem tensão constante e o circuito não muda: depois de um instante, a corrente se estabiliza. O fluxo para de variar, e a corrente em B2 some.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Preencha a lacuna II",
+     "conta": "chave abre, corrente em B1 cai: Φ diminui | ponteiro vai para o lado oposto",
+     "porque": "Antes o fluxo subia; agora desce. A corrente induzida sempre se opõe à mudança (lei de Lenz), então inverte o sentido.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Preencha a lacuna III",
+     "conta": "corrente em B1 zero: Φ não varia mais | ponteiro no centro de novo",
+     "porque": "Sem corrente, B1 não cria campo, e o fluxo fica em zero. Acabou a variação, acabou a corrente induzida. É a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — I: voltava à posição central; II: se deslocava em sentido oposto; III: voltava à posição central.",
+   "checagem": "Caso extremo: se a corrente constante induzisse corrente, B2 forneceria energia para sempre sem nada mudar no circuito, o que não ocorre. Por isso o ponteiro só se mexe nas duas mudanças (ligar e desligar), e em sentidos opostos porque numa o fluxo sobe e na outra desce.",
+   "erradas": {
+    "A": "Quem marca A acha que, com a chave ligada, a corrente induzida continua e segura o ponteiro desviado. Com o fluxo constante ela some, e o ponteiro volta ao centro; o mesmo acontece no fim.",
+    "B": "Quem marca B acha que a corrente induzida continua com a chave ligada e que o ponteiro balança ao desligar. Fluxo constante não induz nada, e a queda do fluxo gera corrente num sentido só.",
+    "C": "Quem marca C acerta I e II, mas acha que o ponteiro fica parado no lado oposto. Quando a corrente de B1 zera, o fluxo para de variar, e ele volta ao centro.",
+    "D": "Quem marca D imagina o ponteiro balançando como um pêndulo ao desligar. O fluxo só diminui: a corrente induzida tem um sentido só, e o ponteiro vai para um lado e volta."
+   },
+   "armadilha": "Achar que corrente constante em B1 mantém corrente em B2 leva à A ou à B, com o ponteiro parado fora do centro. Só a variação do fluxo induz corrente.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O comportamento do galvanômetro ao ligar, manter ligada e desligar a chave.",
+    "chave": "Corrente induzida só enquanto o fluxo varia; ao desligar, o fluxo cai e a corrente induzida inverte.",
+    "cuidado": "Com a chave ligada e a corrente constante, o ponteiro volta ao zero."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação",
+    "ideia": "Corrente constante não induz nada: I é 'voltava ao centro' e III também, o que só deixa D ou E; ao desligar o fluxo só cai, sem oscilar, logo E."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "ε = (ΔΦ)/(Δt)",
+    "nota": "lei de Faraday"
+   },
+   {
+    "linha": "Φ constante: ε = 0",
+    "nota": "sem variação, sem corrente"
+   },
+   {
+    "linha": "corrente em B1 sobe: Φ aumenta",
+    "nota": "chave fechando"
+   },
+   {
+    "linha": "ponteiro se desloca",
+    "nota": "surge corrente em B2"
+   },
+   {
+    "linha": "corrente em B1 constante: Φ constante",
+    "nota": "chave ligada"
+   },
+   {
+    "linha": "ponteiro volta ao centro",
+    "nota": "lacuna I"
+   },
+   {
+    "linha": "chave abre, corrente em B1 cai: Φ diminui",
+    "nota": "chave desligada"
+   },
+   {
+    "linha": "ponteiro vai para o lado oposto",
+    "nota": "lacuna II, lei de Lenz"
+   },
+   {
+    "linha": "corrente em B1 zero: Φ não varia mais",
+    "nota": "depois de desligar"
+   },
+   {
+    "linha": "ponteiro no centro de novo",
+    "nota": "lacuna III"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0067"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P1a87463f": {
+  "n": "45",
+  "conceito": "Capacitor plano: o que muda na energia, no campo e na tensão quando se afasta as placas ou se põe um dielétrico, com carga ou tensão constante.",
+  "equivocos": {
+   "A": "F11.9:esqueceu-que-com-q-fixa-u-cai-com-dieletrico",
+   "B": "F11.9:achou-que-dieletrico-muda-campo-com-bateria-ligada",
+   "C": "F11.9:achou-que-energia-cai-ao-afastar-placas",
+   "E": "F11.9:achou-que-dieletrico-muda-campo-com-bateria-ligada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Antes de testar cada afirmativa, decida o que fica constante. Capacitor desligado da bateria fica com a carga Q constante; capacitor ligado à bateria fica com a tensão U constante. Afastar as placas diminui a capacitância; pôr um dielétrico aumenta. O resto sai das relações entre Q, U, C, E e a energia.",
+    "formulas": [
+     "C = ε·A/d",
+     "Q = C·U",
+     "E = U/d",
+     "energia = Q²/(2C)"
+    ],
+    "simbolos": [
+     [
+      "C",
+      "capacitância: quanta carga o capacitor guarda por volt"
+     ],
+     [
+      "ε",
+      "permissividade do meio entre as placas; o dielétrico a aumenta"
+     ],
+     [
+      "d",
+      "distância entre as armaduras"
+     ],
+     [
+      "U",
+      "diferença de potencial (tensão) entre as armaduras"
+     ],
+     [
+      "E",
+      "intensidade do campo elétrico entre as armaduras"
+     ],
+     [
+      "dielétrico",
+      "material isolante colocado entre as placas"
+     ]
+    ]
+   },
+   "pista": "Em cada afirmativa, pergunte primeiro: o capacitor está ligado à bateria (U fixa) ou isolado (Q fixa)?",
+   "passos": [
+    {
+     "faz": "Teste a I: bateria desligada",
+     "conta": "C = (ε × A)/d | E = Q²/(2 × C)",
+     "porque": "ε depende do material entre as placas, A é a área e d a distância: d maior dá capacitância C menor. Sem a bateria, a carga Q fica presa. A energia (C × U²)/2, com U = Q/C, vira Q²/(2 × C): C menor dá E maior. A I é verdadeira.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a II: bateria ligada",
+     "conta": "campo = U/d",
+     "porque": "O campo entre as placas é a tensão U dividida pela distância d. A bateria mantém U, e d não mudou: o campo fica igual. A II diz que ele aumenta: falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste a III: capacitor já carregado",
+     "conta": "U = Q/C",
+     "porque": "O dielétrico (material isolante) enfraquece o campo entre as placas: com a mesma carga, a tensão fica menor, ou seja, C aumenta. Carregado e sem bateria, Q é fixa: C maior dá U menor. A III é verdadeira.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte as verdadeiras",
+     "conta": "verdadeiras: I e III",
+     "porque": "É a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — Somente as afirmativas I e III são verdadeiras.",
+   "checagem": "Confira I pela força entre as placas: as armaduras têm cargas opostas e se atraem, então afastá-las exige trabalho de fora, e esse trabalho vira energia armazenada. Energia maior, como em I.",
+   "erradas": {
+    "A": "Quem marca A acha que o dielétrico não mexe na tensão. Isso vale com a bateria ligada. No capacitor só carregado, a carga é fixa, C aumenta e U = Q/C diminui: a III é verdadeira.",
+    "B": "Quem marca B pensa que, com mais carga nas placas, o campo cresce. Mas a bateria mantém a tensão, e a distância é a mesma: o campo U/d não muda.",
+    "C": "Quem marca C acha que afastar as placas enfraquece o capacitor e gasta energia. É o contrário: as placas se atraem, e quem as afasta faz trabalho, que fica guardado. A I é verdadeira.",
+    "E": "Quem marca E aceita a II, pensando que mais carga nas placas aumenta o campo. A bateria mantém U, a distância não muda, e o campo U/d fica igual."
+   },
+   "armadilha": "Achar que o dielétrico aumenta o campo porque entra mais carga, e aceitar a II (alternativas B e E). Com a bateria ligada, U e d não mudam, e o campo U/d também não.",
+   "alerta": "A afirmativa III não diz se o capacitor continua ligado à bateria. A banca a considera verdadeira, o que vale para o capacitor carregado e isolado (carga constante, como em I). Se a bateria continuasse ligada, a tensão não mudaria. O gabarito definitivo é D.",
+   "essencial": {
+    "pede": "Quais afirmativas sobre o capacitor plano (afastar placas, pôr dielétrico) são verdadeiras.",
+    "chave": "Isolado: Q fixa (energia Q²/(2C), U = Q/C); ligado à bateria: U fixa (E = U/d).",
+    "cuidado": "Decidir em cada caso o que fica constante antes de usar qualquer fórmula."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "energia por U",
+    "ideia": "Em I, U = Q/C cresce com C menor, e a energia Q·U/2 com Q fixa também cresce."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "E = Q²/(2 × C)",
+    "nota": "I: Q fixa e C menor, a energia aumenta"
+   },
+   {
+    "linha": "campo = U/d",
+    "nota": "II: U e d fixos, o campo não muda"
+   },
+   {
+    "linha": "U = Q/C",
+    "nota": "III: Q fixa e C maior, a tensão diminui"
+   },
+   {
+    "linha": "verdadeiras: I e III",
+    "nota": "conclusão"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "UFAM PSC 2024, 3ª etapa: caderno de prova e gabarito definitivo (Compec, Edoc UFAM)",
+    "url": "https://edoc.ufam.edu.br/bitstream/123456789/7479/62/Edital%2025%20de%202023%20-%20Prova%20de%20Conhecimentos%20Gerais%20e%20Prova%20de%20Reda%c3%a7%c3%a3o.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P717b546c": {
+  "n": "46",
+  "conceito": "Capacitor em regime estacionário num circuito de corrente contínua: corrente na malha, tensão no resistor em paralelo e carga do capacitor.",
+  "equivocos": {
+   "A": "F11.9:tensao-do-capacitor-errada",
+   "B": "F11.9:carga-incoerente-com-q-igual-cu",
+   "D": "F11.9:tensao-do-capacitor-errada",
+   "E": "F11.9:capacitor-com-a-fem-inteira"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Com o capacitor já carregado, não passa corrente pelo ramo dele: ele funciona como um fio cortado. A corrente percorre a malha da bateria com os quatro resistores em série. O capacitor está em paralelo com o resistor de 8 Ω, então fica com a mesma tensão dele, que é a tensão entre A e B.",
+    "formulas": [
+     "R = R1 + R2 + ... (série)",
+     "i = U/R",
+     "U = R·i",
+     "Q = C·U"
+    ],
+    "simbolos": [
+     [
+      "µF",
+      "microfarad: 10⁻⁶ F"
+     ],
+     [
+      "µC",
+      "microcoulomb: 10⁻⁶ C"
+     ],
+     [
+      "U_AB",
+      "tensão entre os pontos A e B"
+     ],
+     [
+      "regime estacionário",
+      "situação depois que o capacitor terminou de carregar"
+     ]
+    ]
+   },
+   "pista": "Comece pelo ramo do capacitor: quando ele já está carregado, passa corrente por ali?",
+   "passos": [
+    {
+     "faz": "Veja por onde passa corrente",
+     "conta": "corrente no capacitor = 0",
+     "porque": "Entre as placas do capacitor há um isolante: carregado, ele não deixa passar corrente. Ela só passa pelo outro caminho da figura: os dois de 10 Ω, o de 2 Ω e o de 8 Ω, em fila.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some as resistências",
+     "conta": "R = 10 + 10 + 2 + 8 → R = 30 Ω",
+     "porque": "Com um caminho só para a corrente, os resistores estão em série e se somam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a corrente",
+     "conta": "i = U/R → i = 12/30 → i = 0,4 A",
+     "porque": "É a lei de Ohm, U = R × i (tensão = resistência vezes corrente), com o i isolado. Os 12 V são da bateria (figura).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a tensão entre A e B",
+     "conta": "U_AB = 8 × i → U_AB = 8 × 0,4 → U_AB = 3,2 V",
+     "porque": "Entre A e B está o resistor de 8 Ω. É a lei de Ohm só nele.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a carga",
+     "conta": "Q = C × U_AB → Q = 5 × 3,2 → Q = 16 µC",
+     "porque": "A capacitância C diz quanta carga Q se guarda por volt. O capacitor de 5 µF está ligado em A e B, com 3,2 V. É a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 3,2 V entre A e B e 16 µC no capacitor.",
+   "checagem": "Some as quedas de tensão na malha: 0,4 A × (10 + 10 + 2) Ω = 8,8 V nos outros resistores, e 8,8 + 3,2 = 12 V, exatamente a fem da bateria.",
+   "erradas": {
+    "A": "Sai de dividir 12 V por 10 Ω, como se houvesse um resistor só: 1,2. Isso seria corrente, não tensão. Com os quatro em série, i = 12/30 = 0,4 A e U = 8 × 0,4 = 3,2 V.",
+    "B": "O 1,6 V não confere: é a metade de 3,2 V, e com ele a carga seria 5 × 1,6 = 8 µC, não 16. O engano comum é acertar a carga e não conferir a tensão.",
+    "D": "Sai de dividir os 12 V ao meio: 6,0 V, e 5 × 6,0 = 30 µC. A tensão se divide conforme a resistência: o de 8 Ω fica com 8 × 0,4 = 3,2 V.",
+    "E": "Sai de pensar que, com o capacitor bloqueando a corrente, não há corrente nenhuma e ele fica com a fem inteira: 5 µF × 12 V = 60 µC. Mas a corrente passa pelo resistor de 8 Ω."
+   },
+   "armadilha": "Achar que o capacitor carregado para a corrente toda e fica com os 12 V: sai 60 µC, a alternativa E. Ele para só a corrente do próprio ramo.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A tensão entre A e B e a carga do capacitor depois de carregado.",
+    "chave": "Capacitor carregado não conduz: i = 12/30 = 0,4 A, U_AB = 8 · 0,4 = 3,2 V, Q = 5 · 3,2 = 16 µC.",
+    "cuidado": "O capacitor fica com a tensão do resistor de 8 Ω em paralelo com ele, não com a fem da bateria."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "divisor de tensão",
+    "ideia": "U_AB = 12 × 8/30 = 3,2 V, pois os 8 Ω são uma parte dos 30 Ω da malha."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "corrente no capacitor = 0",
+    "nota": "capacitor carregado"
+   },
+   {
+    "linha": "R = 30 Ω",
+    "nota": "resistores em série"
+   },
+   {
+    "linha": "i = 0,4 A",
+    "nota": "corrente"
+   },
+   {
+    "linha": "U_AB = 3,2 V",
+    "nota": "tensão no resistor de 8 Ω"
+   },
+   {
+    "linha": "Q = 16 µC",
+    "nota": "carga do capacitor"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "UFAM PSC 2024, 3ª etapa: caderno de prova e gabarito definitivo (Compec, Edoc UFAM)",
+    "url": "https://edoc.ufam.edu.br/bitstream/123456789/7479/62/Edital%2025%20de%202023%20-%20Prova%20de%20Conhecimentos%20Gerais%20e%20Prova%20de%20Reda%c3%a7%c3%a3o.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P2c788e44": {
+  "n": "48",
+  "conceito": "Frequência de giro de um elétron num campo magnético (frequência ciclotrônica): f = e·B/(2π·m), que não depende da velocidade nem do raio.",
+  "equivocos": {
+   "A": "F12.2:pi-no-lugar-de-2pi",
+   "B": "F12.2:campo-que-nao-da-a-frequencia",
+   "D": "F12.2:campo-que-nao-da-a-frequencia",
+   "E": "F12.2:campo-que-nao-da-a-frequencia"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No campo magnético, o elétron gira com uma frequência que só depende da razão carga/massa e do campo: f = (e/m)·B/(2π). Segundo o texto, os elétrons giram na mesma frequência das micro-ondas, 2,4 GHz; basta isolar B. Segundo a prova (cabeçalho da parte de Física), e/m = 1,8·10¹¹ C/kg e π = 3.",
+    "formulas": [
+     "e·v·B = m·v²/r → v/r = (e/m)·B",
+     "f = (v/r)/(2π) = (e/m)·B/(2π)",
+     "B = 2π·f/(e/m)"
+    ],
+    "simbolos": [
+     [
+      "e/m",
+      "razão carga/massa do elétron, segundo a prova: 1,8·10¹¹ C/kg"
+     ],
+     [
+      "GHz",
+      "gigahertz, 10⁹ Hz"
+     ],
+     [
+      "mT",
+      "militesla, 10⁻³ T"
+     ]
+    ]
+   },
+   "pista": "Escreva a frequência de giro a partir de força magnética = força centrípeta; repare que a velocidade se cancela.",
+   "passos": [
+    {
+     "faz": "Iguale as duas forças",
+     "conta": "força magnética = e × v × B | força centrípeta = (m × v²)/r | e × v × B = (m × v²)/r",
+     "porque": "A primeira é a força do campo B no elétron de carga e, que tem velocidade v perpendicular a B. A segunda é a que mantém a massa m num círculo de raio r. Aqui é a magnética que faz a curva.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole v/r",
+     "conta": "e × B = (m × v)/r → v/r = (e/m) × B",
+     "porque": "Um v cancela dos dois lados e o m passa dividindo. A razão e/m (carga dividida pela massa) é um dado da prova.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para a frequência",
+     "conta": "v = 2 × π × r × f → v/r = 2 × π × f",
+     "porque": "Em cada volta o elétron anda 2 × π × r, e ele dá f voltas por segundo. Por isso o raio não precisa ser dado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole o campo",
+     "conta": "(e/m) × B = 2 × π × f → B = (2 × π × f)/(e/m)",
+     "porque": "As duas expressões são iguais a v/r. O e/m multiplicava B e passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua os valores",
+     "conta": "f = 2,4 GHz = 2,4 × 10⁹ Hz | B = (2 × 3 × 2,4 × 10⁹)/(1,8 × 10¹¹) = (14,4 × 10⁹)/(1,8 × 10¹¹) = 8 × 10⁻² T",
+     "porque": "A frequência é do texto (giga é 10⁹). Dois dados não estão no recorte da questão: o começo da prova de Física manda usar π = 3 e e/m = 1,8 × 10¹¹ C/kg.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Converta para mT",
+     "conta": "8 × 10⁻² T = 0,080 T = 80 mT",
+     "porque": "1 T são 1 000 mT. É a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 80 mT.",
+   "checagem": "Volte com B = 80 mT: f = (e/m)·B/(2π) = (1,8·10¹¹ × 0,080)/6 = 2,4·10⁹ Hz = 2,4 GHz, a frequência do texto.",
+   "erradas": {
+    "A": "Sai de usar π no lugar de 2 × π: (3 × 2,4 × 10⁹)/(1,8 × 10¹¹) = 0,04 T = 40 mT. Uma volta inteira mede 2 × π × r.",
+    "B": "Não confere: com 60 mT, o elétron daria (1,8 × 10¹¹ × 0,060)/6 = 1,8 × 10⁹ voltas por segundo, ou 1,8 GHz, e não 2,4 GHz.",
+    "D": "Sai de usar π = 3,14 e e/m = 1,76 × 10¹¹ C/kg, que dão cerca de 86 mT, e arredondar para 90. A prova manda usar π = 3 e e/m = 1,8 × 10¹¹ C/kg.",
+    "E": "Não confere: com 100 mT, o elétron daria (1,8 × 10¹¹ × 0,100)/6 = 3,0 × 10⁹ voltas por segundo, ou 3,0 GHz, e não 2,4 GHz."
+   },
+   "armadilha": "Esquecer o 2 de 2 × π × r, a distância de uma volta, leva à alternativa A (40 mT), metade do valor certo.",
+   "alerta": "Os valores e/m = 1,8·10¹¹ C/kg e π = 3 não aparecem no recorte da questão; segundo a prova, estão no cabeçalho da parte de Física do caderno (\"Quando necessário, utilize para a razão carga/massa do elétron o valor e/m = 1,8 × 10¹¹ C/kg\" e \"Quando necessário, adote o valor 𝜋 = 3\"). Com π = 3,14 o campo daria cerca de 84 mT; a alternativa certa usa os valores da prova.",
+   "essencial": {
+    "pede": "O campo magnético que faz os elétrons girarem a 2,4 GHz.",
+    "chave": "B = 2π·f/(e/m) = (6 × 2,4·10⁹)/(1,8·10¹¹) = 0,08 T = 80 mT.",
+    "cuidado": "Usar 2π (uma volta) e os valores dados pela prova: e/m = 1,8·10¹¹ C/kg e π = 3."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "teste das alternativas",
+    "ideia": "Com f = (e/m)·B/(2π) = 3·10¹⁰·B (B em T), só 0,080 T dá 2,4·10⁹ Hz; 40, 60, 90 e 100 mT dão 1,2, 1,8, 2,7 e 3,0 GHz."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "força magnética = e × v × B",
+    "nota": "campo sobre a carga"
+   },
+   {
+    "linha": "força centrípeta = (m × v²)/r",
+    "nota": "mantém o círculo"
+   },
+   {
+    "linha": "e × v × B = (m × v²)/r",
+    "nota": "a magnética faz a curva"
+   },
+   {
+    "linha": "e × B = (m × v)/r → v/r = (e/m) × B",
+    "nota": "um v cancela"
+   },
+   {
+    "linha": "v = 2 × π × r × f → v/r = 2 × π × f",
+    "nota": "f voltas por segundo"
+   },
+   {
+    "linha": "(e/m) × B = 2 × π × f → B = (2 × π × f)/(e/m)",
+    "nota": "as duas valem v/r"
+   },
+   {
+    "linha": "f = 2,4 GHz = 2,4 × 10⁹ Hz",
+    "nota": "giga é 10⁹"
+   },
+   {
+    "linha": "B = (2 × 3 × 2,4 × 10⁹)/(1,8 × 10¹¹) = (14,4 × 10⁹)/(1,8 × 10¹¹) = 8 × 10⁻² T",
+    "nota": "π = 3, dado da prova"
+   },
+   {
+    "linha": "8 × 10⁻² T = 0,080 T = 80 mT",
+    "nota": "T em mT"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "UFAM, PSC 2024, 3ª etapa, Prova de Conhecimentos Gerais, questão 48 (constantes no início da parte de Física)",
+    "url": "https://edoc.ufam.edu.br/bitstream/123456789/7479/62/Edital%2025%20de%202023%20-%20Prova%20de%20Conhecimentos%20Gerais%20e%20Prova%20de%20Reda%c3%a7%c3%a3o.pdf"
+   },
+   {
+    "nome": "UFAM, PSC 2024, 3ª etapa, caderno oficial da Prova de Conhecimentos Gerais, cabeçalho da parte de Física (e/m = 1,8 × 10¹¹ C/kg; π = 3), conferido no PDF em 19/11/2026",
+    "url": "https://edoc.ufam.edu.br/bitstream/123456789/7479/62/Edital%2025%20de%202023%20-%20Prova%20de%20Conhecimentos%20Gerais%20e%20Prova%20de%20Reda%c3%a7%c3%a3o.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

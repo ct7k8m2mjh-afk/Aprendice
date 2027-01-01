@@ -4,7 +4,9 @@ Destilado de 50 anotações de vídeos de resolução, de 29 canais (cerca de 40
 
 ## Subtemas que caem
 
-**Esta taxonomia é uma PROPOSTA.** Geografia ainda não existe no app; os códigos seguem o formato de `nomesub` das outras matérias (módulo `G01`, conteúdo `G01.1`) e só valem depois de aprovados pelo dono e conferidos contra o raio-x das provas. Marca: **(+)** = muito cobrado em ENEM e vestibulares de Medicina.
+**Ids oficiais: `ferramentas/fabrica/agentes/TAXONOMIA.md` (06/11/2026).** Os códigos desta seção são a proposta antiga, anterior aos temas do site, e não coincidem com os ids em uso; para classificar questão, use sempre os ids da TAXONOMIA. A lista abaixo continua valendo como guia do que mais cai e dos roteiros.
+
+**Esta taxonomia é uma proposta antiga**, escrita quando Geografia ainda não existia no app. Hoje a matéria está no site, com os temas e conteúdos de `app/conteudo-fonte/materias/geo.json`. Os códigos abaixo seguem o formato de `nomesub` das outras matérias (módulo `G01`, conteúdo `G01.1`); para os ids em uso, vale o aviso acima. Marca: **(+)** = muito cobrado em ENEM e vestibulares de Medicina.
 
 **G01 Cartografia**
 - G01.1 coordenadas geográficas, orientação e rosa dos ventos
@@ -95,7 +97,7 @@ Regras específicas para os campos:
 - `pista`: aponte para o comando ou para a legenda ("Olhe primeiro o que a legenda diz que a área pontilhada é"), nunca para o conceito final.
 - `erradas`: nas questões de leitura, diga o que a alternativa afirma e por que não serve: "é fato real, mas o texto fala de X"; "inverte: inseticida aumenta a contaminação"; "é efeito, e o comando pede causa". Nas de conta, "X sai de…" com a conta exata do erro.
 - Somatórias (UFSC, UEM, UEPG): os `passos` julgam cada proposição; a `conta` do último passo é a soma ("04 + 16 = 20"); `erradas` explica as somas vizinhas que vêm de julgar mal uma proposição.
-- Dados de atualidade (blocos, conflitos, matriz energética, números do IBGE) envelhecem: escreva a resolução com o dado do suporte ou da época da prova e, se o mundo mudou, registre em `alerta` ("O NAFTA foi substituído pelo USMCA em 2020; a questão é anterior").
+- Dados de atualidade (blocos, conflitos, matriz energética, números do IBGE) envelhecem: escreva a resolução com o dado do suporte ou da época da prova e, se o mundo mudou, diga no passo em que o dado aparece; o aluno não vê o `alerta` ("O NAFTA foi substituído pelo USMCA em 2020; a questão é anterior").
 
 ## Roteiros por tipo de questão
 
@@ -274,7 +276,7 @@ Fazem bem e o app deve copiar:
 
 Falhas recorrentes a não copiar:
 - Marcar a letra e passar à próxima sem conferir: a maioria das anotações registra "conferência não observada".
-- Descartar distrator com "não tem nada a ver" (Como Pode Cair no Enem) ou só para a certa, sem explicar as outras (vários). No app, toda errada tem motivo.
+- Descartar distrator com "não tem nada a ver" (Como Pode Cair no Enem) ou apontar só a certa, sem explicar as outras (vários). No app, toda errada tem motivo.
 - Revisão teórica longa antes da questão (3 minutos de blocos econômicos numa questão sobre fronteiras). No app, a teoria cabe em `antes`, em poucas frases.
 - Macetes absolutos que viram erro: "em escudo cristalino só ocorre mineral metálico" (há também minerais não metálicos e rochas de uso industrial); "ferro é o único mineral que fica no solo". Escreva a regra com a nuance certa.
 - Conceito dito errado em voz alta (lista abaixo). Nunca reproduza uma afirmação de vídeo sem conferir.

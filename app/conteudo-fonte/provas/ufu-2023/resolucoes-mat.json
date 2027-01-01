@@ -1,0 +1,880 @@
+{
+ "P4447c700": {
+  "n": "69",
+  "conceito": "Contagem: senhas de cinco algarismos quaisquer: 10⁵ = 100 000; de quatro algarismos distintos: 10 × 9 × 8 × 7 = 5 040; razão ≈ 20.",
+  "equivocos": {
+   "A": "M03.2:ignorou-algarismos-distintos",
+   "C": "M03.2:manteve-distintos-no-sistema-novo",
+   "D": "M03.2:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Conte as senhas de cada sistema pelo princípio multiplicativo. No sistema antigo, os quatro algarismos são distintos: 10 opções para o primeiro, 9 para o segundo, 8 e 7. No novo, cinco algarismos quaisquer: 10 opções em cada posição. Divida o novo pelo antigo.",
+    "formulas": [],
+    "simbolos": [
+     [
+      "algarismos distintos",
+      "sem repetição"
+     ],
+     [
+      "princípio multiplicativo",
+      "o total de possibilidades é o produto das opções de cada etapa"
+     ]
+    ]
+   },
+   "pista": "Quantas opções há para cada posição da senha, em cada sistema?",
+   "passos": [
+    {
+     "faz": "Conte o sistema anterior",
+     "conta": "10 × 9 × 8 × 7 = 5 040",
+     "porque": "Senha pode começar com 0, então o 1º algarismo tem 10 opções (0 a 9). Distintos quer dizer sem repetir: cada algarismo usado sai da lista, sobrando 9 para o 2º, 8 para o 3º e 7 para o 4º. Cada opção combina com todas as das outras posições, por isso se multiplica (princípio multiplicativo).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conte o sistema novo",
+     "conta": "10 × 10 × 10 × 10 × 10 = 100 000",
+     "porque": "Cinco algarismos quaisquer: repetir é permitido, então cada uma das 5 posições tem as 10 opções de 0 a 9.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida",
+     "conta": "100 000/5 040 ≈ 19,8",
+     "porque": "A razão pedida é o novo dividido pelo anterior: diz quantas vezes o sistema novo é maior.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "19,8 ≈ 20",
+     "porque": "19,8 fica perto de 20: a razão é aproximadamente 20, alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B: 100 000/5 040 ≈ 19,8, aproximadamente 20.",
+   "checagem": "5 040 × 20 = 100 800, bem perto de 100 000.",
+   "erradas": {
+    "A": "10 sai de 100 000/10 000 = 10: contou as senhas antigas como 10⁴, sem a condição de algarismos distintos.",
+    "C": "6 sai de contar as senhas novas também com algarismos distintos: 10 × 9 × 8 × 7 × 6 = 30 240, e 30 240/5 040 = 6.",
+    "D": "5 não confere: nenhuma contagem das senhas leva a 5; quem chega nele confunde a razão com o número de algarismos da senha nova. Teste: 5 040 × 5 = 25 200, longe das 100 000 senhas novas."
+   },
+   "armadilha": "Passar pela palavra “distintos”: sem ela, o sistema antigo teria 10 000 senhas e a razão seria 10, alternativa A.",
+   "alerta": "",
+   "essencial": {
+    "pede": "a razão entre as quantidades de senhas",
+    "chave": "10⁵/(10 × 9 × 8 × 7) ≈ 20",
+    "cuidado": "distintos: 10 × 9 × 8 × 7; quaisquer: 10 em cada posição"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "simplificando",
+    "ideia": "100 000/5 040 = 10 000/504 ≈ 19,8."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "10 × 9 × 8 × 7 = 5 040",
+    "nota": "anterior"
+   },
+   {
+    "linha": "10 × 10 × 10 × 10 × 10 = 100 000",
+    "nota": "novo"
+   },
+   {
+    "linha": "100 000/5 040 ≈ 19,8",
+    "nota": ""
+   }
+  ],
+  "visual": {
+   "cabe": false,
+   "tipo": "nenhum",
+   "porque": "O quadro já mostra a conta inteira, linha por linha; uma figura a mais não acrescentaria nada.",
+   "roteiro": ""
+  },
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-11",
+   "lote": "mat-0008"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pf7ed942f": {
+  "n": "66",
+  "conceito": "Sistema a partir de contagem: para um menino, h − 1 = 3m; para uma menina, h = (11/3)(m − 1); daí m = 7, h = 22 e o grupo tem 29 jovens.",
+  "equivocos": {
+   "A": "M04.5:contou-menino-como-irmao-de-si-e-truncou-a-dizima",
+   "B": "M04.5:sem-origem-identificada",
+   "C": "M04.5:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cuidado com quem conta: um menino não é irmão de si mesmo. Cada menino tem h − 1 irmãos e m irmãs; cada menina tem h irmãos e m − 1 irmãs. A dízima 3,666… vale 11/3. Monte uma equação para os meninos e outra para as meninas.",
+    "formulas": [],
+    "simbolos": [
+     [
+      "h",
+      "número de meninos"
+     ],
+     [
+      "m",
+      "número de meninas"
+     ],
+     [
+      "3,666…",
+      "dízima periódica igual a 11/3"
+     ]
+    ]
+   },
+   "pista": "Quantos irmãos e quantas irmãs tem um menino do grupo? Ele conta a si mesmo?",
+   "passos": [
+    {
+     "faz": "Converta a dízima",
+     "conta": "3,666… = 3 + 0,666… = 3 + 6/9 = 3 + 2/3 = 11/3",
+     "porque": "Dízima periódica é um decimal em que um algarismo se repete sem fim; um só algarismo repetido vira ele sobre 9: 0,666… = 6/9 = 2/3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Equação dos meninos",
+     "conta": "h − 1 = 3m → h = 3m + 1",
+     "porque": "Um menino tem h − 1 irmãos (não conta a si mesmo) e m irmãs, todas as meninas; irmãos = triplo das irmãs.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Equação das meninas",
+     "conta": "h = (11/3)(m − 1)",
+     "porque": "Uma menina tem h irmãos, todos os meninos, e m − 1 irmãs; irmãos = 11/3 vezes as irmãs.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Resolva",
+     "conta": "3m + 1 = (11/3)(m − 1) → 9m + 3 = 11m − 11 → 3 + 11 = 11m − 9m → 14 = 2m → m = 7 | h = 3 × 7 + 1 = 22",
+     "porque": "Troque h por 3m + 1 na equação das meninas e multiplique os dois lados por 3 para tirar o denominador.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os jovens",
+     "conta": "total = h + m = 22 + 7 = 29",
+     "porque": "O grupo tem h meninos e m meninas: alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D: 29 jovens.",
+   "checagem": "Um menino tem 21 irmãos e 7 irmãs: 21 = 3 × 7. Uma menina tem 22 irmãos e 6 irmãs: 22/6 = 11/3 = 3,666…",
+   "erradas": {
+    "A": "Quem marca A escreve h = 3m e conta o menino como irmão de si mesmo. O certo é h − 1 = 3m. Também troca 3,666... por 3,6, em vez de 11/3. Assim, 3m = 3,6(m − 1) dá m = 6, h = 18, total 24.",
+    "B": "20 não confere: com h = 3m + 1, o total é 4m + 1; para dar 20, m não seria inteiro.",
+    "C": "33 daria m = 8 e h = 25; mas uma menina teria 25 irmãos e 7 irmãs, e 25/7 não é 11/3."
+   },
+   "armadilha": "Contar o menino como irmão de si mesmo (h = 3m) e trocar 3,666… por 3,6: 3m = 3,6(m − 1) dá m = 6, h = 18 e 24 jovens, a A.",
+   "alerta": "",
+   "essencial": {
+    "pede": "o número de jovens do grupo",
+    "chave": "h − 1 = 3m e h = (11/3)(m − 1): m = 7, h = 22, total 29",
+    "cuidado": "ninguém é irmão de si mesmo"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pelas alternativas",
+    "ideia": "O total é 4m + 1: só 29 (m = 7) e 33 (m = 8) servem aos meninos. Para as meninas, m − 1 tem de ser múltiplo de 3: m = 7."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "3,666… = 11/3",
+    "nota": ""
+   },
+   {
+    "linha": "h − 1 = 3m",
+    "nota": "meninos"
+   },
+   {
+    "linha": "h = (11/3)(m − 1)",
+    "nota": "meninas"
+   },
+   {
+    "linha": "9m + 3 = 11m − 11 → m = 7",
+    "nota": ""
+   },
+   {
+    "linha": "h = 3 × 7 + 1 = 22",
+    "nota": ""
+   },
+   {
+    "linha": "22 + 7 = 29",
+    "nota": "jovens"
+   }
+  ],
+  "visual": {
+   "cabe": false,
+   "tipo": "nenhum",
+   "porque": "O quadro já mostra a conta inteira, linha por linha; uma figura a mais não acrescentaria nada.",
+   "roteiro": ""
+  },
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-11",
+   "lote": "mat-0011"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P7f942c15": {
+  "n": "65",
+  "conceito": "Cilindros concêntricos: raios pela planificação e água que transborda para a coroa.",
+  "equivocos": {
+   "B": "M11.2:aplicou-pi-duas-vezes-na-area-da-coroa",
+   "C": "M11.2:usou-a-base-inteira",
+   "D": "M11.2:usou-a-base-de-dentro"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada retângulo da planificação tem base igual ao comprimento da circunferência: área/altura. Com π = 3, o de 8 cm tem comprimento 24 e raio 4; o de 6 cm tem comprimento 30 e raio 5. O mais alto (8 cm) é o de dentro. A água enche o de dentro e o que sobra transborda para o espaço entre os dois, uma coroa circular.",
+    "formulas": [
+     "comprimento da circunferência = 2πr",
+     "volume do cilindro = πr²h",
+     "área da coroa = π(R² − r²)"
+    ],
+    "simbolos": [
+     [
+      "coroa",
+      "faixa entre os dois círculos"
+     ]
+    ]
+   },
+   "pista": "Ache o raio de cada cilindro pela planificação.",
+   "passos": [
+    {
+     "faz": "Ache os raios",
+     "conta": "2 × 3 × r = 192/8 → 6r = 24 → r = 4 | 2 × 3 × R = 180/6 → 6R = 30 → R = 5",
+     "porque": "Pelo print: um retângulo tem altura 8 cm e área 192 cm², o outro altura 6 cm e área 180 cm². A base de cada retângulo é área/altura, e ela é a volta inteira da base do cilindro, o comprimento da circunferência 2πr, com π = 3. O cilindro de 8 cm, de raio 4, é o de dentro.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Encha o cilindro de dentro",
+     "conta": "V = 3 × 4² × 8 = 384 cm³ | 465 − 384 = 81 cm³",
+     "porque": "Volume do cilindro = π × r² × h. A água é despejada no cilindro alto (o de dentro), enche os 384 cm³ dele e os 81 cm³ que sobram transbordam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a área da coroa",
+     "conta": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
+     "porque": "A água que transborda fica entre os dois cilindros, numa coroa (faixa entre os dois círculos): área = π × (R² − r²) = 3 × (5² − 4²).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a altura",
+     "conta": "h = 81/27 = 3 cm",
+     "porque": "A altura é o volume dividido pela área da base, aqui a coroa. Os 3 cm ficam abaixo dos 6 cm do cilindro de fora, então a água cabe ali. Resultado da alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 3,00",
+   "checagem": "A altura 3 cm é menor que os 6 cm do cilindro de fora, então a água não transborda dele. E o total fecha: 384 + 27 × 3 = 465.",
+   "erradas": {
+    "B": "Sai de multiplicar por π de novo a área da coroa, que já vale 27 cm²: 3 × 27 = 81, e 81/81 = 1,00. A coroa já leva o π: 81/27 = 3 cm.",
+    "C": "1,08 sai de dividir os 81 cm³ pela base inteira do cilindro de fora (3 × 25 = 75), sem descontar o de dentro.",
+    "D": "1,69 sai de dividir os 81 cm³ pela base do cilindro de dentro (3 × 16 = 48)."
+   },
+   "armadilha": "Dividir os 81 cm³ pela base inteira do cilindro de fora, 3 × 5² = 75 cm², dá 1,08 cm (alternativa C). O cilindro de dentro ocupa o meio, e a água só tem a coroa de 27 cm²: 81/27 = 3 cm.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A altura da água no cilindro menor (o de fora).",
+    "chave": "Raios 4 e 5; dentro cabem 384; sobram 81 na coroa de área 27; altura 3.",
+    "cuidado": "A água transbordada ocupa só a coroa."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "razão das bases",
+    "ideia": "A coroa tem 27/48 = 9/16 da base do cilindro de dentro. Os 81 cm³ subiriam 81/48 = 27/16 cm sobre essa base, e na coroa sobem (27/16)/(9/16) = 3 cm."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "r = 4",
+    "nota": "raio de dentro"
+   },
+   {
+    "linha": "R = 5",
+    "nota": "raio de fora"
+   },
+   {
+    "linha": "465 − 384 = 81 cm³",
+    "nota": "sobra"
+   },
+   {
+    "linha": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
+    "nota": "coroa"
+   },
+   {
+    "linha": "h = 81/27 = 3 cm",
+    "nota": "altura"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0029"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P6886a0fa": {
+  "n": "72",
+  "conceito": "Ordenadas de pontos de uma reta formam PA; soma dos termos.",
+  "equivocos": {
+   "A": "M12.1:contou-32-termos-em-vez-de-33",
+   "C": "M12.1:sem-origem-identificada",
+   "D": "M12.1:trocou-a-e-b"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A reta passa por (−2/3, 0) e (0, 2): coeficiente angular 2/(2/3) = 3 e coeficiente linear 2, p(x) = 3x + 2. As ordenadas p(0), p(1), …, p(32) formam uma PA de razão 3, com 33 termos.",
+    "formulas": [
+     "Sₙ = (a₁ + aₙ) × n/2"
+    ],
+    "simbolos": [
+     [
+      "p(n)",
+      "ordenada do ponto Aₙ"
+     ]
+    ]
+   },
+   "pista": "Ache a lei p(x) pelos dois pontos do gráfico.",
+   "passos": [
+    {
+     "faz": "Ache p(x)",
+     "conta": "a = (2 − 0)/(0 − (−2/3)) = 2/(2/3) = 3 | b = 2 | p(x) = 3x + 2",
+     "porque": "No gráfico, a reta passa por (−2/3, 0) e (0, 2). O coeficiente angular a é a variação de y dividida pela variação de x entre dois pontos; o coeficiente linear b é onde a reta corta o eixo y, aqui 2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Primeiro e último",
+     "conta": "p(0) = 2 | p(32) = 3 × 32 + 2 = 98",
+     "porque": "A ordenada (2.ª coordenada) de Aₙ = (n, p(n)) é p(n). As ordenadas p(0), p(1), …, p(32) sobem 3 de um ponto para o seguinte (o coeficiente a): formam uma PA (progressão aritmética) de razão 3. De n = 0 a n = 32 são 33 pontos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a PA",
+     "conta": "(2 + 98) × 33/2 = 50 × 33 = 1650",
+     "porque": "Soma de PA: (primeiro + último) × número de termos/2, com os 33 termos: 1650, alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — 1650",
+   "checagem": "Separando: 3 × (0 + 1 + … + 32) + 2 × 33 = 3 × 528 + 66 = 1584 + 66 = 1650.",
+   "erradas": {
+    "A": "1600 sai de usar 32 termos: (2 + 98) × 32/2 = 1600. Como n vai de 0 a 32, são 33 pontos, e a soma é (2 + 98) × 33/2 = 1650.",
+    "C": "825 não confere: as 33 ordenadas vão de 2 a 98, de média (2 + 98)/2 = 50, e 33 × 50 = 1650.",
+    "D": "1155 sai de trocar a e b, p(x) = 2x + 3: as ordenadas iriam de 3 a 67, e (3 + 67) × 33/2 = 1155. O gráfico corta o eixo y em 2, então b = 2 e a = 3."
+   },
+   "armadilha": "Usar 32 termos e chegar a (2 + 98) × 32/2 = 1600, a alternativa A: de A₀ a A₃₂ são 33 pontos.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A soma das ordenadas de A₀ a A₃₂.",
+    "chave": "p(n) = 3n + 2; PA de 2 a 98 com 33 termos; soma 1650.",
+    "cuidado": "Conte o termo n = 0."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "termo do meio",
+    "ideia": "Numa PA de 33 termos, o do meio é p(16) = 50; soma = 33 × 50 = 1650."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "p(x) = 3x + 2",
+    "nota": "reta"
+   },
+   {
+    "linha": "p(0) = 2 | p(32) = 3 × 32 + 2 = 98",
+    "nota": "extremos"
+   },
+   {
+    "linha": "(2 + 98) × 33/2 = 50 × 33 = 1650",
+    "nota": "soma"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0031"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Paf52f45b": {
+  "n": "71",
+  "conceito": "Diagrama de três conjuntos: contar quem tem 1, 2 ou 3 sintomas.",
+  "equivocos": {
+   "A": "M14.5:respondeu-os-de-dois",
+   "B": "M14.5:esqueceu-de-dividir-por-3",
+   "D": "M14.5:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Somando F + T + R, quem tem um sintoma é contado 1 vez, quem tem dois é contado 2 vezes e quem tem três é contado 3 vezes. Sabemos quantos têm exatamente um (63) e exatamente dois (0,25 × 100 = 25).",
+    "formulas": [
+     "F + T + R = (um) + 2 × (dois) + 3 × (três)"
+    ],
+    "simbolos": [
+     [
+      "t",
+      "pacientes com os três sintomas"
+     ]
+    ]
+   },
+   "pista": "Quantas vezes cada paciente com dois sintomas aparece na soma F + T + R?",
+   "passos": [
+    {
+     "faz": "Soma dos sintomas",
+     "conta": "50 + 59 + 40 = 149",
+     "porque": "Os 50, 59 e 40 vêm do enunciado. Nessa soma, cada paciente entra uma vez para cada sintoma que tem: com um sintoma, 1 vez; com dois, 2 vezes; com três, 3 vezes.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Exatamente dois",
+     "conta": "0,25 × 100 = 25",
+     "porque": "Probabilidade = casos favoráveis/total. Chance de 0,25 entre os 100 pacientes dá 0,25 × 100 = 25 pacientes com exatamente dois sintomas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Três sintomas",
+     "conta": "149 = 63 + 2 × 25 + 3t → 149 = 113 + 3t → 3t = 36 → t = 12",
+     "porque": "Chame de t os pacientes com os três sintomas. Na soma 149 entram os 63 com um sintoma (enunciado) 1 vez, os 25 com dois 2 vezes e os t com três 3 vezes. O 113 passa subtraindo e o 3 passa dividindo: 12 pacientes, alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 12",
+   "checagem": "Feche o total: 63 com um, 25 com dois, 12 com três e 0 sem sintoma: 63 + 25 + 12 = 100, os pacientes avaliados.",
+   "erradas": {
+    "A": "25 é o número de pacientes com exatamente dois sintomas.",
+    "B": "36 = 3t: esqueceu de dividir por 3.",
+    "D": "10 não confere: com t = 10 a soma daria 63 + 2 × 25 + 3 × 10 = 143, e não 149. O engano mais perto é errar a subtração 149 − 113; refeita, dá 3t = 36 e t = 12."
+   },
+   "armadilha": "Parar no 0,25 × 100 = 25 e marcar a alternativa A: 25 são os pacientes com exatamente dois sintomas, não com os três.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Pacientes com os três sintomas.",
+    "chave": "149 = 63 + 50 + 3t; t = 12.",
+    "cuidado": "Cada um é contado tantas vezes quantos sintomas tem."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pelo total de pacientes",
+    "ideia": "Se não houver paciente sem sintoma, um + dois + três = 100: 63 + 25 + t = 100 dá t = 12; a soma 149 confirma que nenhum ficou de fora."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "50 + 59 + 40 = 149",
+    "nota": "Soma dos sintomas"
+   },
+   {
+    "linha": "0,25 × 100 = 25",
+    "nota": "Exatamente dois"
+   },
+   {
+    "linha": "149 = 63 + 2 × 25 + 3t → 149 = 113 + 3t → 3t = 36 → t = 12",
+    "nota": "Três sintomas"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0041"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P3916852b": {
+  "n": "67",
+  "conceito": "Achar a lei de uma parábola pelo vértice e por uma raiz e usar a altura de um ponto para a área do retângulo inscrito.",
+  "equivocos": {
+   "B": "M05.2:usou-meia-base",
+   "C": "M05.2:altura-errada-na-parabola",
+   "D": "M05.2:altura-do-vertice-no-lugar-de-f-4"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O vértice é P(0, 9) e uma raiz é Q(6, 0); pela simetria do eixo y, a outra raiz é −6. A base do retângulo vai de B até C(4, 0), e a altura é a altura do ponto D, que está na parábola em x = 4.",
+    "formulas": [
+     "vértice no eixo y: f(x) = a × x² + 9",
+     "área do retângulo = base × altura"
+    ],
+    "simbolos": [
+     [
+      "P",
+      "vértice da parábola, (0, 9)"
+     ],
+     [
+      "a",
+      "coeficiente de x² da parábola"
+     ],
+     [
+      "ABCD",
+      "retângulo da entrada, com B e C no eixo x"
+     ]
+    ]
+   },
+   "pista": "Use o vértice e o ponto Q para achar a lei da parábola; depois calcule a altura em x = 4.",
+   "passos": [
+    {
+     "faz": "Ache o coeficiente pela raiz Q",
+     "conta": "f(x) = a × x² + 9 | f(6) = 0 → 36a + 9 = 0 → 36a = −9 → a = −9/36 → a = −1/4",
+     "porque": "O ponto P (0, 9) é o topo, sobre o eixo y: a parábola não tem termo em x e o número solto é 9. O ponto Q (6, 0) está na parábola: 6² = 36.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a altura do ponto D",
+     "conta": "f(4) = −(1/4) × 4² + 9 → f(4) = −16/4 + 9 → f(4) = −4 + 9 → f(4) = 5",
+     "porque": "O ponto D fica na parábola, bem acima do ponto C (4, 0): a altura do retângulo é f(4) = 5 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Meça a base",
+     "conta": "x = −4 | base = 4 − (−4) → base = 8",
+     "porque": "A parábola é simétrica em relação ao eixo y: o canto de baixo à esquerda da porta, espelho do ponto C (4, 0), fica em x = −4.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a área",
+     "conta": "área = 8 × 5 → área = 40 m²",
+     "porque": "Retângulo: área = base vezes altura. 40 m² é a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 40 m²",
+   "checagem": "Pela forma fatorada f(x) = −(1/4)(x − 6)(x + 6): f(4) = −(1/4)(−2)(10) = 5. A altura confere, e 8 × 5 = 40.",
+   "erradas": {
+    "B": "20 sai de usar só metade da base, do ponto O ao ponto C: 4 × 5 = 20. A base vai de −4 a 4, mede 8.",
+    "C": "Quem marca a alternativa C usa CQ = 6 − 4 = 2 como altura e faz 8 × 2 = 16. Mas CQ, do ponto C ao ponto Q, é uma distância no chão. A altura da porta é a da parábola em x = 4: 9 − 16/4 = 5.",
+    "D": "Quem marca a alternativa D usa o topo da fachada (9) como altura e, como base, a distância do ponto O ao ponto C (4): 4 × 9 = 36. A base vai de x = −4 a x = 4, mede 8, e a altura em x = 4 vale 5."
+   },
+   "armadilha": "Medir a base só do ponto O ao ponto C (4 m) dá 4 × 5 = 20 (alternativa B); a base vai do ponto B ao ponto C, de −4 a 4: 8 m.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A área do retângulo ABCD.",
+    "chave": "f(x) = 9 − x²/4; f(4) = 5; base 8; área 40 m².",
+    "cuidado": "Use a simetria para a base inteira e calcule a altura na parábola, não no vértice."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "forma fatorada",
+    "ideia": "Com raízes ±6 e f(0) = 9, f(x) = −(1/4)(x − 6)(x + 6), e f(4) = 5."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "a = −1/4",
+    "nota": "Q(6, 0) na parábola"
+   },
+   {
+    "linha": "f(4) = 5",
+    "nota": "altura do ponto D"
+   },
+   {
+    "linha": "base = 8",
+    "nota": "simetria"
+   },
+   {
+    "linha": "área = 40 m²",
+    "nota": "área do retângulo"
+   }
+  ],
+  "visual": {
+   "cabe": true,
+   "tipo": "gráfico",
+   "roteiro": "parábola com vértice (0, 9) e raízes ±6; a reta x = 4 sobe até D(4, 5); o retângulo de −4 a 4 e altura 5 se preenche"
+  },
+  "fontes": [
+   {
+    "nome": "Prova oficial UFU 2023-2",
+    "url": "https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/86877d253ef379074b8e49c9306879de"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0074"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P34696039": {
+  "n": "70",
+  "conceito": "Achar no gráfico de cos(x/4) as coordenadas de um zero e de um mínimo e escrever a reta que passa por eles.",
+  "equivocos": {
+   "A": "M10.5:confundiu-cosseno-com-seno",
+   "B": "M10.5:esqueceu-a-abscissa-negativa-no-delta-x",
+   "C": "M10.5:confundiu-cosseno-com-seno-e-sinal-de-q"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O gráfico não traz números: as coordenadas de P e Q saem da própria função. P é o zero logo à esquerda da origem, onde o cosseno vale 0; Q é o primeiro ponto mais baixo à direita, onde o cosseno vale −1. Com os dois pontos, a reta sai pela inclinação.",
+    "formulas": [
+     "cos u = 0 em u = −π/2 (o zero antes do 0)",
+     "cos u = −1 em u = π",
+     "inclinação m = Δy/Δx"
+    ],
+    "simbolos": [
+     [
+      "g(x)",
+      "a função cos(x/4)"
+     ],
+     [
+      "P, Q",
+      "pontos marcados no gráfico"
+     ],
+     [
+      "m",
+      "inclinação da reta"
+     ],
+     [
+      "Δ",
+      "variação (valor final − valor inicial)"
+     ]
+    ]
+   },
+   "pista": "O máximo do gráfico está em x = 0. Para que valores de x/4 o cosseno vale 0 e −1 perto daí?",
+   "passos": [
+    {
+     "faz": "Ache as coordenadas de P",
+     "conta": "x/4 = −π/2 → x = −2π → P = (−2π, 0)",
+     "porque": "Aqui o ângulo do cosseno é x/4. P é o zero logo à esquerda do máximo em x = 0, onde o cosseno ainda sobe até 1; esse zero é o de ângulo −π/2, porque cos(−π/2) = 0.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache as coordenadas de Q",
+     "conta": "x/4 = π → x = 4π → Q = (4π, −1)",
+     "porque": "Q é o primeiro ponto mais baixo à direita da origem, onde o cosseno vale −1: cos π = −1.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a inclinação",
+     "conta": "m = (−1 − 0)/(4π − (−2π)) = −1/(6π)",
+     "porque": "A variação de x vai de −2π a 4π, que são 6π; o x negativo de P entra com o sinal.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a equação da reta",
+     "conta": "y = −(x + 2π)/(6π) → 6πy = −x − 2π → x + 6πy = −2π",
+     "porque": "A reta pelo ponto P = (−2π, 0) com inclinação m é y − 0 = m(x − (−2π)), a forma y − y₀ = m(x − x₀). Depois o 6π que divide vai multiplicar o y, e o x passa para o primeiro membro trocando de sinal.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue a equação à alternativa",
+     "conta": "",
+     "porque": "É exatamente a forma da alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — x + 6πy = −2π",
+   "checagem": "Substitua os dois pontos: P(−2π, 0) dá −2π + 0 = −2π e Q(4π, −1) dá 4π − 6π = −2π. Os dois satisfazem a equação.",
+   "erradas": {
+    "A": "Você leu o gráfico como se fosse seno: pôs P em x = −4π e Q em x = 6π. Daí sai x + 10πy = −4π. Mas a função é cosseno de x/4: P = (−2π, 0) e Q = (4π, −1).",
+    "B": "x + 4πy = −2π sai de usar Δx = 4π, esquecendo a abscissa negativa de P: m = −1/(4π) e a reta por P fica x + 4πy = −2π. Ela passa por P, mas em Q dá 4π − 4π = 0, não −2π.",
+    "C": "Você leu o gráfico como seno (P em x = −4π, Q em x = 6π) e ainda pôs Q com y = +1. Mas Q é o ponto mais baixo, com y = −1. A reta de P até Q desce; a sua sobe."
+   },
+   "armadilha": "Medir a distância horizontal só até o 4π de Q, esquecendo que P está em x = −2π, e marcar a alternativa B (x + 4πy = −2π): a distância é 4π − (−2π) = 6π.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A equação da reta que passa por P e Q no gráfico de cos(x/4).",
+    "chave": "P = (−2π, 0) e Q = (4π, −1): m = −1/(6π), e a reta é x + 6πy = −2π.",
+    "cuidado": "Tire as coordenadas da função e conte o x negativo de P no Δx."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "teste das alternativas",
+    "ideia": "Substitua P(−2π, 0) e Q(4π, −1) em cada equação: só a da alternativa D é satisfeita pelos dois."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "x/4 = −π/2 → x = −2π → P = (−2π, 0)",
+    "nota": "zero à esquerda da origem"
+   },
+   {
+    "linha": "x/4 = π → x = 4π → Q = (4π, −1)",
+    "nota": "primeiro vale à direita"
+   },
+   {
+    "linha": "m = (−1 − 0)/(4π − (−2π)) = −1/(6π)",
+    "nota": "inclinação"
+   },
+   {
+    "linha": "y = −(x + 2π)/(6π) → 6πy = −x − 2π → x + 6πy = −2π",
+    "nota": "forma da alternativa"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0075"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P78a66ef3": {
+  "n": "68",
+  "conceito": "Área do triângulo formado pelo gráfico em V de f(x) = k − |x − 6| com o eixo x.",
+  "equivocos": {
+   "A": "M05.4:area-do-triangulo-errada",
+   "B": "M05.4:base-k-em-vez-de-2k",
+   "C": "M05.4:confundiu-o-6-do-modulo-com-a-base-do-triangulo"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O gráfico de k − |x − 6| é um V de cabeça para baixo com vértice em (6, k). Ele corta o eixo x onde |x − 6| = k, ou seja, k unidades à esquerda e k à direita do 6. O triângulo tem base 2k e altura k.",
+    "formulas": [
+     "área do triângulo = (base · altura)/2"
+    ],
+    "simbolos": [
+     [
+      "|a|",
+      "valor absoluto (módulo) de a: a distância de a até 0"
+     ],
+     [
+      "u.a.",
+      "unidades de área"
+     ]
+    ]
+   },
+   "pista": "Ache o vértice do V e os dois pontos em que ele toca o eixo x antes de falar em área.",
+   "passos": [
+    {
+     "faz": "Ache o vértice",
+     "conta": "|x − 6| = 0 → x = 6 | f(6) = k − 0 = k",
+     "porque": "|x − 6| é o módulo de x − 6: a distância de x até 6, nunca negativa. Ela é zero só em x = 6, e ali f = k é o maior valor: o bico do V de cabeça para baixo, no ponto (6, k). Esse k é a altura do triângulo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache as raízes",
+     "conta": "k − |x − 6| = 0 → |x − 6| = k → x = 6 − k ou x = 6 + k",
+     "porque": "O V toca o eixo x onde f = 0. Os números à distância k do 6 são 6 − k (à esquerda) e 6 + k (à direita).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Meça a base",
+     "conta": "(6 + k) − (6 − k) = 2k",
+     "porque": "A base é a distância entre as duas raízes, sobre o eixo x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale a área a 20",
+     "conta": "(2k × k)/2 = 20 → k² = 20 → k = √20 = 2√5",
+     "porque": "Área do triângulo = (base × altura)/2, com base 2k e altura k; o 2 da base cancela com o 2 de baixo. Como k é positivo, fica a raiz positiva, e √20 = √(4 × 5) = √4 × √5 = 2√5: a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — 2√5",
+   "checagem": "Com k = 2√5 ≈ 4,47, as raízes são 6 − 4,47 ≈ 1,53 e 6 + 4,47 ≈ 10,47; base ≈ 8,94, altura ≈ 4,47 e área ≈ 8,94 · 4,47 ÷ 2 ≈ 20. Confere.",
+   "erradas": {
+    "A": "2/3 não confere: com k = 2/3, a área k² seria 4/9, longe de 20. Os enganos comuns aqui são usar base k (alternativa B) ou base 6 (alternativa C); a base certa é 2k.",
+    "B": "Quem marca B usa base k em vez de 2k: (k × k)/2 = 20, então k² = 40 e k = √40 = 2√10. Mas o V corta o eixo em 6 − k e 6 + k: a base mede 2k.",
+    "C": "Quem marca C usa o 6 de |x − 6| como base, com altura k, e esquece de dividir por 2: 6k = 20, então k = 10/3. Mas a base vai de 6 − k a 6 + k, ou seja, mede 2k. A área fica (2k × k)/2 = k² = 20."
+   },
+   "armadilha": "Medir a base como k em vez de 2k: o V corta o eixo em 6 − k e 6 + k, k para cada lado do 6. Com base k, (k × k)/2 = 20 dá k = 2√10, a alternativa B.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O valor de k para o triângulo ter área 20.",
+    "chave": "Vértice (6, k), raízes 6 ± k: base 2k, altura k, área k².",
+    "cuidado": "Contar os dois lados do V na base."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "semitriângulos",
+    "ideia": "O V forma dois triângulos retângulos isósceles de catetos k; cada um tem área k²/2, juntos k² = 20."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "f(6) = k − 0 = k",
+    "nota": "altura k"
+   },
+   {
+    "linha": "k − |x − 6| = 0 → |x − 6| = k → x = 6 − k ou x = 6 + k",
+    "nota": "onde o V toca o eixo x"
+   },
+   {
+    "linha": "(6 + k) − (6 − k) = 2k",
+    "nota": "base"
+   },
+   {
+    "linha": "(2k × k)/2 = 20 → k² = 20 → k = √20 = 2√5",
+    "nota": "raiz positiva"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "Caderno oficial UFU 2023-2 (questão 68)",
+    "url": "https://www.portalselecao.ufu.br/servicos/arquivo_administrativo/download/86877d253ef379074b8e49c9306879de"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-pend-0001"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

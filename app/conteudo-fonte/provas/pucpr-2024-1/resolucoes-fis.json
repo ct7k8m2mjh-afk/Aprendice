@@ -1,0 +1,656 @@
+{
+ "P597dab55": {
+  "n": "40",
+  "conceito": "Bloco subindo plano inclinado com atrito: peso e atrito freiam juntos; distância pela equação de Torricelli e altura pelo seno.",
+  "equivocos": {
+   "B": "F03.3:conta-nao-fecha",
+   "C": "F03.3:ignorou-atrito",
+   "D": "F03.3:distancia-no-lugar-da-altura",
+   "E": "F03.3:atrito-a-favor-do-movimento"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Subindo, o bloco é freado por duas forças que apontam para baixo do plano: a componente do peso e o atrito. A desaceleração é a soma das duas divididas pela massa, e a massa cancela. Sem tempo no enunciado, use Torricelli para a distância ao longo do plano; a altura é essa distância vezes sen θ.",
+    "formulas": [
+     "a = g × (sen θ + μ × cos θ)",
+     "v² = v₀² − 2 × a × d",
+     "h = d × sen θ"
+    ],
+    "simbolos": [
+     [
+      "μ",
+      "coeficiente de atrito entre bloco e plano"
+     ],
+     [
+      "θ",
+      "ângulo do plano com a horizontal"
+     ],
+     [
+      "d",
+      "distância percorrida ao longo do plano"
+     ],
+     [
+      "h",
+      "altura alcançada"
+     ]
+    ]
+   },
+   "pista": "Na subida, para que lado aponta o atrito? Some as forças que freiam o bloco.",
+   "passos": [
+    {
+     "faz": "Some as forças que freiam",
+     "conta": "m × a = m × g × sen θ + μ × m × g × cos θ",
+     "porque": "Pela 2ª lei de Newton, massa × desaceleração é a soma das forças que freiam. Na subida são duas, plano abaixo: a parte do peso ao longo do plano (peso × seno) e o atrito, coeficiente μ × normal. A normal, no plano inclinado, é peso × cosseno.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a desaceleração",
+     "conta": "a = g × (sen θ + μ × cos θ) = 10 × (0,6 + 0,25 × 0,8) = 10 × 0,8 = 8 m/s²",
+     "porque": "A massa aparece em todos os termos e se cancela. Os valores estão no enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a distância até parar",
+     "conta": "v² = v₀² − 2 × a × d → 0 = 20² − 2 × 8 × d → 16d = 400 → d = 400/16 = 25 m",
+     "porque": "A equação de Torricelli liga as velocidades final (v) e inicial (v₀) à desaceleração a e à distância d, sem o tempo, que não foi dado. O sinal é menos porque o bloco freia. No ponto mais alto, v = 0; v₀ = 20 m/s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para altura",
+     "conta": "h = d × sen θ = 25 × 0,6 = 15 m",
+     "porque": "No triângulo, d é a hipotenusa e a altura é o lado oposto a θ: altura = hipotenusa × seno. Alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 15 m",
+   "checagem": "Pela energia: energia cinética por kg = 20²/2 = 200 J. Na subida, cada kg ganha g × h = 10 × 15 = 150 J de energia potencial e perde no atrito μ × g × cos θ × d = 0,25 × 10 × 0,8 × 25 = 50 J. 150 + 50 = 200 J: fecha.",
+   "erradas": {
+    "B": "18 m não confere: exigiria 18/0,6 = 30 m de plano, e o bloco para em 25 m. O engano que chega mais perto é trocar seno e cosseno, que daria cerca de 16,8 m.",
+    "C": "Sai de ignorar o atrito: h = v²/(2g) = 400/20 = 20 m. Com atrito, parte da energia se perde e o bloco sobe menos.",
+    "D": "Sai de parar na distância ao longo do plano: d = 25 m. A pergunta é a altura, d × sen θ.",
+    "E": "Sai de pôr o atrito a favor da subida: a = 10 × (0,6 − 0,2) = 4 m/s², d = 400/8 = 50 m e h = 50 × 0,6 = 30 m. Na subida o atrito freia, não ajuda."
+   },
+   "armadilha": "Parar em d = 25 m e marcar D. Essa é a distância ao longo do plano; a altura é 25 × 0,6 = 15 m.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A altura máxima de um bloco lançado a 20 m/s plano acima, com μ = 0,25, sen θ = 0,6 e cos θ = 0,8.",
+    "chave": "a = 8 m/s², d = 400/16 = 25 m, h = 25 × 0,6 = 15 m.",
+    "cuidado": "Na subida, peso e atrito freiam juntos; e a pergunta é altura, não distância."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "energia",
+    "ideia": "200 = 10h + 0,25 × 10 × 0,8 × (h/0,6) → 200 = 10h + (10/3)h → h = 15 m."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "m × a = m × g × sen θ + μ × m × g × cos θ",
+    "nota": "peso e atrito freiam"
+   },
+   {
+    "linha": "a = g × (sen θ + μ × cos θ) = 10 × (0,6 + 0,25 × 0,8) = 10 × 0,8 = 8 m/s²",
+    "nota": "a massa cancela"
+   },
+   {
+    "linha": "v² = v₀² − 2 × a × d → 0 = 20² − 2 × 8 × d → 16d = 400 → d = 400/16 = 25 m",
+    "nota": "distância no plano"
+   },
+   {
+    "linha": "h = d × sen θ = 25 × 0,6 = 15 m",
+    "nota": "altura"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0049"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P028bdfa6": {
+  "n": "38",
+  "conceito": "Tombamento de caixas empilhadas: o sistema tomba quando o torque do lado de fora da borda da mesa supera o do lado de dentro.",
+  "equivocos": {
+   "A": "F07.4:esqueceu-peso-de-um-corpo",
+   "C": "F07.4:esqueceu-massa-do-recipiente",
+   "D": "F07.4:limite-passou-do-ponto",
+   "E": "F07.4:limite-passou-do-ponto"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O sistema inteiro gira em torno da borda da mesa. Cada caixa uniforme age como se o peso estivesse no meio dela. Basta achar a posição do centro de cada caixa em relação à borda e ver quando o torque de fora vence o de dentro. Antes, confira que as caixas de cima não tombam sozinhas sobre as de baixo.",
+    "formulas": [
+     "torque = peso × distância à borda",
+     "tomba quando torque de fora > torque de dentro"
+    ],
+    "simbolos": [
+     [
+      "L",
+      "comprimento de cada caixa"
+     ],
+     [
+      "M",
+      "massa de água na caixa 3"
+     ],
+     [
+      "torque",
+      "tendência de girar: força vezes distância ao ponto de giro"
+     ]
+    ]
+   },
+   "pista": "Tome a borda da mesa como ponto de giro e marque onde fica o meio de cada caixa.",
+   "passos": [
+    {
+     "faz": "Ache o centro de cada caixa",
+     "conta": "caixa 1: L/2 − L/5 = 3L/10 para dentro | caixa 2: L/2 − 2L/5 = L/10 para dentro | caixa 3: 3L/5 − L/2 = L/10 para fora",
+     "porque": "O peso age no meio, a L/2 da ponta direita. Pela figura, as pontas passam da borda da mesa em L/5, 2L/5 e 3L/5. Cada centro cai sobre a caixa de baixo; por isso o risco é tombar na borda da mesa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some os torques que seguram",
+     "conta": "torque que segura = m × g × (3L/10) + m × g × (L/10) = 4 × m × g × (L/10)",
+     "porque": "Torque é o efeito de giro: o peso (massa × gravidade g) vezes a distância ao ponto de giro, a borda da mesa. As caixas 1 e 2 têm o centro sobre a mesa e seguram o conjunto.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o torque que derruba",
+     "conta": "torque que derruba = (m + M) × g × (L/10)",
+     "porque": "A caixa 3 tem o centro para fora da borda. M é a massa de água: espalhada por igual, ela também age no centro da caixa e se soma à massa m.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale no limite",
+     "conta": "(m + M) × g × (L/10) = 4 × m × g × (L/10) → m + M = 4 × m",
+     "porque": "No limite de tombar, os dois torques são iguais. g e L/10 cancelam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Isole M",
+     "conta": "M = 4 × m − m = 3 × m",
+     "porque": "Acima de 3m de água, o lado de fora vence e o conjunto tomba. É a alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — a partir de 3m de água na caixa 3.",
+   "checagem": "Pelo centro de massa: com M = 3m, ele fica em (m × (−3L/10) + m × (−L/10) + 4m × L/10)/(6m) = 0, exatamente sobre a borda. Qualquer água a mais o leva para fora e o sistema tomba.",
+   "erradas": {
+    "A": "Quem marca A deixa a caixa 2 fora da conta: só a caixa 1 seguraria, m + M = 3m e M = 2m. O centro da caixa 2 está L/10 para dentro da borda, e ela também segura.",
+    "C": "Quem marca C põe do lado de fora só a água: M = 4m. A própria caixa 3 pesa m e também está para fora: m + M = 4m, e M = 3m.",
+    "D": "Quem marca D põe o peso da caixa 3 do lado que segura: M = 3m + m + m = 5m. O centro dela está para fora da borda, então ela ajuda a derrubar: m + M = 4m.",
+    "E": "Quem marca E dá a massa do conjunto no limite: três caixas e a água, 3m + 3m = 6m. A pergunta é só a massa de água, 3m."
+   },
+   "armadilha": "Esquecer que a própria caixa 3 pesa m e está para fora da borda leva a M = 4m, letra C.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A massa de água que faz o conjunto de caixas tombar na borda da mesa.",
+    "chave": "Torques na borda: dentro m × 3L/10 + m × L/10; fora (m + M) × L/10 → M = 3m.",
+    "cuidado": "Medir cada braço até a borda da mesa e incluir a massa da caixa 3."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "centro de massa",
+    "ideia": "O conjunto tomba quando o centro de massa passa da borda: −3m/10 − m/10 + (m + M)/10 = 0 → M = 3m."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "caixa 1: L/2 − L/5 = 3L/10 para dentro | caixa 2: L/2 − 2L/5 = L/10 para dentro | caixa 3: 3L/5 − L/2 = L/10 para fora",
+    "nota": "distâncias até a borda"
+   },
+   {
+    "linha": "torque que segura = m × g × (3L/10) + m × g × (L/10) = 4 × m × g × (L/10)",
+    "nota": "caixas 1 e 2"
+   },
+   {
+    "linha": "torque que derruba = (m + M) × g × (L/10)",
+    "nota": "caixa 3 e água"
+   },
+   {
+    "linha": "(m + M) × g × (L/10) = 4 × m × g × (L/10) → m + M = 4 × m",
+    "nota": "g e L/10 cancelam"
+   },
+   {
+    "linha": "M = 4 × m − m = 3 × m",
+    "nota": "água no limite"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0057"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P0cace437": {
+  "n": "41",
+  "conceito": "Potência da radiação refletida que aquece a água: intensidade × área × eficiência, e Q = m × c × Δθ.",
+  "equivocos": {
+   "A": "F08.3:conta-sem-origem",
+   "B": "F08.3:conta-sem-origem",
+   "C": "F08.3:conta-sem-origem",
+   "D": "F08.3:conta-sem-origem"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A energia que chega à água por segundo é a intensidade da luz vezes a área do espelho, vezes a eficiência de 40%. A água precisa receber Q = m × c × Δθ para ir de 20 °C a 40 °C. O tempo é a energia dividida pela potência. A potência sai em watt (J/s): passe o calor de caloria para joule.",
+    "formulas": [
+     "P = I × A × eficiência",
+     "A = π × r²",
+     "Q = m × c × Δθ",
+     "Δt = Q/P"
+    ],
+    "simbolos": [
+     [
+      "I",
+      "intensidade da luz: 800 W/m²"
+     ],
+     [
+      "A",
+      "área do espelho"
+     ],
+     [
+      "W",
+      "watt: 1 J por segundo"
+     ]
+    ]
+   },
+   "pista": "Calcule quantos joules por segundo chegam de fato à água; atenção às unidades da área e do calor.",
+   "passos": [
+    {
+     "faz": "Calcule a área do espelho",
+     "conta": "A = π × r² → A = 3 × 0,1² = 0,03 m²",
+     "porque": "O espelho equivale a um círculo de raio r = 10 cm = 0,1 m. O metro é necessário porque a luz é dada em W/m². A prova dá π ≈ 3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a potência que chega à água",
+     "conta": "P = 800 × 0,03 × 0,4 = 9,6 W",
+     "porque": "São 800 W em cada m² de espelho, vezes a área. Só 40% (0,4) da energia é refletida para a água.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o calor para esquentar a água",
+     "conta": "Q = m × c × ΔT → Q = 100 × 1 × (40 − 20) = 2000 cal → Q = 2000 × 4,2 = 8400 J",
+     "porque": "A água só esquenta (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C, vezes a variação ΔT. Passa-se para joules porque 1 W é 1 joule por segundo; a prova dá 1 cal ≈ 4,2 J.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o tempo",
+     "conta": "P = Q/Δt → Δt = Q/P = 8400/9,6 = 875 s → Δt = 875/60 ≈ 14,6 min",
+     "porque": "Potência P é a energia Q dividida pelo tempo Δt. Isolando o tempo: energia dividida pela potência. Depois, 60 s em cada minuto. É a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 14,6 min.",
+   "checagem": "Volte: 9,6 W durante 14,6 min (876 s) dão cerca de 8 410 J ≈ 2 000 cal, o que aquece 100 g de água em 20 °C.",
+   "erradas": {
+    "A": "1,2 min fica perto do engano de esquecer os 40% e a conversão para joules: 2000/24 ≈ 83 s, cerca de 1,4 min. A água recebe 9,6 W e precisa de 8400 J.",
+    "B": "3,2 min fica perto do engano de não passar calorias para joules: 2000/9,6 ≈ 208 s, cerca de 3,5 min. Com 8400 J, são 875 s.",
+    "C": "6,8 min fica perto do engano de esquecer os 40%: a potência seria 800 × 0,03 = 24 W, e 8400/24 = 350 s, cerca de 5,8 min. Só 9,6 W chegam à água.",
+    "D": "Não confere: em 8,4 min (504 s) a água receberia 9,6 × 504 ≈ 4840 J, e precisa de 8400 J. O 8,4 repete os algarismos da energia, que ainda falta dividir pela potência."
+   },
+   "armadilha": "Esquecer de passar calorias para joules: 2000/9,6 ≈ 208 s ≈ 3,5 min, perto da B (3,2 min). O watt é joule por segundo.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O tempo para a água ir de 20 °C a 40 °C com a luz refletida.",
+    "chave": "P = 800 × 0,03 × 0,4 = 9,6 W; Q = 8 400 J; Δt = 875 s ≈ 14,6 min.",
+    "cuidado": "r em metro, 40% de eficiência e caloria em joule."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "em calorias por segundo",
+    "ideia": "9,6 W ÷ 4,2 ≈ 2,29 cal/s; 2 000 cal ÷ 2,29 cal/s ≈ 875 s ≈ 14,6 min."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "A = π × r²",
+    "nota": "área do círculo"
+   },
+   {
+    "linha": "A = 3 × 0,1² = 0,03 m²",
+    "nota": "em metros quadrados"
+   },
+   {
+    "linha": "P = 800 × 0,03 × 0,4 = 9,6 W",
+    "nota": "potência útil"
+   },
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "Q = 100 × 1 × (40 − 20) = 2000 cal",
+    "nota": "calor em calorias"
+   },
+   {
+    "linha": "Q = 2000 × 4,2 = 8400 J",
+    "nota": "1 cal ≈ 4,2 J"
+   },
+   {
+    "linha": "P = Q/Δt",
+    "nota": "energia por segundo"
+   },
+   {
+    "linha": "Δt = Q/P = 8400/9,6 = 875 s",
+    "nota": "tempo em segundos"
+   },
+   {
+    "linha": "Δt = 875/60 ≈ 14,6 min",
+    "nota": "tempo em minutos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0057"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "Pc22e892b": {
+  "n": "39",
+  "conceito": "Altura é frequência; v = λ · f; som não se polariza; interferência destrutiva por diferença de caminho; tubo fechado tem f = v/(4L).",
+  "equivocos": {
+   "A": "F10.1:comprimento-de-onda-proporcional-a-frequencia",
+   "B": "F10.1:comprimento-de-onda-proporcional-a-frequencia",
+   "C": "F10.4:som-polarizado",
+   "E": "F10.6:tubo-maior-para-frequencia-maior"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada afirmativa testa uma propriedade do som. A altura (grave ou agudo) depende só da frequência. No mesmo meio, v é fixa, então λ = v/f cai quando f sobe. O som no ar é onda longitudinal, e só onda transversal se polariza. E no tubo fechado a fundamental é f = v/(4L): f e L andam ao contrário.",
+    "formulas": [
+     "λ = v/f",
+     "tubo fechado, fundamental: f = v/(4L)",
+     "destrutiva: diferença de caminho = λ/2, 3λ/2, ..."
+    ],
+    "simbolos": [
+     [
+      "λ",
+      "comprimento de onda"
+     ],
+     [
+      "altura",
+      "qualidade que distingue som grave de agudo; depende da frequência"
+     ],
+     [
+      "polarização",
+      "filtrar a direção de vibração; só acontece em onda transversal"
+     ],
+     [
+      "harmônico fundamental",
+      "a menor frequência que o tubo emite"
+     ]
+    ]
+   },
+   "pista": "Compare as frequências de Dó₁ e Dó₂ na tabela antes de julgar II e V.",
+   "passos": [
+    {
+     "faz": "Julgue a I",
+     "conta": "I: mesma frequência, mesma altura: verdadeira",
+     "porque": "Altura é a qualidade que separa grave de agudo, e depende só da frequência. O instrumento muda o timbre, não a altura.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a II",
+     "conta": "v = λ × f → λ = v/f | Dó₁: λ = 340/264 ≈ 1,29 m | Dó₂: λ = 340/528 ≈ 0,64 m | II: diz que o Dó₁ tem a metade: falsa",
+     "porque": "Em 1 s saem f ondas de comprimento λ, por isso v = λ × f. As frequências vêm da tabela. O Dó₁ tem o dobro do comprimento de onda do Dó₂.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue a III",
+     "conta": "III: diz que o som se polariza: falsa",
+     "porque": "Polarizar é deixar passar só uma direção de vibração lateral. O som no ar vibra para a frente e para trás, na direção em que anda (onda longitudinal): não há o que filtrar.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Julgue a IV",
+     "conta": "IV: ondas da mesma nota podem se cancelar: verdadeira",
+     "porque": "As ondas saem juntas, mas podem percorrer distâncias diferentes. Se a diferença for de meia onda, uma empurra o ar enquanto a outra puxa, e elas se cancelam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a V",
+     "conta": "L = λ/4 → λ = 4L | f = v/λ → f = v/(4L) | V: diz que o dobro de f pede 2L: falsa",
+     "porque": "No tubo fechado numa ponta, a vibração mais simples ocupa um quarto de onda. Com L embaixo na fração, dobrar f pede metade de L. Só I e IV valem: alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — apenas I e IV são verdadeiras.",
+   "checagem": "Teste V com números: com v = 340 m/s, o tubo fechado de Dó₁ tem L = 340/(4 · 264) ≈ 0,322 m e o de Dó₂, 340/(4 · 528) ≈ 0,161 m: metade, não o dobro.",
+   "erradas": {
+    "A": "Quem marca A acha que onda de frequência menor é menor (II) e que a altura depende do instrumento, rejeitando a I. O Dó₁ tem a onda maior: 1,29 m contra 0,64 m.",
+    "B": "Quem marca B acerta I e IV, mas acha que λ cresce com a frequência. O Dó₁ tem metade da frequência e o dobro da onda: 1,29 m contra 0,64 m.",
+    "C": "Quem marca C lembra que a luz se polariza e estende isso ao som (III), e acha que nota de frequência dobrada pede tubo dobrado (V). As duas são falsas.",
+    "E": "Quem marca E acerta a I, mas acha que tubo e frequência crescem juntos. Como f = v/(4L), o Dó₂ pede L/2. E rejeita a IV, sem lembrar que ondas iguais podem se cancelar."
+   },
+   "armadilha": "Achar que o dobro da frequência pede o dobro do tamanho e aceitar a V: leva à E. É o inverso: para dobrar a frequência, o tubo cai à metade.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmativas sobre notas musicais e ondas sonoras são verdadeiras.",
+    "chave": "Altura = frequência; λ = v/f; som não polariza; destrutiva com caminho λ/2; tubo fechado f = v/(4L).",
+    "cuidado": "Frequência dobra → λ e comprimento do tubo caem à metade."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação",
+    "ideia": "III é falsa (som não polariza) e corta C; II e V são falsas pela mesma relação f ∝ 1/λ, o que corta A, B e E e deixa D."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "I: mesma frequência, mesma altura: verdadeira",
+    "nota": ""
+   },
+   {
+    "linha": "λ = v/f",
+    "nota": ""
+   },
+   {
+    "linha": "Dó₁: λ = 340/264 ≈ 1,29 m",
+    "nota": ""
+   },
+   {
+    "linha": "Dó₂: λ = 340/528 ≈ 0,64 m",
+    "nota": ""
+   },
+   {
+    "linha": "II: diz que o Dó₁ tem a metade: falsa",
+    "nota": ""
+   },
+   {
+    "linha": "III: diz que o som se polariza: falsa",
+    "nota": ""
+   },
+   {
+    "linha": "IV: ondas da mesma nota podem se cancelar: verdadeira",
+    "nota": ""
+   },
+   {
+    "linha": "λ = 4L",
+    "nota": ""
+   },
+   {
+    "linha": "f = v/(4L)",
+    "nota": ""
+   },
+   {
+    "linha": "V: diz que o dobro de f pede 2L: falsa",
+    "nota": ""
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P053d5796": {
+  "n": "42",
+  "conceito": "Equilíbrio de um pêndulo eletrizado em campo uniforme: E = U/d, F = q·E e tg θ = F/P.",
+  "equivocos": {
+   "B": "F11.2:valor-sem-origem-no-equilibrio",
+   "C": "F11.2:valor-sem-origem-no-equilibrio",
+   "D": "F11.2:valor-sem-origem-no-equilibrio",
+   "E": "F11.2:valor-sem-origem-no-equilibrio"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Entre placas paralelas o campo é uniforme e vale E = U/d. A esfera fica parada com três forças: peso para baixo, força elétrica horizontal e tração ao longo do fio. Como θ é medido com a vertical, tg θ = F/P. O trabalho real é converter nC e terminar em grama.",
+    "formulas": [
+     "E = U/d",
+     "F = q·E",
+     "tg θ = F/P = senθ/cosθ",
+     "P = m·g"
+    ],
+    "simbolos": [
+     [
+      "U",
+      "diferença de potencial entre as placas"
+     ],
+     [
+      "d",
+      "distância entre as placas"
+     ],
+     [
+      "nC",
+      "nanocoulomb, 10⁻⁹ C"
+     ],
+     [
+      "θ",
+      "ângulo entre o fio e a vertical"
+     ]
+    ]
+   },
+   "pista": "Desenhe as três forças na esfera e veja qual razão entre elas a tangente de θ dá.",
+   "passos": [
+    {
+     "faz": "Calcule o campo entre as placas",
+     "conta": "E = U/d → E = (6 × 10⁵)/1,5 → E = 4 × 10⁵ V/m",
+     "porque": "Entre placas paralelas o campo elétrico é uniforme (igual em todo ponto) e vale a tensão U dividida pela distância d entre elas. Os dois valores vêm do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a força elétrica",
+     "conta": "F = q × E → F = 4,5 × 10⁻⁹ × 4 × 10⁵ → F = 1,8 × 10⁻³ N",
+     "porque": "O campo é a força por coulomb; a força é a carga vezes o campo. 4,5 nC = 4,5 × 10⁻⁹ C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Monte o equilíbrio",
+     "conta": "T × sen θ = F | T × cos θ = P → F/P = (sen θ)/(cos θ) → F/P = 0,8/0,6 → F/P = 4/3",
+     "porque": "T é a tração, a força do fio, e θ, o ângulo do fio com a vertical. A parte horizontal de T, oposta a θ, é T × sen θ e segura F; a vertical, junto de θ, é T × cos θ e segura o peso P: a esfera está parada. Dividindo as igualdades, T some.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole o peso",
+     "conta": "P = F × 3/4 → P = 1,8 × 10⁻³ × 3/4 → P = 1,35 × 10⁻³ N",
+     "porque": "O P passa multiplicando, e o 4/3 passa para o outro lado invertido.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe do peso para a massa",
+     "conta": "P = m × g → m = P/g → m = (1,35 × 10⁻³)/10 → m = 1,35 × 10⁻⁴ kg → m = 0,135 g",
+     "porque": "O peso é a massa vezes a gravidade, g = 10 m/s² (dado). 1 kg = 1 000 g. É a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — a massa da esfera é 0,135 g.",
+   "checagem": "Pela tração: T = F/sen θ = 1,8·10⁻³/0,8 = 2,25·10⁻³ N, e T·cos θ = 2,25·10⁻³·0,6 = 1,35·10⁻³ N, o mesmo peso. Ordem de grandeza: uma esfera pequena de décimos de grama é plausível.",
+   "erradas": {
+    "B": "Sai de igualar o peso à força elétrica, sem usar o ângulo: (1,8 × 10⁻³)/10 dá 0,18 g, e 0,175 é a opção mais próxima. O certo é F/P = 4/3.",
+    "C": "Trocar seno por cosseno daria F/P = 0,6/0,8 e massa de 0,24 g; 0,285 é a opção mais próxima. Como θ é medido com a vertical, o seno fica com F e o cosseno, com P.",
+    "D": "0,350 g não confere: o peso seria 3,5 × 10⁻³ N, quase o dobro da força elétrica. A figura e os dados pedem o contrário: F é maior que P, na razão 4/3.",
+    "E": "0,420 g não confere: o peso seria 4,2 × 10⁻³ N, mais que o dobro da força elétrica. Com sen θ = 0,8 e cos θ = 0,6, F é maior que P."
+   },
+   "armadilha": "Trocar seno e cosseno dá 0,24 g e empurra para a C. O ângulo é medido com a vertical: o seno fica com a força horizontal, e o cosseno, com o peso.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A massa da esfera em equilíbrio entre as placas.",
+    "chave": "E = 4·10⁵ V/m, F = 1,8·10⁻³ N, P = F/tg θ = 1,35·10⁻³ N, m = 0,135 g.",
+    "cuidado": "Converter nC em C e o resultado de kg para grama."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela tração",
+    "ideia": "T = F/sen θ = 2,25·10⁻³ N e P = T·cos θ = 1,35·10⁻³ N, o mesmo resultado."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "E = 4 × 10⁵ V/m",
+    "nota": "campo uniforme"
+   },
+   {
+    "linha": "F = 1,8 × 10⁻³ N",
+    "nota": "força elétrica"
+   },
+   {
+    "linha": "P = 1,35 × 10⁻³ N",
+    "nota": "equilíbrio da esfera"
+   },
+   {
+    "linha": "m = 0,135 g",
+    "nota": "peso dividido por g"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ }
+}

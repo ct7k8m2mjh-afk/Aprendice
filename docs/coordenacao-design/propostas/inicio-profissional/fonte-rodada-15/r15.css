@@ -1,0 +1,237 @@
+/* ===== Rodada 15 (22/12/2026, pedido do Aaron): o Início com a cara do resto do site =====
+   "a tela inicial ainda esta muito diferente do resto do app, parece que estamos fazendo apps diferentes".
+   As caixas passam a usar as medidas das caixas da aba da matéria (app/src/estilo/telas.css e sistema.css):
+   canto de 18 px (--r-dest), borda e sombra do cartão do site, título de bloco em Inter Tight 800 (32 px em 1440, 25 px
+   abaixo), botão liso (.btn), caixas em par (1,75 para 1, com 22 px entre elas), barra da cor dos dois lados na caixa
+   principal (como no Treino geral) e painel com véu de cor (como o dos flashcards da matéria). Só tema claro e só computador. */
+
+html.r15 .in2.pz.nv { --nv-vao: 22px; --r15-lima: #B6D312; --r15-veu: color-mix(in srgb, #B6D312 16%, var(--folha)); }
+
+/* ---------- 1. as caixas: canto, borda e sombra do site ---------- */
+html.r15 .in2.pz.nv :is(.nv-cont-faixa, .bp-caixa9, .pv-cartao, .bq-cartao, .d14-caixa) { border-radius: var(--r-dest); box-shadow: var(--sombra-cartao); }
+html.r15 .in2.pz.nv :is(.bp-caixa9, .pv-cartao, .bq-cartao, .d14-caixa) { border: 1px solid var(--cartao-borda); background: var(--folha); }
+html.r15 .in2.pz.nv .nv-cont-faixa { border-color: color-mix(in srgb, var(--c) 20%, var(--folha)); }
+
+/* ---------- 2. os títulos ---------- */
+/* Padrão (ordem do Aaron, 22/12: "tracinho verde na última palavra"): o marca-texto da rodada 14, com o objeto 3D ao lado
+   e a pincelada lima atrás da última parte, em todos os títulos. As regras de base são as de html[data-tit='marca']. */
+html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt { margin: 0; color: var(--tinta); }
+html.r15[data-tit='marca'] .in2.pz.nv .pc15-cab h3.tt { display: flex; align-items: center; flex-wrap: wrap; }
+html.r15[data-tit='marca'] .in2.pz.nv .pv-cab p { margin-top: 12px !important; }
+html.r15[data-tit='marca'] .in2.pz.nv .m15 .tt { --ic: url('pro/alvo.webp'); }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt { --ic: url('pro/barras.webp'); }
+/* nas caixas estreitas o título é um pouco menor, sem o fio */
+html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt.mp-tit { margin: 0 0 14px -4px; padding: 0; border: 0; font-size: 24px; flex-wrap: nowrap; }
+html.r15[data-tit='marca'] .in2.pz.nv .tt.mp-tit::before { width: 46px; height: 46px; margin: -6px .1em -6px -2px; }
+/* "Sua preparação / para a Unesp": duas linhas ao lado do objeto, a marca na de baixo */
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .3em; row-gap: 0; margin-bottom: 6px; }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit::before { grid-row: 1 / span 2; margin: 0 0 0 -2px; }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit .t2 { justify-self: start; margin-left: -.1em; }
+/* Flashcards: a palavra inteira leva a marca */
+html.r15[data-tit='marca'] .grande-tit.tt { display: flex; align-items: center; column-gap: .2em; font: 800 30px/1.1 var(--titulo); letter-spacing: -.035em; white-space: nowrap; --ic: url('pro/fichas.webp'); }
+html.r15[data-tit='marca'] .grande-tit.tt::before { margin: -10px 0 -10px -6px; }
+html.r15[data-tit='marca'] .grande-p { margin-top: 14px; }
+
+/* O jeito liso do site (o da primeira versão da rodada 15) continua à mão em ?tit=app */
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt { display: block; margin: 0; font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; color: var(--tinta); }
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt::before, html.r15[data-tit='app'] .in2.pz.nv .tt .t2::before, html.r15[data-tit='app'] .grande-tit.tt::before { content: none; }
+html.r15[data-tit='app'] .in2.pz.nv .tt .t2 { padding: 0; color: inherit; font-weight: inherit; white-space: normal; }
+html.r15[data-tit='app'] .in2.pz.nv #nv-cont-t { font-size: 25px; }
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt.mp-tit { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); font: 700 17px/1.2 var(--fonte); letter-spacing: -0.005em; color: var(--tinta); }
+
+/* ---------- 3. os botões: lisos, como o .btn do site ---------- */
+html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla { --k: var(--p); --k-tx: #FFFFFF; height: auto; min-height: 46px; padding: 0 20px; border-radius: var(--r-ctl); background: var(--k); color: var(--k-tx);
+  font: 600 15px/1 var(--fonte); box-shadow: 0 1px 2px rgb(0 0 0 / .08); transform: none; transition: filter .15s; }
+html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla.pz-tecla-mat { --k: var(--c); --k-tx: var(--ink); }
+/* o botão da casa (Revisão, Flashcards) é lima com a letra em tinta: branco sobre lima não se lê */
+html.r15 .in2.pz.nv .pz-da-casa .pz-tecla:not(:disabled) { --k: #B6D312; --k-tx: #17181C; box-shadow: inset 0 0 0 1px var(--pz-lima-txt); }
+html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla:hover { filter: brightness(1.05); transform: none; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla:active { transform: translateY(1px); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla.pz-tecla-g { min-height: 56px; padding: 0 30px; font-size: 18px; font-weight: 700; border-radius: 13px; }
+html.r15 .in2.pz.nv .op .pz-tecla:disabled { --k: color-mix(in srgb, var(--tinta) 7%, transparent); --k-tx: var(--lapis); box-shadow: none; filter: none; }
+html.r15[data-theme='light'] .in2.pz.nv .m-fs .pz-tecla.pz-tecla-mat { box-shadow: inset 0 0 0 1px var(--t); }
+html.r15 .in2.pz.nv .pv-todos { height: 46px; padding: 0 12px 0 16px; border-radius: var(--r-ctl); border: 0; background: color-mix(in srgb, var(--tinta) 7%, transparent); box-shadow: none; font: 600 15px/1 var(--fonte); }
+html.r15 .in2.pz.nv .pv-todos:hover { background: color-mix(in srgb, var(--tinta) 11%, transparent); box-shadow: none; }
+
+/* ---------- 4. Continue de onde parou ---------- */
+html.r15 .in2.pz.nv .nv-cont-faixa { padding: 18px 28px 18px 22px; }
+
+/* ---------- 5. o plano de hoje: a caixa principal do Início, com a barra da cor dos dois lados ---------- */
+html.r15 .in2.pz.nv .bp-caixa9 { --bar: var(--r15-lima); padding: 22px 28px 26px; background: var(--folha);
+  box-shadow: var(--sombra-cartao), inset 4px 0 0 var(--bar), inset -4px 0 0 var(--bar); transition: box-shadow .5s; }
+html.r15 .in2.pz.nv .s9-m { border-radius: 14px; }
+html.r15 .in2.pz.nv .s9-t { border-radius: 12px; }
+html.r15 .in2.pz.nv .s9-busca { border-radius: var(--r-ctl); }
+
+/* os cartões que se alternam (voltam a pedido do Aaron), agora dentro da caixa e um pouco mais baixos: 320 px (eram 380) */
+.pc15-cab { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; }
+html.r15 .in2.pz.nv .pc15 .bp-fila { height: 320px; gap: 12px; margin: 14px 0 0 !important; padding: 0; list-style: none; --bp-g: 4.2; }
+html.r15 .in2.pz.nv .pc15 :is(.bp-p, .bp-aba) { border-radius: 14px; }
+html.r15 .in2.pz.nv .pc15 .bp-p { box-shadow: none; border-color: color-mix(in srgb, var(--c) 18%, var(--folha)); }
+html.r15 .in2.pz.nv .pc15 .bp-aba { padding: 22px 8px 20px; gap: 8px; }
+html.r15 .in2.pz.nv .pc15 .bp-aba .bp-obj { width: min(74%, 108px); }
+html.r15 .in2.pz.nv .pc15 .bp-aba .pz-mat { font-size: 24px; }
+html.r15 .in2.pz.nv .pc15 .bp-aba:focus-visible { outline-offset: -5px; border-radius: 14px; }
+html.r15 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 144px minmax(0, 1fr); gap: 26px; padding: 0 28px 0 26px; }
+html.r15 .in2.pz.nv .pc15 .bp-corpo > .bp-obj { width: 144px; }
+html.r15 .in2.pz.nv .pc15 .bp-txt { padding: 26px 44px 22px 0; }
+html.r15 .in2.pz.nv .pc15 .bp-txt .pz-mat { font-size: 38px; line-height: 1; }
+html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit { margin: 8px 0 0; font: 800 25px/1.15 var(--titulo); letter-spacing: -0.022em; color: var(--tinta); text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit.t2 { font-size: 22px; }
+html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit.t3 { font-size: 19px; line-height: 1.2; -webkit-line-clamp: 3; }
+html.r15 .in2.pz.nv .pc15 .bp-txt .pz-info { margin-top: 12px; }
+html.r15 .in2.pz.nv .pc15 .bp-bts { flex-direction: row; justify-content: flex-start; gap: 20px; padding: 8px 0 0; }
+/* médio 4: Revisão não é matéria, então não leva a letra de mão */
+html.r15 .in2.pz.nv .pc15 .bp-p.pz-da-casa .pz-mat { font: 800 26px/1.1 var(--titulo); letter-spacing: -0.03em; color: var(--tinta); }
+html.r15 .in2.pz.nv .pc15 .bp-p.pz-da-casa .bp-aba .pz-mat { font-size: 20px; }
+html.r15 .in2.pz.nv .pc15 .bp-tira9 { top: 10px; right: 10px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--tinta) 7%, transparent); box-shadow: none; }
+html.r15 .in2.pz.nv .pc15 .bp-tira9:hover { background: color-mix(in srgb, var(--tinta) 12%, transparent); box-shadow: none; }
+html.r15 .in2.pz.nv .pc15 .bp-mais9 button { border-radius: 14px; gap: 10px; font-size: 16px; border-width: 1.5px; background: none; }
+html.r15 .in2.pz.nv .pc15 .bp-mais9 .i8 { width: 28px; height: 28px; }
+html.r15 .in2.pz.nv .pc15 .bp-tempo { height: 4px; }
+html.r15 .in2.pz.nv .pc15 .bp-fim { margin: 12px 0 0; font: 600 16px/1.3 var(--fonte); color: var(--pz-lima-txt); }
+html.r15 .in2.pz.nv .pc15 .op-pausa { border-radius: 50%; }
+
+/* ---------- 6. as caixas em par, como "Treino geral + Meu progresso" e "Flashcards + Revise seus erros" da matéria ---------- */
+html.r15 .in2.pz.nv .r15-duo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; align-items: stretch; }
+html.r15 .in2.pz.nv .r15-duo > * { margin-top: 0; min-width: 0; }
+html.r15[data-tela='simulados'] .in2.pz.nv .r15-duo, html.r15:not([data-tela='simulados']) .in2.pz.nv .op > .op-sec.bd { display: none; }
+
+/* Flashcards: o bloco grande da matéria (.grande-item de telas.css), com cartões de todas as matérias passando */
+html.r15 .grande-item { display: flex; align-items: stretch; gap: 24px; padding: 26px 28px; min-height: 272px; border-radius: var(--r-dest); background: var(--folha);
+  border: 1px solid var(--cartao-borda); box-shadow: var(--sombra-cartao); color: var(--tinta); text-decoration: none; transition: transform .2s var(--curva), border-color .2s var(--curva); }
+html.r15 .grande-txt { flex: 1 0 212px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+html.r15 .grande-tit { font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; white-space: nowrap; }
+html.r15 .grande-p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--lapis); }
+html.r15 .grande-pe { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 12px; }
+html.r15 .grande-seta { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); transition: transform .4s var(--curva); }
+html.r15 .grande-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+html.r15 .grande-num { font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+@media (hover: hover) { html.r15 .grande-item:hover { border-color: var(--borda2); transform: translateY(-1px); } html.r15 .grande-item:hover .grande-seta { transform: translateX(4px); } }
+html.r15 a.grande-item:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+html.r15 .grande-palco { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(120deg, color-mix(in srgb, #B6D312 20%, var(--folha)), color-mix(in srgb, #B6D312 6%, var(--folha)) 72%); }
+html.r15 .fp-palco { flex: 0 1 420px; min-width: 0; min-height: 220px; --fw: min(320px, calc(100% - 72px)); }
+html.r15 .fp-cartao { position: absolute; top: calc((100% - 180px) / 2); left: calc((100% - var(--fw) - 40px) / 2 + 2px); width: var(--fw); height: 164px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 12px; background: color-mix(in srgb, var(--c) 15%, var(--folha)); border: 1px solid color-mix(in srgb, var(--c) 38%, var(--folha)); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .3);
+  transform-origin: 50% 100%; will-change: transform, opacity; animation: r15-fp-passa 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 5s - 20s); }
+html.r15 .fp-cartao:nth-child(1) { z-index: 4; }
+html.r15 .fp-cartao:nth-child(2) { z-index: 3; transform: translate(14px, 6px) rotate(2deg); }
+html.r15 .fp-cartao:nth-child(3) { z-index: 2; transform: translate(28px, 12px) rotate(4deg); }
+html.r15 .fp-cartao:nth-child(4) { z-index: 1; opacity: 0; }
+@keyframes r15-fp-passa {
+  0%, 21% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+  21.01% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 5; }
+  23% { opacity: 1; }
+  25% { transform: translate(-112%, 4px) rotate(-5deg); opacity: 0; z-index: 5; }
+  25.01%, 46% { transform: translate(28px, 12px) rotate(4deg); opacity: 0; z-index: 1; }
+  50%, 71% { transform: translate(28px, 12px) rotate(4deg); opacity: 1; z-index: 2; }
+  75%, 96% { transform: translate(14px, 6px) rotate(2deg); opacity: 1; z-index: 3; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+}
+html.r15 .fp-cartao > * { animation: r15-fp-texto 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: inherit; }
+html.r15 .fp-cartao:nth-child(n+2) > * { opacity: 0; }
+@keyframes r15-fp-texto { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@media (hover: hover) { html.r15 .grande-item:hover .fp-cartao, html.r15 .grande-item:hover .fp-cartao > * { animation-play-state: paused; } }
+html.r15 .grande-item:focus-visible .fp-cartao, html.r15 .grande-item:focus-visible .fp-cartao > * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { html.r15 .fp-cartao, html.r15 .fp-cartao > * { animation: none !important; } }
+html.r15 .fp-tema { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.r15 .fp-tema i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+html.r15 .fp-frente { flex: 1; min-height: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: var(--tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+html.r15 .fp-resp { display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: color-mix(in srgb, var(--folha) 78%, transparent); border: 1px solid color-mix(in srgb, var(--c) 26%, var(--folha)); font-size: 15px; color: var(--lapis); }
+html.r15 .fp-resp svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--t-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Meta da semana: no formato do "Meu progresso" da matéria (.mp), clara */
+html.r15 .in2.pz.nv .m15 { display: flex; flex-direction: column; min-width: 0; padding: 18px 22px; border-radius: var(--r-dest); background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); --mp: var(--p); }
+html.r15 .in2.pz.nv .m15 .mp-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0 10px; }
+html.r15 .in2.pz.nv .m15 .mp-total b { font: 700 clamp(34px, 2.6vw, 42px)/1 var(--fonte); letter-spacing: -0.03em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+html.r15 .in2.pz.nv .m15 .mp-total span { font-size: 15px; color: var(--lapis); }
+html.r15 .in2.pz.nv .m15 .mp-barra { display: flex; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 8%, transparent); overflow: hidden; }
+html.r15 .in2.pz.nv .m15 .mp-barra i { display: block; width: 0; height: 100%; border-radius: 99px; background: var(--r15-lima); box-shadow: inset 0 0 0 1.5px var(--pz-lima-txt); transition: width .9s var(--curva); }
+html.r15 .in2.pz.nv .m15.vivo .mp-barra i { width: var(--w); }
+.m15-frase { margin-top: 10px !important; font: 400 16px/1.4 var(--fonte); color: var(--lapis); }
+.m15-frase b { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+.m15-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: auto; padding-top: 16px; }
+.m15-d { display: grid; grid-template-rows: 18px 64px auto; justify-items: center; gap: 5px; }
+.m15-d b { align-self: end; font: 700 15px/1 var(--fonte); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.m15-d .m15-col { position: relative; align-self: stretch; justify-self: center; display: flex; align-items: flex-end; width: min(26px, 100%); border-radius: 6px 6px 3px 3px; }
+.m15-d .m15-col i { display: block; width: 100%; height: 0; border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--mp) 78%, var(--folha)); transition: height .7s var(--curva) calc(var(--k) * 45ms); }
+.m15.vivo .m15-d .m15-col i { height: var(--h); }
+.m15-d.hoje .m15-col i { background: var(--r15-lima); box-shadow: inset 0 0 0 1.5px var(--pz-lima-txt); }
+.m15-d.falta .m15-col { border: 1.5px dashed var(--borda2); border-radius: 6px; }
+.m15-d.falta .m15-col::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 66.7%; border-top: 2px dotted var(--lapis); }
+.m15-d small { font: 500 15px/1 var(--fonte); color: var(--lapis); }
+.m15-d.hoje small { font-weight: 700; color: var(--tinta); }
+
+/* Meus resultados: a caixa fica menor porque divide a linha; o cenário esmaece no alto, dentro da caixa */
+html.r15 .in2.pz.nv .pv { display: flex; }
+html.r15 .in2.pz.nv .pv-cartao { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 22px 28px 24px; }
+html.r15 .in2.pz.nv .pv-cab { margin-bottom: 14px; }
+html.r15 .in2.pz.nv .pv-cab p { margin-top: 4px !important; font-size: 16px; }
+html.r15 .in2.pz.nv .pv-janela { flex: 1 1 auto; margin-top: 0; height: auto !important; min-height: var(--h15, 0px); border-radius: 14px; background: linear-gradient(to bottom, color-mix(in srgb, #D3E57C 4%, var(--folha)) 0, color-mix(in srgb, #D3E57C 46%, var(--folha)) 100%); }
+html.r15 .in2.pz.nv .pv-janela .pv-palco { top: auto; bottom: 0; transform-origin: 0 100%; }
+html.r15 .in2.pz.nv .pv-3d .pv-fundo { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to bottom, transparent 0, #000 34%); }
+/* as letras das bandeiras não encolhem com a pista: --k é quanto a pista encolheu */
+html.r15 .in2.pz.nv .pf-n { left: 10px; width: 92px; font-size: calc(18px / var(--k, 1)); bottom: 56px; }
+html.r15 .in2.pz.nv .pf-n small { font-size: calc(15px / var(--k, 1)); }
+html.r15 .in2.pz.nv .pf-chip { padding: calc(4px / var(--k, 1)) calc(8px / var(--k, 1)) calc(5px / var(--k, 1)); border-radius: calc(8px / var(--k, 1)); }
+html.r15 .in2.pz.nv .pf-chip b { font-size: calc(15px / var(--k, 1)); }
+html.r15 .in2.pz.nv .pf-chip span { font-size: calc(15px / var(--k, 1)); }
+/* na bandeira fica a nota e, em cima, a data; o nome do simulado vem ao parar o mouse (title) e na descrição da pista */
+html.r15 .in2.pz.nv .pf.res .pf-chip b { display: none; }
+/* a chegada: só o nome da prova, em cima da bandeira quadriculada (a bandeira já diz que é a chegada) */
+html.r15 .in2.pz.nv .pf.fim .pf-chip { left: auto; right: -62px; bottom: 114px; }
+html.r15 .in2.pz.nv .pf.fim .pf-chip span { display: none; }
+
+/* TESTE do Aaron: a pista recortada, solta sobre o fundo da página (sem caixa) */
+html.r15[data-pista15='solta'] .in2.pz.nv .pv-cartao { background: none; border-color: transparent; box-shadow: none; }
+html.r15[data-pista15='solta'] .in2.pz.nv .pv-3d .pv-fundo { background-image: url('pista/pista-solta.webp') !important; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 94%, transparent 100%); filter: drop-shadow(0 10px 8px rgb(63 48 25 / .22)); }
+html.r15[data-pista15='solta'] .in2.pz.nv .pv-janela { overflow: visible; border-radius: 0; background: none; }
+
+/* Sua preparação: a caixa estreita ao lado dos resultados */
+html.r15 .in2.pz.nv .p15 { display: flex; }
+html.r15 .in2.pz.nv .p15 .bq-cartao { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 18px 22px 16px; border-color: var(--linha); box-shadow: var(--sombra-folha); }
+.p15-topo { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: 18px; margin-top: 2px; }
+html.r15 .in2.pz.nv .p15 .bq-rosca { width: 100px; height: 100px; }
+.p15-num b { display: block; font: 700 clamp(34px, 2.6vw, 42px)/1 var(--fonte); letter-spacing: -0.03em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.p15-num span { display: block; margin-top: 4px; font: 400 15px/1.3 var(--fonte); color: var(--lapis); }
+html.r15 .in2.pz.nv .p15-h { margin: 12px 0 0; font: 700 16px/1.2 var(--fonte); letter-spacing: 0; color: var(--lapis); }
+html.r15 .in2.pz.nv .p15 .bq-faltas { margin: 2px 0 0 !important; padding: 0; list-style: none; }
+html.r15 .in2.pz.nv .p15 .bq-faltas li { gap: 12px; padding: 6px 0 7px; border-bottom: 1px solid var(--linha); }
+html.r15 .in2.pz.nv .p15 .bq-faltas li:last-child { border-bottom: 0; padding-bottom: 0; }
+html.r15 .in2.pz.nv .p15 .bq-faltas .pz-mat { font-size: 25px; line-height: 1.05; }
+html.r15 .in2.pz.nv .p15 .bq-faltas p span { margin-top: 2px; font-size: 15px; }
+html.r15 .in2.pz.nv .p15 .bq-tecla { min-height: 44px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+
+/* a tela de Simulados da prévia: título de tela como no site e alvos de 44 px */
+html.r15 .in2.pz.nv .sim-cab h1 { font-size: 32px; }
+html.r15 .in2.pz.nv .pz-seg button { height: 44px; }
+
+/* ---------- 7. 1280 px ---------- */
+@media (max-width: 1439px) {
+  html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt:not(.mp-tit), html.r15 .grande-tit { font-size: 25px; }
+  html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt:not(.mp-tit):not(#nv-cont-t), html.r15[data-tit='marca'] .grande-tit.tt { font-size: 26px; }
+  html.r15[data-tit='marca'] .in2.pz.nv #nv-cont-t { font-size: 23px; }
+  html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt.mp-tit { font-size: 22px; }
+  html.r15[data-tit='marca'] .in2.pz.nv .tt:not(.mp-tit)::before, html.r15[data-tit='marca'] .grande-tit.tt::before { width: 48px; height: 48px; }
+  html.r15[data-tit='marca'] .in2.pz.nv .tt.mp-tit::before { width: 42px; height: 42px; }
+  html.r15 .fp-frente { font-size: 15px; }
+  html.r15 .grande-txt { flex-basis: 196px; }
+  html.r15 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 124px minmax(0, 1fr); gap: 20px; padding: 0 22px 0 20px; }
+  html.r15 .in2.pz.nv .pc15 .bp-corpo > .bp-obj { width: 124px; }
+  html.r15 .in2.pz.nv .pc15 .bp-txt .pz-mat { font-size: 34px; }
+  html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit { font-size: 22px; }
+  html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit.t2 { font-size: 19px; }
+  html.r15 .in2.pz.nv .pc15 .bp-txt .bp-tit.t3 { font-size: 17px; }
+  html.r15 .in2.pz.nv .pc15 .bp-bts { gap: 12px; }
+  html.r15 .in2.pz.nv .pc15 .bp-aba .pz-mat { font-size: 24px; }
+  .p15-topo { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; }
+  html.r15 .in2.pz.nv .p15 .bq-rosca { width: 88px; height: 88px; }
+  html.r15 .in2.pz.nv .p15 .bq-faltas li { padding: 5px 0 6px; }
+  html.r15 .in2.pz.nv .p15 .bq-faltas .pz-mat { font-size: 24px; }
+}
+
+/* ---------- 8. sem movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.r15 .in2.pz.nv .bp-caixa9, html.r15 .in2.pz.nv .m15 .mp-barra i, .m15-d .m15-col i, html.r15 .grande-item, html.r15 .grande-seta { transition: none; }
+}

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=q1n1XFAEop8 | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Quincas Borba - resumo - Machado de Assis
 
+> Nota de 22/12/2026: *Quincas Borba* saiu em livro em 1891, no fim do século XIX, e não no início do século XX.
+
 - Canal: Diário de Literatura
 - Link: https://www.youtube.com/watch?v=q1n1XFAEop8
 - Duração: 6 min

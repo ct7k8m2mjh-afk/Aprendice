@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=5T7dzYidbqA | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # Commented Solution to the FUVEST 2024 Exam - 1st Phase - English
 
+> Nota de 22/12/2026: o "terceiro texto", com "curtailed" e "far less", é o das questões 53 e 54 da Fuvest 2024, sobre a prática de esportes entre jovens pobres e ricos. La Malinche é o texto da questão 88.
+
 - Canal: ObjetivoOficial
 - Link: https://www.youtube.com/watch?v=5T7dzYidbqA
 - Duração: 13 min

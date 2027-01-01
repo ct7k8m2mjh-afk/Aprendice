@@ -1,0 +1,88 @@
+/* ===== Rodada 17 (22/12/2026), pedidos do Aaron sobre a rodada 16 =====
+   1. "Continue de onde parou" só depois de começar uma matéria; antes, uma mensagem de boas-vindas.
+   2. O título "Plano de hoje" deixa de ficar solto: fica numa cápsula (clara ou escura), com a contagem e a pausa.
+   3. A meta da semana é criada (e mudada) na própria caixa.
+   4. "Sua preparação" só aparece com a prova escolhida; sem ela, "Meus resultados" ocupa a linha inteira. */
+
+/* ---------- 1. o cartão da prova enquanto nenhuma foi escolhida ---------- */
+html.r17 .in2-pasta.sem-prova17 .in2-abas { display: none; }
+html.r17 .in2-pasta.sem-prova17 .in2-ing-a > :is(h1, .in2-chamada, .in2-anos2) { display: none; }
+html.r17 .in2-pasta.sem-prova17 .pz-data { display: none; }
+html.r17 .sp17-t { margin: 10px 0 20px; font: 800 44px/1.05 'Inter Tight', 'Familjen Grotesk', system-ui, sans-serif; letter-spacing: -.03em; color: #FCFAF5; }
+html.r17 .sp17-lista { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 16px; background: rgb(255 255 255 / .07); }
+html.r17 .sp17-lista button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: none; color: #FCFAF5; font: 800 18px/1 'Inter Tight', 'Familjen Grotesk', system-ui, sans-serif; letter-spacing: -.01em; cursor: pointer; transition: background-color .15s, color .15s; }
+/* na tela de 1280 as sete provas cabem numa linha só */
+@media (max-width: 1439px) { html.r17 .sp17-lista button { padding: 0 12px; } }
+html.r17 .sp17-lista button:hover { background: #B6D312; color: #17181C; }
+html.r17 .sp17-lista button:focus-visible { outline: 2px solid #C9E43B; outline-offset: 2px; }
+html.r17 .sp17-c { margin: 0; max-width: 20ch; font: 600 17px/1.4 'Familjen Grotesk', system-ui, sans-serif; color: #2B2722; text-align: center; }
+
+/* ---------- 2. boas-vindas (no lugar do Continue) ---------- */
+html.r17 .nv-cont.bv17 .nv-cont-faixa { background: radial-gradient(62% 210% at 0% 50%, #EEF6C2 0%, #F6F9DF 46%, #FCFAF5 100%); border-color: color-mix(in srgb, #B6D312 42%, #FCFAF5); }
+html.r17 .in2.pz.nv .nv-cont.bv17 .nv-cont-faixa { min-height: 133px; padding-block: 10px; }
+html.r17 .bv17-vai[hidden], html.r17 .pv17-bt[hidden] { display: none !important; }
+html.r17 .bv17-p { margin: 6px 0 0; max-width: 62ch; font: 400 17px/1.45 'Familjen Grotesk', system-ui, sans-serif; color: var(--lapis); }
+html.r17 .in2.pz.nv .pz-tecla.bv17-bt { background: #B6D312; color: #17181C; }
+html.r17 .in2.pz.nv .pz-tecla.bv17-bt:hover { background: #C4E01F; }
+html.r17 .nv-cont.pz-da-casa .pz-mat { font-family: 'Inter Tight', 'Familjen Grotesk', system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- 3. o título do Plano de hoje ---------- */
+/* cápsula: o objeto, o título, a contagem e o botão de pausa numa peça só, clara (papel) ou escura (a cor da aba da prova) */
+html.r17 .in2.pz.nv .pc15 .pc15-cab { display: flex; width: fit-content; justify-content: flex-start; gap: 14px; padding: 5px 8px 5px 12px; border: 1px solid var(--linha); border-radius: 999px; background: var(--folha); box-shadow: var(--sombra-cartao); }
+html.r17 .in2.pz.nv .pc15 .pc15-cab .op-cab-d { gap: 10px; padding-left: 14px; border-left: 1px solid var(--linha); }
+html.r17 .in2.pz.nv .pc15 .pc15-cab .op-pausa { order: 2; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab { border-color: #2B2722; background: #2B2722; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab h3.tt { color: #FCFAF5; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab h3.tt .t2 { padding: 0; color: #C9E43B; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab h3.tt .t2::before { content: none; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab .op-cab-d { border-left-color: rgb(252 250 245 / .22); }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab .pz-plano-conta { color: #D9D5CB; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab .pz-plano-conta b { color: #FCFAF5; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab .op-pausa { border-color: rgb(252 250 245 / .3); background: rgb(252 250 245 / .1); box-shadow: none; color: #FCFAF5; }
+html.r17[data-plano17='escura'] .in2.pz.nv .pc15 .pc15-cab .op-pausa:focus-visible { outline: 2px solid #C9E43B; outline-offset: 2px; }
+
+/* ---------- 4. a meta da semana ---------- */
+html.r17 .in2.pz.nv .m15 { position: relative; }
+html.r17 .mt17-p { margin: 14px 0 14px; font: 500 17px/1.4 'Familjen Grotesk', system-ui, sans-serif; color: var(--tinta); }
+html.r17 .mt17-ops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+html.r17 .in2.pz.nv .m15 { min-height: 302px; }
+@media (max-width: 1439px) { html.r17 .in2.pz.nv .m15 { min-height: 295px; } }
+html.r17 .mt17-op { min-height: 58px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel, #F5F0E6); color: var(--tinta); font: 800 22px/1 'Inter Tight', 'Familjen Grotesk', system-ui, sans-serif; letter-spacing: -.02em; cursor: pointer; transition: background-color .15s, border-color .15s; }
+html.r17 .mt17-op:hover { border-color: #B6D312; background: #F3F8D3; }
+html.r17 .mt17-op[aria-pressed='true'] { border-color: #B6D312; background: #B6D312; }
+html.r17 .mt17-op:focus-visible, html.r17 .mt17-fio:focus-visible, html.r17 :is(.pv17-bt, .pe17-bt):focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+html.r17 .mt17-nota { margin: 14px 0 0; font: 400 15px/1.4 'Familjen Grotesk', system-ui, sans-serif; color: var(--lapis); }
+html.r17 .mt17-fio { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: var(--lapis); font: 600 15px/1 'Familjen Grotesk', system-ui, sans-serif; cursor: pointer; }
+html.r17 .mt17-fio:hover { background: rgb(23 24 28 / .07); color: var(--tinta); }
+html.r17 .mt17-fio svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+html.r17 .mt17-muda { position: absolute; top: 12px; right: 12px; }
+html.r17 .mt17-cancela { margin: 8px 0 0 -12px; }
+/* quem começou agora: os dias que já passaram e o dia de hoje, ainda sem questões, ficam só com a base da coluna */
+html.r17[data-aluno17='novo'] .in2.pz.nv .m15 .m15-d:not(.falta) .m15-col i { min-height: 4px; }
+html.r17 .in2.pz.nv .m15 .m15-d.antes17 .m15-col { opacity: .3; }
+/* a rosca de quem ainda não treinou nenhum tema: só o trilho de cada matéria */
+html.r17[data-aluno17='novo'] .in2.pz.nv .p15 :is(.bq-b, .bq-f) { display: none; }
+
+/* ---------- 5. sem a Preparação, "Meus resultados" ocupa a linha inteira: texto à esquerda, pista à direita ---------- */
+html.r17 .in2.pz.nv .p15[hidden] { display: none !important; }
+/* a Preparação antes de a prova ser escolhida: o bloco fica na tela, com uma mensagem de início e o botão que leva à pergunta da prova */
+html.r17 .in2.pz.nv .p15:not(.vazia17) :is(.pe17-p, .pe17-bt) { display: none; }
+html.r17 .in2.pz.nv .p15.vazia17 :is(.p15-num, .p15-h, .bq-faltas) { display: none; }
+html.r17 .in2.pz.nv .p15.vazia17 .bq-cartao { display: flex; flex-direction: column; }
+html.r17 .in2.pz.nv .p15.vazia17 .pe17-p { margin: 0; font: 500 17px/1.45 'Familjen Grotesk', system-ui, sans-serif; color: var(--tinta); text-wrap: balance; }
+html.r17 .in2.pz.nv .p15.vazia17 .pe17-bt { margin-top: auto; align-self: flex-start; }
+html.r17 .in2.pz.nv .r15-l2.so17 { grid-template-columns: minmax(0, 1fr); }
+html.r17 .in2.pz.nv .r15-l2.so17 .pv-cartao { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; align-items: stretch; }
+html.r17 .in2.pz.nv .r15-l2.so17 .pv-cab { display: flex; flex-direction: column; align-items: flex-start; margin: 0; }
+html.r17 .in2.pz.nv .r15-l2.so17 .pv-cab :is(.pv-todos, .pv17-bt) { margin-top: auto; }
+html.r17 :is(.pv17-bt, .pe17-bt) { min-height: 46px; padding: 0 16px; border: 0; border-radius: 11px; background: rgb(23 24 28 / .07); color: var(--tinta); font: 600 15px/1 'Familjen Grotesk', system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+html.r17 :is(.pv17-bt, .pe17-bt):hover { background: rgb(23 24 28 / .12); }
+html.r17 .in2.pz.nv .r15-l2:not(.so17) .pv-cab .pv17-bt { grid-area: 1 / 2 / span 2; align-self: center; }
+html.r17 .vz17 { margin: 8px 0 0; max-width: 60ch; font: 400 17px/1.45 'Familjen Grotesk', system-ui, sans-serif; color: var(--lapis); }
+html.r17[data-aluno17='novo'][data-tela='simulados'] .in2.pz.nv :is(.br, .bt) { display: none !important; }
+
+/* ---------- 1280 px ---------- */
+@media (max-width: 1439px) {
+  html.r17 .sp17-t { font-size: 38px; }
+  html.r17 .in2.pz.nv .r15-l2.so17 .pv-cartao { grid-template-columns: 264px minmax(0, 1fr); column-gap: 24px; }
+}

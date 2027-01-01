@@ -1,0 +1,394 @@
+{
+ "_sobre": "Lente didática + lente de ambiguidade sobre q2-fatos.json (16/12/2026), feita por outro agente. quase = lista proposta (substitui a do q2); aceita_nova = a do q2, sem mudança; alerta_fato = respostas certas que estavam em quase ou que hoje dão errado, para a lente de fatos decidir; mudou = a lista de quase mudou em relação ao q2. Cada lista testada no corretor do site (correcao.ts + grafia.ts do working tree) com os 60 cartões da matéria: todas as formas certas continuam certo, todo quase dá quase, e nenhum verso de outro cartão muda de veredito.",
+ "aviso_geral": "O corretor atual confere o quase no passo 2 (depois da forma certa, antes da correção difusa), com a tolerância de grafia e número só na forma exata. (1) Variante de escrita de um quase numérico escapa para a correção difusa, que só lê o número: '3,6 x 10^6 W' (d052) e '48 km' (d005) dão CERTO; '0,5 ohms' (d054) dá errado. O quase numérico devia comparar valor e unidade. (2) As respostas certas que q1/q2 deixaram fora de aceita (3,6 MJ, 3600 kJ, 2500 Wh, 10 kcal, calor em J) hoje dão ERRADO, o veredito mais injusto; pedem uma lista conferida só por igualdade exata (passo 1), sem alimentar a correção difusa. (3) Regra desta lente: não é quase o que repete ou reformula o enunciado, nem o termo geral que serve a qualquer pergunta do tema; é quase o que mostra uma parte real do caminho (método, unidade, conceito vizinho).",
+ "fis": [
+  {
+   "id": "fis-d052",
+   "quase": [
+    "3600 J",
+    "3,6·10^3 J",
+    "3,6 kJ",
+    "3,6·10^6 W",
+    "3600000 W",
+    "3600"
+   ],
+   "aceita_nova": [
+    "3,6·10⁶ J",
+    "3,6.10^6 J",
+    "3,6 * 10^6 J",
+    "3,6 x 10^6 joules"
+   ],
+   "mudancas": [
+    "Os quatro do q2 ficam: nenhum é certo em leitura nenhuma (1 Wh = 3600 J; W é potência) e o aluno reconhece o escorregão.",
+    "Entraram '3600' (sem unidade, lido em joule, como o '3600000' do aceita) e '3600000 W' (testado: antes dava CERTO, porque só '3,6·10^6 W' escrito igual caía no quase)."
+   ],
+   "alerta_fato": [
+    "3,6 MJ e 3600 kJ estão certos e hoje dão ERRADO (testado). Em aceita deixam passar 3,6 J, 3,6, 3,6·10^6 kJ e 3,6 GJ (testado): pedem uma lista só de igualdade exata (aviso_geral 2).",
+    "'3,6 x 10^6 W' e '3,6.10^6 W' dão CERTO (a correção difusa só lê o número): aviso_geral 1."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d053",
+   "quase": [
+    "2500 kWh",
+    "2,5 kW",
+    "9·10^6 J",
+    "9000000 J",
+    "2500"
+   ],
+   "aceita_nova": [
+    "2,50 kWh",
+    "2,5 kW.h",
+    "2,5 kilowatt-hora"
+   ],
+   "mudancas": [
+    "Os três do q2 ficam. '9·10^6 J' em quase é justo: a pergunta pede kWh (outra unidade = quase; o mesmo watt-hora com outro prefixo, como 2500 Wh, = certo, a regra do d052).",
+    "Entraram '2500' (5000 × 0,5 sem passar W para kW, lido em kWh) e '9000000 J' (o mesmo 9·10^6 J por extenso); antes davam errado (testado)."
+   ],
+   "alerta_fato": [
+    "2500 Wh está certo e hoje dá ERRADO (testado). Em aceita deixa passar 2,5 Wh (testado): lista de igualdade exata (aviso_geral 2)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d054",
+   "quase": [
+    "0,5 Ω",
+    "1/2 Ω",
+    "0,5",
+    "1/2",
+    "0,5 ohm"
+   ],
+   "aceita_nova": [
+    "2,0 Ω",
+    "dois ohms",
+    "2,0 ohms"
+   ],
+   "mudancas": [
+    "Ficam '0,5 Ω' e '1/2 Ω': somou os inversos e não inverteu, falta só o último passo; não é certo em leitura nenhuma.",
+    "Entraram '0,5' e '1/2' (sem unidade, como o '2' do aceita) e '0,5 ohm' (como o '2 ohm' do aceita); antes davam errado (testado). '0,5 ohms' e '0,5Ω' ainda dão errado: aviso_geral 1."
+   ],
+   "alerta_fato": [],
+   "mudou": true
+  },
+  {
+   "id": "fis-d055",
+   "quase": [
+    "carga elétrica",
+    "carga",
+    "ampère"
+   ],
+   "aceita_nova": [
+    "amperagem",
+    "intensidade da corrente",
+    "intensidade de corrente elétrica"
+   ],
+   "mudancas": [
+    "'Carga' fica, conferida na lente de ambiguidade: a carga que atravessa cada resistor no mesmo intervalo é a mesma, mas essa igualdade é a da corrente; 'carga' sozinha não é a grandeza pedida e o aluno reconhece o quase.",
+    "Entrou 'ampère': deu a unidade da corrente no lugar da grandeza. Cobre ampere, amperes, ampères e Ampère (testado; antes davam errado)."
+   ],
+   "alerta_fato": [
+    "'Fluxo de cargas' é a definição de corrente: certo, e hoje dá ERRADO (testado). Em aceita não deixa passar tensão, resistência, potência nem carga (testado)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d030",
+   "quase": [
+    "10 cal",
+    "10000 kcal",
+    "10000 J",
+    "10"
+   ],
+   "aceita_nova": [
+    "10.000 calorias",
+    "1·10⁴ cal",
+    "1.10^4 cal"
+   ],
+   "mudancas": [
+    "Os três do q2 ficam: nenhum é certo (10000 J não é 10000 cal; 10000 kcal é mil vezes mais).",
+    "Entrou '10' (0,2 · 1 · 50 sem unidade; com c em cal/g·°C, lido em cal); antes dava errado (testado)."
+   ],
+   "alerta_fato": [
+    "10 kcal e o calor em joules (41800 J, 41860 J, 42000 J, 4,18·10^4 J, 4,2·10^4 J) estão certos: a pergunta não fixa a unidade. Hoje dão ERRADO (testado). Em aceita deixam passar 41800 cal e 41800 (testado): lista de igualdade exata (aviso_geral 2)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d031",
+   "quase": [
+    "calor latente"
+   ],
+   "aceita_nova": [
+    "estável",
+    "permanece estável",
+    "inalterada",
+    "não se altera",
+    "mantém-se constante"
+   ],
+   "mudancas": [
+    "'Calor latente' fica: não diz o que ocorre com a temperatura (não é certo), mas mostra o porquê; o aluno reconhece o quase.",
+    "'Q = m·L' saiu: é a fórmula do mesmo calor latente (justificativa, não resposta) e só casava escrita igual; 'Q=mL' já dava errado (testado)."
+   ],
+   "alerta_fato": [
+    "'Fica igual' e 'igual' (= constante) estão certos e hoje dão ERRADO (testado). Em aceita não deixam passar aumenta, sobe, fica maior nem 'não fica igual' (testado)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d032",
+   "quase": [
+    "1 Pa"
+   ],
+   "aceita_nova": [
+    "760 mmHg",
+    "1,0·10^5 Pa",
+    "1,01·10^5 Pa",
+    "101325 Pa"
+   ],
+   "mudancas": [
+    "Sem mudança. '1 Pa' é Boyle certo com a unidade trocada; não é certo em leitura nenhuma. 0,5 atm (inverteu), 2 atm e 4 atm continuam erro (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": false
+  },
+  {
+   "id": "fis-d005",
+   "quase": [
+    "média harmônica",
+    "48 m/s"
+   ],
+   "aceita_nova": [
+    "13,3 m/s",
+    "13,33 m/s",
+    "48 km por hora"
+   ],
+   "mudancas": [
+    "Sem mudança. Lente de ambiguidade: 'média harmônica' diz como se chega ao valor, mas a pergunta pede o valor; não é certo. '48 m/s': conta certa, unidade trocada. 50 km/h continua erro (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": false
+  },
+  {
+   "id": "fis-d006",
+   "quase": [],
+   "aceita_nova": [
+    "eixo x",
+    "componente x",
+    "v0x",
+    "v0·cos θ",
+    "velocidade em x"
+   ],
+   "mudancas": [
+    "'Movimento uniforme' e 'MU' saíram: só repetem o que a pergunta já diz ('é constante' = movimento uniforme) e não dizem qual componente, que é o centro da pergunta. É a regra do q2 para 'terras' e '1 L'.",
+    "Sem quase novo: vertical é o erro clássico; aceleração, gravidade e v0 são outra coisa."
+   ],
+   "alerta_fato": [
+    "'Paralela ao solo' e 'paralela ao chão' são a horizontal: certo, e hoje dão ERRADO (testado). Em aceita não deixam passar 'perpendicular ao solo' nem vertical (testado)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "fis-d045",
+   "quase": [
+    "2 m/s",
+    "2 Hz"
+   ],
+   "aceita_nova": [
+    "200 cm",
+    "2,0 m"
+   ],
+   "mudancas": [
+    "Sem mudança. Divisão certa com a unidade de outra grandeza do enunciado; não é certo. 0,5 m (inverteu) e 57800 continuam erro (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": false
+  }
+ ],
+ "his": [
+  {
+   "id": "his-d030",
+   "quase": [
+    "direitos políticos",
+    "mandado de segurança",
+    "direito de ir e vir",
+    "liberdade de locomoção"
+   ],
+   "aceita_nova": [
+    "garantia de habeas corpus"
+   ],
+   "mudancas": [
+    "'Garantias constitucionais' saiu: repete a palavra da pergunta ('Que garantia') sem dizer qual; e o singular já dava errado (testado).",
+    "Entrou 'liberdade de locomoção', o mesmo direito de 'direito de ir e vir' (antes dava errado; testado). 'Habeas data' já cai em quase pela correção de sempre (testado); não precisa entrar.",
+    "Lente de ambiguidade nos que ficam: 'direito de ir e vir' é o direito que o habeas corpus protege, não a garantia suspensa; 'direitos políticos' o AI-5 permitia suspender (art. 4), mas não é garantia nem é a regra dos crimes políticos (art. 10); 'mandado de segurança' é o remédio vizinho. Nenhum responde à pergunta."
+   ],
+   "alerta_fato": [
+    "Conferir: o art. 6 do AI-5 também suspende garantias (vitaliciedade, inamovibilidade, estabilidade), mas não 'nos crimes políticos'; com esse recorte o habeas corpus continua a única resposta. Se a pergunta perder o recorte, vira ambígua."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "his-d031",
+   "quase": [
+    "congelamento salarial",
+    "congelamento dos salários",
+    "teoria do bolo",
+    "PAEG"
+   ],
+   "aceita_nova": [
+    "achatamento salarial",
+    "achatamento dos salários",
+    "política de arrocho salarial",
+    "compressão dos salários"
+   ],
+   "mudancas": [
+    "Sem mudança. Lente de ambiguidade: 'congelamento' é o nome errado (houve reajuste abaixo da inflação); 'teoria do bolo' é a justificativa, não a política salarial; o PAEG (1964) é o plano que criou a fórmula. Nenhum é certo; os três mostram que o aluno chegou perto."
+   ],
+   "alerta_fato": [
+    "'Desvalorização salarial' e 'reajuste abaixo da inflação' descrevem o arrocho (como 'achatamento salarial', já aceito) e hoje dão ERRADO (testado). Em aceita não deixam passar aumento, reajuste, valorização nem 'reajuste acima da inflação' (testado)."
+   ],
+   "mudou": false
+  },
+  {
+   "id": "his-d032",
+   "quase": [],
+   "aceita_nova": [
+    "bipartidismo",
+    "regime bipartidário"
+   ],
+   "mudancas": [
+    "'Arena e MDB' saiu: um professor aceita como certo (nomeia os dois partidos, isto é, o sistema de dois partidos; não há outra leitura). Ver alerta_fato.",
+    "Sem quase novo: Arena ou MDB sozinhos, partido único e pluripartidarismo continuam erro (q2)."
+   ],
+   "alerta_fato": [
+    "'Arena e MDB' e 'dois partidos' são certos e, fora das listas, dão ERRADO (testado). Em aceita não deixam passar Arena, MDB, um partido, três partidos, vários partidos, partido único nem pluripartidarismo (testado no corretor atual: o risco que o q1 viu para 'dois partidos' não se repete)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "his-d033",
+   "quase": [
+    "Estatuto da Terra",
+    "Ligas Camponesas",
+    "SUPRA",
+    "reforma agrícola"
+   ],
+   "aceita_nova": [
+    "redistribuição de terras",
+    "distribuição de terras",
+    "reforma fundiária"
+   ],
+   "mudancas": [
+    "Os três do q2 ficam. Lente de ambiguidade: o decreto da SUPRA foi a medida concreta, mas a SUPRA é o órgão, não a reforma; o Estatuto da Terra é de Castelo Branco; as Ligas pediam a reforma. Nenhum é o nome da Reforma de Base.",
+    "Entrou 'reforma agrícola' (nome trocado: agrícola é a produção, agrária é a posse da terra); antes dava errado (testado)."
+   ],
+   "alerta_fato": [
+    "'Desapropriação de terras' descreve a reforma agrária (como 'redistribuição de terras', já aceita) e hoje dá ERRADO (testado). Em aceita não deixa passar 'reforma urbana' (testado)."
+   ],
+   "mudou": true
+  },
+  {
+   "id": "his-d015",
+   "quase": [
+    "comércio triangular",
+    "acumulação primitiva",
+    "comércio atlântico"
+   ],
+   "aceita_nova": [
+    "tráfico transatlântico",
+    "comércio negreiro",
+    "tráfico de africanos",
+    "trato negreiro"
+   ],
+   "mudancas": [
+    "'Pacto colonial' e 'exclusivo metropolitano' saíram: são o nome geral do sistema colonial, servem para qualquer pergunta do tema e não são um negócio; quem escreve isso não mostra a tese de Novais (o tráfico explica a escravidão).",
+    "Ficam 'comércio triangular' (o circuito que contém o tráfico; não é o termo de Novais, e para o Brasil a historiografia descreve tráfico direto com a África) e 'acumulação primitiva' (o fim do tráfico na tese, não o negócio).",
+    "Entrou 'comércio atlântico': vizinho de 'tráfico atlântico' (aceito), mas largo demais, inclui o açúcar. Antes dava errado (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": true
+  },
+  {
+   "id": "his-d016",
+   "quase": [
+    "usina",
+    "fazenda"
+   ],
+   "aceita_nova": [
+    "engenho de cana",
+    "engenho açucareiro",
+    "engenho colonial",
+    "engenho real"
+   ],
+   "mudancas": [
+    "Sem mudança. Lente de ambiguidade: 'fazenda' é genérico (a unidade com moenda se chama engenho) e 'usina' é a sucessora do séc. XIX; nenhum é certo com 'colonial' e 'senzala' na pergunta."
+   ],
+   "alerta_fato": [
+    "'Trapiche' é o engenho movido por animais (Antonil o separa do engenho real, movido a água, já aceito): certo, e hoje dá ERRADO (testado). Conferir em Antonil, Cultura e opulência do Brasil (1711), livro I. Em aceita não deixa passar 'usina' (testado)."
+   ],
+   "mudou": false
+  },
+  {
+   "id": "his-d007",
+   "quase": [
+    "investidura"
+   ],
+   "aceita_nova": [
+    "beneficium",
+    "feudum"
+   ],
+   "mudancas": [
+    "'Vassalagem' saiu: vem de 'vassalo', que está na pergunta, e é o vínculo, não o bem; é a regra do q2 para 'terras'.",
+    "Fica 'investidura': a cerimônia em que o suserano entrega o feudo; o aluno lembra o ato, não o nome do bem."
+   ],
+   "alerta_fato": [],
+   "mudou": true
+  },
+  {
+   "id": "his-d008",
+   "quase": [],
+   "aceita_nova": [
+    "corveias",
+    "corvéias",
+    "jeira"
+   ],
+   "mudancas": [
+    "Saíram os quatro. 'Servidão', 'trabalho servil' e 'trabalho compulsório' só reformulam a pergunta ('servo', 'dias de trabalho', 'exigia'); 'manso senhorial' é o nome técnico de 'terras do senhor', que a pergunta já dá. Nenhum mostra que o aluno sabe a obrigação.",
+    "Sem quase novo: talha, banalidades, capitação, mão-morta e dízimo são outras obrigações e continuam erro (q1/q2)."
+   ],
+   "alerta_fato": [],
+   "mudou": true
+  },
+  {
+   "id": "his-d059",
+   "quase": [
+    "OECE"
+   ],
+   "aceita_nova": [
+    "Programa de Reconstrução Europeia",
+    "Plano de Reconstrução Europeia",
+    "Marshall Plan"
+   ],
+   "mudancas": [
+    "Sem mudança. 'OECE' é o órgão europeu que distribuía a ajuda, não um plano dos EUA; não é certo. Doutrina Truman, 'Plano Truman' e New Deal continuam erro (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": false
+  },
+  {
+   "id": "his-d060",
+   "quase": [],
+   "aceita_nova": [
+    "Organização do Tratado de Varsóvia",
+    "Warsaw Pact"
+   ],
+   "mudancas": [
+    "'Bloco soviético' saiu: repete 'a URSS' da pergunta e não nomeia aliança nenhuma; é a regra do q2 para 'terras'.",
+    "Sem quase novo: Comecon, Cominform e OTAN continuam erro (testado)."
+   ],
+   "alerta_fato": [],
+   "mudou": true
+  }
+ ]
+}

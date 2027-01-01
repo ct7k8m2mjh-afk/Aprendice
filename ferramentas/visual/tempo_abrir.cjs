@@ -1,0 +1,10 @@
+// node ferramentas/visual/tempo_abrir.cjs <site> 1366x657 : ao trocar de página no caderno, quanto tempo a tela fica travada (ms). Meta: nenhuma acima de 200
+const { chromium } = require('playwright'), fs = require('fs'); const [,, SITE, J] = process.argv; const [w, h] = J.split('x').map(Number);
+const D = require('path').join(__dirname, '../../docs/revisao/mat/folhas/');
+const L = fs.readdirSync(D).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(fs.readFileSync(D + f)).folhas.map((_, i) => `${f.slice(0, -5)}?p=${i + 1}`));
+const est = JSON.stringify({ versao: 8, perfil: { nome: 'Ana', email: 't@t.com', provasAlvo: ['enem'], meta: 50, criadoEm: 1 }, materias: {}, simulado: null, simuladosFeitos: [], treino: {}, treinoMisto: null, pref: { tema: 'claro', menuFechado: false, ultimaMateria: null, regioes: null, filtroRegiao: 'minha' }, migradoDe: [], revisaoDesde: 0 });
+(async () => { const b = await chromium.launch(), R = [];
+  await Promise.all([0, 1, 2].map(async (k) => { const c = await b.newContext({ viewport: { width: w, height: h } }); await c.addInitScript((v) => { localStorage.setItem('aprendice.v1', v); window.__L = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__L.push([e.startTime, e.duration]))).observe({ entryTypes: ['longtask'] }); }, est);
+    const p = await c.newPage(); await p.goto(SITE + '/#/m/mat/geral/M02.2?p=2'); await p.waitForSelector('.fo-fich h1'); await p.waitForTimeout(4000);
+    for (let i = k; i < L.length; i += 3) { await p.evaluate((x) => { window.__L = []; location.hash = '#/m/mat/geral/' + x; }, L[i]); await p.waitForTimeout(900); R.push([L[i], ...await p.evaluate(() => [Math.round(Math.max(0, ...window.__L.map((x) => x[1]))), Math.round(window.__L.reduce((n, x) => n + x[1], 0))])]); } }));
+  R.sort((a, b) => b[1] - a[1]); const m = R.map((x) => x[1]).sort((a, b) => a - b); console.log(J, R.length, 'páginas; do meio', m[m.length >> 1], '; p90', m[Math.floor(m.length * 0.9)], '; acima de 200:', m.filter((x) => x > 200).length); console.log(R.slice(0, 14).map((x) => x.join(' ')).join(' ; ')); await b.close(); })();

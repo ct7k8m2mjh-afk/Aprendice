@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=z8-lk0eUJEs | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM 
 
+> Nota de 22/12/2026: o título do poema de Gonçalves Dias é "Se se morre de amor", e não "Se vós mordes de amor".
+
 - Canal: Prof. Thiago Charme
 - Link: https://www.youtube.com/watch?v=z8-lk0eUJEs
 - Duração: 8 min

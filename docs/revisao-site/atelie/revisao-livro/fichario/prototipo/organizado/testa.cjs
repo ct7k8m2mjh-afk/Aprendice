@@ -1,0 +1,5 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); const er = []; p.on('pageerror', (e) => er.push(e.message)); await p.goto('file://' + (process.argv[2] || __dirname + '/index.html')); await p.waitForFunction(() => window.PASSA);
+  const h = () => p.evaluate(() => document.querySelector('h1').textContent); const r = [await h()];
+  await p.click('.bt-ir'); r.push(await h()); for (let i = 0; i < 6; i++) await p.click('.bt-ir'); r.push(await h()); await p.click('.bt-ir'); r.push(await p.textContent('.torrada')); await p.click('.div:first-child'); r.push(await h()); await p.click('text=Frações e decimais'); r.push(await h()); await p.click('.volta'); await p.keyboard.press('ArrowRight'); r.push(await h()); await p.click('.bt-tema'); r.push(await p.evaluate(() => document.documentElement.dataset.theme)); await p.click('.pe .bt-2'); r.push(await p.textContent('.pe .bt-2'));
+  console.log(r.join(' | '), 'erros:', er.length, er[0] || ''); await b.close(); })();

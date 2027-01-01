@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro de revisão · Modelo 1: caderno de espiral</title>
+<link rel="stylesheet" href="../comum/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<script>
+  /* tema antes de pintar: ?tema=escuro */
+  (function () { var q = new URLSearchParams(location.search); if (q.get('tema') === 'escuro') document.documentElement.dataset.theme = 'dark'; })();
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <nav class="trilha" aria-label="Onde você está">
+      <a class="volta" href="#" data-para="nada"><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg>Revisão</a>
+      <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg>
+      <a class="nome" href="#" data-para="nada">Matemática</a>
+      <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg>
+      <span class="fim" id="trilha-fim"></span>
+    </nav>
+    <div class="busca">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="m13 13 4.4 4.4"/></svg>
+      <input type="search" id="busca" placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar no livro" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <div class="ferr">
+      <button class="bt" type="button" id="bt-materia">A matéria inteira</button>
+      <div class="sum">
+        <button class="bt" type="button" id="bt-sumario" aria-haspopup="true" aria-expanded="false" aria-controls="sumario">Sumário do livro</button>
+        <div class="sum-pop" id="sumario" hidden></div>
+      </div>
+      <button class="bt bt-tema" type="button" id="bt-tema">Noite</button>
+    </div>
+  </header>
+
+  <main class="palco" id="palco">
+    <div class="caderno" id="caderno">
+      <div class="lado lado-e"><section class="folha folha-e" id="fe" data-pauta aria-label="Página da esquerda"></section></div>
+      <div class="espiral" aria-hidden="true">
+        <svg id="espiral" width="84" height="100%">
+          <defs>
+            <pattern id="elo" width="84" height="30" patternUnits="userSpaceOnUse">
+              <!-- furos (um de cada lado), depois o elo de arame duplo -->
+              <rect class="furo" x="8.5" y="0.5" width="12" height="13" rx="3.4"/>
+              <rect class="furo" x="63.5" y="0.5" width="12" height="13" rx="3.4"/>
+              <path class="arame" d="M14.5 4 H69.5 M14.5 10 H69.5 M14.5 4 a3 3 0 0 0 0 6 M69.5 4 a3 3 0 0 1 0 6"/>
+              <path class="arame-luz" d="M15.5 3.45 H68.5 M15.5 9.45 H68.5"/>
+            </pattern>
+          </defs>
+          <rect id="espiral-area" x="0" y="0" width="84" height="0" fill="url(#elo)"/>
+        </svg>
+      </div>
+      <div class="lado lado-d"><section class="folha folha-d" id="fd" data-pauta aria-label="Página da direita"></section></div>
+      <nav class="abas" id="abas" aria-label="Partes deste capítulo" data-livre></nav>
+    </div>
+  </main>
+  <div class="vivo" id="vivo" aria-live="polite"></div>
+</div>
+
+<script src="../comum/conteudo.js"></script>
+<script src="../comum/dados-reais.js"></script>
+<script src="ciclo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial do Aprendice com o camaleão</title>
+<meta name="claude:search" content="Tutorial guiado do site de estudos Aprendice: um camaleão em 3D anda pela tela e explica, em 16 etapas, o menu, as matérias, a questão com correção, a revisão e os simulados. Dá para pular o tutorial inteiro ou só a etapa atual e, no fim, ver o camaleão de perto, girar e testar expressões, movimentos e cores. Passeio guiado, onboarding, mascote animado.">
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Dancing Script'; font-weight: 400 700; font-display: swap; src: url('fontes/dancing-script-latin-wght-normal.woff2') format('woff2-variations'); }
+
+/* cor da pele do camaleão: registrada para poder mudar devagar (ele muda de cor com a matéria) */
+@property --pele { syntax: '<color>'; inherits: true; initial-value: #74B53C; }
+@property --faixa { syntax: '<color>'; inherits: true; initial-value: #3E7A22; }
+
+:root, [data-theme='light'] {
+  --tinta: #17181C; --lapis: #585B64; --fraco: #62656F; --grafite: #2B2D33;
+  --papel: #F5F0E6; --folha: #FCFAF5;
+  --linha: color-mix(in srgb, var(--tinta) 11%, var(--folha));
+  --borda2: color-mix(in srgb, var(--tinta) 18%, var(--folha));
+  --s: color-mix(in srgb, var(--tinta) 7%, var(--folha));
+  --lima: #B6D312; --lima-t: #5E7000;
+  --escuro-cartao: #2E2C27; --escuro-tinta: #FFFFFF;
+  --sombra: 0 1px 2px rgba(21,25,51,.05), 0 8px 22px rgba(21,25,51,.06);
+  --sombra-alta: 0 2px 6px rgba(21,25,51,.08), 0 18px 48px rgba(21,25,51,.16);
+  --veu: rgba(23, 22, 18, .46);
+  --certo: #0A7550; --certo-bg: #E2F6EE; --errado: #B3302A; --errado-bg: #FCEAE7; --aviso-bg: #FBF1DA;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --tinta: #EDEEF1; --lapis: #A3A6B0; --fraco: #8C8F99; --grafite: #D9DBE0;
+  --papel: #1A1712; --folha: #24201A;
+  --linha: color-mix(in srgb, var(--tinta) 7%, var(--folha));
+  --borda2: color-mix(in srgb, var(--tinta) 13%, var(--folha));
+  --s: color-mix(in srgb, var(--tinta) 3%, var(--folha));
+  --lima: #B6D312; --lima-t: #C9E33A;
+  --escuro-cartao: #100F0C; --escuro-tinta: #FFFFFF;
+  --sombra: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.22);
+  --sombra-alta: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 48px rgba(0,0,0,.55);
+  --veu: rgba(0, 0, 0, .58);
+  --certo: #2FD39A; --certo-bg: #0F2A22; --errado: #FF7B6B; --errado-bg: #2E1714; --aviso-bg: #2A2312;
+  color-scheme: dark;
+}
+/* dentro de Biologia: véu verde no fundo e nos cartões, como no site */
+.em-materia { --p: #3FA535; --pt: #138404; --ps: #E3FCE0; --pink: #FFFFFF;
+  --papel: color-mix(in srgb, var(--p) 3%, #FDFBFA); --folha: color-mix(in srgb, var(--p) 2.5%, #FFFEFC);
+  --linha: color-mix(in srgb, var(--tinta) 11%, var(--folha)); --borda2: color-mix(in srgb, var(--tinta) 18%, var(--folha)); }
+[data-theme='dark'] .em-materia { --pt: #51A948; --ps: #173613;
+  --papel: color-mix(in srgb, var(--p) 4%, #0A0B0E); --folha: color-mix(in srgb, var(--p) 5%, #121417);
+  --linha: color-mix(in srgb, var(--tinta) 7%, var(--folha)); --borda2: color-mix(in srgb, var(--tinta) 13%, var(--folha)); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--papel); }
+body { font-family: 'Familjen Grotesk', system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+
+/* palco: o site é montado em 1280 px ou mais e encolhe para caber na janela (só computador) */
+#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; overflow: clip; }
+.app { display: grid; grid-template-columns: 244px 1fr; height: 100%; background: var(--papel); transition: background .4s; }
+
+/* ---------- menu lateral ---------- */
+#lado { background: var(--folha); box-shadow: 1px 0 0 var(--linha); display: flex; flex-direction: column; padding: 16px 12px 14px; position: relative; z-index: 2; transition: background .4s; }
+.logo { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 12px; height: 46px; margin-bottom: 18px; }
+.logo-texto { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 36px; line-height: 1; color: var(--tinta); position: relative; letter-spacing: -.5px; }
+.logo-texto::after { content: ''; position: absolute; left: 34px; right: 2px; bottom: -3px; height: 4px; border-radius: 3px; background: var(--lima); transform: rotate(-1.5deg); opacity: .9; }
+.recolher { width: 28px; height: 28px; border: 0; background: none; color: var(--lapis); border-radius: 8px; display: grid; place-items: center; }
+#lado nav { display: flex; flex-direction: column; gap: 2px; }
+.item { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: none; text-align: left; font-size: 14.5px; font-weight: 500; color: var(--grafite); width: 100%; transition: background .25s, color .25s; }
+.item svg { width: 19px; height: 19px; flex: none; fill: none; stroke: var(--ic, var(--grafite)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.item:hover { background: var(--s); }
+.item.ativo { background: var(--ativo-bg, var(--s)); color: var(--ativo-t, var(--tinta)); font-weight: 650; }
+.item.ativo-escuro { background: var(--escuro-cartao); color: #fff; }
+.item.ativo-escuro svg { stroke: #fff; }
+.secao { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--lapis); padding: 14px 12px 6px; }
+.secao::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--lapis); }
+.lado-pe { margin-top: auto; border-top: 1px solid var(--linha); padding-top: 12px; }
+
+/* ---------- topo ---------- */
+.direita { display: grid; grid-template-rows: 60px 1fr; min-width: 0; min-height: 0; }
+#topo { display: flex; align-items: center; gap: 18px; padding: 0 40px 0 24px; border-bottom: 1px solid var(--linha); background: var(--papel); position: relative; z-index: 1; transition: background .4s; }
+#busca { margin: 0 auto; flex: 0 1 520px; min-width: 300px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 14px; border: 1px solid var(--borda2); border-radius: 10px; background: var(--folha); color: var(--lapis); font-size: 14.5px; }
+#busca svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+#busca kbd { margin-left: auto; font: 600 11px 'Familjen Grotesk'; border: 1px solid var(--borda2); border-radius: 5px; padding: 2px 6px; color: var(--lapis); }
+#dia-noite { display: flex; background: var(--s); border-radius: 10px; padding: 3px; }
+#dia-noite button { border: 0; background: none; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--lapis); }
+#dia-noite button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+#dia-noite button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#perfil { display: flex; align-items: center; gap: 9px; border: 0; background: none; font-size: 15px; font-weight: 650; padding: 4px 6px; border-radius: 10px; }
+#perfil .av { width: 32px; height: 32px; border-radius: 50%; background: var(--escuro-cartao); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.em-materia #perfil .av { background: var(--p); }
+#perfil svg { width: 14px; height: 14px; fill: none; stroke: var(--lapis); stroke-width: 2; }
+
+/* ---------- área principal ---------- */
+#principal { overflow: auto; scrollbar-width: none; position: relative; }
+#principal::-webkit-scrollbar { display: none; }
+.tela { display: none; padding: 24px 32px 120px; max-width: 1196px; }
+.tela.ativa { display: block; animation: entra .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cartao { background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; box-shadow: var(--sombra); transition: background .4s, border-color .4s; }
+h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; margin: 0; }
+.t-tela { font-size: 40px; font-weight: 800; letter-spacing: -.035em; }
+.sub { color: var(--lapis); font-size: 16px; margin: 6px 0 22px; }
+
+/* Início */
+.prova-abas { display: flex; gap: 14px; align-items: flex-end; height: 52px; }
+.aba { height: 52px; padding: 0 22px; border-radius: 16px 16px 0 0; background: var(--escuro-cartao); color: #fff; display: grid; place-items: center; font-family: 'Inter Tight'; font-weight: 700; font-size: 15px; }
+.aba.mais { height: 44px; width: 46px; padding: 0; background: var(--s); color: var(--lapis); border-radius: 12px 12px 0 0; font-size: 20px; font-weight: 500; }
+.prova { display: grid; grid-template-columns: 1fr 250px; border-radius: 0 24px 24px 24px; overflow: hidden; min-height: 300px; }
+.prova-esq { background: var(--escuro-cartao); color: #fff; padding: 40px 38px 34px; display: flex; flex-direction: column; }
+.rot { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--lima); }
+.prova-nome { font-family: 'Inter Tight'; font-weight: 850; font-size: 64px; letter-spacing: -.055em; line-height: 1; margin-top: 12px; }
+.prova-nome b { color: var(--lima); font-weight: 850; }
+.anos { margin-top: auto; display: inline-flex; gap: 4px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 6px; align-self: flex-start; }
+.anos span { font-family: 'Inter Tight'; font-weight: 750; font-size: 19px; padding: 8px 20px; border-radius: 10px; }
+.anos span:first-child { background: rgba(255,255,255,.12); }
+.prova-dir { background: var(--lima); color: #1D2200; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-left: 2px dashed rgba(29,34,0,.35); }
+.prova-dir .r2 { font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.prova-dir .num { font-family: 'Inter Tight'; font-weight: 850; font-size: 76px; letter-spacing: -.05em; line-height: 1; margin-top: 10px; }
+.prova-dir .sem { font-weight: 650; font-size: 16px; }
+.prova-dir .prev { margin-top: 16px; font-size: 12.5px; font-weight: 650; border: 1.5px solid rgba(29,34,0,.45); border-radius: 99px; padding: 5px 14px; }
+.revisar { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 30px; padding: 22px 28px; }
+.rv-esq { display: flex; align-items: center; gap: 18px; padding-right: 30px; border-right: 1px solid var(--linha); }
+.rv-num { font-family: 'Inter Tight'; font-weight: 850; font-size: 72px; line-height: .9; position: relative; padding: 0 4px; }
+.rv-num::after { content: ''; position: absolute; left: -2px; right: -4px; bottom: 4px; height: 22px; background: var(--lima); z-index: -1; border-radius: 3px; transform: rotate(-2deg); }
+.rv-num { z-index: 0; isolation: isolate; }
+.rv-txt b { display: block; font-family: 'Inter Tight'; font-size: 18px; font-weight: 750; line-height: 1.15; }
+.rv-txt span { color: var(--lapis); font-size: 14px; }
+.seta { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--escuro-cartao); color: #fff; display: grid; place-items: center; }
+.seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.dias div { text-align: center; font-size: 12px; color: var(--lapis); }
+.dias i { display: block; height: 42px; border-radius: 10px; background: var(--s); margin-bottom: 8px; position: relative; overflow: hidden; }
+.dias i b { position: absolute; left: 0; right: 0; bottom: 0; background: var(--lima); border-radius: 0 0 10px 10px; }
+.dias .hoje { color: var(--tinta); font-weight: 700; }
+.desemp { margin-top: 28px; padding: 24px 26px; }
+.desemp h2 { font-size: 24px; font-weight: 800; }
+.d-num { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; }
+.d-num div { padding: 0 20px; border-left: 1px solid var(--linha); }
+.d-num div:first-child { border: 0; padding-left: 0; }
+.d-num b { font-family: 'Inter Tight'; font-size: 32px; font-weight: 800; display: block; }
+.d-num span { color: var(--lapis); font-size: 13.5px; }
+
+/* Matéria */
+.m-hero { background: var(--ps); border-radius: 24px; padding: 34px 34px 30px; position: relative; overflow: hidden; min-height: 196px; transition: background .4s; }
+.m-titulo { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 64px; color: var(--pt); letter-spacing: 0; line-height: 1.05; }
+.m-acerto { display: flex; align-items: center; gap: 16px; margin-top: 14px; color: var(--lapis); font-size: 13.5px; line-height: 1.4; }
+.anel { width: 56px; height: 56px; border-radius: 50%; border: 5px solid color-mix(in srgb, var(--p) 18%, transparent); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--tinta); }
+.m-hero img { position: absolute; right: 40px; top: 22px; width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.14)); }
+.faixa { display: flex; gap: 14px; margin-top: 22px; }
+.tema { flex: 1 1 0; min-width: 0; height: 196px; border-radius: 18px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra); display: flex; flex-direction: column; align-items: center; padding: 16px 12px 14px; font-family: 'Inter Tight'; font-weight: 650; font-size: 16px; text-align: center; line-height: 1.25; transition: transform .25s, box-shadow .25s, background .4s; }
+.tema:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+.tema .bola { width: 112px; height: 112px; border-radius: 50%; background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); display: grid; place-items: center; margin-bottom: 12px; flex: none; }
+.tema .bola img { width: 92px; height: 92px; object-fit: contain; }
+.tema span { flex: 1; display: flex; align-items: center; }
+.tema i { width: 82%; height: 4px; border-radius: 4px; background: var(--s); flex: none; margin-top: 8px; }
+.faixa.compacta .tema { height: 152px; padding-top: 10px; font-size: 15px; }
+.faixa.compacta .bola { width: 76px; height: 76px; margin-bottom: 6px; }
+.faixa.compacta .bola img { width: 64px; height: 64px; }
+.tema.atual { border: 2px solid var(--p); background: color-mix(in srgb, var(--p) 10%, var(--folha)); }
+.m-grade { display: grid; grid-template-columns: 1.85fr 1fr; gap: 24px; margin-top: 24px; }
+.treino { padding: 26px 28px; border: 2px solid var(--p); }
+.treino h2 { font-size: 30px; font-weight: 800; letter-spacing: -.04em; }
+.treino p { color: var(--lapis); margin: 8px 0 18px; line-height: 1.55; }
+.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.mini div { border: 1px solid var(--linha); border-radius: 12px; padding: 12px; font-size: 13.5px; font-weight: 650; }
+.mini b { display: block; font-family: 'Inter Tight'; font-size: 20px; margin-top: 4px; }
+.botao { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 34px; border-radius: 12px; border: 0; background: var(--pt, var(--escuro-cartao)); color: #fff; font-weight: 700; font-size: 15px; }
+[data-theme='dark'] .em-materia .botao { background: var(--p); color: #0C0D10; }
+.botao svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.progresso { padding: 22px 24px; }
+.progresso h3 { font-size: 16px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
+.progresso .grande { font-family: 'Inter Tight'; font-size: 36px; font-weight: 800; margin-top: 12px; }
+.progresso .grande small { font-family: 'Familjen Grotesk'; font-size: 14px; font-weight: 500; color: var(--lapis); margin-left: 8px; }
+.trilho { height: 8px; border-radius: 8px; background: var(--s); margin: 12px 0; }
+.niv { display: flex; gap: 16px; font-size: 13px; color: var(--lapis); }
+.niv span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--p); }
+
+/* Tema */
+.m-titulo.pequeno { font-size: 54px; }
+.voltar-temas { display: inline-flex; align-items: center; gap: 10px; color: var(--lapis); font-size: 15px; margin: 22px 0 14px; }
+.voltar-temas svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tema-card { background: color-mix(in srgb, var(--p) 9%, var(--folha)); border: 1px solid color-mix(in srgb, var(--p) 30%, var(--linha)); border-radius: 22px; padding: 30px 30px 28px; }
+.tc-topo { display: flex; align-items: center; gap: 30px; }
+.tc-topo .bola { width: 104px; height: 104px; border-radius: 50%; background: var(--folha); display: grid; place-items: center; box-shadow: var(--sombra); }
+.tc-topo .bola img { width: 84px; }
+.tc-topo small { color: var(--lapis); font-size: 13.5px; }
+.tc-topo h2 { font-size: 30px; font-weight: 750; margin: 4px 0; }
+.tc-topo .feito { color: var(--lapis); font-size: 15px; }
+.tc-topo .feito b { color: var(--pt); font-family: 'Inter Tight'; font-size: 20px; }
+.niveis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 26px 0 24px; }
+.niveis div { font-size: 14.5px; font-weight: 650; display: flex; justify-content: space-between; flex-wrap: wrap; }
+.niveis div i { flex-basis: 100%; height: 8px; border-radius: 8px; background: var(--s); margin-top: 10px; }
+.tc-acoes { display: flex; align-items: center; gap: 20px; }
+.tc-acoes .dica { color: var(--lapis); font-size: 15.5px; }
+.tc-acoes .sec { margin-left: auto; display: flex; gap: 14px; }
+.botao2 { height: 46px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--s); font-weight: 650; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; }
+.botao2 svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* Questão */
+.q-cab { display: flex; align-items: center; gap: 14px; color: var(--lapis); font-size: 14px; }
+.q-cab .chip { background: color-mix(in srgb, var(--p) 14%, var(--folha)); color: var(--pt); font-weight: 700; padding: 5px 12px; border-radius: 99px; font-size: 12.5px; }
+.q-cab .cont { margin-left: auto; font-weight: 650; color: var(--tinta); }
+.q-cartao { margin-top: 16px; padding: 26px 30px 28px; }
+.q-fonte { display: inline-block; font-size: 13px; color: var(--lapis); background: var(--s); border-radius: 8px; padding: 5px 10px; }
+.q-enun { font-size: 17px; line-height: 1.65; margin: 16px 0 18px; max-width: 760px; }
+#alternativas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 820px; }
+.alt { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--linha); background: var(--folha); text-align: left; font-size: 15.5px; transition: border-color .2s, background .2s; }
+.alt:hover { border-color: var(--p); }
+.alt .l { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--borda2); display: grid; place-items: center; font-weight: 700; flex: none; font-size: 14px; }
+.alt.certa { border-color: var(--certo); background: var(--certo-bg); }
+.alt.certa .l { background: var(--certo); border-color: var(--certo); color: #fff; }
+.alt.errada { border-color: var(--errado); background: var(--errado-bg); }
+.alt.errada .l { background: var(--errado); border-color: var(--errado); color: #fff; }
+.teclas { margin-top: 14px; font-size: 13px; color: var(--lapis); }
+.teclas kbd { border: 1px solid var(--borda2); border-radius: 5px; padding: 1px 6px; font: 600 12px 'Familjen Grotesk'; }
+#correcao { display: none; margin-top: 18px; gap: 12px; }
+#correcao.aberta { display: grid; animation: entra .5s cubic-bezier(.2,.7,.2,1); }
+.bloco { border-radius: 16px; padding: 16px 20px; border: 1px solid var(--linha); background: var(--folha); }
+.bloco h3 { font-size: 16.5px; font-weight: 750; display: flex; align-items: center; gap: 10px; }
+.bloco p { margin: 6px 0 0; color: var(--lapis); font-size: 14.5px; line-height: 1.55; }
+.bloco .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; background: var(--s); color: var(--tinta); flex: none; }
+.bloco.erro { background: var(--errado-bg); border-color: color-mix(in srgb, var(--errado) 30%, transparent); }
+.bloco.certo { background: var(--certo-bg); border-color: color-mix(in srgb, var(--certo) 30%, transparent); }
+.anima { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+.anima .play { width: 44px; height: 44px; border-radius: 50%; background: var(--pt); display: grid; place-items: center; border: 0; }
+.anima .play svg { width: 16px; height: 16px; fill: #fff; }
+.anima .faixa-anim { flex: 1; height: 54px; border-radius: 12px; background: var(--s); position: relative; overflow: hidden; }
+.anima .faixa-anim i { position: absolute; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--p) 55%, var(--folha)); animation: passa 4.5s linear infinite; }
+.anima .faixa-anim i:nth-child(2) { animation-delay: -1.5s; width: 18px; height: 18px; top: 18px; }
+.anima .faixa-anim i:nth-child(3) { animation-delay: -3s; width: 22px; height: 22px; top: 16px; }
+.anima .faixa-anim b { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: color-mix(in srgb, var(--p) 40%, var(--folha)); border-radius: 3px; }
+@keyframes passa { from { left: -30px; } to { left: 100%; } }
+.outras { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; font: inherit; }
+.outras h3 { flex: 1; text-align: left; }
+.outras svg { width: 16px; height: 16px; fill: none; stroke: var(--lapis); stroke-width: 2; transition: transform .3s; }
+.outras[aria-expanded='true'] svg { transform: rotate(180deg); }
+.outras-lista { display: none; margin: 10px 0 0; padding-left: 34px; color: var(--lapis); font-size: 14.5px; line-height: 1.7; }
+.outras-lista.aberta { display: block; }
+
+/* Revisão */
+.rev-grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+#rev-hoje { padding: 26px 28px; }
+.rh-topo { display: flex; align-items: center; gap: 18px; }
+.rh-topo .rv-num { font-size: 64px; }
+.rh-topo b { font-family: 'Inter Tight'; font-size: 20px; font-weight: 750; display: block; }
+.rh-topo span { color: var(--lapis); font-size: 14px; }
+.rev-lista { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 10px; }
+.rev-lista li { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid var(--linha); border-radius: 12px; font-size: 15px; }
+.rev-lista li i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.rev-lista li small { margin-left: auto; color: var(--lapis); font-size: 13px; }
+.agenda { padding: 24px 26px; }
+.agenda h3 { font-size: 18px; font-weight: 750; margin-bottom: 14px; }
+.ag-linha { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linha); font-size: 14.5px; }
+.ag-linha b { width: 70px; font-weight: 650; }
+.ag-linha i { height: 8px; border-radius: 8px; background: var(--lima); }
+.ag-linha span { color: var(--lapis); font-size: 13px; margin-left: auto; }
+
+/* Simulados */
+.sim-grade { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+.sim-alvo { background: var(--escuro-cartao); color: #fff; border: 0; border-radius: 24px; padding: 28px 30px; position: relative; overflow: hidden; }
+.sim-alvo .rot { color: var(--lima); }
+.sim-alvo h2 { font-size: 44px; font-weight: 850; letter-spacing: -.05em; margin-top: 10px; }
+.sim-alvo h2 b { color: var(--lima); }
+.sim-alvo p { color: rgba(255,255,255,.72); margin: 8px 0 22px; font-size: 15px; }
+.sim-alvo .barra-p { height: 8px; border-radius: 8px; background: rgba(255,255,255,.12); margin-bottom: 20px; }
+.sim-alvo .barra-p i { display: block; height: 100%; width: 4%; border-radius: 8px; background: var(--lima); }
+.sim-alvo .botao { background: var(--lima); color: #1D2200; }
+.sim-rapido { padding: 26px 28px; background: color-mix(in srgb, #F27700 9%, var(--folha)); }
+.sim-rapido h3 { font-size: 22px; font-weight: 800; }
+.sim-rapido p { color: var(--lapis); font-size: 14.5px; margin: 6px 0 18px; line-height: 1.5; }
+.qtd { display: flex; gap: 10px; }
+.qtd span { flex: 1; text-align: center; padding: 14px 0; border-radius: 12px; background: var(--folha); border: 1px solid var(--linha); font-family: 'Inter Tight'; font-weight: 800; font-size: 20px; }
+.qtd span small { display: block; font: 500 11.5px 'Familjen Grotesk'; color: var(--lapis); }
+.sim-provas { grid-column: 1 / -1; padding: 22px 26px; }
+.sim-provas h3 { font-size: 18px; font-weight: 750; margin-bottom: 8px; }
+.sp-linha { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.sp-linha b { width: 120px; font-family: 'Inter Tight'; font-size: 16px; }
+.sp-linha span { padding: 6px 12px; border-radius: 8px; background: var(--s); font-weight: 650; font-size: 13.5px; }
+
+/* ---------- tutorial ---------- */
+#tut { position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; overflow: clip; }
+#veu { position: absolute; left: 0; top: 0; overflow: visible; transition: opacity .45s; }
+#veu path { fill: var(--veu); fill-rule: evenodd; transition: fill .4s; }
+#tut.fora #veu { opacity: 0; }
+#foco { position: absolute; border-radius: 16px; transition: left .55s cubic-bezier(.3,.7,.2,1), top .55s cubic-bezier(.3,.7,.2,1), width .55s cubic-bezier(.3,.7,.2,1), height .55s cubic-bezier(.3,.7,.2,1), opacity .4s; }
+#foco::after { content: ''; position: absolute; inset: -3px; border-radius: 19px; border: 2px solid var(--lima); opacity: .9; }
+#foco.sem::after { opacity: 0; }
+#foco.tarefa::after { animation: pulsa 1.6s ease-out infinite; }
+@keyframes pulsa { 0% { box-shadow: 0 0 0 0 rgba(182,211,18,.55); } 100% { box-shadow: 0 0 0 14px rgba(182,211,18,0); } }
+#tut.fora #foco { opacity: 0; }
+#bloqueio { position: absolute; inset: 0; pointer-events: auto; }
+#tut.fora #bloqueio { pointer-events: none; }
+#cam { position: absolute; left: 0; top: 0; overflow: visible; transition: --pele .8s ease, --faixa .8s ease, opacity .9s ease; }
+#cam.some { opacity: 0; }
+#cam3d { position: absolute; left: 0; top: 0; width: 440px; height: 440px; pointer-events: none; transition: opacity .9s ease; will-change: transform; }
+#cam3d.some { opacity: 0; }
+#cam3d.sem { display: none; }
+
+#balao { position: absolute; width: 380px; background: var(--folha); color: var(--tinta); border-radius: 22px; box-shadow: var(--sombra-alta), 0 0 0 1px var(--linha); padding: 18px 20px 16px; pointer-events: auto; opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+#balao.ve { opacity: 1; transform: none; }
+.b-topo { display: flex; align-items: center; gap: 12px; }
+#b-rosto { width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, #74B53C 16%, var(--folha)); object-fit: cover; flex: none; }
+.b-info { flex: 1; min-width: 0; }
+.b-etapa { font-size: 12.5px; font-weight: 650; color: var(--lapis); }
+.b-barra { height: 5px; border-radius: 5px; background: var(--s); margin-top: 6px; overflow: hidden; }
+.b-barra i { display: block; height: 100%; background: var(--lima); border-radius: 5px; transition: width .5s; }
+#b-pular-tudo { border: 0; background: none; color: var(--lapis); font-size: 13px; font-weight: 650; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; flex: none; }
+#b-pular-tudo:hover { color: var(--tinta); }
+#b-texto { font-size: 16px; line-height: 1.55; margin: 14px 0 0; min-height: 50px; }
+#b-tarefa { display: none; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; font-size: 14.5px; color: var(--lima-t); }
+#b-tarefa.ve { display: flex; }
+#b-tarefa i { width: 10px; height: 10px; border-radius: 50%; background: var(--lima); animation: pulsa 1.4s ease-out infinite; }
+.b-pe { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.b-pe .esp { flex: 1; }
+.bt { height: 38px; padding: 0 14px; border-radius: 10px; border: 0; font-weight: 700; font-size: 14px; }
+.bt.fraco { background: none; color: var(--lapis); padding: 0 8px; }
+.bt.fraco:hover { color: var(--tinta); }
+.bt.sec { background: var(--s); }
+.bt.pri { background: var(--escuro-cartao); color: #fff; }
+[data-theme='dark'] .bt.pri { background: var(--lima); color: #1D2200; }
+.bt[hidden] { display: none; }
+#rever { position: absolute; left: 268px; bottom: 22px; display: none; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 8px; border-radius: 99px; border: 1px solid var(--linha); background: var(--folha); box-shadow: var(--sombra-alta); font-weight: 700; font-size: 14.5px; pointer-events: auto; z-index: 60; }
+#rever img { width: 34px; height: 34px; border-radius: 50%; }
+#rever.ve { display: inline-flex; animation: entra .5s; }
+#ver-boneco { position: absolute; left: 478px; bottom: 22px; display: none; align-items: center; height: 46px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--linha); background: var(--folha); color: var(--tinta); box-shadow: var(--sombra-alta); font-weight: 700; font-size: 14.5px; text-decoration: none; pointer-events: auto; z-index: 60; }
+#rever.ve + #ver-boneco { display: inline-flex; animation: entra .5s; }
+#perto { position: fixed; inset: 0; z-index: 900; display: none; background: var(--folha); }
+#perto.ve { display: block; }
+#perto iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="app" id="app">
+    <aside id="lado">
+      <div class="logo"><span class="logo-texto">Aprendice</span>
+        <button class="recolher" aria-label="Recolher menu" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+      <nav id="lado-nav" aria-label="Menu">
+        <button class="item" data-ir="inicio" id="nav-inicio"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>Início</button>
+        <div id="lista-materias">
+          <button class="item" data-m="mat" style="--ic:#1F3FA6"><svg viewBox="0 0 24 24"><path d="M4.5 3.5v16h16z"/><path d="M8.5 12v3.5H12z"/></svg>Matemática</button>
+          <button class="item" data-m="por" style="--ic:#8A3FD1"><svg viewBox="0 0 24 24"><path d="M2.5 5h6.5a3 3 0 0 1 3 3v12a2.2 2.2 0 0 0-2.2-2H2.5zM21.5 5H15a3 3 0 0 0-3 3v12a2.2 2.2 0 0 1 2.2-2h7.3z"/></svg>Português</button>
+          <button class="item" data-m="qui" style="--ic:#D31A8D"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>Química</button>
+          <button class="item" data-m="bio" id="nav-bio" style="--ic:#3FA535"><svg viewBox="0 0 24 24"><path d="M20 4C10.5 4 4 8.8 4 15.8c0 1.6.3 3 .9 4.2C12.3 20 20 15 20 4z"/><path d="M4.9 20C8.3 15.2 12 12.2 15.8 9.5"/></svg>Biologia</button>
+          <button class="item" data-m="fis" style="--ic:#F27700"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.4"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></svg>Física</button>
+          <button class="item" data-m="his" style="--ic:#75451D"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7.5 3v2.5c0 3 4.5 4.3 4.5 6.5s-4.5 3.5-4.5 6.5V21M16.5 3v2.5c0 3-4.5 4.3-4.5 6.5s4.5 3.5 4.5 6.5V21"/></svg>História</button>
+          <button class="item" data-m="geo" style="--ic:#0F6E7A"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c3 1.5 5 .5 7 2.5s.5 4 2.5 5 3.5-1 6 0M7 4.8c1 2 3 2.4 4.5 1.5s3.5-1.2 4.5.5"/></svg>Geografia</button>
+          <button class="item" data-m="ing" style="--ic:#AC002A"><svg viewBox="0 0 24 24"><path d="M3.5 5.5h9M8 3.5v2M10.8 5.5c-.8 4-3 7-6.6 9M5.8 9.2c1.2 2.2 3 3.9 5.2 4.9"/><path d="M12.5 21l4.2-9.5 4.3 9.5M14 18h5.4"/></svg>Inglês</button>
+          <button class="item" data-m="fs" style="--ic:#C99A06"><svg viewBox="0 0 24 24"><path d="M12 3.5V20M7 20.5h10M4 7h16M6.5 7.2 3.5 14a3 3 0 0 0 6 0zM17.5 7.2 14.5 14a3 3 0 0 0 6 0z"/></svg>Filosofia e Sociologia</button>
+        </div>
+        <div class="secao">Estudo</div>
+        <button class="item" data-ir="simulados" id="nav-simulados"><svg viewBox="0 0 24 24"><path d="M14 3.5H6.5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8z"/><path d="M14 3.5V8h4.5M8.8 12.5h6.4M8.8 16.2h4.6"/></svg>Simulados</button>
+        <button class="item" data-ir="revisao" id="nav-revisao"><svg viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8z"/><path d="M3 12.2l9 4.5 9-4.5"/><path d="M3 16.4l9 4.5 9-4.5"/></svg>Revisão</button>
+      </nav>
+      <div class="lado-pe"><button class="item" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.8 12h2.6M18.6 12h2.6M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Configurações</button></div>
+    </aside>
+
+    <div class="direita">
+      <header id="topo">
+        <div id="busca" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Busque por conteúdos, provas…<kbd>Ctrl K</kbd></div>
+        <div id="dia-noite" role="group" aria-label="Tema">
+          <button data-t="light" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Dia</button>
+          <button data-t="dark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noite</button>
+        </div>
+        <button id="perfil" aria-label="Você, meu perfil"><span class="av">V</span>Você<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      </header>
+
+      <main id="principal">
+        <!-- INÍCIO -->
+        <section class="tela ativa" data-tela="inicio">
+          <div class="prova-abas"><span class="aba">ENEM</span><span class="aba mais">+</span></div>
+          <div class="prova" id="ini-prova">
+            <div class="prova-esq"><div class="rot">SUA PROVA</div><div class="prova-nome">ENEM <b>2027</b></div>
+              <div class="anos"><span>2025</span><span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span></div></div>
+            <div class="prova-dir"><div class="r2">FALTAM CERCA DE</div><div class="num">47</div><div class="sem">semanas</div><div class="prev">previsto: nov. de 2027</div></div>
+          </div>
+          <div class="cartao revisar" id="ini-revisar">
+            <div class="rv-esq"><div class="rv-num">3</div><div class="rv-txt"><b>questões para<br>revisar</b><span>hoje</span></div>
+              <button class="seta" tabindex="-1" aria-label="Revisar"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+            <div class="dias"><div class="hoje"><i><b style="height:60%"></b></i>Hoje</div><div><i><b style="height:30%"></b></i>Qua</div><div><i></i>Qui</div><div><i><b style="height:45%"></b></i>Sex</div><div><i></i>Sáb</div><div><i><b style="height:20%"></b></i>Dom</div><div><i></i>Seg</div></div>
+          </div>
+          <div class="cartao desemp"><h2>Seu desempenho</h2>
+            <div class="d-num"><div><b>24</b><span>questões feitas</span></div><div><b>67%</b><span>de acerto</span></div><div><b>3 dias</b><span>seguidos</span></div></div></div>
+        </section>
+
+        <!-- MATÉRIA: BIOLOGIA -->
+        <section class="tela" data-tela="materia">
+          <div class="m-hero" id="m-hero"><h1 class="m-titulo">Biologia</h1>
+            <div class="m-acerto"><div class="anel">0%</div><div>de acerto<br>nenhuma questão feita</div></div>
+            <img src="img/B07.webp" alt=""></div>
+          <div class="faixa" id="faixa-temas">
+            <button class="tema" data-ir="tema" id="tema-citologia"><span class="bola"><img src="img/B01.webp" alt=""></span><span>Citologia</span><i></i></button>
+            <button class="tema" tabindex="-1"><span class="bola"><img src="img/B02.webp" alt=""></span><span>Bioquímica celular</span><i></i></button>
+            <button class="tema" tabindex="-1"><span class="bola"><img src="img/B03.webp" alt=""></span><span>Metabolismo energético</span><i></i></button>
+            <button class="tema" tabindex="-1"><span class="bola"><img src="img/B04.webp" alt=""></span><span>Divisão celular e câncer</span><i></i></button>
+            <button class="tema" tabindex="-1"><span class="bola"><img src="img/B05.webp" alt=""></span><span>Genética molecular</span><i></i></button>
+            <button class="tema" tabindex="-1"><span class="bola"><img src="img/B06.webp" alt=""></span><span>Genética clássica</span><i></i></button>
+          </div>
+          <div class="m-grade">
+            <div class="cartao treino"><h2>Treino geral de Biologia</h2><p>Questões reais de prova, frases para completar e flashcards dos temas que mais caem, em ordem sorteada.</p>
+              <div class="mini"><div>Questões de prova<b>0</b></div><div>Frases a completar<b>0 de 40</b></div><div>Flashcards<b>0 de 73</b></div></div>
+              <button class="botao" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Começar treino</button></div>
+            <div class="cartao progresso"><h3>Meu progresso</h3><div class="grande">0<small>questões resolvidas</small></div><div class="trilho"></div>
+              <div class="niv"><span>Básico 0</span><span>Intermediário 0</span><span>Avançado 0</span></div></div>
+          </div>
+        </section>
+
+        <!-- TEMA: CITOLOGIA -->
+        <section class="tela" data-tela="tema">
+          <h1 class="m-titulo pequeno">Biologia</h1>
+          <div class="faixa compacta">
+            <div class="tema atual"><span class="bola"><img src="img/B01.webp" alt=""></span><span>Citologia</span></div>
+            <div class="tema"><span class="bola"><img src="img/B02.webp" alt=""></span><span>Bioquímica celular</span></div>
+            <div class="tema"><span class="bola"><img src="img/B03.webp" alt=""></span><span>Metabolismo energético</span></div>
+            <div class="tema"><span class="bola"><img src="img/B04.webp" alt=""></span><span>Divisão celular</span></div>
+            <div class="tema"><span class="bola"><img src="img/B05.webp" alt=""></span><span>Genética molecular</span></div>
+            <div class="tema"><span class="bola"><img src="img/B06.webp" alt=""></span><span>Genética clássica</span></div>
+          </div>
+          <button class="voltar-temas" data-ir="materia" style="border:0;background:none;padding:0"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Todos os temas</button>
+          <div class="tema-card" id="niveis-card">
+            <div class="tc-topo"><span class="bola"><img src="img/B01.webp" alt=""></span>
+              <div><small>Tema 1 de 12 · Biologia</small><h2>Citologia</h2><div class="feito"><b>0%</b> feito · 6 conteúdos</div></div></div>
+            <div class="niveis"><div>Básico <span>0%</span><i></i></div><div>Intermediário <span>0%</span><i></i></div><div>Avançado <span>0%</span><i></i></div></div>
+            <div class="tc-acoes"><button class="botao" data-ir="questao" id="btn-comecar"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>Começar</button>
+              <span class="dica">Do mais fácil ao mais difícil</span>
+              <div class="sec"><button class="botao2" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Revisão em slides</button><button class="botao2" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 20.5h9"/></svg>Teoria em cartões · 11</button></div></div>
+          </div>
+        </section>
+
+        <!-- QUESTÃO -->
+        <section class="tela" data-tela="questao">
+          <div class="q-cab"><span>Biologia › Citologia › Membrana plasmática</span><span class="chip">Básico</span><span class="cont">Questão 1 de 12</span></div>
+          <div class="cartao q-cartao">
+            <span class="q-fonte">Questão de exemplo do tutorial · aqui aparecem a prova, o ano e o número</span>
+            <p class="q-enun">Aqui aparece o enunciado, do jeito que a banca escreveu na prova oficial. Quando a questão tem figura, gráfico ou tabela, você vê a imagem fiel da prova.</p>
+            <ol id="alternativas">
+              <li><button class="alt" data-l="A"><span class="l">A</span>Texto da alternativa A</button></li>
+              <li><button class="alt" data-l="B"><span class="l">B</span>Texto da alternativa B</button></li>
+              <li><button class="alt" data-l="C"><span class="l">C</span>Texto da alternativa C</button></li>
+              <li><button class="alt" data-l="D"><span class="l">D</span>Texto da alternativa D</button></li>
+              <li><button class="alt" data-l="E"><span class="l">E</span>Texto da alternativa E</button></li>
+            </ol>
+            <div class="teclas">Responda pelo teclado: <kbd>A</kbd> a <kbd>E</kbd></div>
+            <div id="correcao">
+              <div class="bloco erro" id="blk-errei"><h3><span class="n">1</span>Por que eu errei</h3><p id="txt-errei">O que faltou no raciocínio de quem marca a letra B.</p></div>
+              <div class="bloco certo"><h3><span class="n">2</span>Resposta correta: C</h3><p>E a pegadinha: a armadilha que a banca usou nesta questão.</p></div>
+              <div class="bloco"><h3><span class="n">3</span>Resolução animada</h3>
+                <div class="anima"><button class="play" tabindex="-1" aria-label="Assistir"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button><div class="faixa-anim"><b></b><i></i><i></i><i></i></div></div></div>
+              <div class="bloco"><button class="outras" aria-expanded="false" id="btn-outras"><span class="n" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--s)">4</span><h3>Por que as outras estão erradas</h3><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                <div class="outras-lista" id="lista-outras">A: de onde vem esse engano.<br>B: de onde vem esse engano.<br>D: de onde vem esse engano.<br>E: de onde vem esse engano.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REVISÃO -->
+        <section class="tela" data-tela="revisao">
+          <h1 class="t-tela">Revisão</h1><p class="sub">O que você errou volta aqui, na data certa.</p>
+          <div class="rev-grade">
+            <div class="cartao" id="rev-hoje">
+              <div class="rh-topo"><div class="rv-num">3</div><div><b>questões para revisar hoje</b><span>primeiro você tenta lembrar, depois vê a explicação</span></div></div>
+              <ul class="rev-lista">
+                <li><i style="background:#3FA535"></i>Membrana plasmática e transporte<small>errou há 3 dias</small></li>
+                <li><i style="background:#1F3FA6"></i>Porcentagem e juros<small>errou há 1 semana</small></li>
+                <li><i style="background:#D31A8D"></i>Estequiometria<small>errou há 2 semanas</small></li>
+              </ul>
+              <button class="botao" tabindex="-1" style="background:var(--escuro-cartao)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>Revisar agora</button>
+            </div>
+            <div class="cartao agenda"><h3>Próximos dias</h3>
+              <div class="ag-linha"><b>Amanhã</b><i style="width:40%"></i><span>2</span></div>
+              <div class="ag-linha"><b>Sexta</b><i style="width:70%"></i><span>4</span></div>
+              <div class="ag-linha"><b>Domingo</b><i style="width:20%"></i><span>1</span></div>
+              <div class="ag-linha"><b>Terça</b><i style="width:55%"></i><span>3</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIMULADOS -->
+        <section class="tela" data-tela="simulados">
+          <h1 class="t-tela">Simulados</h1><p class="sub">Prova inteira por instituição e ano, ou só dos conteúdos que você escolher.</p>
+          <div class="sim-grade" id="sim-area">
+            <div class="cartao sim-alvo"><div class="rot">SUA PROVA-ALVO</div><h2>ENEM <b>2025</b></h2><p>Você parou na questão 4 de 90 · faltam cerca de 5 h 26</p>
+              <div class="barra-p"><i></i></div><button class="botao" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Continuar de onde parou</button></div>
+            <div class="cartao sim-rapido"><h3>Pouco tempo hoje?</h3><p>Escolha a matéria, os conteúdos e quantas questões. O site monta, da mais fácil à mais difícil.</p>
+              <div class="qtd"><span>10<small>questões</small></span><span>20<small>questões</small></span><span>30<small>questões</small></span><span>45<small>questões</small></span></div></div>
+            <div class="cartao sim-provas"><h3>Provas por instituição</h3>
+              <div class="sp-linha"><b>ENEM</b><span>2025</span><span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span></div>
+              <div class="sp-linha"><b>Fuvest</b><span>2026</span><span>2025</span><span>2024</span><span>2023</span></div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- camada do tutorial -->
+  <div id="tut">
+    <svg id="veu" width="1" height="1" aria-hidden="true"><path d=""/></svg>
+    <div id="foco" class="sem"></div>
+    <div id="bloqueio"></div>
+    <svg id="cam" width="1" height="1" aria-hidden="true"></svg>
+    <canvas id="cam3d" aria-hidden="true"></canvas>
+    <div id="balao" role="dialog" aria-label="Tutorial" aria-live="polite">
+      <div class="b-topo"><img id="b-rosto" src="img/rosto-retrato.webp" alt="">
+        <div class="b-info"><div class="b-etapa" id="b-etapa">Etapa 1 de 16</div><div class="b-barra"><i id="b-barra"></i></div></div>
+        <button id="b-pular-tudo">Pular tutorial</button></div>
+      <p id="b-texto"></p>
+      <div id="b-tarefa"><i></i><span id="b-tarefa-txt"></span></div>
+      <div class="b-pe"><button class="bt fraco" id="b-voltar">Voltar</button><span class="esp"></span>
+        <button class="bt sec" id="b-pular">Pular esta etapa</button><button class="bt pri" id="b-prox">Próximo</button></div>
+    </div>
+    <button id="rever"><img src="img/rosto-exp-4.webp" alt="">Rever o tutorial</button>
+    <a id="ver-boneco" href="boneco.html">Ver o camaleão de perto</a>
+  </div>
+</div>
+
+<script src="camaleao-modelo.js"></script>
+<script src="cam3d.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const palco = $('#palco'), app = $('#app'), principal = $('#principal');
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LADO = 244, TOPO = 60;
+let W = 1440, H = 900, esc = 1;
+
+/* ================= o site (réplica para o tutorial) ================= */
+const MATERIAS = { mat: '#1F3FA6', por: '#8A3FD1', qui: '#D31A8D', bio: '#3FA535', fis: '#F27700', his: '#75451D', geo: '#0F6E7A', ing: '#AC002A', fs: '#E8B616' };
+let tela = 'inicio', respondeu = null;
+const ouvintes = [];
+const avisa = (ev) => ouvintes.forEach(f => f(ev));
+
+function irPara(t, silencio) {
+  if (t === tela) return;
+  tela = t;
+  $$('.tela').forEach(s => s.classList.toggle('ativa', s.dataset.tela === t));
+  const emBio = ['materia', 'tema', 'questao'].includes(t);
+  app.classList.toggle('em-materia', emBio);
+  $$('.item').forEach(i => { i.classList.remove('ativo', 'ativo-escuro'); i.style.removeProperty('--ativo-bg'); i.style.removeProperty('--ativo-t'); });
+  const marca = emBio ? $('#nav-bio') : $('#nav-' + t);
+  if (marca) {
+    if (emBio) { marca.classList.add('ativo'); marca.style.setProperty('--ativo-bg', 'var(--ps)'); marca.style.setProperty('--ativo-t', 'var(--pt)'); }
+    else marca.classList.add('ativo-escuro');
+  }
+  principal.scrollTop = 0;
+  if (!silencio) avisa('tela:' + t);
+}
+function zeraQuestao() {
+  respondeu = null;
+  $$('.alt').forEach(a => a.classList.remove('certa', 'errada'));
+  $('#correcao').classList.remove('aberta');
+  $('#btn-outras').setAttribute('aria-expanded', 'false'); $('#lista-outras').classList.remove('aberta');
+}
+function responde(l) {
+  if (respondeu || tela !== 'questao') return;
+  respondeu = l;
+  const certa = 'C';
+  $$('.alt').forEach(a => { if (a.dataset.l === certa) a.classList.add('certa'); else if (a.dataset.l === l) a.classList.add('errada'); });
+  const errou = l !== certa;
+  $('#blk-errei').style.display = errou ? '' : 'none';
+  $('#txt-errei').textContent = 'O que faltou no raciocínio de quem marca a letra ' + l + '.';
+  $('#correcao').classList.add('aberta');
+  avisa('respondeu');
+}
+function tema(t) {
+  document.documentElement.dataset.theme = t;
+  $$('#dia-noite button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  avisa('tema');
+}
+document.addEventListener('click', (e) => {
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { if (ir.dataset.ir === 'questao') zeraQuestao(); irPara(ir.dataset.ir); return; }
+  const m = e.target.closest('[data-m]');
+  if (m) { if (m.dataset.m === 'bio') irPara('materia'); return; }
+  const a = e.target.closest('.alt'); if (a) { responde(a.dataset.l); return; }
+  const t = e.target.closest('#dia-noite button'); if (t) { tema(t.dataset.t); return; }
+  const o = e.target.closest('#btn-outras');
+  if (o) { const ab = o.getAttribute('aria-expanded') !== 'true'; o.setAttribute('aria-expanded', String(ab)); $('#lista-outras').classList.toggle('aberta', ab); }
+});
+tema(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+/* ================= palco: só computador, 1280 px ou mais ================= */
+function encaixa() {
+  const vw = innerWidth, vh = innerHeight;
+  W = Math.max(vw, 1280); esc = vw / W; H = vh / esc;
+  palco.style.width = W + 'px'; palco.style.height = H + 'px';
+  palco.style.transform = 'scale(' + esc + ')';
+}
+function caixa(el) {
+  const r = el.getBoundingClientRect();
+  return { x: r.left / esc, y: r.top / esc, w: r.width / esc, h: r.height / esc,
+    get r() { return this.x + this.w; }, get b() { return this.y + this.h; }, get cx() { return this.x + this.w / 2; }, get cy() { return this.y + this.h / 2; } };
+}
+
+/* ================= o caminho do camaleão =================
+   Ele anda pelas bordas da área do site, como uma parede de verdade: pela borda do menu (de pé na parede),
+   pendurado embaixo da barra do topo, pela borda direita e pelo chão. Os cantos são curvos, então ele vira o corpo
+   devagar, sem saltar. */
+const TR = { segs: [], L: 0, R: 44 };
+function montaTrilho() {
+  const R = TR.R, x0 = LADO, y0 = TOPO, x1 = W, y1 = H, segs = [];
+  const reta = (nome, ax, ay, bx, by) => segs.push({ t: 'l', nome, ax, ay, bx, by, len: Math.hypot(bx - ax, by - ay) });
+  const arco = (cx, cy, a0) => segs.push({ t: 'a', cx, cy, a0, len: Math.PI * R / 2 });
+  reta('teto', x0 + R, y0, x1 - R, y0); arco(x1 - R, y0 + R, -90);
+  reta('direita', x1, y0 + R, x1, y1 - R); arco(x1 - R, y1 - R, 0);
+  reta('chao', x1 - R, y1, x0 + R, y1); arco(x0 + R, y1 - R, 90);
+  reta('parede', x0, y1 - R, x0, y0 + R); arco(x0 + R, y0 + R, 180);
+  let acc = 0; segs.forEach(s => { s.s0 = acc; acc += s.len; });
+  TR.segs = segs; TR.L = acc;
+}
+const mod = (a, n) => ((a % n) + n) % n;
+function ponto(s) {
+  s = mod(s, TR.L);
+  for (const g of TR.segs) {
+    if (s <= g.s0 + g.len + 1e-6) {
+      const u = (s - g.s0) / g.len;
+      if (g.t === 'l') return { x: g.ax + (g.bx - g.ax) * u, y: g.ay + (g.by - g.ay) * u, ang: Math.atan2(g.by - g.ay, g.bx - g.ax) * 180 / Math.PI, nome: g.nome };
+      const an = (g.a0 + 90 * u) * Math.PI / 180;
+      return { x: g.cx + TR.R * Math.cos(an), y: g.cy + TR.R * Math.sin(an), ang: g.a0 + 90 * u + 90, nome: 'canto' };
+    }
+  }
+  return ponto(0);
+}
+const seg = (nome) => TR.segs.find(g => g.nome === nome);
+const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+function sParede(y) { const g = seg('parede'); return g.s0 + lim(g.ay - y, 4, g.len - 4); }
+function sTeto(x) { const g = seg('teto'); return g.s0 + lim(x - g.ax, 4, g.len - 4); }
+function sChao(x) { const g = seg('chao'); return g.s0 + lim(g.ax - x, 4, g.len - 4); }
+
+/* onde ele fica para mostrar cada parte: perto, olhando para ela, sem tampar */
+function lugarPara(b) {
+  if (b.r <= LADO + 2) return sParede(b.cy);                              // itens do menu: na borda do menu, ao lado do item
+  if (b.b <= TOPO + 2) {                                                  // itens do topo: pendurado embaixo da barra
+    const x = (W - b.r > 180) ? b.r + 70 : b.x - 70;
+    return sTeto(x);
+  }
+  if (b.x - LADO > 140) return sParede(b.cy);                             // há espaço ao lado: fica na parede, ao lado
+  if (b.b + 100 <= H - 70) return sParede(b.b + 100);                     // logo abaixo, subindo a parede, olhando para cima
+  if (b.y - 100 >= TOPO + 70) return sParede(b.y - 100);                  // logo acima
+  if (H - b.b > 120) return sChao(Math.min(b.x + 150, b.r - 40));
+  return sParede(b.cy);
+}
+
+/* ================= o desenho do camaleão (feito à mão em vetor, a partir do mascote) ================= */
+const NS = 'http://www.w3.org/2000/svg';
+const cam = $('#cam');
+cam.innerHTML = `
+<defs>
+  <linearGradient id="gCorpo" x1="0" y1="-66" x2="0" y2="-16" gradientUnits="userSpaceOnUse">
+    <stop offset="0" style="stop-color:color-mix(in srgb, var(--pele) 78%, #10200a)"/>
+    <stop offset=".45" style="stop-color:var(--pele)"/>
+    <stop offset="1" style="stop-color:color-mix(in srgb, var(--pele) 62%, #f4f7c8)"/>
+  </linearGradient>
+  <linearGradient id="gCabeca" x1="0" y1="-98" x2="0" y2="-26" gradientUnits="userSpaceOnUse">
+    <stop offset="0" style="stop-color:color-mix(in srgb, var(--pele) 80%, #10200a)"/>
+    <stop offset=".55" style="stop-color:var(--pele)"/>
+    <stop offset="1" style="stop-color:color-mix(in srgb, var(--pele) 60%, #f4f7c8)"/>
+  </linearGradient>
+  <radialGradient id="gIris" cx="50" cy="-51" r="5.4" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#E9B25A"/><stop offset=".7" stop-color="#B8822F"/><stop offset="1" stop-color="#7A5420"/>
+  </radialGradient>
+  <radialGradient id="gTorre" cx="48" cy="-53" r="11" gradientUnits="userSpaceOnUse">
+    <stop offset="0" style="stop-color:color-mix(in srgb, var(--pele) 70%, #f4f7c8)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--pele) 82%, #10200a)"/>
+  </radialGradient>
+  <pattern id="pEscama" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".75" fill="rgba(10,30,0,.13)"/></pattern>
+  <clipPath id="cCorpo"><path id="pCorpoClip" d=""/></clipPath>
+  <clipPath id="cCabeca"><path id="pCabecaClip" d=""/></clipPath>
+  <clipPath id="cOlho"><circle id="olhoAbre" cx="50" cy="-51" r="5.6"/></clipPath>
+</defs>
+<g id="camT">
+  <g id="sombra"><ellipse cx="0" cy="1.5" rx="62" ry="4" fill="rgba(0,0,0,.16)"/></g>
+  <g id="pernasLonge"></g>
+  <g id="cauda"></g>
+  <g id="corpoG"></g>
+  <g id="cabecaG"></g>
+  <g id="pernasPerto"></g>
+</g>`;
+const camT = $('#camT');
+
+/* corpo: forma, faixas, pintas, crista */
+const D_CORPO = 'M -48 -34 C -49 -54 -24 -66 2 -64 C 22 -62 34 -55 38 -45 C 41 -34 30 -21 6 -20 C -20 -19 -47 -21 -48 -34 Z';
+const D_CRISTA = 'M -46 -40 C -42 -56 -22 -65 2 -64 C 14 -63 22 -60 27 -56';
+const D_CABECA = 'M 22 -50 C 23 -70 29 -87 36 -95 C 46 -83 60 -64 72 -47 C 75 -42 72 -35 64 -31 C 52 -26 37 -25 27 -28 C 20 -33 20 -42 22 -50 Z';
+const D_ELMO = 'M 23 -55 C 25 -71 30 -86 36 -95 C 44 -86 53 -74 60 -64';
+function el(tag, attrs, pai) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e; }
+
+function montaCorpo() {
+  const g = $('#corpoG'); g.innerHTML = '';
+  $('#pCorpoClip').setAttribute('d', D_CORPO); $('#pCabecaClip').setAttribute('d', D_CABECA);
+  el('path', { d: D_CORPO, fill: 'url(#gCorpo)', stroke: 'color-mix(in srgb, var(--pele) 55%, #0c1806)', 'stroke-width': '1.2' }, g);
+  const faixas = el('g', { 'clip-path': 'url(#cCorpo)' }, g);
+  [-36, -21, -6, 9, 23].forEach((x, i) => el('path', { d: `M ${x} -68 C ${x + 5} -52 ${x + 3} -36 ${x - 2} -16`, fill: 'none', style: 'stroke:var(--faixa)', 'stroke-width': i % 2 ? 5 : 6.5, 'stroke-linecap': 'round', opacity: '.78' }, faixas));
+  el('path', { d: 'M -44 -28 C -24 -24 4 -24 30 -29', fill: 'none', stroke: '#D8DA45', 'stroke-width': '2', opacity: '.55', 'clip-path': 'url(#cCorpo)' }, g);
+  el('rect', { x: -60, y: -70, width: 110, height: 60, fill: 'url(#pEscama)', 'clip-path': 'url(#cCorpo)' }, g);
+  [[-23, -43], [-11, -45], [1, -46]].forEach(([x, y]) => el('ellipse', { cx: x, cy: y, rx: 3.5, ry: 2.5, fill: '#E0CEA3', stroke: 'rgba(90,70,30,.35)', 'stroke-width': '.5' }, g));
+  contas(g, D_CRISTA, 18, 1.7);
+}
+function contas(g, d, n, r) {
+  const p = el('path', { d }, null); const tmp = el('svg', {}, document.body); tmp.appendChild(p);
+  const L = p.getTotalLength();
+  for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); el('circle', { cx: q.x.toFixed(2), cy: q.y.toFixed(2), r, fill: '#E7DDB0', stroke: 'rgba(80,70,30,.45)', 'stroke-width': '.5' }, g); }
+  tmp.remove();
+}
+function montaCabeca() {
+  const g = $('#cabecaG'); g.innerHTML = '';
+  el('path', { d: D_CABECA, fill: 'url(#gCabeca)', stroke: 'color-mix(in srgb, var(--pele) 55%, #0c1806)', 'stroke-width': '1.2' }, g);
+  el('path', { d: 'M 29 -58 C 30 -71 33 -82 36 -89', fill: 'none', stroke: '#D8DA45', 'stroke-width': '3.2', 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M 31 -40 C 36 -35 43 -33.5 50 -35', fill: 'none', stroke: '#D8DA45', 'stroke-width': '2.4', 'stroke-linecap': 'round', opacity: '.9' }, g);
+  el('rect', { x: 18, y: -98, width: 60, height: 74, fill: 'url(#pEscama)', 'clip-path': 'url(#cCabeca)' }, g);
+  contas(g, D_ELMO, 12, 1.5);
+  // boca: linha do sorriso + boca aberta quando fala
+  el('path', { id: 'bocaAberta', d: '', fill: '#7E2B35' }, g);
+  el('path', { d: 'M 72.5 -41.5 C 64 -36.5 53 -34.5 44 -36.5 C 41.5 -37 40.5 -39 41.8 -40.6', fill: 'none', stroke: '#22380f', 'stroke-width': '1.4', 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: 68.5, cy: -46.5, r: .9, fill: '#22380f' }, g);
+  // olho de torre: a pele fecha em volta da íris quando pisca
+  el('circle', { cx: 49, cy: -52, r: 10.6, fill: 'url(#gTorre)', stroke: 'color-mix(in srgb, var(--pele) 50%, #0c1806)', 'stroke-width': '.9' }, g);
+  el('circle', { cx: 49.5, cy: -51.5, r: 8.4, fill: 'none', stroke: 'rgba(20,40,5,.28)', 'stroke-width': '.8' }, g);
+  el('circle', { cx: 49.8, cy: -51.2, r: 6.9, fill: 'none', stroke: 'rgba(20,40,5,.22)', 'stroke-width': '.7' }, g);
+  const olho = el('g', { 'clip-path': 'url(#cOlho)' }, g);
+  el('circle', { cx: 50, cy: -51, r: 6, fill: '#3a2a10' }, olho);
+  const iris = el('g', { id: 'iris' }, olho);
+  el('circle', { cx: 50, cy: -51, r: 5.2, fill: 'url(#gIris)' }, iris);
+  el('circle', { cx: 50, cy: -51, r: 2.3, fill: '#0b0b0b' }, iris);
+  el('circle', { cx: 48.6, cy: -52.6, r: .95, fill: '#fff', opacity: '.95' }, iris);
+  el('circle', { id: 'palpebra', cx: 50, cy: -51, r: 5.6, fill: 'none', style: 'stroke:color-mix(in srgb, var(--pele) 85%, #10200a)', 'stroke-width': '0' }, g);
+}
+/* cauda em espiral, mais fina na ponta */
+const D_CAUDA = 'M -44 -37 C -62 -40 -81 -34 -83 -19 C -85 -5 -71 -2 -64 -8 C -58 -14 -63 -21 -68.5 -18.5 C -72.5 -16 -70 -11.5 -66.5 -12.5';
+function montaCauda() {
+  const g = $('#cauda'); g.innerHTML = '';
+  const tmp = el('path', { d: D_CAUDA }, null); const s = el('svg', {}, document.body); s.appendChild(tmp); const L = tmp.getTotalLength(); s.remove();
+  const borda = 'color-mix(in srgb, var(--pele) 55%, #0c1806)';
+  [[11.5, .40], [8.6, .68], [5.6, 1]].forEach(([w, f]) => el('path', { d: D_CAUDA, fill: 'none', stroke: borda, 'stroke-width': w + 1.6, 'stroke-linecap': 'round', 'stroke-dasharray': `${L * f} ${L}` }, g));
+  [[11.5, .40], [8.6, .68], [5.6, 1]].forEach(([w, f]) => el('path', { d: D_CAUDA, fill: 'none', style: 'stroke:var(--pele)', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-dasharray': `${L * f} ${L}` }, g));
+  el('path', { d: D_CAUDA, fill: 'none', style: 'stroke:var(--faixa)', 'stroke-width': 3.6, 'stroke-dasharray': '3 5.5', opacity: '.6' }, g);
+}
+/* pernas com joelho de verdade (duas partes) e pé de pinça */
+const PERNAS = [
+  { nome: 'frenteLonge', hx: 29, hy: -30, fase: .5, frente: true, longe: true },
+  { nome: 'trasLonge', hx: -23, hy: -30, fase: .04, frente: false, longe: true },
+  { nome: 'frentePerto', hx: 23, hy: -27, fase: 0, frente: true, longe: false },
+  { nome: 'trasPerto', hx: -29, hy: -27, fase: .54, frente: false, longe: false },
+];
+const L1 = 22, L2 = 22, APOIO = .6, K = 1.18;
+let PASSO = 48, CICLO = PASSO / APOIO;   // a passada cresce um pouco quando ele anda mais rápido
+function montaPernas() {
+  ['#pernasLonge', '#pernasPerto'].forEach(s => $(s).innerHTML = '');
+  for (const p of PERNAS) {
+    const g = el('g', {}, $(p.longe ? '#pernasLonge' : '#pernasPerto'));
+    const cor = p.longe ? 'color-mix(in srgb, var(--pele) 72%, #10200a)' : 'var(--pele)';
+    const borda = 'color-mix(in srgb, var(--pele) 50%, #0c1806)';
+    p.contorno = el('path', { fill: 'none', stroke: borda, 'stroke-width': 9.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    p.osso = el('path', { fill: 'none', style: 'stroke:' + cor, 'stroke-width': 7.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    p.pe = el('g', {}, g);
+    el('ellipse', { cx: -3.6, cy: -1.3, rx: 4.6, ry: 2.6, style: 'fill:' + cor, stroke: borda, 'stroke-width': .9 }, p.pe);
+    el('ellipse', { cx: 3.6, cy: -1.3, rx: 4.6, ry: 2.6, style: 'fill:' + cor, stroke: borda, 'stroke-width': .9 }, p.pe);
+  }
+}
+montaCorpo(); montaCabeca(); montaCauda(); montaPernas();
+
+function ik(hx, hy, fx, fy, dobra) {
+  let dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy);
+  const max = L1 + L2 - .5; if (d > max) { fx = hx + dx / d * max; fy = hy + dy / d * max; dx = fx - hx; dy = fy - hy; d = max; }
+  const a = Math.atan2(dy, dx), c = lim((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), A = Math.acos(c);
+  const k = a + dobra * A;
+  return { kx: hx + L1 * Math.cos(k), ky: hy + L1 * Math.sin(k), fx, fy };
+}
+
+/* ================= movimento ================= */
+const C = {
+  s: 0, dir: -1, sx: 1, v: 0, fase: 0, amp: 0, fora: 0,
+  fila: [], virar: null, olhar: null, olhoX: 0, olhoY: 0, encara: 0, encaraAlvo: 0, dt: .016,
+  pisca: 0, proxPisca: 2.5, fala: 0, falando: false, pata: 0, pataAlvo: 0, pulo: 0, chegou: null, t: 0,
+  dist: 0, exprForca: 'neutro', exprAte: 0,
+  cor: '', visivel: true,
+};
+function distancia(de, para, dir) { return dir > 0 ? mod(para - de, TR.L) : mod(de - para, TR.L); }
+function vaiPara(lista, aoChegar) { C.fila = lista.slice(); C.chegou = aoChegar || null; }
+
+function quadro(dt) {
+  C.t += dt;
+  // virar o corpo (dar meia-volta) quando precisa andar para o outro lado
+  if (C.fila.length && !C.virar && C.fora <= 0) {
+    const alvo = C.fila[0];
+    const dcw = distancia(C.s, alvo, 1), dccw = distancia(C.s, alvo, -1);
+    const queroDir = dcw <= dccw ? 1 : -1, falta = Math.min(dcw, dccw);
+    if (falta < .8) { C.fila.shift(); if (!C.fila.length) { C.v = 0; const f = C.chegou; C.chegou = null; f && f(); } }
+    else if (queroDir !== C.dir && C.v < 20) { C.virar = { u: 0, de: C.sx, para: -queroDir }; C.dir = queroDir; }
+    else if (queroDir !== C.dir) { C.v = Math.max(0, C.v - 900 * dt); }
+    else {
+      // em 3D ele anda mais devagar, com passos largos (correr demais deixa as pernas afobadas)
+      const vmax = api3d ? lim(falta * .55, 120, 320) : lim(falta * .6, 160, 350), ac = api3d ? 400 : 460;
+      const freio = Math.sqrt(2 * ac * falta);
+      C.v = Math.min(vmax, C.v + ac * dt, Math.max(40, freio));
+      PASSO = 46 + 14 * lim((C.v - 150) / 200, 0, 1); CICLO = PASSO / APOIO;
+      const ds = Math.min(C.v * dt, falta);
+      C.s = mod(C.s + C.dir * ds, TR.L); C.fase += ds / (CICLO * K); C.dist += ds;
+    }
+  }
+  if (C.fora > 0) { // entrada pela direita, andando pelo chão
+    C.v = 150; const ds = Math.min(C.fora, C.v * dt); C.fora -= ds; C.fase += ds / (CICLO * K); C.dist += ds;
+    if (C.fora <= 0) { C.v = 0; const f = C.entrou; C.entrou = null; f && f(); }
+  }
+  if (C.virar) {
+    C.virar.u = Math.min(1, C.virar.u + dt / (api3d ? 1.3 : .95));
+    const u = C.virar.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    C.sx = C.virar.de * Math.cos(Math.PI * e);
+    if (Math.abs(C.sx) < .12) C.sx = C.sx < 0 ? -.12 : .12;
+    C.fase += dt * 1.3;
+    if (u >= 1) { C.sx = C.virar.para; C.virar = null; }
+  }
+  const andando = (C.fila.length && C.v > 1) || C.fora > 0 || C.virar;
+  C.amp += ((andando ? 1 : 0) - C.amp) * Math.min(1, dt * (andando ? 9 : 6));
+
+  // piscar: a pele fecha em volta da íris
+  C.proxPisca -= dt;
+  if (C.proxPisca <= 0) { C.pisca = .24; C.proxPisca = 2.6 + Math.random() * 3.4; }
+  if (C.pisca > 0) C.pisca = Math.max(0, C.pisca - dt);
+  // boca quando fala
+  C.fala += ((C.falando ? 1 : 0) - C.fala) * Math.min(1, dt * 10);
+  // pata da frente apontando
+  C.pata += (C.pataAlvo - C.pata) * Math.min(1, dt * 5);
+  if (C.pulo > 0) C.pulo = Math.max(0, C.pulo - dt);
+  C.encara += ((C.encaraAlvo || 0) - C.encara) * Math.min(1, dt * 2.6);
+  C.dt = dt;
+  desenha();
+}
+
+const PULO_T = .75;
+// a expressão do boneco 3D em cada momento: andando, falando, esperando o clique, comemorando
+function exprAgora() {
+  if (C.t < C.exprAte) return C.exprForca;
+  if (C.amp > .5) return 'neutro';
+  if (C.falando) return 'explicando';
+  const e = ETAPAS[atual]; if (!ativo || !e) return 'feliz';
+  if (val(e.tarefa) && !esperaFeita) return 'curioso';
+  return { 'retrato': 'feliz', 'exp-1': 'neutro', 'exp-2': 'pensando', 'exp-3': 'feliz', 'exp-4': 'feliz' }[e.rosto] || 'neutro';
+}
+function desenha() {
+  const pt = ponto(C.s);
+  let x = pt.x, y = pt.y;
+  if (C.fora > 0) x += C.fora; // ainda entrando pela direita (no chão)
+  const a = pt.ang + 180;
+  const ar = a * Math.PI / 180;
+  if (api3d) {
+    // 3D: ele gira o corpo de verdade. Para trocar de lado, passa de frente para quem olha.
+    let giro = C.sx > 0 ? 0 : -Math.PI;
+    if (C.virar) { const u = C.virar.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; giro = C.virar.de > 0 ? -Math.PI * e : -Math.PI * (1 - e); }
+    giro += (-Math.PI / 2 - giro) * C.encara * .62;
+    tela3d.style.transform = `translate3d(${(x - TAM3D / 2).toFixed(2)}px, ${(y - TAM3D / 2).toFixed(2)}px, 0)`;
+    const fecha3 = C.pisca > 0 ? Math.sin(Math.PI * (1 - C.pisca / .24)) : 0;
+    api3d.desenha({ rotZ: -ar, giro, dist: C.dist, pata: C.pata, pulo: C.pulo > 0 ? 1 - C.pulo / PULO_T : 0,
+      falando: C.falando, encara: C.encara, pisca: fecha3, expr: exprAgora(),
+      alvo: C.olhar ? { x: C.olhar.x - x, y: C.olhar.y - y } : null, escala: esc }, C.dt);
+    if (C.t - (C.ultCor || 0) > .08) { C.ultCor = C.t; pinta(x, y, pt.nome); }
+    return;
+  }
+  // balanço: sobe e desce a cada passada; parado, ele balança devagar para a frente e para trás, como folha ao vento
+  const bob = C.amp * 1.3 * Math.cos(4 * Math.PI * C.fase);
+  const balanco = (1 - C.amp) * 1.6 * Math.sin(C.t * 1.15);
+  const pulo = C.pulo > 0 ? -10 * Math.sin(Math.PI * (1 - C.pulo / PULO_T)) : 0;
+  const bx = balanco, by = bob + pulo - (1 - C.amp) * .5 * Math.sin(C.t * 2.1);
+  camT.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)}) scale(${(C.sx * K).toFixed(3)} ${K})`);
+  $('#corpoG').setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)})`);
+  $('#cabecaG').setAttribute('transform', `translate(${(bx * .6).toFixed(2)} ${(by * .55).toFixed(2)}) rotate(${(-C.pata * 6 + (1 - C.amp) * 1.2 * Math.sin(C.t * .9)).toFixed(2)} 30 -40)`);
+  $('#cauda').setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${(C.amp * 3 * Math.sin(2 * Math.PI * C.fase) + (1 - C.amp) * 2 * Math.sin(C.t * .8)).toFixed(2)} -44 -37)`);
+  $('#sombra').setAttribute('opacity', pt.nome === 'chao' || C.fora > 0 ? '1' : '.45');
+
+  // pernas: no apoio o pé fica parado no chão; no passo ele sobe e vai para a frente
+  for (const p of PERNAS) {
+    const ph = mod(C.fase + p.fase, 1);
+    let fx, fy, inc = 0;
+    if (ph < APOIO) { const u = ph / APOIO; fx = p.hx + PASSO / 2 - PASSO * u; fy = 0; }
+    else { const u = (ph - APOIO) / (1 - APOIO), e = u * u * (3 - 2 * u); fx = p.hx - PASSO / 2 + PASSO * e; fy = -10 * Math.sin(Math.PI * u); inc = -18 * Math.sin(Math.PI * u); }
+    const nx = p.hx + (p.frente ? 3 : -3);
+    fx = nx + C.amp * (fx - nx); fy = C.amp * fy; inc *= C.amp;
+    if (p.nome === 'frentePerto' && C.pata > .01) { fx += C.pata * 17; fy += C.pata * -24; inc += C.pata * -40; }
+    const hx = p.hx + bx * (p.frente ? .7 : 1), hy = p.hy + by;
+    const r = ik(hx, hy, fx, fy - 1.5, p.frente ? 1 : -1);
+    const d = `M ${hx.toFixed(2)} ${hy.toFixed(2)} L ${r.kx.toFixed(2)} ${r.ky.toFixed(2)} L ${r.fx.toFixed(2)} ${r.fy.toFixed(2)}`;
+    p.contorno.setAttribute('d', d); p.osso.setAttribute('d', d);
+    p.pe.setAttribute('transform', `translate(${r.fx.toFixed(2)} ${(r.fy + 1.5).toFixed(2)}) rotate(${inc.toFixed(1)})`);
+  }
+
+  // olho: procura o que ele está mostrando
+  let lx = 1, ly = .1;
+  if (C.olhar && C.amp < .6) {
+    const dx = C.olhar.x - x, dy = C.olhar.y - y;
+    const rx = dx * Math.cos(-ar) - dy * Math.sin(-ar), ry = dx * Math.sin(-ar) + dy * Math.cos(-ar);
+    const ox = rx / (C.sx * K) - 50, oy = ry / K + 51, n = Math.hypot(ox, oy) || 1;
+    lx = ox / n; ly = oy / n;
+  } else { lx = .9 + .1 * Math.sin(C.t * 3); ly = .15 * Math.sin(C.t * 1.7); }
+  C.olhoX += (lx * 2.7 - C.olhoX) * .12; C.olhoY += (ly * 2.7 - C.olhoY) * .12;
+  $('#iris').setAttribute('transform', `translate(${C.olhoX.toFixed(2)} ${C.olhoY.toFixed(2)})`);
+  const fecha = C.pisca > 0 ? Math.sin(Math.PI * (1 - C.pisca / .24)) : 0;
+  $('#olhoAbre').setAttribute('r', (5.6 * (1 - fecha) + .01).toFixed(2));
+  const ab = C.fala * (1.2 + 1.6 * Math.abs(Math.sin(C.t * 13)));
+  $('#bocaAberta').setAttribute('d', ab > .15 ? `M 71 -40.8 C 63 -36.4 53 -34.6 45 -36.2 C 53 ${(-34.6 + ab).toFixed(2)} 63 ${(-35.6 + ab).toFixed(2)} 71 -40.8 Z` : '');
+
+  // cor: no menu ele pega a cor da matéria por onde passa; dentro de Biologia, fica verde-folha
+  if (C.t - (C.ultCor || 0) > .08) { C.ultCor = C.t; pinta(x, y, pt.nome); }
+}
+function mistura(h1, h2, f) {
+  const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
+  const c = (s) => Math.round(((a >> s) & 255) * f + ((b >> s) & 255) * (1 - f));
+  return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1);
+}
+const BASE = '#74B53C';
+let corMenu = null;
+function pinta(x, y, nome) {
+  let m = null;
+  if (nome === 'parede' && C.mudaCor) {
+    for (const b of $$('#lista-materias .item')) { const r = caixa(b); if (y >= r.y - 4 && y <= r.b + 4) { m = b.dataset.m; break; } }
+  }
+  if (!m && C.mudaCor && corMenu) m = corMenu;
+  if (m) corMenu = m;
+  const alvo = m ? MATERIAS[m] : (app.classList.contains('em-materia') ? MATERIAS.bio : null);
+  const pele = alvo ? mistura(alvo, BASE, alvo === MATERIAS.bio ? .55 : .7) : BASE;
+  if (pele !== C.cor) {
+    C.cor = pele;
+    cam.style.setProperty('--pele', pele);
+    cam.style.setProperty('--faixa', mistura('#0e1a06', pele, .45));
+    if (api3d) api3d.cor(pele);
+  }
+}
+
+/* o camaleão em 3D (three.js): se o navegador não tiver 3D, fica o desenho em vetor */
+const TAM3D = 440, tela3d = $('#cam3d');
+let api3d = null;
+const tem3d = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+try { api3d = tem3d && window.Camaleao3D && window.__CAMALEAO_GLB ? window.Camaleao3D.cria(tela3d, TAM3D, window.__CAMALEAO_GLB, { base: BASE }) : null; } catch (e) { api3d = null; }
+if (api3d) cam.style.display = 'none'; else tela3d.classList.add('sem');
+// o modelo 3D leva um instante para abrir; se não abrir, volta o desenho em vetor
+const volta2d = () => { api3d = null; cam.style.display = ''; tela3d.classList.add('sem'); };
+const pronto3d = api3d ? Promise.race([api3d.pronto, new Promise((r) => setTimeout(() => r('demorou'), 9000))]).then((ok) => { if (ok !== true) volta2d(); }) : Promise.resolve();
+const some = (sim) => { cam.classList.toggle('some', sim); tela3d.classList.toggle('some', sim); };
+
+let ultimo = performance.now();
+const veuP = document.querySelector('#veu path');
+function atualizaVeu() {
+  // o escuro em volta da parte destacada acompanha o destaque enquanto ele desliza
+  const f = caixa(foco), r = Math.min(16, f.w / 2, f.h / 2);
+  const x = f.x, y = f.y, w = f.w, h = f.h;
+  const buraco = w < 1 || h < 1 ? '' : `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+  veuP.setAttribute('d', `M-10 -10H${W + 10}V${H + 10}H-10Z` + buraco);
+}
+function laco(t) { const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t; if (!window.__pausaTutorial) { quadro(dt); atualizaVeu(); } requestAnimationFrame(laco); }
+
+/* ================= as etapas ================= */
+const ETAPAS = [
+  { id: 'oi', tela: 'inicio', rosto: 'retrato', onde: 'chao-meio', encara: true,
+    texto: 'Oi! Eu sou o camaleão do Aprendice. Vou te mostrar o site, uma parte de cada vez. Ando devagar, mas não pulo nada importante.' },
+  { id: 'menu', tela: 'inicio', alvo: '#lado-nav', rosto: 'exp-1',
+    texto: 'Este é o menu. Ele fica sempre aqui do lado: o Início em cima, depois as matérias e, embaixo, os Simulados e a Revisão.' },
+  { id: 'cores', tela: 'inicio', alvo: '#lista-materias', rosto: 'exp-2', cores: true, balaoJa: true,
+    texto: 'Cada matéria tem a sua cor, e o site inteiro muda de cor quando você entra nela. Repare: eu também mudo de cor por onde passo.' },
+  { id: 'bio', tela: 'inicio', alvo: '#nav-bio', rosto: 'exp-1', tarefa: 'Clique em Biologia', espera: 'tela:materia', faz: () => irPara('materia'),
+    texto: 'Vamos entrar em uma matéria? Comece por Biologia.' },
+  { id: 'temas', tela: 'materia', alvo: '#faixa-temas', rosto: 'exp-2', tarefa: 'Clique em Citologia', espera: 'tela:tema', faz: () => irPara('tema'),
+    texto: 'No alto de cada matéria fica a faixa de temas. Cada tema junta os conteúdos que caem nas provas.' },
+  { id: 'niveis', tela: 'tema', alvo: '#niveis-card', rosto: 'exp-1', tarefa: 'Clique em Começar', espera: 'tela:questao', faz: () => { zeraQuestao(); irPara('questao'); },
+    texto: 'Todo tema vai do básico ao avançado. "Começar" segue do mais fácil ao mais difícil, e você vê em que nível trava.' },
+  { id: 'questao', tela: 'questao', alvo: '#alternativas', rosto: 'exp-2', tarefa: 'Escolha uma alternativa', espera: 'respondeu', faz: () => responde('B'),
+    texto: 'Aqui está a questão: de prova de verdade, com a fonte logo em cima. Responda com o mouse ou pelas teclas A a E.' },
+  { id: 'correcao', tela: 'questao', alvo: '#correcao', rosto: 'exp-1', antes: () => { if (!respondeu) responde('B'); },
+    texto: () => respondeu === 'C'
+      ? 'Acertou! Quando você acerta, a correção já começa pela resposta certa e pela pegadinha, depois vem a resolução animada.'
+      : 'Errar ensina. A correção começa pela letra que você marcou e mostra o que faltou no seu raciocínio. Depois vêm a resposta certa, a pegadinha e a resolução animada.' },
+  { id: 'abre-rev', tela: 'questao', alvo: '#nav-revisao', rosto: 'exp-1', tarefa: 'Clique em Revisão', espera: 'tela:revisao', faz: () => irPara('revisao'),
+    texto: 'E o que você erra não some. Vamos ver para onde vai.' },
+  { id: 'revisao', tela: 'revisao', alvo: '#rev-hoje', rosto: 'exp-2',
+    texto: 'Cada erro volta aqui na data certa, até você acertar. Primeiro você tenta lembrar; só depois vê a explicação.' },
+  { id: 'abre-sim', tela: 'revisao', alvo: '#nav-simulados', rosto: 'exp-1', tarefa: 'Clique em Simulados', espera: 'tela:simulados', faz: () => irPara('simulados'),
+    texto: 'Agora, os simulados.' },
+  { id: 'simulados', tela: 'simulados', alvo: '#sim-area', rosto: 'exp-2',
+    texto: 'Faça a prova inteira de uma instituição e ano, com cronômetro, ou monte um simulado só com os conteúdos que você escolher.' },
+  { id: 'busca', tela: 'simulados', alvo: '#busca', rosto: 'exp-1',
+    texto: 'Procurando um conteúdo ou uma prova? Busque aqui em cima. O atalho é Ctrl K.' },
+  { id: 'noite', tela: 'simulados', alvo: '#dia-noite', rosto: 'exp-2', espera: 'tema',
+    tarefa: () => document.documentElement.dataset.theme === 'dark' ? 'Clique em Dia' : 'Clique em Noite',
+    faz: () => tema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'),
+    texto: () => document.documentElement.dataset.theme === 'dark' ? 'O site também tem o modo Dia, para estudar com luz. Experimente.' : 'Estuda à noite? O site tem o modo Noite, mais escuro. Experimente.' },
+  { id: 'perfil', tela: 'simulados', alvo: '#perfil', rosto: 'exp-1',
+    texto: 'Aqui ficam a sua conta e as provas que você vai prestar. Pode trocar as provas quando quiser.' },
+  { id: 'fim', tela: 'inicio', rosto: 'exp-4', onde: 'chao-meio', fim: true, encara: true,
+    texto: 'Pronto! Agora é com você. Se quiser me ver de novo, é só clicar em "Rever o tutorial".' },
+];
+const ROSTOS = { 'retrato': 'img/rosto-retrato.webp', 'exp-1': 'img/rosto-exp-1.webp', 'exp-2': 'img/rosto-exp-2.webp', 'exp-3': 'img/rosto-exp-3.webp', 'exp-4': 'img/rosto-exp-4.webp' };
+Object.values(ROSTOS).forEach(src => { const i = new Image(); i.src = src; });
+
+const tut = $('#tut'), foco = $('#foco'), bloqueio = $('#bloqueio'), balao = $('#balao');
+let atual = -1, ativo = false, digita = null, esperaFeita = false, posBalao = null;
+const val = (v) => typeof v === 'function' ? v() : v;
+
+function vaiEtapa(i) {
+  if (i < 0 || i >= ETAPAS.length) return;
+  atual = i; esperaFeita = false;
+  const e = ETAPAS[i];
+  if (e.tela && tela !== e.tela) { if (e.tela === 'questao' && !respondeu) zeraQuestao(); irPara(e.tela, true); }
+  e.antes && e.antes();
+  C.pataAlvo = 0; C.encaraAlvo = 0; C.mudaCor = !!e.cores; if (!e.cores) corMenu = null;
+  balao.classList.remove('ve'); C.falando = false; clearInterval(digita);
+  requestAnimationFrame(() => {
+    const el = e.alvo && $(e.alvo);
+    if (el && principal.contains(el)) { const b = caixa(el); if (b.y < TOPO + 20 || b.b > H - 20) principal.scrollTop += b.cy - (TOPO + (H - TOPO) / 2); }   // só a área do site rola, nunca o palco
+    const b = el ? caixa(el) : null;
+    mostraFoco(b, !!e.tarefa);
+    C.olhar = b ? { x: b.cx, y: b.cy } : null;
+    let destino;
+    if (e.onde === 'chao-meio') destino = [sChao(LADO + (W - LADO) * .42)];
+    else if (e.cores) { const lista = $$('#lista-materias .item'); destino = [sParede(caixa(lista[lista.length - 1]).cy + 6), sParede(caixa(lista[0]).cy - 6)]; }
+    else destino = [lugarPara(b)];
+    const ultimo = destino[destino.length - 1];
+    posBalao = calculaBalao(b, ultimo, e);
+    if (reduz) { C.s = ultimo; C.fila = []; chegou(); return; }
+    if (e.balaoJa) { mostraBalao(); vaiPara(destino, () => { C.pataAlvo = 1; setTimeout(() => C.pataAlvo = 0, 1100); }); }
+    else vaiPara(destino, chegou);
+  });
+}
+function chegou() {
+  const e = ETAPAS[atual];
+  if (e.alvo) { C.pataAlvo = 1; setTimeout(() => { if (ETAPAS[atual] === e) C.pataAlvo = 0; }, 1100); }
+  if (e.encara) C.encaraAlvo = 1;   // vira de frente para quem está vendo
+  if (e.rosto === 'exp-4') { C.exprForca = 'piscando'; C.exprAte = C.t + 2.2; }
+  mostraBalao();
+}
+function mostraBalao() {
+  const e = ETAPAS[atual];
+  $('#b-rosto').src = ROSTOS[e.rosto] || ROSTOS['exp-1'];
+  $('#b-etapa').textContent = 'Etapa ' + (atual + 1) + ' de ' + ETAPAS.length;
+  $('#b-barra').style.width = ((atual + 1) / ETAPAS.length * 100) + '%';
+  const tarefa = val(e.tarefa);
+  $('#b-tarefa').classList.toggle('ve', !!tarefa); $('#b-tarefa-txt').textContent = tarefa || '';
+  $('#b-voltar').hidden = atual === 0;
+  $('#b-pular').hidden = !!e.fim;
+  $('#b-prox').hidden = !!tarefa;
+  $('#b-prox').textContent = e.fim ? 'Começar a estudar' : 'Próximo';
+  $('#b-pular-tudo').hidden = !!e.fim;
+  balao.style.left = posBalao.x + 'px'; balao.style.top = posBalao.y + 'px';
+  balao.classList.add('ve');
+  escreve(val(e.texto));
+}
+function escreve(txt) {
+  const p = $('#b-texto'); clearInterval(digita);
+  if (reduz) { p.textContent = txt; return; }
+  let n = 0; p.textContent = ''; C.falando = true;
+  digita = setInterval(() => { n += 2; p.textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(digita); C.falando = false; } }, 42);
+}
+function mostraFoco(b, tarefa) {
+  const pad = 8;
+  if (b) {
+    foco.style.left = (b.x - pad) + 'px'; foco.style.top = (b.y - pad) + 'px'; foco.style.width = (b.w + pad * 2) + 'px'; foco.style.height = (b.h + pad * 2) + 'px';
+    foco.classList.remove('sem'); foco.classList.toggle('tarefa', tarefa);
+  } else {
+    foco.style.left = (LADO + (W - LADO) / 2) + 'px'; foco.style.top = (H / 2) + 'px'; foco.style.width = '0px'; foco.style.height = '0px';
+    foco.classList.add('sem'); foco.classList.remove('tarefa');
+  }
+  // o resto da tela fica travado; só a parte da tarefa aceita clique
+  if (b && tarefa) {
+    const x = b.x - pad, y = b.y - pad, w = b.w + pad * 2, h = b.h + pad * 2;
+    bloqueio.style.clipPath = `path(evenodd, 'M0 0 H${W} V${H} H0 Z M${x} ${y} h${w} v${h} h${-w} Z')`;
+  } else bloqueio.style.clipPath = 'none';
+}
+function calculaBalao(b, sFim, e) {
+  const bw = 380, bh = 230, m = 18;
+  const p = ponto(sFim), cx = p.x, cy = p.y;
+  // corpo do camaleão: do pé para dentro da área
+  const ar = (p.ang + 180) * Math.PI / 180, nx = Math.sin(ar), ny = -Math.cos(ar);
+  // em 3D ele é maior: uns 250 px de comprimento e 150 px para fora da borda onde anda
+  const deitado = Math.abs(ny) > Math.abs(nx), f3 = api3d ? 62 : 0;
+  const corpo = api3d ? { x: cx + nx * 78 - (deitado ? 130 : 78), y: cy + ny * 78 - (deitado ? 78 : 130), w: deitado ? 260 : 156, h: deitado ? 156 : 260 }
+    : { x: cx + nx * 50 - 80, y: cy + ny * 50 - 70, w: 160, h: 140 };
+  const cands = [];
+  if (p.nome === 'parede') cands.push({ x: LADO + 110 + f3, y: cy - bh / 2 });
+  if (p.nome === 'teto') cands.push({ x: cx - bw / 2, y: TOPO + 110 + f3 }, { x: cx - bw + 40, y: TOPO + 110 + f3 });
+  if (p.nome === 'chao') cands.push({ x: cx - bw / 2, y: H - 120 - f3 - bh }, { x: cx + 90 + f3 * 1.6, y: H - 30 - bh });
+  if (b) {
+    cands.push({ x: b.x, y: b.b + m }, { x: b.r - bw, y: b.b + m }, { x: b.x, y: b.y - m - bh }, { x: b.r + m, y: b.cy - bh / 2 }, { x: b.r + m, y: b.y }, { x: b.x - m - bw, y: b.y });
+  }
+  if (!b) cands.push({ x: LADO + (W - LADO) / 2 - bw / 2, y: H / 2 - bh / 2 - 40 });
+  const sobre = (a, c) => Math.max(0, Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x)) * Math.max(0, Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y));
+  let melhor = null, nota = Infinity;
+  for (const c of cands) {
+    const r = { x: lim(c.x, LADO + 16, W - bw - 16), y: lim(c.y, TOPO + 16, H - bh - 16), w: bw, h: bh };
+    let n = 0;
+    if (b) n += sobre(r, { x: b.x - 8, y: b.y - 8, w: b.w + 16, h: b.h + 16 }) * 20;
+    n += sobre(r, corpo) * (api3d ? 16 : 12);
+    n += Math.hypot(r.x + bw / 2 - (cx + nx * 60), r.y + bh / 2 - (cy + ny * 60)) * .8;
+    if (n < nota) { nota = n; melhor = r; }
+  }
+  return melhor;
+}
+
+function proxima() { if (atual >= ETAPAS.length - 1) return encerra(true); vaiEtapa(atual + 1); }
+function pulaEtapa() { const e = ETAPAS[atual]; if (e.faz && !esperaFeita) { esperaFeita = true; e.faz(); } proxima(); }
+function encerra(festa) {
+  ativo = false; clearInterval(digita); C.falando = false;
+  balao.classList.remove('ve'); tut.classList.add('fora');
+  bloqueio.style.clipPath = 'none';
+  // despedida: ele acena e se camufla até sumir
+  C.pataAlvo = festa ? 1 : 0;
+  C.encaraAlvo = 1; C.exprForca = festa ? 'piscando' : 'feliz'; C.exprAte = C.t + 2;
+  setTimeout(() => { C.pataAlvo = 0; some(true); }, festa ? 1100 : 600);
+  setTimeout(() => $('#rever').classList.add('ve'), festa ? 1700 : 1100);
+}
+function comeca() {
+  ativo = true; $('#rever').classList.remove('ve'); tut.classList.remove('fora'); some(false);
+  if (tela !== 'inicio') irPara('inicio', true);
+  zeraQuestao();
+  C.fila = []; C.virar = null; C.v = 0; C.dir = 1; C.sx = -1;
+  // entra pela direita, andando pelo chão
+  C.s = sChao(W - TR.R - 10); C.fora = reduz ? 0 : 220;
+  vaiEtapa(0);
+}
+
+ouvintes.push((ev) => {
+  if (!ativo) return;
+  const e = ETAPAS[atual];
+  if (e && e.espera === ev && !esperaFeita) {
+    esperaFeita = true;
+    $('#b-rosto').src = ROSTOS['exp-3'];
+    C.pulo = PULO_T; C.pataAlvo = 0; C.exprForca = 'comemorando'; C.exprAte = C.t + 1.15;
+    $('#b-texto').textContent = 'Isso!'; $('#b-tarefa').classList.remove('ve');
+    setTimeout(() => { if (ETAPAS[atual] === e) proxima(); }, 1000);
+  }
+});
+$('#b-prox').addEventListener('click', proxima);
+$('#b-pular').addEventListener('click', pulaEtapa);
+$('#b-voltar').addEventListener('click', () => vaiEtapa(atual - 1));
+$('#b-pular-tudo').addEventListener('click', () => encerra(false));
+$('#rever').addEventListener('click', comeca);
+document.addEventListener('keydown', (ev) => {
+  if (tela === 'questao' && /^[a-eA-E]$/.test(ev.key) && (!ativo || ETAPAS[atual].id === 'questao')) { responde(ev.key.toUpperCase()); return; }
+  if (!ativo) return;
+  const e = ETAPAS[atual];
+  if (ev.key === 'Escape') encerra(false);
+  else if ((ev.key === 'ArrowRight' || ev.key === 'Enter') && !val(e.tarefa) && !ev.target.closest('button')) proxima();
+  else if (ev.key === 'ArrowLeft' && atual > 0) vaiEtapa(atual - 1);
+});
+addEventListener('resize', () => { encaixa(); montaTrilho(); if (ativo) vaiEtapa(atual); });
+
+encaixa(); montaTrilho();
+tela = ''; irPara('inicio', true);
+pinta(0, 0, '');
+requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(laco); });
+document.fonts.ready.then(() => pronto3d).then(() => setTimeout(comeca, 350));
+window.__tutorial = { C, ETAPAS, vaiEtapa, get atual() { return atual; }, get tela() { return tela; } };
+})();
+</script>
+<div id="perto" role="dialog" aria-label="O camaleão em 3D"></div>
+<script>
+// "Ver o camaleão de perto": abre a página do boneco por cima do tutorial (o tutorial fica parado enquanto isso)
+(() => {
+  const perto = document.getElementById('perto'), link = document.getElementById('ver-boneco');
+  const fecha = () => { if (!perto.classList.contains('ve')) return; perto.classList.remove('ve'); perto.textContent = ''; window.__pausaTutorial = false; link.focus(); };
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const q = document.createElement('iframe'); q.title = 'O camaleão em 3D';
+    q.src = 'boneco.html#' + (document.documentElement.dataset.theme === 'dark' ? 'noite' : 'dia');
+    perto.textContent = ''; perto.append(q); perto.classList.add('ve'); window.__pausaTutorial = true;
+  });
+  addEventListener('message', (e) => { if (e.data === 'fecha-boneco') fecha(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') fecha(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno Cornell</title>
+<script>
+  // tema antes da primeira pintura: ?tema=escuro (ou claro), senão a última escolha
+  (function () { var t = new URLSearchParams(location.search).get('tema'); if (!t) { try { t = localStorage.getItem('m3.tema'); } catch (e) {} } if (t === 'escuro') document.documentElement.setAttribute('data-theme', 'dark'); })();
+</script>
+<link rel="stylesheet" href="../comum/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <nav class="trilha" aria-label="Onde você está">
+    <a href="#" id="voltar"><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg>Revisão</a>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+    <span class="nome">Matemática</span>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+    <span class="fim" id="migalha"></span>
+  </nav>
+  <div class="busca" role="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+    <input type="search" id="busca" aria-label="Buscar no livro" placeholder="Buscar: radiano, logaritmo, sen 150°" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div class="ferr">
+    <button class="bt" type="button" id="bt-materia" title="Parado neste protótipo">A matéria inteira</button>
+    <button class="bt" type="button" id="bt-sumario" aria-haspopup="true" aria-expanded="false">Sumário do livro</button>
+    <button class="bt bt-tema" type="button" id="bt-tema">Noite</button>
+    <div class="sumario" id="sumario" hidden></div>
+  </div>
+</header>
+<main class="palco" id="palco" tabindex="-1">
+  <div class="mesa">
+    <div class="caderno" id="caderno"></div>
+    <nav class="abas" id="abas" aria-label="Páginas do capítulo"></nav>
+  </div>
+</main>
+<script src="../comum/conteudo.js"></script>
+<script src="../comum/dados-reais.js"></script>
+<script src="ciclo-pauta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

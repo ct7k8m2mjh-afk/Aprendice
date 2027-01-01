@@ -1,0 +1,124 @@
+/* ============================================================================================================
+   O BARALHO, na aba Flashcards (aprovado pelo dono em 30/12/2026, flash-baralho e flash-aba-temas; ui/BaralhoMateria.tsx).
+   A capa é o flashcard aprovado (tom forte da matéria, quadro do desenho à esquerda a 46%, grade de 14, cantos 28 e 18,
+   cartas em leque atrás); embaixo, um montinho de cartas por tema. Tudo × --fk, como o cartão.
+   ============================================================================================================ */
+.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); }
+.bar, .bar-cor { --k: var(--k-c); --kt: var(--kt-c); --bt: color-mix(in srgb, var(--bt-c) 93%, #2B2722); --btx: var(--btx-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
+[data-theme='dark'] .bar, [data-theme='dark'] .bar-cor { --k: var(--k-e); --kt: var(--kt-e); --bt: var(--bt-e); --btx: var(--btx-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
+@media (max-width: 1360px), (max-height: 820px) { .bar { --fk: 1.06; } }
+@media (max-height: 820px) { .bar .bar-capa { height: calc(236px * var(--fk)); } .bar .bar-mesa { margin-bottom: calc(34px * var(--fk)); } }
+
+/* a capa */
+/* começa onde o cartão da sessão começa */
+.bar { padding: calc(34px * var(--fk)) 0 calc(24px * var(--fk)); }
+/* em janela baixa e larga a capa encolhe antes do cartão (ela até 820 de altura, ele até 720), mas começa onde ele começa */
+@media (min-width: 1361px) and (max-height: 820px) { .bar { padding-top: 40.8px; } }
+@media (max-height: 720px) { .bar { padding-top: calc(34px * var(--fk)); } }
+.bar .bar-comecar:focus-visible { outline-color: var(--kt); }
+.bar-mesa { position: relative; margin: 0 0 calc(44px * var(--fk)); }
+.bar-lq { position: absolute; inset: 0; border-radius: calc(28px * var(--fk)); background: var(--k); transform: var(--pose);
+  box-shadow: 0 3px 10px -3px rgba(20, 18, 14, .32), inset 0 0 0 1px rgba(255, 255, 255, .3); transition: transform 220ms var(--ease); }
+[data-theme='dark'] .bar-lq { box-shadow: 0 3px 12px -3px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.bar-lq-1 { --pose: rotate(1.2deg) translate(calc(3px * var(--fk)), calc(5px * var(--fk))); --abre: rotate(2deg) translate(calc(5px * var(--fk)), calc(8px * var(--fk))); }
+.bar-lq-2 { --pose: rotate(-1.7deg) translate(calc(-2px * var(--fk)), calc(6px * var(--fk))); --abre: rotate(-2.6deg) translate(calc(-4px * var(--fk)), calc(9px * var(--fk))); }
+.bar-lq-3 { --pose: rotate(2.1deg) translate(0, calc(7px * var(--fk))); --abre: rotate(3.2deg) translate(0, calc(10px * var(--fk))); }
+.bar-capa { --fc-bg: var(--k); position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: calc(14px * var(--fk)); height: calc(262px * var(--fk)); padding: calc(14px * var(--fk));
+  border-radius: calc(28px * var(--fk)); background: var(--k); color: var(--kt); box-shadow: 0 26px 50px -30px rgba(20, 18, 14, .55), 0 8px 18px -12px rgba(20, 18, 14, .3); }
+[data-theme='dark'] .bar-capa { box-shadow: 0 30px 60px -26px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.bar-des { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-width: 0; min-height: 0; border-radius: calc(18px * var(--fk)); background: var(--palco); padding: calc(18px * var(--fk)); color: var(--kt); overflow: hidden; }
+.bar-des img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+[data-theme='dark'] .bar-des img { filter: url(#bar-fio); }
+/* o cartão de figura (fundo branco da própria figura): cantos e, no escuro, o brilho dela, como no cartão */
+.bar-des.bar-fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: calc(8px * var(--fk)); }
+.bar-carta .bar-fig img { border-radius: calc(5px * var(--fk)); }
+[data-theme='dark'] .bar-des.bar-fig img { filter: brightness(.88) contrast(1.02); }
+.bar-des { position: relative; }
+.bar-des .fcard-d2 { left: calc(18px * var(--fk)); top: calc(18px * var(--fk)); width: calc(100% - 36px * var(--fk)); height: calc(100% - 36px * var(--fk)); }
+/* à direita, menos respiro: em 1280 a frase de "Tudo em dia" cabe em duas linhas */
+.bar-lado { display: flex; flex-direction: column; min-width: 0; padding: calc(8px * var(--fk)) calc(10px * var(--fk)) calc(10px * var(--fk)) calc(22px * var(--fk)); }
+.bar-lado .bar-nome { margin: 0; font: 800 calc(24px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--kt); }
+.bar-num { display: flex; align-items: center; gap: calc(16px * var(--fk)); margin: auto 0 !important; color: var(--kt); }
+.bar-num b { font: 850 calc(104px * var(--fk))/.86 var(--titulo); letter-spacing: -0.045em; }
+.bar-num span { font: 750 calc(27px * var(--fk))/1.12 var(--titulo); letter-spacing: -0.02em; }
+.bar-dia { margin: auto 0 !important; font: 850 calc(58px * var(--fk))/1 var(--titulo); letter-spacing: -0.035em; color: var(--kt); }
+.bar-acoes { display: flex; align-items: center; gap: calc(16px * var(--fk)); }
+.bar .bar-comecar { background: var(--bt); color: var(--btx); flex: none; height: calc(44px * var(--fk)); min-height: 0; padding: 0 calc(22px * var(--fk)); }
+.bar-det { margin: 0 !important; font: 500 calc(13.5px * var(--fk))/1.35 var(--fonte); color: var(--kt); }
+.bar-viva { cursor: pointer; }
+[data-theme='dark'] .bar .bar-comecar:hover { filter: none; background: color-mix(in srgb, var(--bt) 90%, var(--k)); }
+.bar-lado .bar-nome:focus { outline: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bar-mesa:has(.bar-viva:hover) .bar-lq { transform: var(--abre); } }
+
+/* os temas: um montinho de cartas por tema */
+.bar-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 calc(16px * var(--fk)); }
+.bar-legenda { display: inline-flex; align-items: center; gap: 8px; font: 500 calc(12.5px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
+.bar-legenda .bar-fios { width: calc(90px * var(--fk)); margin: 0; }
+.bar-cab h2 { margin: 0; font: 750 calc(22px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--tinta); }
+.bar-temas > ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: calc(28px * var(--fk)) calc(20px * var(--fk)); }
+.bar-junto { white-space: nowrap; }
+.bar-monte { width: 100%; min-width: 0; display: flex; flex-direction: column; padding: 0; border: 0; background: none; color: var(--tinta); text-align: left; cursor: pointer; border-radius: calc(16px * var(--fk)); }
+.bar-pilha { position: relative; display: block; width: 100%; aspect-ratio: 1.42; }
+.bar-carta, .bar-tras { position: absolute; inset: 0; border-radius: calc(16px * var(--fk)); background: var(--k); transition: transform 180ms var(--ease); }
+.bar-carta { padding: calc(7px * var(--fk)); display: grid; box-shadow: 0 8px 16px -10px rgba(20, 18, 14, .5); }
+.bar-carta .bar-des { border-radius: calc(10px * var(--fk)); padding: calc(10px * var(--fk)); }
+.bar-tras { box-shadow: 0 2px 6px -2px rgba(20, 18, 14, .35), inset 0 0 0 1px rgba(255, 255, 255, .35); transform: var(--pose); }
+[data-theme='dark'] .bar-tras { box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+[data-theme='dark'] .bar-carta { box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.bar-tras-1 { z-index: -1; --pose: rotate(2.4deg) translate(2px, 3px); --abre: rotate(7deg) translate(6px, 0); }
+.bar-tras-2 { z-index: -2; --pose: rotate(-2.8deg) translate(-2px, 4px); --abre: rotate(-7deg) translate(-6px, 0); }
+.bar-tras-3 { z-index: -3; --pose: rotate(4.4deg) translate(3px, 5px); --abre: rotate(12deg) translate(11px, 2px); }
+.bar-pilha { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bar-monte:hover .bar-carta { transform: translateY(calc(-5px * var(--fk))); }
+  .bar-monte:hover .bar-tras { transform: var(--abre); }
+}
+.bar-monte:focus-visible { outline: none; }
+.bar-monte:focus-visible .bar-carta { outline: 2.5px solid var(--tinta); outline-offset: 3px; }
+.bar-monte b { font: 600 calc(14.5px * var(--fk))/1.25 var(--fonte); color: var(--tinta); text-wrap: balance; }
+.bar-monte small { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 0 calc(8px * var(--fk)); margin-top: calc(4px * var(--fk)); font: 500 calc(12.5px * var(--fk))/1.35 var(--fonte); color: var(--lapis); }
+.bar-est { display: inline-flex; align-items: center; gap: 4px; }
+.bar-venc .bar-est { font-weight: 700; color: var(--t-texto); }
+/* treino extra, com tudo em dia: na capa, um botão só de contorno (é opcional); no tema, a linha da data vira o convite
+   quando o mouse ou o foco chega, no mesmo lugar */
+.bar .bar-treinar { background: transparent; color: var(--kt); box-shadow: inset 0 0 0 calc(1.75px * var(--fk)) var(--kt); }
+.bar .bar-treinar:hover, [data-theme='dark'] .bar .bar-treinar:hover { filter: none; background: var(--kt); color: var(--k); }
+.bar-extra small { display: grid; align-items: start; }
+.bar-extra .bar-est { grid-area: 1 / 1; white-space: nowrap; }
+.bar-vai-treinar { font-weight: 700; color: var(--t-texto); opacity: 0; }
+.bar-extra:focus-visible .bar-est { opacity: 0; }
+.bar-extra:focus-visible .bar-vai-treinar { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .bar-extra:hover .bar-est { opacity: 0; } .bar-extra:hover .bar-vai-treinar { opacity: 1; } }
+.bar-fios { display: block; /* logo abaixo do montinho: fica na mesma altura em toda a fileira, com nome curto ou comprido */
+  height: calc(4px * var(--fk)); margin: calc(15px * var(--fk)) 0 calc(9px * var(--fk)); border-radius: 99px; background: color-mix(in srgb, var(--tinta) 11%, transparent); overflow: hidden; }
+.bar-fios > i { display: block; height: 100%; border-radius: 99px; background: var(--t-texto); }
+.bar .bar-nota { margin-top: calc(34px * var(--fk)); max-width: 860px; text-wrap: balance; }
+
+/* a carta clicada cresce e vira o primeiro cartão da sessão: a tela nova entra por cima da antiga (sem somar as duas, que
+   clareava no meio), e o cartão anda e cresce por cima de tudo */
+.bar-vai .fcard-frente { view-transition-name: baralho; animation-duration: 1ms !important; animation-delay: 0s !important; }
+.bar-vai::view-transition-group(baralho) { border-radius: 33.6px; box-shadow: 0 30px 60px -32px rgba(20, 18, 14, .55), 0 10px 22px -14px rgba(20, 18, 14, .30); animation-duration: 340ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.bar-vai::view-transition-old(root), .bar-vai::view-transition-old(baralho) { animation: none; mix-blend-mode: normal; }
+.bar-vai::view-transition-new(root) { animation: bar-entra 200ms ease-out both; mix-blend-mode: normal; }
+.bar-vai::view-transition-new(baralho) { animation: bar-entra 120ms ease-out both; mix-blend-mode: normal; }
+.bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { height: 100%; width: 100%; overflow: clip; object-fit: cover; border-radius: 33.6px; }
+[data-theme='dark'].bar-vai::view-transition-group(baralho) { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85); }
+@media (max-width: 1360px), (max-height: 720px) { .bar-vai::view-transition-group(baralho), .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { border-radius: 29.7px; } }
+@keyframes bar-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bar-lq, .bar-carta, .bar-tras { transition: none; } }
+
+/* os cartões que o aluno tirou (aprovado pelo dono em 30/12/2026, flash-tirados): a capa sem leque, com o desenho apagado, e a linha no pé */
+.bar-vazia .bar-des > * { opacity: .38; }
+.bar-lado .bar-tirou { font-size: calc(44px * var(--fk)); line-height: 1.02; }
+.bar-tirados { margin: calc(34px * var(--fk)) 0 0 !important; font: 500 calc(15px * var(--fk))/1.4 var(--fonte); color: var(--tinta); }
+.bar-elo { scroll-margin-bottom: 24px; padding: 0; border: 0; background: none; font: 700 1em/1.4 var(--fonte); color: var(--t-texto); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bar-elo:hover { text-decoration-thickness: 2px; }
+/* os cartões voltam: o leque abre de trás da capa, uma vez */
+@media (prefers-reduced-motion: no-preference) { .bar-voltou .bar-lq { animation: bar-abre 380ms var(--ease); } }
+@keyframes bar-abre { from { transform: none; } }
+.bar-vazia .bar-mesa { margin-bottom: 0; }
+.bar-vazia .bar-tirados { margin-top: calc(24px * var(--fk)) !important; }
+.bar-mesa + .bar-tirados:not(.bar-vazia *) { margin: calc(-6px * var(--fk)) 0 calc(28px * var(--fk)) !important; }
+/* em janela baixa a margem da capa é menor: a linha desce, para não encostar nas cartas do leque */
+@media (max-height: 820px) { .bar-mesa + .bar-tirados:not(.bar-vazia *) { margin-top: calc(43px * var(--fk)) !important; } }
+.bar-tirados + .bar-nota { margin-top: calc(12px * var(--fk)); }

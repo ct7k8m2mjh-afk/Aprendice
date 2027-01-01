@@ -1,0 +1,64 @@
+/* ===== Rodada 16 (22/12/2026), pedidos do Aaron sobre a rodada 15 =====
+   1. Plano de hoje: só os cartões passando, sem caixa em volta, e um pouco menores.
+   2. Títulos variados: o objeto 3D fica só no Plano e na Meta; o lima não se repete em todos.
+   3. A prévia mostra a página inteira (sem rolagem de dentro); o menu lateral fica do tamanho de uma tela. */
+
+/* ---------- 1. Plano de hoje: os cartões soltos ---------- */
+html.r16 .in2.pz.nv .bp-caixa9.pc15 { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html.r16 .in2.pz.nv .pc15 .pc15-cab { padding: 0 4px; }
+/* a fileira: 272 px (era 320); o cartão fechado também fica mais estreito */
+html.r16 .in2.pz.nv .pc15 .bp-fila { height: 272px; margin-top: 12px !important; gap: 12px; --bp-g: 6; }
+html.r16 .in2.pz.nv .pc15 :is(.bp-p, .bp-aba, .bp-mais9 button) { border-radius: var(--r-dest); }
+html.r16 .in2.pz.nv .pc15 .bp-p { box-shadow: var(--sombra-cartao); border-color: color-mix(in srgb, var(--c) 22%, var(--folha)); }
+html.r16 .in2.pz.nv .pc15 .bp-aba { padding: 18px 8px 16px; gap: 6px; }
+html.r16 .in2.pz.nv .pc15 .bp-aba .bp-obj { width: min(70%, 92px); }
+html.r16 .in2.pz.nv .pc15 .bp-aba:focus-visible { border-radius: var(--r-dest); }
+html.r16 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 128px minmax(0, 1fr); gap: 24px; padding: 0 26px 0 26px; }
+html.r16 .in2.pz.nv .pc15 .bp-corpo > .bp-obj { width: 128px; }
+html.r16 .in2.pz.nv .pc15 .bp-txt { padding: 18px 44px 16px 0; }
+html.r16 .in2.pz.nv .pc15 .bp-txt .pz-mat { font-size: 34px; }
+html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit { margin-top: 6px; font-size: 23px; }
+html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit.t2 { font-size: 20px; }
+html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit.t3 { font-size: 18px; -webkit-line-clamp: 2; }
+html.r16 .in2.pz.nv .pc15 .bp-txt .pz-info { margin-top: 10px; }
+html.r16 .in2.pz.nv .pc15 .bp-bts { padding-top: 6px; }
+html.r16 .in2.pz.nv .pc15 .bp-bts .pz-tecla-g { min-height: 50px; }
+html.r16 .in2.pz.nv .pc15 .bp-fim { margin: 18px 0 0 4px !important; }
+
+/* ---------- 2. Títulos variados ---------- */
+/* Fica como estava: "Continue de onde parou" (marca, sem objeto) e o Plano de hoje e a escolha (objeto + marca). */
+/* Flashcards: liso, sem objeto e sem marca (o desenho do bloco já são os cartões) */
+html.r16[data-tit='marca'] .grande-tit.tt::before, html.r16[data-tit='marca'] .grande-tit.tt .t2::before { content: none; }
+html.r16[data-tit='marca'] .grande-tit.tt .t2 { padding: 0; }
+html.r16[data-tit='marca'] .grande-p { margin-top: 10px; }
+/* Meta da semana: o objeto fica; a segunda parte em tom mais claro, sem lima (a barra da meta já é lima) */
+html.r16[data-tit='marca'] .in2.pz.nv .m15 .tt .t2::before { content: none; }
+html.r16[data-tit='marca'] .in2.pz.nv .m15 .tt .t2 { padding: 0; color: var(--lapis); font-weight: 600; }
+/* Meus resultados: sem objeto; o lima vira um traço embaixo da palavra, como o do logo */
+html.r16[data-tit='marca'] .in2.pz.nv .pv .tt::before { content: none; }
+html.r16[data-tit='marca'] .in2.pz.nv .pv .tt .t2 { padding: 0; }
+html.r16[data-tit='marca'] .in2.pz.nv .pv .tt .t2::before { left: -.03em; right: -.05em; top: 88%; bottom: -16%; }
+html.r16[data-tit='marca'] .in2.pz.nv .pv-cab p { margin-top: 10px !important; }
+/* o mesmo título na tela de Simulados (aberta por "Ver todos"): um desenho só para "Meus resultados" */
+html.r16[data-tit='marca'] .in2.pz.nv .br > .tt::before { content: none; }
+html.r16[data-tit='marca'] .in2.pz.nv .br > .tt .t2 { padding: 0; }
+html.r16[data-tit='marca'] .in2.pz.nv .br > .tt .t2::before { left: -.03em; right: -.05em; top: 88%; bottom: -16%; }
+/* Sua preparação: sem objeto; duas linhas, a prova na de baixo em tom mais claro */
+html.r16[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit { display: block; margin: 0 0 10px; }
+html.r16[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit::before, html.r16[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit .t2::before { content: none; }
+html.r16[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit .t2 { display: block; margin: 2px 0 0; padding: 0; color: var(--lapis); font-weight: 600; }
+
+/* ---------- 3. a prévia mostra a página inteira: o menu lateral fica do tamanho de uma tela ---------- */
+html.r16 .lado { height: min(100vh, 900px) !important; border-bottom: 1px solid var(--linha, #E3E1DD); border-bottom-right-radius: var(--r-dest); }
+
+/* ---------- 1280 px ---------- */
+@media (max-width: 1439px) {
+  html.r16 .in2.pz.nv .pc15 .bp-fila { --bp-g: 4.8; }
+  html.r16 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; padding: 0 20px; }
+  html.r16 .in2.pz.nv .pc15 .bp-corpo > .bp-obj { width: 112px; }
+  html.r16 .in2.pz.nv .pc15 .bp-txt .pz-mat { font-size: 32px; }
+  html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit { font-size: 21px; }
+  html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit.t2 { font-size: 19px; }
+  html.r16 .in2.pz.nv .pc15 .bp-txt .bp-tit.t3 { font-size: 17px; }
+  html.r16 .lado { height: min(100vh, 800px) !important; }
+}

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=stU5Ts2Bt4Q | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # 📊 2nd Grade Problems 🔷 Tips for interpreting problems #10
 
+> Nota de 22/12/2026: há dois erros abaixo. Na questão 1, as raízes de x² + 3x − 18 = 0 são 3 e −6 (não −10); a resposta, 36, está certa. Na questão 2, x = 10 horas é a torneira mais rápida; a de menor vazão, que é a pedida, leva x + 5 = 15 horas.
+
 - Canal: Equaciona Com Paulo Pereira
 - Link: https://www.youtube.com/watch?v=stU5Ts2Bt4Q
 - Duração: 21 min

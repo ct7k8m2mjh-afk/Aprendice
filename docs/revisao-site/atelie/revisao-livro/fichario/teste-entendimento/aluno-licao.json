@@ -1,0 +1,569 @@
+{
+ "id": "M10.4",
+ "materia": "mat",
+ "capitulo": "Trigonometria",
+ "titulo": "Ciclo trigonométrico e arcos",
+ "resumo": "O ciclo trigonométrico é uma circunferência de raio 1 que permite calcular seno e cosseno de qualquer ângulo (e a tangente, sempre que ela existir), e não só dos ângulos de um triângulo retângulo.",
+ "resumo_curto": "Seno e cosseno de qualquer ângulo, em uma circunferência de raio 1.",
+ "figura": "ciclo",
+ "antes": [
+  {
+   "id": "M10.1",
+   "titulo": "Razões trigonométricas no triângulo retângulo"
+  },
+  {
+   "id": "M09.1",
+   "titulo": "Teorema de Pitágoras"
+  },
+  {
+   "id": "M01.1",
+   "titulo": "Frações e decimais"
+  },
+  {
+   "id": "M08.3",
+   "titulo": "Circunferência e círculo"
+  },
+  {
+   "id": "M01.2",
+   "titulo": "Potências e radicais"
+  },
+  {
+   "id": "M04.1",
+   "titulo": "Equação do 1.º grau"
+  }
+ ],
+ "depois": [
+  {
+   "id": "M10.5",
+   "titulo": "Funções trigonométricas e gráficos"
+  },
+  {
+   "id": "G28",
+   "titulo": "Transformações trigonométricas"
+  }
+ ],
+ "na_prova": {
+  "total": 68,
+  "texto": "68 questões reais deste conteúdo no site, de provas de 2020 a 2027.",
+  "provas": [
+   "Cederj",
+   "UEG",
+   "ITA",
+   "IME",
+   "UECE",
+   "URCA",
+   "Einstein",
+   "Unicamp",
+   "UERJ",
+   "Unesp"
+  ]
+ },
+ "blocos": [
+  {
+   "id": "porque",
+   "titulo": "Por que existe o ciclo",
+   "pergunta": "No triângulo retângulo o ângulo vai só até 90°. Como existe sen 150°?",
+   "texto": [
+    "No triângulo retângulo, seno e cosseno são divisões entre lados, e o ângulo fica sempre entre 0° e 90°.",
+    "Mas as provas pedem sen 150°, cos 210°, sen 1 110°. Para isso, o ângulo deixa de ser o canto de um triângulo e passa a ser um **giro**: o quanto um ponto P anda sobre uma circunferência, saindo do ponto mais à direita (o sentido, na parada 4).",
+    "Essa circunferência é o **ciclo trigonométrico**. Seno, cosseno e Pitágoras continuam valendo dentro dele, como mostram as paradas 5 e 10."
+   ],
+   "cena": "giro",
+   "mov": [
+    [[0, 300], [90, 1200]],
+    [[150, 900], [210, 800], [1110, 2600]],
+    [[0, 0], [150, 900]]
+   ],
+   "guarde": "Ângulo é giro. O ciclo calcula seno e cosseno de qualquer giro.",
+   "guarde_forte": [
+    "Ângulo é giro"
+   ]
+  },
+  {
+   "id": "radiano",
+   "titulo": "Grau e radiano",
+   "pergunta": "O que é 1 radiano, e por que π rad vale 180°?",
+   "texto": [
+    "O **grau** divide a volta em 360 partes. O **radiano** mede o ângulo pelo caminho andado: 1 radiano é o ângulo, no centro, que abre um arco (pedaço da circunferência) do mesmo comprimento do raio.",
+    "A volta inteira mede 2π · r (r é o raio), isto é, 2π raios; cada raio de arco vale 1 rad, então a volta (360°) vale 2π rad, e meia volta (180°), π rad.",
+    "Para converter, use sempre **π rad = 180°**. De grau para radiano, multiplique por $\\frac{π}{180°}$ (o π vai em cima). De radiano para grau, troque π por 180° (3π vira 3 · 180°). Se a medida não tem π, como 1 rad, multiplique por $\\frac{180°}{π}$, com π ≈ 3,14 (≈ é aproximadamente): 1 rad ≈ 57,3°."
+   ],
+   "cena": "radiano",
+   "mov": [
+    [[0, 300], [57.3, 1400]],
+    [[0, 300], [360, 1800], [180, 1000]],
+    [[0, 300], [180, 1300]]
+   ],
+   "formula": "π rad = 180°",
+   "formula_em": 2,
+   "tabela": {
+    "cab": [
+     "graus",
+     "30°",
+     "45°",
+     "60°",
+     "90°",
+     "180°",
+     "270°",
+     "360°"
+    ],
+    "lin": [
+     [
+      "radianos",
+      "$\\frac{π}{6}$",
+      "$\\frac{π}{4}$",
+      "$\\frac{π}{3}$",
+      "$\\frac{π}{2}$",
+      "π",
+      "$\\frac{3π}{2}$",
+      "2π"
+     ]
+    ],
+    "em": 2,
+    "valores": [30, 45, 60, 90, 180, 270, 360]
+   },
+   "exemplo": {
+    "enunciado": "Escreva 210° em radianos.",
+    "passos": [
+     {
+      "faz": "Multiplique por π sobre 180°. O símbolo de grau sai da conta, porque aparece em cima e embaixo.",
+      "conta": "210° · $\\frac{π}{180°}$ = $\\frac{210π}{180}$",
+      "mov": [[210, 1200]]
+     },
+     {
+      "faz": "Simplifique 210 e 180 por 30.",
+      "conta": "$\\frac{210π}{180}$ = $\\frac{7π}{6}$",
+      "risca": {
+       "seg": 0,
+       "itens": [
+        [
+         "210",
+         "7",
+         "cima"
+        ],
+        [
+         "180",
+         "6",
+         "baixo"
+        ]
+       ]
+      }
+     }
+    ],
+    "resposta": "210° = $\\frac{7π}{6}$ rad"
+   },
+   "guarde": "π rad = 180°: toda conversão sai daí.",
+   "guarde_forte": [
+    "π rad = 180°"
+   ],
+   "cuidado": "$\\frac{π}{6}$ é 30°, não 60°. Confira trocando π por 180°: $\\frac{180°}{6}$ = 30°."
+  },
+  {
+   "id": "arco",
+   "titulo": "Comprimento do arco",
+   "pergunta": "Quanto mede o pedaço de circunferência que o ângulo \"pega\"?",
+   "texto": [
+    "Se 1 radiano corresponde a um arco de 1 raio, então um ângulo de θ radianos (θ, lê-se teta, é a medida do ângulo) corresponde a um arco de θ raios, isto é, θ vezes o raio.",
+    "Daí a fórmula **L = θ · r** (L é o comprimento do arco e r, o raio), com θ sempre em radianos."
+   ],
+   "cena": "arco",
+   "mov": [
+    [[0, 300], [57.3, 1200]],
+    [[0, 300], [120, 1500]]
+   ],
+   "formula": "L = θ · r",
+   "formula_em": 1,
+   "exemplo": {
+    "enunciado": "Um pêndulo de 6 cm de comprimento gira 120°. Qual o comprimento do arco descrito pela ponta?",
+    "passos": [
+     {
+      "faz": "Passe o ângulo para radianos: multiplique por π sobre 180° e simplifique 120 e 180 por 60.",
+      "conta": "120° · $\\frac{π}{180°}$ = $\\frac{120π}{180}$ = $\\frac{2π}{3}$ rad",
+      "mov": [[120, 900]],
+      "risca": {
+       "seg": 1,
+       "itens": [
+        [
+         "120",
+         "2",
+         "cima"
+        ],
+        [
+         "180",
+         "3",
+         "baixo"
+        ]
+       ]
+      }
+     },
+     {
+      "faz": "Multiplique pelo raio, que é o comprimento do pêndulo (6 cm), e simplifique 12 e 3 por 3.",
+      "conta": "L = $\\frac{2π}{3}$ · 6 = $\\frac{12π}{3}$ = 4π cm",
+      "risca": {
+       "seg": 2,
+       "itens": [
+        [
+         "12",
+         "4",
+         "cima"
+        ],
+        [
+         "3",
+         "1",
+         "baixo"
+        ]
+       ]
+      }
+     },
+     {
+      "faz": "Se pedirem o valor aproximado, use π ≈ 3,14.",
+      "conta": "L ≈ 4 · 3,14 = 12,56 cm"
+     }
+    ],
+    "resposta": "L = 4π cm ≈ 12,56 cm"
+   },
+   "guarde": "L = θ · r só funciona com θ em radianos.",
+   "guarde_forte": [
+    "θ em radianos"
+   ],
+   "cuidado": "Colocar 120 direto na fórmula dá 120 · 6 = 720 cm: o ângulo tem de estar em radianos."
+  },
+  {
+   "id": "ciclo",
+   "titulo": "Como o ciclo é montado",
+   "pergunta": "Onde começa o arco e para que lado ele gira?",
+   "texto": [
+    "O ciclo é uma circunferência de **raio 1** com centro na origem (0, 0) do plano cartesiano: o x é positivo à direita da origem e negativo à esquerda; o y é positivo acima e negativo abaixo.",
+    "Todo arco começa no ponto **A(1, 0)**: 1 para a direita, 0 para cima. Girando no sentido **anti-horário** (o contrário do giro dos ponteiros do relógio), o arco é positivo; no sentido horário, negativo.",
+    "Os eixos dividem o ciclo em quatro **quadrantes**; os pontos de 0° (o mesmo de 360°), 90°, 180° e 270° ficam sobre os eixos, fora dos quadrantes. No sentido anti-horário, começando pelo quadrante de cima, à direita: 1.º entre 0° e 90°, 2.º entre 90° e 180°, 3.º entre 180° e 270°, 4.º entre 270° e 360°."
+   ],
+   "cena": "quadrantes",
+   "mov": [
+    [[0, 700]],
+    [[0, 300], [120, 1200], [0, 600], [-60, 900]],
+    [[45, 600], [135, 700], [225, 700], [315, 700]]
+   ],
+   "guarde": "Raio 1, saída em A(1, 0), anti-horário é positivo.",
+   "guarde_forte": [
+    "anti-horário é positivo"
+   ]
+  },
+  {
+   "id": "sencos",
+   "titulo": "Seno e cosseno são coordenadas",
+   "pergunta": "Onde eu leio o seno e o cosseno no ciclo?",
+   "texto": [
+    "Marque o ponto P = (x, y) onde termina o arco de ângulo θ. No 1.º quadrante, desça uma linha de P até o eixo horizontal: forma-se um triângulo retângulo de hipotenusa 1 (o raio), com o cateto deitado medindo x e o cateto em pé medindo y.",
+    "Nesse triângulo, com θ no centro, o cateto adjacente é o que encosta em θ (mede x), e o oposto é o que fica de frente para θ (mede y). Assim, cos θ = $\\frac{cateto adjacente}{hipotenusa}$ = $\\frac{x}{1}$ = x, e sen θ = $\\frac{cateto oposto}{hipotenusa}$ = $\\frac{y}{1}$ = y.",
+    "Então **P = (cos θ, sen θ)**: o cosseno vem primeiro e é lido no eixo horizontal, o deitado (é o x); o seno, no vertical, o em pé (é o y). Nos outros quadrantes também é assim, com o sinal da coordenada de P. Como o ponto nunca sai do ciclo, seno e cosseno ficam sempre de −1 a 1.",
+    "A tangente é o seno dividido pelo cosseno: tg θ = $\\frac{sen θ}{cos θ}$. Ela não existe quando cos θ = 0 (não se divide por zero): em 90° e em 270°, P está no eixo vertical, onde x = 0."
+   ],
+   "cena": "coordenadas",
+   "mov": [
+    [[0, 300], [50, 1300]],
+    [[35, 600], [50, 600]],
+    [[130, 900], [230, 900], [320, 900]],
+    [[60, 500], [90, 900], [270, 1400]]
+   ],
+   "formula": "P = (cos θ, sen θ)",
+   "formula_em": 2,
+   "guarde": "Cosseno no eixo deitado, seno no eixo em pé.",
+   "guarde_forte": [
+    "eixo deitado",
+    "eixo em pé"
+   ]
+  },
+  {
+   "id": "sinais",
+   "titulo": "O sinal em cada quadrante",
+   "pergunta": "Quando o seno é negativo? E o cosseno?",
+   "texto": [
+    "O sinal é o da coordenada: o seno tem o sinal do y de P; o cosseno tem o sinal do x. Acima do eixo horizontal o seno é positivo (1.º e 2.º quadrantes); abaixo, negativo (3.º e 4.º).",
+    "À direita do eixo vertical o cosseno é positivo (1.º e 4.º quadrantes); à esquerda, negativo (2.º e 3.º). Nos eixos, uma coordenada é 0 e a outra, 1 ou −1.",
+    "A tangente é positiva quando seno e cosseno têm o mesmo sinal (1.º e 3.º quadrantes) e negativa quando têm sinais diferentes (2.º e 4.º)."
+   ],
+   "cena": "sinais",
+   "mov": [
+    [[45, 500], [135, 900], [225, 900], [300, 900]],
+    [[45, 500], [300, 900], [135, 1100], [225, 900]],
+    [[45, 500], [225, 1200]]
+   ],
+   "tabela": {
+    "cab": [
+     "quadrante",
+     "1.º",
+     "2.º",
+     "3.º",
+     "4.º"
+    ],
+    "lin": [
+     [
+      "sen",
+      "+",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "cos",
+      "+",
+      "−",
+      "−",
+      "+"
+     ],
+     [
+      "tg",
+      "+",
+      "−",
+      "+",
+      "−"
+     ]
+    ],
+    "em": 0,
+    "valores": [45, 135, 225, 300],
+    "acende": "quadrante",
+    "linha_por_paragrafo": true
+   },
+   "guarde": "Seno: em cima é positivo. Cosseno: à direita é positivo.",
+   "guarde_forte": [
+    "em cima",
+    "à direita"
+   ]
+  },
+  {
+   "id": "notaveis",
+   "titulo": "Os ângulos que você precisa saber de cor",
+   "pergunta": "Quais valores a prova espera que eu saiba sem calcular?",
+   "texto": [
+    "Três ângulos do 1.º quadrante resolvem quase tudo: 30°, 45° e 60°. Na tabela, o seno aumenta quando o ângulo vai de 30° a 60°; o cosseno tem os mesmos valores, de trás para a frente. A tangente é o seno dividido pelo cosseno: em 30°, $\\frac{1}{2}$ dividido por $\\frac{\\sqrt{3}}{2}$ dá $\\frac{1}{2}$ · $\\frac{2}{\\sqrt{3}}$ = $\\frac{1}{\\sqrt{3}}$, o mesmo que $\\frac{\\sqrt{3}}{3}$ (multiplique em cima e embaixo por $\\sqrt{3}$).",
+    "Nos eixos, leia direto as coordenadas (cos, sen): 0° é (1, 0), 90° é (0, 1), 180° é (−1, 0) e 270° é (0, −1)."
+   ],
+   "cena": "notaveis",
+   "mov": [
+    [[30, 600], [45, 600], [60, 600]],
+    [[0, 500], [90, 700], [180, 700], [270, 700]]
+   ],
+   "tabela": {
+    "cab": [
+     "",
+     "30°",
+     "45°",
+     "60°"
+    ],
+    "lin": [
+     [
+      "sen",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
+     ],
+     [
+      "cos",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{1}{2}$"
+     ],
+     [
+      "tg",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "1",
+      "$\\sqrt{3}$"
+     ]
+    ],
+    "em": 0,
+    "valores": [30, 45, 60]
+   },
+   "guarde": "Seno de 30°, 45° e 60°: $\\frac{1}{2}$, $\\frac{\\sqrt{2}}{2}$, $\\frac{\\sqrt{3}}{2}$. Cosseno: a mesma lista de trás para a frente.",
+   "guarde_forte": [
+    "de trás para a frente"
+   ]
+  },
+  {
+   "id": "reducao",
+   "titulo": "Redução ao 1.º quadrante",
+   "pergunta": "Como calcular sen 150° ou cos 210° sem decorar mais nada?",
+   "texto": [
+    "Todo ponto fora dos eixos tem um \"espelho\" no 1.º quadrante, com as mesmas distâncias aos eixos. Sem contar o sinal, os dois pontos têm o mesmo seno, o mesmo cosseno e a mesma tangente: para sen 150°, use sen 30°. Só o sinal pode mudar, conforme o quadrante de P (tabela da parada 6).",
+    "Para um ângulo θ entre 0° e 360°, o ângulo espelho α (alfa) é o menor ângulo entre a linha do centro até P e o eixo horizontal: no 2.º quadrante, α = 180° − θ; no 3.º, α = θ − 180° (aqui θ vem primeiro); no 4.º, α = 360° − θ.",
+    "Receita: primeiro, ache o ângulo espelho; depois, ponha o sinal que o seno, o cosseno ou a tangente tem no quadrante de P.",
+    "**Caminho inverso**, do valor para o ângulo. Exemplo: cos θ = −$\\frac{\\sqrt{2}}{2}$. **1)** Sem o sinal, procure o valor na tabela da parada 7, na linha do que a prova deu (aqui, o cosseno): a coluna dá α = 45°. **2)** Pelo sinal, ache os quadrantes na tabela da parada 6: o cosseno é negativo no 2.º e no 3.º. **3)** Passe de α para θ: no 1.º quadrante, θ = α; no 2.º, θ = 180° − α; no 3.º, θ = 180° + α; no 4.º, θ = 360° − α. Aqui, entre 0° e 360°, θ = 180° − 45° = 135° ou θ = 180° + 45° = 225°.",
+    "Para radianos, converta no fim (parada 2): $\\frac{3π}{4}$ e $\\frac{5π}{4}$. Se o seno ou o cosseno for 0, 1 ou −1, o ponto fica sobre um eixo: use as coordenadas do fim da parada 7 (cos θ = −1 dá θ = 180°). Tangente 0 quer dizer seno 0."
+   ],
+   "cena": "reducao",
+   "mov": [
+    [[30, 400], [150, 1200]],
+    [[150, 500], [210, 900], [300, 1100]],
+    [[150, 700]],
+    [[135, 1100], [225, 1100]],
+    [[180, 900]]
+   ],
+   "exemplo": {
+    "enunciado": "Calcule sen 150°, cos 210° e sen 300°.",
+    "passos": [
+     {
+      "faz": "150° está no 2.º quadrante: espelho 180° − 150° = 30°; seno positivo.",
+      "conta": "sen 150° = sen 30° = $\\frac{1}{2}$",
+      "mov": [[150, 900]]
+     },
+     {
+      "faz": "210° está no 3.º quadrante: espelho 210° − 180° = 30°; cosseno negativo.",
+      "conta": "cos 210° = −cos 30° = −$\\frac{\\sqrt{3}}{2}$",
+      "mov": [[210, 900]]
+     },
+     {
+      "faz": "300° está no 4.º quadrante: espelho 360° − 300° = 60°; seno negativo.",
+      "conta": "sen 300° = −sen 60° = −$\\frac{\\sqrt{3}}{2}$",
+      "mov": [[300, 900]]
+     }
+    ],
+    "resposta": "$\\frac{1}{2}$,  −$\\frac{\\sqrt{3}}{2}$  e  −$\\frac{\\sqrt{3}}{2}$"
+   },
+   "guarde": "Valor do ângulo espelho, sinal do quadrante.",
+   "guarde_forte": [
+    "ângulo espelho",
+    "quadrante"
+   ],
+   "cuidado": "O espelho é medido até o eixo horizontal (180° ou 360°), nunca até 90° ou 270°."
+  },
+  {
+   "id": "congruos",
+   "titulo": "Arcos de mais de uma volta",
+   "pergunta": "Como calcular sen 1 110°?",
+   "texto": [
+    "Dar uma volta inteira devolve o ponto ao mesmo lugar. Arcos que terminam no mesmo ponto são **côngruos** e têm o mesmo seno, cosseno e tangente (quando ela existe). Todos eles se escrevem θ + k · 360° (em radianos, θ + 2kπ), com k inteiro (0, 1, 2, … ou −1, −2, …): k conta as voltas somadas (se negativo, as tiradas).",
+    "O arco côngruo que fica entre 0° e 360° (o 0° conta; o 360°, não) se chama **1.ª determinação positiva**: é o **resto da divisão por 360°**, o que sobra ao tirar as voltas inteiras que cabem. Em radianos, escreva a volta com o mesmo denominador: em $\\frac{17π}{4}$, a volta é 2π = $\\frac{8π}{4}$; cabem 2 voltas ($\\frac{16π}{4}$) e sobra $\\frac{π}{4}$.",
+    "Arco negativo: some 360° até ele deixar de ser negativo. Por exemplo, −45° + 360° = 315°: os dois terminam no mesmo ponto. Nos dois casos (arco grande ou negativo), se o arco achado estiver no 2.º, no 3.º ou no 4.º quadrante, use o ângulo espelho e o sinal do quadrante (parada 8)."
+   ],
+   "cena": "voltas",
+   "mov": [
+    [[30, 300], [390, 1800]],
+    [[0, 300], [765, 3000]],
+    [[0, 300], [-45, 900]]
+   ],
+   "formula": "θ + k · 360°  (k inteiro)",
+   "formula_em": 0,
+   "exemplo": {
+    "enunciado": "Calcule sen 1 110°.",
+    "passos": [
+     {
+      "faz": "Veja quantas voltas inteiras cabem em 1 110°: 3 · 360° = 1 080° (4 · 360° = 1 440° já passa).",
+      "conta": "1 110° = 3 · 360° + 30°",
+      "mov": [[0, 200], [1110, 2600]]
+     },
+     {
+      "faz": "Fique com o resto: 1 110° − 1 080° = 30°.",
+      "conta": "sen 1 110° = sen 30° = $\\frac{1}{2}$"
+     }
+    ],
+    "resposta": "sen 1 110° = $\\frac{1}{2}$"
+   },
+   "guarde": "Tire as voltas inteiras e trabalhe com o resto.",
+   "guarde_forte": [
+    "o resto"
+   ]
+  },
+  {
+   "id": "fundamental",
+   "titulo": "A relação fundamental",
+   "pergunta": "Se eu sei o seno, como acho o cosseno?",
+   "texto": [
+    "No triângulo de hipotenusa 1 dentro do ciclo, os catetos são o cosseno (o deitado) e o seno (o em pé), sem o sinal. Ao elevar ao quadrado, o sinal some; então Pitágoras (cateto² + cateto² = 1²) dá:",
+    "**sen² θ + cos² θ = 1**, para qualquer ângulo; sen² θ é (sen θ)², o seno ao quadrado.",
+    "Com ela, um valor entrega o outro. O sinal você decide pelo quadrante que o enunciado informa."
+   ],
+   "cena": "pitagoras",
+   "mov": [
+    [[0, 300], [36.87, 1100]],
+    [[120, 900], [250, 900], [36.87, 900]],
+    [[36.87, 500], [143.13, 1100]]
+   ],
+   "formula": "sen² θ + cos² θ = 1",
+   "formula_em": 1,
+   "exemplo": {
+    "enunciado": "Sabendo que sen x = $\\frac{3}{5}$ e que x está no 2.º quadrante (aqui, x é o ângulo), calcule cos x e tg x.",
+    "passos": [
+     {
+      "faz": "Substitua o seno na relação fundamental: ($\\frac{3}{5}$)² = $\\frac{3²}{5²}$ = $\\frac{9}{25}$.",
+      "conta": "$\\frac{9}{25}$ + cos² x = 1"
+     },
+     {
+      "faz": "Isole cos² x.",
+      "conta": "cos² x = 1 − $\\frac{9}{25}$ = $\\frac{25}{25}$ − $\\frac{9}{25}$ = $\\frac{16}{25}$"
+     },
+     {
+      "faz": "Tire a raiz de cima e de baixo ($\\sqrt{16}$ = 4 e $\\sqrt{25}$ = 5): cos x pode ser $\\frac{4}{5}$ ou −$\\frac{4}{5}$. No 2.º quadrante o cosseno é negativo.",
+      "conta": "cos x = −$\\frac{4}{5}$",
+      "mov": [[143.13, 1100]]
+     },
+     {
+      "faz": "Divida seno por cosseno: multiplique pelo inverso.",
+      "conta": "tg x = $\\frac{sen x}{cos x}$ = $\\frac{3}{5}$ · (−$\\frac{5}{4}$) = −$\\frac{3}{4}$",
+      "risca": {
+       "seg": 2,
+       "itens": [
+        [
+         "5",
+         "",
+         ""
+        ],
+        [
+         "5",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    ],
+    "resposta": "cos x = −$\\frac{4}{5}$ e tg x = −$\\frac{3}{4}$"
+   },
+   "guarde": "sen² + cos² = 1, e o quadrante decide o sinal.",
+   "guarde_forte": [
+    "sen² + cos² = 1"
+   ],
+   "cuidado": "cos² x = $\\frac{16}{25}$ tem duas soluções: $\\frac{4}{5}$ e −$\\frac{4}{5}$. Quem escolhe é o quadrante, não a conta."
+  }
+ ],
+ "confira": [
+  {
+   "p": "Quanto vale 210° em radianos?",
+   "alts": [
+    "$\\frac{5π}{6}$",
+    "$\\frac{7π}{6}$",
+    "$\\frac{7π}{3}$",
+    "$\\frac{4π}{3}$"
+   ],
+   "bloco": "radiano"
+  },
+  {
+   "p": "Qual o valor de sen 150°?",
+   "alts": [
+    "−$\\frac{1}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{1}{2}$",
+    "−$\\frac{\\sqrt{3}}{2}$"
+   ],
+   "bloco": "reducao"
+  },
+  {
+   "p": "Qual é a 1.ª determinação positiva de 1 000°?",
+   "alts": [
+    "80°",
+    "100°",
+    "280°",
+    "320°"
+   ],
+   "bloco": "congruos"
+  },
+  {
+   "p": "Se cos x = −$\\frac{1}{2}$ e o ângulo x está na primeira volta (0 ≤ x < 2π, isto é, de 0 até antes de 2π), quais são os valores de x?",
+   "alts": [
+    "$\\frac{π}{3}$ e $\\frac{5π}{3}$",
+    "$\\frac{2π}{3}$ e $\\frac{4π}{3}$",
+    "$\\frac{2π}{3}$ e $\\frac{5π}{3}$",
+    "$\\frac{π}{3}$ e $\\frac{2π}{3}$"
+   ],
+   "bloco": "reducao"
+  }
+ ]
+}

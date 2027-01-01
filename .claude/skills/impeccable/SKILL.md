@@ -7,6 +7,8 @@ argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layo
 license: Apache 2.0
 ---
 
+> **No Aprendice:** o sistema de design é o protótipo `app-atual/` (CLAUDE.md, princípio 8). Nunca substitua o DESIGN.md nem troque o mundo visual; todo redesenho é proposta na página de aprovação e só vai ao site com o Sim do dono.
+
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 
 Core principles:

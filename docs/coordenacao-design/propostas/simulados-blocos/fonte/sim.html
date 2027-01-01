@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Aba Simulados em blocos, com busca e filtros">
+<title>Simulados em blocos · proposta</title>
+<script>
+/* ?inteira=1: a página fica na altura do conteúdo (para ser mostrada num quadro sem rolagem por dentro). Antes da primeira pintura. */
+if (new URLSearchParams(location.search).get('inteira') === '1') document.documentElement.classList.add('inteira');
+</script>
+<style>
+/*FONTES*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="casca" id="casca">
+  <aside class="lado" id="lado" aria-label="Menu principal"></aside>
+  <div class="principal">
+    <div class="fundo-a" aria-hidden="true"><i></i></div>
+    <header class="topo" id="topo"></header>
+    <main class="conteudo" id="principal">
+      <h1 class="sr">Simulados</h1>
+
+      <section class="bloco b1" aria-labelledby="t1">
+        <div class="b1-topo no-escuro">
+          <h2 class="tt" id="t1">Encontre <span class="t2">sua prova</span></h2>
+          <div class="busca" id="busca"><span id="q-ic" style="display:flex"></span>
+            <input id="q" type="search" aria-label="Busque a prova ou a universidade" placeholder="Busque a prova ou a universidade" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="lista">
+            <button type="button" class="busca-x" id="q-x" aria-label="Apagar a busca" hidden></button></div>
+          <div class="filtros" id="filtros" role="group" aria-label="Filtros">
+            <div class="f-grupo" role="radiogroup" aria-label="Região">
+              <button type="button" class="pil" role="radio" data-reg="minha" data-k="reg:minha" aria-checked="true">Minha região</button>
+              <button type="button" class="pil" role="radio" data-reg="todas" data-k="reg:todas" aria-checked="false" tabindex="-1">Todas</button>
+            </div>
+            <i class="f-fio" aria-hidden="true"></i>
+            <div class="f-grupo" role="group" aria-label="Tipo de instituição">
+              <button type="button" class="pil" data-tipo="publica" data-k="tipo:publica" aria-pressed="false">Pública</button>
+              <button type="button" class="pil" data-tipo="privada" data-k="tipo:privada" aria-pressed="false">Particular</button>
+            </div>
+            <i class="f-fio" aria-hidden="true"></i>
+            <button type="button" class="pil" id="f-ano" data-k="f-ano" aria-haspopup="listbox" aria-expanded="false"><span class="rot">Ano</span> <span class="num" id="f-ano-v">Mais recente</span><span id="f-ano-ic" style="display:flex"></span></button>
+            <button type="button" class="f-limpa" id="f-limpa" hidden>Limpar</button>
+          </div>
+        </div>
+        <ul class="lista" id="lista" aria-label="Provas"></ul>
+        <div class="mais" id="mais"></div>
+        <p class="sr" id="aviso" role="status"></p>
+      </section>
+
+      <div class="l2">
+        <section class="bloco b2" id="b2" aria-labelledby="t2">
+          <h2 class="tt" id="t2">Simulado <span class="t2">por conteúdo</span></h2>
+          <p class="frase">Questões de prova só dos conteúdos que você escolher.</p>
+          <div class="mats" id="mats" role="radiogroup" aria-label="Matéria"></div>
+          <p class="b2-nota" id="b2-nota" role="status"></p>
+          <div class="b2-pe">
+            <div class="qtd" role="radiogroup" aria-label="Quantas questões">
+              <button type="button" role="radio" class="num" data-n="10" aria-checked="false">10</button>
+              <button type="button" role="radio" class="num" data-n="20" aria-checked="true">20</button>
+              <button type="button" role="radio" class="num" data-n="30" aria-checked="false">30</button>
+              <button type="button" role="radio" class="num" data-n="45" aria-checked="false">45</button>
+            </div>
+            <span class="qtd-rot" aria-hidden="true">questões</span>
+            <button type="button" class="tecla" id="b2-ir" data-k="b2-ir">Escolher os conteúdos</button>
+          </div>
+        </section>
+
+        <section class="b3 no-escuro" id="b3" aria-labelledby="t3">
+          <h2 class="tt" id="t3">Seus simulados</h2>
+          <div id="hist-area"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <p class="recado" id="recado" role="status" hidden></p>
+</div>
+
+<script>/*DADOS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

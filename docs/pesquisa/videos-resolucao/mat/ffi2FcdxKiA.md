@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=ffi2FcdxKiA | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Ratio and Proportion in ENEM 
 
+> Nota de 22/12/2026: na Questão 3, os trechos sobre piscina, chuva e escoamento não pertencem à questão das máquinas descrita aqui. Não use esses trechos.
+
 - Canal: Escola de Números com Thyago Araujo
 - Link: https://www.youtube.com/watch?v=ffi2FcdxKiA
 - Duração: 23 min

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=KdGbkL_uvs0 | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Solution to Question 298 - Electromagnetic Induction - Mock Exam 32
 
+> Nota de 22/12/2026: os polos do passo 1 estão errados: com o ímã e a bobina como anotados, haveria atração. Pela Lei de Lenz, a bobina repele o ímã que se aproxima, e a face dela voltada para o ímã fica com o mesmo polo que chega. A análise da Figura II também não serve (guia de Física).
+
 - Canal: Curso Vaga Certa
 - Link: https://www.youtube.com/watch?v=KdGbkL_uvs0
 - Duração: 4 min

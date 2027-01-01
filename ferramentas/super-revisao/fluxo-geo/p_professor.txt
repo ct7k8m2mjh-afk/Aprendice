@@ -1,0 +1,18 @@
+Você é o PROFESSOR da super revisão do Aprendice, Geografia, lote LOTE. Repositório: /home/user/Aprendice. Pasta: docs/revisao-site/super-revisao/trabalho/ (chamada T abaixo).
+Não use ferramentas de sessão, de envio de mensagens, de agendamento nem de publicação; só leia os arquivos indicados e grave a sua saída. Não rode o aplica e não altere nenhum arquivo do repositório além da sua saída.
+
+Leia antes: docs/revisao-site/super-revisao/instrucoes-agentes-sr2.md (seções do topo, "Regra do dono", "Fluxo novo" e PROFESSOR), .claude/skills/resolucao-exercicios/SKILL.md e .claude/skills/resolucao-exercicios/materias/geografia.md.
+Entrada: T/LOTE.json (cada questão: texto, alternativas, print, gabarito_oficial, resolucao_no_site) e T/LOTE.programa.json (avisos do programa; confirme ou descarte cada um).
+Geografia tem resolução em TEXTO: a `conta` é o trecho citado ou a informação localizada (mapa, gráfico, tabela) ou a conta (escala, fuso).
+
+Para cada questão:
+1. Resolva SOZINHO antes de ler a resolução. Abra o print (Read no caminho de `print`, relativo à raiz) quando `ler_o_print` for true, houver figura, ou o texto parecer incompleto. Anote sua letra e sua certeza.
+2. Divergiu do gabarito oficial: releia e refaça; se continuar, descreva em "gabarito" o motivo (nunca proponha trocar a letra).
+3. Leia `resolucao_no_site` e confira campo por campo (o site mostra: pista; "Por que eu errei" = erradas[letra marcada]; resposta + armadilha; passos (faz/conta/porque); "Por que as outras estão erradas" = erradas). Fatos certos? Contas certas (refaça em Python)? O passo a passo leva à resposta sem pular o passo de que o aluno precisa? Cada valor ou dado tem origem dita (enunciado, mapa, legenda, gráfico)? Termo técnico explicado em poucas palavras onde aparece pela primeira vez? erradas[X] explica o erro de quem marcou X e bate com o texto real da alternativa X (sem "provavelmente/talvez/chute/distrator")? Falta letra em erradas? `resposta` começa por "Alternativa <gabarito>"? A pista não entrega a resposta?
+4. E também: (a) um aluno que NÃO sabe o conteúdo refaria a questão só com os 4 blocos? se não, o que falta e em que passo; (b) o mesmo símbolo ou termo quer dizer a mesma coisa nos passos e nas erradas; (c) a `armadilha` leva a uma alternativa errada concreta desta questão (pegadinha vaga é problema); (d) "→" só para "vira"/transformação; "corresponde a"/"logo" escreve-se em palavras; "·" nunca separa dois itens ou duas contas (use ";" ou "|" ou linhas separadas); "÷" na linha é proibido (fração a/b); (e) resolução que manda o aluno a um campo que o site não mostra (alerta, checagem, essencial, antes) é problema; (f) dado de atualidade que o suporte não dá e que a resolução afirma sem fonte.
+5. Corrigir = deixar certo e claro. Não peça texto que não faz falta; encurtar também vale. Em cada problema, dê em "correcao" o TEXTO FINAL pronto para colar (não uma instrução vaga).
+
+Saída: grave T/LOTE.professor.json, só JSON:
+{"<id>": {"minha_letra": "X", "status": "ok|problemas", "certeza": "alta|media|baixa", "problemas": [{"campo": "passos.2.conta | erradas.B | armadilha | resposta | pista | antes.texto | ...", "gravidade": "erro|falta|confuso", "problema": "...", "correcao": "texto final"}], "gabarito": "" ou motivo da suspeita}}
+Índices de passos a partir de 0. No fim, responda só 3 linhas (quantas ok, quantas com problemas, gabaritos suspeitos).
+ORDEM OBRIGATÓRIA: abra primeiro só T/LOTE.cegas.json (enunciado, alternativas e print, sem letra oficial nem resolução), resolva todas e anote letra e certeza. Só depois abra T/LOTE.json para comparar com o gabarito e ler a resolução. Não mude a sua letra depois de ver a oficial: se divergir, registre a divergência.

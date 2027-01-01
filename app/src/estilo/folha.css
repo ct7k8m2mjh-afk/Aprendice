@@ -1,0 +1,675 @@
+/* FOLHA ORGANIZADA: as páginas do livro de revisão (aprovadas pelo dono em 22/12/2026, `rev-fichario-organizado`).
+   Tela: telas/RevisaoLivro.tsx · peças: ui/revisao-livro/folha/ · dados: logica/folha.ts · o porquê das partes e das medidas:
+   docs/revisao-site/atelie/revisao-livro/fichario/ORGANIZACAO.md.
+   Uma unidade só: a linha do caderno (30px, letra de 21px). O livro inteiro é desenhado nessa medida e encolhe por igual na
+   janela baixa (zoom), então a folha tem sempre a mesma arrumação. Os textos começam 2px depois da pauta; os fios das tabelas
+   e dos passos caem em cima dela.
+   Todas as classes levam fo- e ficam dentro de .lv; as peças da figura levam f- e t-, dentro de .fo-figura. Só computador. */
+.lv{
+  --lv-capa:color-mix(in srgb,var(--lv-p) 22%,var(--folha));--lv-capa-borda:color-mix(in srgb,var(--lv-p) 44%,var(--folha));
+  --lv-a1:#141F63;--lv-a2:#1B2F8F;--lv-a3:#1F3FA6;--lv-a4:#2454C4;--lv-a5:#2B66DA;--lv-a6:#1A6CBF;--lv-a-ink:#FFFFFF;
+  --lv-pauta-cor:color-mix(in srgb,var(--tinta) 12%,var(--folha));
+  --lv-fio:color-mix(in srgb,var(--tinta) 26%,var(--folha));
+  --lv-caixa:color-mix(in srgb,var(--tinta) 42%,var(--folha));
+  --lv-furo:color-mix(in srgb,var(--lv-p) 46%,#0A0B0E);--lv-furo-borda:color-mix(in srgb,var(--tinta) 30%,var(--folha));
+  --lv-metal-1:#F3F5F9;--lv-metal-2:#C9CFDA;--lv-metal-3:#99A1B1;--lv-metal-4:#596072;
+}
+[data-theme='dark'] .lv{
+  --lv-capa:color-mix(in srgb,var(--lv-p) 34%,#0A0B0E);--lv-capa-borda:color-mix(in srgb,var(--lv-p) 50%,#0A0B0E);
+  --lv-a1:#C3D0FD;--lv-a2:#A6BAFA;--lv-a3:#8AA6F8;--lv-a4:#6B93F6;--lv-a5:#5C8AEC;--lv-a6:#58A2EE;--lv-a-ink:#0C0D10;
+  --lv-fio:color-mix(in srgb,var(--tinta) 22%,var(--folha));
+  --lv-caixa:color-mix(in srgb,var(--tinta) 40%,var(--folha));
+  --lv-furo:color-mix(in srgb,var(--lv-p) 22%,#0A0B0E);--lv-furo-borda:color-mix(in srgb,var(--tinta) 26%,var(--folha));
+  --lv-metal-1:#D3D8E2;--lv-metal-2:#9199AB;--lv-metal-3:#697183;--lv-metal-4:#2B303C;
+  --fo-fio:color-mix(in srgb,#FCFAF5 62%,var(--folha)); /* o fio claro que as peças ilustradas já têm, para o que a cena traça (os braços) */
+}
+
+/* ---------- topo do livro: a coluna dos botões tem largura fixa (cabe "A matéria inteira", "Sumário do livro", "Véspera" e
+   Dia/Noite) e a busca tem largura fixa por janela; assim a busca fica no mesmo lugar no tópico, no mapa e nas paradas.
+   O tabuleiro (.lv-mi) continua com o topo dele. ---------- */
+.lv:not(.lv-mi) .lv-topo{grid-template-columns:minmax(0,1fr) var(--busca-w,392px) var(--ferr-w,472px);gap:24px}
+.lv:not(.lv-mi) .lv-topo>*{min-width:0}
+.lv:not(.lv-mi) .lv-ferr{position:relative;min-width:0}
+.lv:not(.lv-mi) .lv-bt{gap:8px}
+.lv:not(.lv-mi) .lv-bt-tema{min-width:64px;justify-content:center}
+.lv:not(.lv-mi) .lv-busca input{text-overflow:ellipsis}
+.lv:not(.lv-mi) .lv-busca input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+@media (max-width:1399px){.lv:not(.lv-mi) .lv-topo{--busca-w:322px}}
+@media (max-width:1319px){
+  .lv:not(.lv-mi) .lv-topo{--busca-w:272px;--ferr-w:452px;gap:20px}
+  .lv:not(.lv-mi) .lv-trilha{gap:8px}.lv:not(.lv-mi) .lv-topo .lv-bt{padding:0 12px}.lv:not(.lv-mi) .lv-ferr{gap:6px}
+  .lv:not(.lv-mi) .lv-busca input{padding:0 32px 0 34px}.lv:not(.lv-mi) .lv-busca>svg{left:10px}.lv:not(.lv-mi) .lv-busca kbd{right:8px}
+}
+/* o contador da véspera e a lista das regras que o aluno levou */
+.lv .lv-bt-vesp b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--lv-p);color:var(--lv-p-ink);font:800 13.5px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.lv .lv-bt-vesp b.lv-zero{background:var(--lv-toque2);color:var(--lapis)}
+.lv .lv-bt-vesp b.lv-pula{animation:lv-f-pula .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lv-f-pula{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.lv .lv-vesp-pop{position:absolute;right:72px;top:48px;width:472px;max-height:min(70vh,560px);overflow:auto;background:var(--folha);border:1px solid var(--borda2);border-radius:12px;padding:16px 18px 14px;z-index:40;box-shadow:0 1px 2px rgba(10,11,14,.08)}
+.lv .lv-vesp-pop h3{margin:0 0 2px;font:800 19px/1.2 var(--titulo);letter-spacing:-.02em}
+.lv .lv-vesp-pop p{margin:0 0 10px;font-size:14.5px;line-height:1.4;color:var(--lapis)}
+.lv .lv-vesp-pop ul{list-style:none;margin:0;padding:0}
+.lv .lv-vesp-pop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.lv .lv-vesp-pop li small{grid-column:1;font:600 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--lapis)}
+.lv .lv-vesp-pop li small a{text-decoration:none}.lv .lv-vesp-pop li small a:hover{text-decoration:underline;text-underline-offset:3px}
+.lv .lv-vesp-pop li button{grid-column:2;grid-row:1 / span 3;height:30px;padding:0 10px;border:1px solid var(--borda2);border-radius:8px;background:none;font:600 13.5px var(--fonte);color:var(--lapis)}
+.lv .lv-vesp-pop li button:hover{border-color:var(--tinta);color:var(--tinta)}
+.lv .lv-vesp-pop .lv-vazio{padding:10px 0 4px;border-top:1px solid var(--linha);font-size:15px;color:var(--lapis)}
+/* balão do marca-texto: junto do trecho selecionado (passar) ou da marca clicada (apagar) */
+.lv .lv-pop{position:fixed;z-index:85;transform:translate(-50%,-100%);margin-top:-9px}
+.lv .lv-pop button{height:34px;padding:0 14px 0 11px;border:0;border-radius:17px;background:var(--tinta);color:var(--papel);font:600 14px/1 var(--fonte);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.lv .lv-pop button::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--lv-lima)}
+.lv .lv-pop.lv-apagar button::before{background:transparent;border:2px solid var(--lv-lima)}
+.lv .lv-vFich{position:absolute;inset:0}
+
+/* ============================== as folhas ============================== */
+.lv .fo-mesa{position:absolute;inset:0;font:21px/30px var(--fonte);-webkit-font-smoothing:antialiased}
+.lv .fo-mesa b{font-weight:700}
+.lv .fo-fich{position:absolute;left:32px;top:28px}
+/* capa do fichário: tom suave da matéria, nunca a principal forte numa área grande (dono, 21/12/2026) */
+.lv .fo-capa{position:absolute;left:-9px;top:-8px;width:calc(2*var(--Wf) + 19px);height:calc(var(--H) + 17px);background:var(--lv-capa);border:1px solid var(--lv-capa-borda);border-radius:11px}
+.lv .fo-folha{position:absolute;top:0;width:var(--Wf);height:var(--H);display:flex;flex-direction:column;background-color:var(--folha);background-image:linear-gradient(to bottom,var(--lv-pauta-cor) 1px,transparent 1px);background-size:100% 30px;background-position:0 57px;background-repeat:repeat-y;padding:32px 0 14px}
+.lv .fo-folha::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:var(--folha)}
+.lv .fo-folha>*{position:relative}
+.lv .fo-folha.fo-esq{left:0;border-radius:3px 0 0 3px;padding-left:44px;padding-right:72px}
+.lv .fo-folha.fo-dir{left:calc(var(--Wf) + 1px);border-radius:0 3px 3px 0;padding-left:72px;padding-right:44px}
+/* a dobra tem 1px de tela em qualquer janela: com a folha encolhida, 1px da folha some no arredondamento */
+.lv .fo-fio{position:absolute;z-index:1;left:var(--Wf);top:0;width:max(1px,calc(1px/var(--k)));height:var(--H);background:var(--lv-fio);pointer-events:none}
+.lv .fo-argolas{position:absolute;left:calc(var(--Wf) - 35.5px);top:0;width:72px;height:var(--H);z-index:6;pointer-events:none;overflow:visible}
+.lv .fo-ag-furo{fill:var(--lv-furo);stroke:var(--lv-furo-borda);stroke-width:1}
+.lv .fo-ag-c{fill:none;stroke-linecap:round}
+.lv .fo-ag-c.fo-c4{stroke:var(--lv-metal-4);stroke-width:8.6}
+.lv .fo-ag-c.fo-c2{stroke:var(--lv-metal-2);stroke-width:6.6}
+.lv .fo-ag-c.fo-c3{stroke:var(--lv-metal-3);stroke-width:1.8}
+.lv .fo-ag-c.fo-c1{stroke:var(--lv-metal-1);stroke-width:2.2}
+.lv .fo-divs{position:absolute;left:calc(2*var(--Wf) + 11px);top:14px;bottom:14px;width:38px;display:flex;flex-direction:column;gap:3px;--ar:var(--lv-a3)}
+.lv .fo-divs.fo-a1{--ar:var(--lv-a1)}
+.lv .fo-divs.fo-a2{--ar:var(--lv-a2)}
+.lv .fo-divs.fo-a3{--ar:var(--lv-a3)}
+.lv .fo-divs.fo-a4{--ar:var(--lv-a4)}
+.lv .fo-divs.fo-a5{--ar:var(--lv-a5)}
+.lv .fo-divs.fo-a6{--ar:var(--lv-a6)}
+.lv .fo-div{position:relative;flex:1 1 0;min-height:24px;max-height:42px;width:36px;padding:0;border:1px solid color-mix(in srgb,var(--ar) 34%,var(--folha));border-left:0;border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--ar) 9%,var(--folha));color:color-mix(in srgb,var(--ar) 82%,var(--tinta));font:700 15px/1 var(--titulo);font-variant-numeric:tabular-nums;transition:width .16s,background .16s}
+.lv .fo-div.fo-txt{flex:0 0 auto;max-height:none;padding:11px 0}
+.lv .fo-div.fo-txt>span:first-child{writing-mode:vertical-rl;font:600 13.5px/1 var(--fonte)}
+.lv .fo-div:hover{width:41px;background:color-mix(in srgb,var(--ar) 16%,var(--folha))}
+.lv .fo-div.fo-ok{background:color-mix(in srgb,var(--ar) 24%,var(--folha));border-color:color-mix(in srgb,var(--ar) 50%,var(--folha))}
+.lv .fo-div[aria-current="true"]{width:64px;margin-left:-24px;padding-left:14px;border:1px solid var(--ar);border-radius:8px 9px 9px 8px;background:var(--ar);color:var(--lv-a-ink);z-index:7}
+.lv .fo-div[aria-current="true"]:hover{width:64px;background:var(--ar)}
+.lv .fo-div .fo-dica{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--tinta);color:var(--papel);font:600 13.5px/1.2 var(--fonte);writing-mode:horizontal-tb;padding:7px 11px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.lv .fo-div:hover .fo-dica,.lv .fo-div:focus-visible .fo-dica{opacity:1}
+.lv .fo-div[aria-current="true"] .fo-dica{opacity:0}
+.lv .fo-div-sep{flex:none;height:8px}
+.lv .fo-cos{color:var(--lv-cos)}
+.lv .fo-sen{color:var(--lv-sen)}
+/* sobre a caixa azul da regra, a terracota pura dá 4,1 de contraste: um fio de tinta a leva a 4,6 */
+.lv .fo-regra .fo-cos{color:color-mix(in srgb,var(--lv-cos) 91%,var(--tinta))}
+
+/* ---- as partes da folha ----
+   Tudo anda na grade da pauta (30px): o texto senta na linha; caixas, tabelas e passos do exemplo começam, dividem e acabam nela. */
+.lv .fo-folha h1{margin:0 0 30px;font:800 36px/30px var(--titulo);letter-spacing:-.026em;white-space:nowrap;height:30px;position:relative;top:-5px}
+.lv .fo-folha h2{margin:0;font:700 22px/30px var(--titulo);letter-spacing:-.014em;color:var(--lv-p)}
+.lv .fo-folha p{margin:0;text-wrap:pretty}
+.lv .fo-sec{margin-top:30px}
+.lv .fo-sec:first-child{margin-top:0}
+.lv .fo-nw{white-space:nowrap;display:inline-block}
+
+/* a regra: a única caixa azul da folha */
+.lv .fo-regra{margin:30px -14px 0;padding:0 14px;position:relative;isolation:isolate}
+.lv .fo-regra::before{content:"";position:absolute;inset:-12px 0 -10px;z-index:-1;border-radius:12px;background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-regra .fo-t{font:700 25px/30px var(--titulo);letter-spacing:-.022em}
+.lv .fo-regra .fo-g{font:700 40px/30px var(--lv-mao);color:var(--cad-tinta);white-space:nowrap;position:relative}
+.lv .fo-regra.fo-mao{margin-top:30px}
+.lv .fo-regra.fo-mao::before{inset:-15px 0 -9px}
+.lv .fo-regra.fo-mao .fo-g{height:30px;top:-1px}
+.lv .fo-regra.fo-mao:has(.fo-n){margin-top:38px}
+.lv .fo-regra.fo-mao:has(.fo-n)::before{inset:-23px 0 -8px}
+.lv .fo-regra.fo-mao:has(.fo-n) .fo-g{height:22px;top:-12px}
+.lv .fo-regra.fo-mao.fo-alta .fo-g{height:82px;line-height:82px;top:-8px}
+.lv .fo-regra .fo-n{font-size:18px;line-height:30px;color:var(--lapis)}
+
+/* o exemplo: à esquerda o que fazer, à direita a conta; a coluna da conta é a mesma em todos os passos */
+.lv .fo-ex{margin:10px -14px 5px;background:var(--folha);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lv-p) 26%,var(--folha));border-radius:12px;padding:0 14px}
+.lv .fo-ex .fo-q{font:600 21px/30px var(--fonte);padding:7.5px 0;min-height:45px;text-wrap:pretty}
+.lv .fo-ex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:26px minmax(176px,256px) minmax(max-content,1fr);column-gap:11px}
+/* a conta mais comprida para antes do fio dos passos, com a mesma folga dos dois lados da caixa */
+.lv .fo-ex .fo-conta{padding-right:6px}
+.lv .fo-ex li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;height:60px;box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-ex li>i{font:800 15px/24px var(--titulo);width:24px;height:24px;border-radius:12px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-ex li>span{font-size:18px;line-height:23px;text-wrap:pretty}
+.lv .fo-conta{font:600 28.5px/30px var(--lv-mao);color:var(--cad-tinta);white-space:nowrap}
+
+/* a resposta: marcada num tom suave da matéria */
+.lv .fo-folha u.fo-r{text-decoration:none;display:inline-block;background:color-mix(in srgb,var(--lv-p) 15%,var(--folha));border-radius:7px;padding:0 7px;margin:0 -3px 0 1px;line-height:26px;vertical-align:baseline}
+.lv .fo-folha u.fo-r:has(.fo-fr){padding:0 6px 0 5px}
+
+/* fração, raiz e letras gregas da conta à mão */
+.lv .fo-ov{position:relative;display:inline-block}
+.lv .fo-sg-contem::before,.lv .fo-sg-igual::before{content:'⊂';display:inline-block}
+.lv .fo-sg-contem::before{transform:scaleX(-1)}
+.lv .fo-sg-igual::before{line-height:1.06;border-bottom:.07em solid currentColor}
+.lv .fo-ov::before{content:'';position:absolute;left:.04em;right:.04em;top:.16em;height:.075em;border-radius:1px;background:currentColor}
+.lv .fo-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1;position:relative;top:-.05em}
+.lv .fo-fr>i{font-style:normal;font-size:.78em;line-height:1.04;padding:0 .18em;white-space:nowrap}
+.lv .fo-fr>i:last-child{border-top:1.7px solid currentColor;padding-top:.06em;min-width:100%;text-align:center}
+.lv .fo-folha p .fo-fr,.lv .fo-ex .fo-q .fo-fr,.lv .fo-ex li>span .fo-fr,.lv .fo-cuid .fo-fr,.lv .fo-n .fo-fr{font-weight:600;font-size:.94em;margin:-8px .14em;top:-.04em}
+.lv .fo-rz{display:inline-block;position:relative;padding:.06em .04em 0 .56em;line-height:1}
+.lv .fo-rz::before{content:"";position:absolute;left:.02em;top:.05em;bottom:.06em;width:.56em;background:currentColor;clip-path:polygon(0 58%,24% 46%,50% 82%,88% 0,100% 0,56% 100%,42% 100%,18% 60%,4% 66%)}
+.lv .fo-rz::after{content:"";position:absolute;left:.52em;right:0;top:.05em;border-top:1.6px solid currentColor}
+.lv .fo-gl{display:inline;height:.62em;width:auto;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin:0 .04em}
+
+/* tabelas: cada linha tem uma ou duas pautas, e os fios caem em cima da pauta */
+.lv .fo-folha table{border-collapse:separate;border-spacing:0;width:100%}
+.lv .fo-tab,.lv .fo-regra.fo-quadro{margin:-5px -14px 5px;background:var(--folha);box-shadow:inset 0 0 0 1.5px var(--borda2);border-radius:12px;padding:0}
+.lv .fo-sec>h2+.fo-tab,.lv .fo-sec>p+.fo-tab{margin-top:25px}
+.lv .fo-regra.fo-quadro{margin-top:25px;background:color-mix(in srgb,var(--lv-p) 10%,var(--folha));box-shadow:none;--linha:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
+.lv .fo-regra.fo-quadro::before{content:none}
+.lv .fo-regra.fo-quadro .fo-n{padding:0 14px}
+/* respiro dentro da caixa, sem sair da pauta: em cima, quando a tabela não tem cabeçalho; embaixo, quando ela termina na nota */
+.lv .fo-regra.fo-quadro:not(.fo-txt):not(:has(thead)){padding-top:6px;margin-top:19px}
+.lv .fo-regra.fo-quadro:not(.fo-txt):has(.fo-n){padding-bottom:8px;margin-bottom:-3px}
+.lv .fo-folha th,.lv .fo-folha td{padding:0 8px;height:30px;line-height:29px;text-align:center;font-weight:400;border-left:1px solid var(--linha);border-top:1px solid var(--linha);white-space:nowrap}
+.lv .fo-folha tr>:first-child{border-left:0;text-align:left;padding-left:14px}
+.lv .fo-folha tr:first-child>*{border-top:0}
+.lv .fo-folha thead+tbody tr:first-child>*{border-top:1px solid var(--linha)}
+.lv .fo-sem1 tr>:first-child{text-align:center;padding-left:8px}
+.lv .fo-folha tr.fo-alta>*{height:60px}
+.lv .fo-folha th{font:600 16.5px/29px var(--fonte);color:var(--lapis)}
+.lv .fo-folha tbody th{font:700 19px/29px var(--titulo);color:var(--tinta)}
+.lv .fo-folha tbody td{font:600 27px/29px var(--lv-mao);color:var(--cad-tinta)}
+.lv .fo-folha td.fo-sinal{font:800 26px/29px var(--titulo)}
+.lv .fo-quadro:not(.fo-txt) tr.fo-alta td{font-size:31px}
+.lv .fo-quadro:not(.fo-txt) tbody td{font-size:26px}
+.lv .fo-larga:not(.fo-txt) tr.fo-alta td{font-size:30px}
+.lv .fo-larga tbody td{padding:0 1px}
+.lv .fo-txt tbody td{font:400 19px/29px var(--fonte);color:var(--tinta)}
+.lv .fo-regra.fo-txt tbody td,.lv .fo-regra.fo-txt thead th{text-align:left;padding-left:14px}
+.lv .fo-regra.fo-quadro.fo-txt{background:none}
+.lv .fo-regra.fo-quadro.fo-txt::before{content:"";inset:-8px 0}
+.lv .fo-linha-conta{font-size:31px;line-height:60px;height:60px;padding-left:14px}
+
+/* cuidado: o erro mais comum */
+.lv .fo-cuid{z-index:1;margin:30px -14px 0;padding:0 14px;font-size:20px;line-height:30px;position:relative;isolation:isolate;text-wrap:pretty}
+.lv .fo-cuid::before{content:"";position:absolute;inset:-7px 0 -7px;z-index:-1;border-radius:12px;background:color-mix(in srgb,var(--errado) 9%,var(--folha))}
+.lv .fo-cuid b{color:var(--errado)}
+
+/* a figura é desenhada em cima da pauta, com os nomes sentados nela */
+.lv .fo-figura{margin:30px -72px 0 -44px;display:flex;justify-content:center;flex:none}
+.lv .fo-figura svg{display:block;overflow:visible}
+.lv .fo-figura.fo-topo0{margin:-30px -44px 0 -72px}
+/* o pé não tem fundo: a pauta passa por trás dele até a última linha, como no papel; --sobe-pe (logica/folha.ts) tira o texto do caminho da linha */
+.lv .fo-pe{margin-top:auto;padding-top:max(0px,calc(12px - var(--sobe-pe,0px)));display:flex;align-items:center;gap:18px;margin-bottom:-14px;padding-bottom:calc(14px + var(--sobe-pe,0px))}
+.lv .fo-bt-ir{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border:0;border-radius:11px;background:var(--lv-p);color:var(--lv-p-ink);font:700 18px var(--fonte)}
+.lv .fo-bt-ir svg{width:8px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv .fo-bt-2{border:0;background:none;padding:6px 4px;font:600 16.5px var(--fonte);color:var(--lapis)}
+.lv .fo-bt-2:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+
+/* mapa */
+.lv .fo-grupo{margin-top:30px}
+.lv .fo-grupo a{display:grid;grid-template-columns:34px 1fr;align-items:center;height:30px;text-decoration:none;white-space:nowrap}
+.lv .fo-grupo a>i{font:700 15px/21px var(--titulo);width:24px;height:24px;border-radius:12px;text-align:center;border:1.5px solid var(--campo-borda);background:var(--folha)}
+.lv .fo-grupo a.fo-ok>i{background:var(--lv-p);border-color:var(--lv-p);color:var(--lv-p-ink)}
+.lv .fo-grupo a.fo-vez{font-weight:700}
+.lv .fo-grupo a.fo-vez>i{border-color:var(--lv-p);color:var(--lv-p);box-shadow:0 0 0 3px var(--lv-lima)}
+.lv .fo-lk{color:var(--lv-p);text-decoration:none;font-weight:500}
+.lv .fo-lk:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-duas{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 40px}
+.lv .fo-duas a{height:30px;white-space:nowrap}
+
+/* janela baixa: a tabela com título encosta nele, e os textos pequenos crescem para continuar legíveis */
+.lv .fo-baixa .fo-sec>h2+.fo-tab,.lv .fo-baixa .fo-sec>p+.fo-tab{margin-top:2px;margin-bottom:-2px}
+.lv .fo-baixa .fo-bt-2,.lv .fo-baixa .fo-toc button,.lv .fo-baixa thead th,.lv .fo-baixa .fo-regra .fo-n{font-size:18.5px}
+.lv .fo-baixa .fo-pe{padding-bottom:calc(8px + var(--sobe-pe,0px))}
+.lv .fo-baixa .fo-bt-ir{height:44px}
+
+/* figura */
+.lv .fo-figura .f-ax{stroke:var(--campo-borda);stroke-width:1.6}
+.lv .fo-figura .f-c{fill:none;stroke:var(--tinta);stroke-width:2.4}
+.lv .fo-figura .f-r{stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round}
+.lv .fo-figura .f-pj{stroke:var(--lapis);stroke-width:1.5;stroke-dasharray:4 5}
+.lv .fo-figura .f-cos{stroke:var(--lv-cos);stroke-width:6;stroke-linecap:round}
+.lv .fo-figura .f-sen{stroke:var(--lv-sen);stroke-width:6;stroke-linecap:round}
+.lv .fo-figura .f-tri{fill:color-mix(in srgb,var(--lv-p) 11%,var(--folha))}
+.lv .fo-figura .f-arco{fill:none;stroke:var(--lv-p);stroke-width:3;stroke-linecap:round}
+.lv .fo-figura .f-arco.f-g{stroke-width:7}
+.lv .fo-figura .f-seta{fill:var(--lv-p)}
+.lv .fo-figura .f-P{fill:var(--lv-p)}
+.lv .fo-figura .f-A{fill:var(--tinta)}
+.lv .fo-figura .f-esp{fill:var(--folha);stroke:var(--lapis);stroke-width:2.4}
+.lv .fo-figura .f-t{font:600 18px var(--fonte);fill:var(--tinta);paint-order:stroke;stroke:var(--folha);stroke-width:7px;stroke-linejoin:round}
+.lv .fo-figura .f-t.t-m{font:700 21px var(--titulo)}
+.lv .fo-figura .f-t.t-cos{fill:var(--lv-cos)}
+.lv .fo-figura .f-t.t-sen{fill:var(--lv-sen)}
+.lv .fo-figura .f-t.t-p{fill:var(--lv-p)}
+.lv .fo-figura .f-t.t-l{fill:var(--lapis)}
+.lv .fo-figura .f-t.t-semh{stroke:none}
+/* área terracota clara, linhas grossas sem preenchimento e ponta do eixo (figuras dos tópicos) */
+.lv .fo-figura .f-tc{fill:color-mix(in srgb,var(--lv-cos) 16%,var(--folha))}
+.lv .fo-figura .f-setax{fill:var(--campo-borda)}
+.lv .fo-figura .f-q{fill:color-mix(in srgb,var(--lv-p) 8%,transparent)}
+.lv .fo-figura .f-b1{fill:var(--lv-p)}
+.lv .fo-figura .f-b2{fill:var(--lv-cos)}
+.lv .fo-figura .f-b0{fill:var(--folha);stroke:var(--lv-caixa)}
+
+/* expoente, índice, matriz, determinante e número binomial */
+.lv .fo-mesa sup,.lv .fo-mesa sub{font-size:.62em;line-height:0;position:relative;vertical-align:baseline;margin-left:.04em}
+.lv .fo-mesa sup{top:-.56em}
+.lv .fo-mesa sub{top:.22em}
+.lv .fo-mz{display:inline-grid;grid-template-columns:repeat(var(--n),auto);gap:0 .5em;vertical-align:middle;position:relative;top:-.06em;padding:0 .34em;margin:0 .1em;font-size:.86em;line-height:1.08;text-align:center}
+.lv .fo-mz>i{font-style:normal}
+.lv .fo-mz::before,.lv .fo-mz::after{content:"";position:absolute;top:0;bottom:0;width:.2em;border:0 solid currentColor}
+.lv .fo-mz::before{left:0;border-left-width:1.8px}
+.lv .fo-mz::after{right:0;border-right-width:1.8px}
+.lv .fo-mz-m::before,.lv .fo-mz-m::after{border-top-width:1.8px;border-bottom-width:1.8px}
+.lv .fo-mz-b::before{border-radius:60% 0 0 60% / 50% 0 0 50%;width:.3em}
+.lv .fo-mz-b::after{border-radius:0 60% 60% 0 / 0 50% 50% 0;width:.3em}
+.lv .fo-mesa .mao-g{height:1em;margin:-.22em 0 -.14em;vertical-align:-.02em}
+/* o marca-texto do aluno e as palavras da busca */
+/* a marca não muda a letra: a linha continua do mesmo tamanho; dentro dela, as palavras coloridas ficam em tinta para se ler bem */
+.lv .fo-mesa mark{color:inherit;font-weight:inherit;padding:0;background:var(--lv-marca);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lv .fo-mesa mark.lv-mt{cursor:pointer}
+.lv .fo-mesa mark .fo-cos,.lv .fo-mesa mark .fo-sen,.lv .fo-mesa .fo-cos mark,.lv .fo-mesa .fo-sen mark{color:var(--tinta)}
+.lv .fo-mesa .lv-mt:not(mark){background:var(--lv-marca);border-radius:3px;cursor:pointer}
+/* o ponto P que o aluno arrasta */
+.lv .fo-figura svg.fo-gira{cursor:grab;touch-action:none}
+.lv .fo-figura svg.fo-gira:active{cursor:grabbing}
+.lv .fo-figura .f-alvo{fill:transparent}
+.lv .fo-figura .f-alvo:focus{outline:0}
+.lv .fo-figura .f-alvo:focus-visible{outline:0;stroke:var(--tinta);stroke-width:2;r:12px}
+.lv .fo-bt-2 svg{width:12px;height:12px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* a folha nova encaixa com um movimento curto */
+@keyframes fo-entra{from{opacity:.25;transform:translateX(9px)}to{opacity:1;transform:none}}
+.lv .fo-troca .fo-folha>*{animation:fo-entra .26s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.lv .fo-troca .fo-folha>*{animation:none}}
+
+/* ---------- Confira: cada pergunta no desenho do exemplo; as quatro alternativas numa linha só, como no cartão-resposta da prova (dono, 22/12/2026): a bolinha com a letra e, ao lado, bem afastado, o valor; responder pinta a bolinha (em duas colunas quando uma não cabe em um quarto da folha); embaixo, o lugar do porquê ---------- */
+.lv .fo-perg+.fo-perg{margin-top:30px}
+.lv .fo-dir .fo-perg:first-child{margin-top:60px}
+.lv .fo-grade{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px;box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-grade.fo-linha{grid-template-columns:repeat(4,1fr)}
+.lv .fo-grade>button{display:grid;grid-template-columns:26px 1fr;gap:18px;align-items:center;height:60px;padding:0 0 0 14px;border:0;background:none;text-align:left}
+.lv .fo-grade .fo-conta{font-size:25px}
+.lv .fo-grade.fo-cheia .fo-conta{font-size:23px;word-spacing:-.06em}
+.lv .fo-grade>button>i{position:relative;font:800 14px/26px var(--titulo);width:26px;height:26px;border-radius:13px;text-align:center;background:var(--folha);box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--lv-p) 70%,var(--folha));color:var(--lv-p)}
+.lv .fo-grade>button:hover:not(:disabled)>i{background:color-mix(in srgb,var(--lv-p) 18%,var(--folha));box-shadow:inset 0 0 0 1.6px var(--lv-p)}
+.lv .fo-grade>button:focus-visible{outline-offset:-4px;border-radius:10px}
+.lv .fo-grade>button:disabled{cursor:default}
+.lv .fo-grade>.fo-e-certa>i{background:var(--certo);box-shadow:none;color:var(--folha)}
+.lv .fo-grade>.fo-e-errada>i{background:var(--errado);box-shadow:none;color:var(--folha)}
+.lv .fo-grade>.fo-e-outra .fo-conta{color:var(--lapis)}
+/* o porquê já ocupa o lugar dele antes da resposta: nada muda de posição ao responder */
+.lv .fo-lugar{display:grid}
+.lv .fo-lugar>*{grid-area:1/1;min-width:0}
+.lv .fo-pq.fo-espera{visibility:hidden}
+.lv .fo-pq .fo-c-certo{color:var(--certo)}
+.lv .fo-pq .fo-c-errado{color:var(--errado)}
+.lv button.fo-lk{border:0;background:none;padding:0;font-weight:600;white-space:nowrap}
+
+/* ---------- Folha de véspera: o número e o nome da parada numa linha, a regra na de baixo ---------- */
+.lv .fo-vesp{list-style:none;margin:0;padding:0}
+.lv .fo-vesp a{display:grid;grid-template-columns:34px 1fr;align-items:center;height:30px;text-decoration:none;font-size:18px;color:var(--lapis)}
+.lv .fo-vesp a:hover span{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-vesp a>i{font:700 14px/22px var(--titulo);width:22px;height:22px;border-radius:11px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-vesp li{display:flow-root}
+.lv .fo-vesp+.fo-pe{padding-top:0}
+.lv .fo-vesp li>:not(a){margin-left:34px}
+.lv .fo-vt{font:700 21px/30px var(--titulo);letter-spacing:-.016em;color:var(--tinta)}
+.lv .fo-vc{display:flex;align-items:baseline;gap:16px;height:30px;position:relative;top:-3px}
+.lv .fo-vc.fo-alta{height:60px;align-items:center}
+.lv .fo-vl{font-size:18px;color:var(--lapis)}
+.lv .fo-vesp .fo-conta{font-size:31px;font-weight:700}
+.lv .fo-vesp.fo-solto li+li{margin-top:30px}
+.lv .fo-vesp .fo-tab{margin:-5px 0 5px 34px}
+.lv .fo-grupo a:hover span{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-vm{font-size:18px;line-height:30px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.lv .fo-vm.fo-curto{-webkit-line-clamp:1}
+/* a lista da véspera, no topo */
+.lv .fo-mini{position:static;font-size:16px;line-height:24px;grid-column:1;min-width:0;overflow:hidden}
+.lv .fo-mini .fo-vc,.lv .fo-mini .fo-vc.fo-alta{height:auto;top:0;flex-wrap:wrap;gap:0 12px}
+.lv .fo-mini .fo-conta{font-size:23px;line-height:30px}
+.lv .fo-mini .fo-vt{font-size:16.5px;line-height:23px}
+.lv .fo-mini .fo-tab{margin:4px 0 0;overflow:hidden}
+.lv .fo-mini table{border-collapse:separate;border-spacing:0;width:100%}
+.lv .fo-mini th,.lv .fo-mini td{padding:3px 6px;text-align:left;font-weight:500;border-top:1px solid var(--linha);font-size:15px;line-height:20px}
+.lv .fo-mini td{font:600 18px/24px var(--lv-mao);color:var(--cad-tinta);white-space:nowrap}
+.lv .fo-mini .fo-txt td{font:500 15px/20px var(--fonte);color:var(--tinta);white-space:normal}
+.lv .fo-mini tr:first-child>*{border-top:0}
+/* "Assistir": o exemplo se resolve na página, um passo de cada vez (motor da resolução das questões) */
+.lv .fo-ex-t{display:flex;align-items:center;justify-content:space-between}
+.lv .fo-ex{position:relative;--cad-papel:var(--folha)}
+.lv .fo-tk{display:inline-block;position:relative;white-space:pre}
+.lv .fo-fr.fo-tk{display:inline-flex;font-size:inherit;line-height:1;margin:0 .14em;text-align:inherit}
+.lv .fo-tocando .fo-fr>i{position:relative}
+.lv .fo-tocando .fo-fr>i:last-child{border-top-color:var(--cad-tinta)}
+.lv .fo-ex .ra-fantasma{background:none;box-shadow:none}
+/* tocador do exemplo: a solução fica na tela; o passo que ainda não tocou espera em tom claro */
+.lv .fo-toc{display:flex;align-items:center;gap:4px;margin-right:-14px}
+.lv .fo-toc button{border:0;background:none;height:30px;border-radius:8px;font:600 17px/24px var(--fonte);color:var(--lv-p);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 8px;white-space:nowrap}
+.lv .fo-toc .ic{flex:none}
+.lv .fo-toc .fo-toc-bt svg[width="14"]{fill:currentColor}
+.lv .fo-toc .fo-toc-ic{width:30px;padding:0}
+.lv .fo-toc .fo-toc-tudo{color:var(--lapis);font-weight:500;font-size:16px;margin-right:8px}
+.lv .fo-toc button:hover:not([aria-disabled=true]){background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-toc button[aria-disabled=true]{opacity:.35;cursor:default}
+.lv .fo-toc button:focus-visible,.lv .fo-num:focus-visible{outline:2px solid var(--lv-p);outline-offset:1px}
+.lv .fo-ex li>.fo-num{border:0;padding:0;width:24px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p);cursor:pointer;display:grid;place-items:center}
+.lv .fo-num>*{grid-area:1/1}.lv .fo-num>b{font:800 15px/24px var(--titulo)}
+.lv .fo-num>svg{fill:currentColor;opacity:0}
+.lv .fo-num:hover{background:var(--lv-p);color:var(--folha)}
+.lv .fo-num:hover>b{opacity:0}.lv .fo-num:hover>svg{opacity:1}
+.lv .fo-tocando li>*{transition:opacity .25s}
+/* a frase do passo que vem ainda se lê (contraste 4,5); a conta fica mais apagada */
+.lv .fo-tocando li.fo-vem>span{opacity:.6}
+.lv .fo-tocando li.fo-vem>:not(span){opacity:.55}
+
+/* A regra em tabela é a maior letra da folha depois do título; o nome da linha fica mais leve */
+.lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt) tbody td{font-size:var(--rg,30px);padding-inline:8px}
+.lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt) tr.fo-alta td{font-size:var(--rga,33px)}
+.lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt):not(.fo-rg-min) tbody td{font-weight:700}
+.lv .fo-fich .fo-regra.fo-quadro tbody th{font:600 18px/29px var(--fonte)}
+/* a última linha não encosta na borda de baixo; a figura fica no mesmo lugar */
+.lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt):not(:has(.fo-n)){padding-bottom:7px;margin-bottom:-2px}
+.lv .fo-fich .fo-regra.fo-quadro.fo-txt tbody td{font-size:var(--rg,21px)}
+.lv .fo-fich .fo-regra.fo-quadro.fo-txt:not(.fo-rg-min) tbody td{font-weight:500}
+
+/* ---------- a figura em que a matemática acontece (ui/revisao-livro/folha/FiguraCena.tsx) ----------
+   No pé da figura, uma pauta: a frase do momento, na letra do texto, e o "Assistir de novo" (‹ e ›, com "reduzir movimento"). */
+.lv .fo-cena{width:100%;position:relative}
+.lv .fo-cena>svg{user-select:none;-webkit-user-select:none}
+.lv .fo-cena>svg:focus{outline:0}
+.lv .fo-cena>svg:focus-visible{outline:2px solid var(--tinta);outline-offset:-2px;border-radius:12px}
+.lv .fo-cena-pe{display:flex;align-items:center;gap:4px;height:30px;padding:0 72px 0 44px}
+.lv .fo-folha .fo-cena-pe p{flex:1;min-width:0;margin:0 12px 0 0;font:400 18px/30px var(--fonte);color:var(--tinta);white-space:nowrap}
+.lv .fo-cena-pe button{flex:none;height:30px;padding:0;border:0;background:none;color:var(--lv-p);cursor:pointer}
+.lv .fo-cena-pe button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:4px}
+/* o único botão da cena: escrito, sem fundo, como o "Assistir" do exemplo (não tem pausa: dono, 29/12/2026) */
+.lv .fo-cena-de{display:inline-flex;align-items:center;gap:6px;font:600 17px/30px var(--fonte);white-space:nowrap}
+.lv .fo-cena-de:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-cena-de svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv .fo-cena-de .gira{animation:fo-volta .5s cubic-bezier(.3,.6,.3,1)}
+@keyframes fo-volta{from{transform:rotate(-360deg)}}
+/* com "reduzir movimento", as setas mostram cada momento parado */
+/* no círculo claro dos números dos passos, para se achar de longe; a que não anda fica só com o contorno */
+.lv .fo-cena-pe .fo-cena-seta{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha))}
+.lv .fo-cena-pe .fo-cena-seta:hover:not([aria-disabled=true]){background:color-mix(in srgb,var(--lv-p) 24%,var(--folha))}
+.lv .fo-cena-pe .fo-cena-seta[aria-disabled=true]{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lv-p) 30%,var(--folha));color:color-mix(in srgb,var(--lv-p) 60%,var(--folha));cursor:default}
+/* conta à mão dentro do desenho; o resultado (t-f) mais forte, na cor da matéria */
+.lv .fo-figura .f-mao{font:600 28px var(--lv-mao);fill:var(--cad-tinta);paint-order:stroke;stroke:var(--folha);stroke-width:7px;stroke-linejoin:round}
+.lv .fo-figura .f-mao.t-f{font-weight:700;fill:var(--lv-p)}
+.lv .fo-figura .f-mao.t-cos{fill:var(--lv-cos)}
+.lv .fo-figura .f-mao.t-sen{fill:var(--lv-sen)}
+.lv .fo-figura .f-mao.t-l{fill:var(--lapis)}
+.lv .fo-figura .f-mao.t-semh{stroke:none}
+/* a água das cenas ilustradas: as cores das peças (ilustracoes/cenas), iguais nos dois temas, como uma ilustração */
+.lv .fo-figura .f-ag1{fill:#91CCEF}
+.lv .fo-figura .f-ag2{fill:#74BDE6}
+.lv .fo-figura .f-ag3{fill:#CBE6F9}
+.lv .fo-figura .f-ag4{fill:#A9DAF5}
+.lv .fo-figura .f-agj{fill:#A3DBF6}
+.lv .fo-figura .f-agc,.lv .fo-figura .f-agl{stroke:#3A2C24;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.lv .fo-figura .f-agl{fill:none}
+.lv .fo-figura .f-agb{stroke:#D3EEFB;stroke-width:1.9;stroke-linecap:round}
+/* a frase dentro do desenho (figuras/nota.mjs) */
+.lv .fo-figura .f-nota{font-weight:700;fill:var(--tinta)}
+.lv .fo-figura .f-traco{fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* a peça da vez: o mesmo tom, mais forte (por cima da peça, com a opacidade da luz); o lado de dentro de uma face */
+.lv .fo-figura .f-vez{fill:color-mix(in srgb,var(--lv-p) 28%,var(--folha))}
+.lv .fo-figura .f-vez-c{fill:color-mix(in srgb,var(--lv-cos) 28%,var(--folha))}
+.lv .fo-figura .f-dentro{fill:color-mix(in srgb,var(--lv-p) 5%,var(--folha))}
+
+/* ---------- o verde da marca no caderno (dono, 30/12/2026: Aprovo com "Pequenos espaços") ----------
+   Riscado à mão em dois lugares só: um risco de giz embaixo do título e o traço de quem confere embaixo da resposta do exemplo.
+   As marcas são máscaras: um risco curto no título (.fo-tit::after) e três traços de resposta. Nunca na figura, na fórmula nem nos números dos passos. */
+.lv{
+  --giz-faixa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' width='240' height='16' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-4%25' y='-30%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .12' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 -1.5' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23g)' d='M4 2.6L237 1.4Q238.6 8 236.4 14.2L2.6 14.8Q1.4 8 4 2.6Z'/%3E%3C/svg%3E");
+  --giz-r1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='9' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.6C36 3 80 3.2 115 3.4C118 4.4 84 7.4 30 10.6' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-r2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='8' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='12' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6C40 6.4 78 4.6 116 2.6C119 3.4 88 8.8 48 10.8' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-r3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='15' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.6C34 5.4 82 5 114 4.2C118 5.2 78 8 22 10.8' stroke-width='3.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+.lv{--lv-marca:var(--lv-lima)}
+[data-theme=dark] .lv{--lv-marca:color-mix(in srgb,var(--lv-lima) 60%,var(--folha))} /* a faixa fica abaixo do contraste da cursiva (5,9) */
+/* O TÍTULO DA PÁGINA, em duas linhas e duas letras (folha/titulo.ts põe tamanho, linha e enfeite). --sr, --br: a reta e onde ela assenta;
+   --sc, --bc: a cursiva; --sl: a palavra de ligação; --fx, --fy, --fw: o risco. 0,969 e 0,92: do alto da caixa até a base da letra */
+.lv .fo-folha h1.fo-tit{flex:none;margin:0;top:0;isolation:isolate;line-height:1;letter-spacing:0;white-space:nowrap}
+.lv .fo-tit>span{position:absolute;left:0;width:max-content}
+.lv .fo-tit>.fo-tr{font:800 var(--sr)/1.21 var(--titulo);letter-spacing:-.03em;color:var(--tinta);top:calc(var(--br) - .969*1em)}
+.lv .fo-tit>.fo-tc{font:700 var(--sc)/1.2 var(--escrita);color:var(--lv-p);top:calc(var(--bc) - .92*1em)}
+.lv .fo-tit .fo-tl{font:800 var(--sl)/1 var(--titulo);letter-spacing:-.02em;color:var(--tinta);margin-right:-.2em}
+.lv .fo-tit .fo-tl:not(:first-child){margin-left:.14em}
+.lv .fo-tit .fo-ti{letter-spacing:.07em}
+/* a conta grande de um desenho (M06.3) nunca passa do título */
+.lv .fo-curta{--conta:.8}
+/* um risco só, curto, embaixo do fim da cursiva */
+.lv .fo-tit::after{content:"";position:absolute;z-index:-1;left:var(--fx);top:var(--fy);width:var(--fw);height:7px;background:var(--lv-marca);-webkit-mask:var(--giz-faixa) 0 0/100% 100% no-repeat;mask:var(--giz-faixa) 0 0/100% 100% no-repeat}
+/* a resposta do exemplo: o traço de quem confere, que vai e volta */
+.lv .fo-ex u.fo-r,.lv .fo-ex u.fo-r:has(.fo-fr){position:relative;isolation:isolate;background:none;border-radius:0;padding:0 3px;margin:0 0 0 1px}
+.lv .fo-ex u.fo-r::after{content:"";position:absolute;z-index:-1;left:-3px;right:-6px;bottom:-9px;height:13px;background:var(--lv-lima);-webkit-mask:var(--giz-r1) 0 0/100% 100% no-repeat;mask:var(--giz-r1) 0 0/100% 100% no-repeat}
+.lv .fo-ex li:nth-child(3n+2) u.fo-r::after{-webkit-mask-image:var(--giz-r2);mask-image:var(--giz-r2)}
+.lv .fo-ex li:nth-child(3n) u.fo-r::after{-webkit-mask-image:var(--giz-r3);mask-image:var(--giz-r3)}
+.lv .fo-ex u.fo-r:has(.fo-fr)::after{left:-6px;right:-12px;bottom:-8px;height:10px}
+/* a resposta que é uma matriz: a caixa do exemplo termina logo abaixo do colchete, então ela sobe um pouco e o traço vai mais fino */
+.lv .fo-ex u.fo-r:has(.fo-mz)::after{bottom:-6px;height:9px}
+/* a conta da última linha com duas pautas: o traço não encosta na borda da caixa */
+/* no "Assistir", o traço é riscado quando a resposta chega */
+.lv .fo-tocando u.fo-r::after{clip-path:inset(0 100% 0 0)}
+.lv .fo-tocando u.fo-r.fo-acesa::after{clip-path:inset(0 0 0 0);transition:clip-path .35s}
+
+/* a parte que se guarda, marcada na folha com [f:…]: só cresce em `.fo-prio` */
+.lv .fo-folha b.fo-f{font-weight:inherit}
+/* ---------- O QUE IMPORTA É MAIOR (rev-prioridade-caderno; dono, 30/12/2026). A moldura do caderno não muda. Cinco tamanhos, em px da folha
+   (na tela, em 1440 × 900, vezes 0,8): 1 guardar 54 (à mão; em letra de forma, 35 e em negrito, que tem o mesmo corpo) · 2 fazer 35 à mão e 26 ·
+   3 achar 35 · 4 entender 21 · 5 rótulo 16. ---------- */
+/* A LETRA DAS EXPLICAÇÕES (rev-letra-explicacao, Aprovo do dono em 30/12/2026): letra de livro impresso (TeX Gyre Schola), na tinta do texto, nunca cinza.
+   Os ajustes estão nos arquivos (docs/revisao/mat/cenas/referencias/letra/faz_letras.py) e na altura (size-adjust): o "x" tem a mesma altura de antes */
+@font-face{font-family:'Livro Escolar';font-weight:400 500;font-display:swap;size-adjust:97%;ascent-override:105.7%;descent-override:23.2%;line-gap-override:0%;src:url('../assets/fontes/livro-escolar-comum.woff2') format('woff2')}
+@font-face{font-family:'Livro Escolar';font-weight:600 900;font-display:swap;size-adjust:97%;ascent-override:105.7%;descent-override:23.2%;line-gap-override:0%;src:url('../assets/fontes/livro-escolar-forte.woff2') format('woff2')}
+.lv .fo-prio{--letra:'Livro Escolar'}
+.lv .fo-prio{--fonte:var(--letra),'Inter Tight Grego','Inter Tight Sinais','Noto Sinais',serif;font-family:var(--fonte)}
+.lv .fo-prio .fo-regra .fo-n,.lv .fo-prio thead th,.lv .fo-prio .fo-bt-2,.lv .fo-prio .fo-toc .fo-toc-tudo,.lv .fo-prio .fo-vl,.lv .fo-prio .fo-vesp a,.lv .fo-prio .fo-grade>.fo-e-outra .fo-conta{color:var(--tinta)}
+.lv .fo-prio .fo-figura .f-t.t-l,.lv .fo-prio .fo-figura .f-mao.t-l{fill:var(--tinta)}
+.lv .fo-prio .fo-figura text{--lapis:var(--tinta)}
+.lv .fo-prio .fo-figura .f-t.t-m{font-family:var(--fonte)}
+.lv .fo-prio .fo-bt-2{font-weight:400}
+.lv .fo-prio{--p1:54px;--p2m:35px;--p2:26px;--p3:35px;--p4:21px;--p5:max(16px,calc(13px/var(--k)))}
+.lv .fo-prio{left:calc(32px/var(--m));top:calc(28px/var(--m))}
+.lv .fo-prio .fo-capa{left:calc(-9px/var(--m));top:calc(-8px/var(--m));width:calc(2*var(--Wf) + 1px + 18px/var(--m));height:calc(var(--H) + 17px/var(--m));border-width:calc(1px/var(--m));border-radius:calc(11px/var(--m))}
+.lv .fo-prio .fo-esq{padding-left:calc(44px/var(--m));padding-right:calc(72px/var(--m))}
+.lv .fo-prio .fo-dir{padding-left:calc(72px/var(--m));padding-right:calc(44px/var(--m))}
+.lv .fo-prio .fo-divs{zoom:calc(1/var(--m));left:calc((2*var(--Wf) + 11px)*var(--m));top:14px;bottom:14px}
+.lv .fo-prio h2{font-size:var(--p4);letter-spacing:-.008em}
+.lv .fo-prio p,.lv .fo-prio .fo-cuid,.lv .fo-prio .fo-ex li>span,.lv .fo-prio .fo-regra .fo-n{font-size:var(--p4)}
+.lv .fo-prio .fo-ex li>span{line-height:25px}
+.lv .fo-prio thead th{font-size:var(--p5)}
+/* 1. a regra */
+.lv .fo-prio .fo-regra .fo-t{font-size:35px;line-height:45px;letter-spacing:-.028em}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta) .fo-g{font-size:var(--p1);height:60px;line-height:60px;top:0}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta),.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta){margin-top:30px}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta)::before,.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta)::before{inset:-10px 0 -9px}
+.lv .fo-prio .fo-regra.fo-mao.fo-alta .fo-g{font-size:46px}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro tbody th{font:600 var(--p4)/30px var(--fonte);letter-spacing:0}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td{font-size:min(var(--rt,33px),33px)}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro:not(.fo-txt) tbody td{font-size:var(--rt,48px)}
+/* as fórmulas da mesma tabela têm o mesmo tamanho, com fração ou sem */
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro:not(.fo-txt):has(tr.fo-alta) tbody td:not(.fo-fala){font-size:min(48px,var(--rt,48px))}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td.fo-fala.fo-fala{font:400 var(--p4)/30px var(--fonte);color:var(--tinta)}
+/* janela baixa: a linha da regra ocupa uma pauta e meia */
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-dobro:not(:has(.fo-alta)):not(.fo-txt) tbody td:not(.fo-fala){font-size:min(44px,var(--rt,44px))}
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-txt.fo-nome tbody th,.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-txt b.fo-f{font-size:min(32px,var(--rt,32px))}
+/* tabela de frases: o apoio em letra comum, e a parte que se guarda em cima dele, maior */
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody td{font:400 var(--p4)/30px var(--fonte)}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{font:700 min(35px,var(--rt,35px))/30px var(--titulo);letter-spacing:-.026em}
+.lv .fo-fich.fo-prio .fo-regra.fo-txt b.fo-f{font:700 min(35px,var(--rt,35px))/30px var(--titulo);letter-spacing:-.026em;margin-right:.1em}
+/* a frase que se guarda numa linha e a explicação dela embaixo */
+/* 1. a resposta */
+.lv .fo-prio .fo-conta{font-size:var(--p2m);line-height:36px}
+.lv .fo-prio .fo-ex u.fo-r{font-size:var(--p1);font-weight:700;line-height:1;margin-block:-12px}
+.lv .fo-prio .fo-ex u.fo-r:has(.fo-fr){font-size:48px;margin-block:-4px}
+.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r{font-size:46px;margin-block:-6px}
+/* 2. a pergunta e o erro que derruba */
+.lv .fo-prio .fo-ex .fo-q{font-size:var(--p2)}
+.lv .fo-prio .fo-cuid b.fo-f{font:700 var(--p2)/30px var(--fonte);color:var(--tinta);margin-right:.08em}
+/* duas respostas no mesmo passo, ou resposta em fração ou matriz: cada uma com o seu espaço, e o risco verde não encosta na de baixo */
+.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:44px}
+.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r{font-size:42px;margin-block:0}
+.lv .fo-prio .fo-ex u.fo-r:has(.fo-fr){font-size:42px;margin-block:3px 7px}
+.lv .fo-prio .fo-ex u.fo-r:has(.fo-mz){font-size:40px;margin-block:8px 12px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-ex u.fo-r:has(.fo-fr),.lv .fo-prio .fo-dir.fo-cheia .fo-ex .fo-conta:has(br) u.fo-r{font-size:36px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:38px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-ex u.fo-r:has(.fo-fr){margin-block:0 3px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-ex u.fo-r:has(.fo-mz){font-size:33px;margin-block:2px 6px}
+/* a conta das tabelas da direita e a fração no meio da frase */
+.lv .fo-prio .fo-tab:not(.fo-txt) tbody td{font-size:27.5px}
+.lv .fo-prio .fo-tab:not(.fo-txt) tr.fo-alta td{font-size:34px}
+.lv .fo-prio .fo-tab:not(.fo-txt) tr.fo-alta td:has(.fo-mz){font-size:29px}
+.lv .fo-prio .fo-linha-conta{font-size:38px}
+.lv .fo-prio .fo-cena-pe .fo-cena-de{min-height:calc(24.5px/var(--k))}
+/* o Confira e a folha de véspera: a conta de cada alternativa e a regra levada são maiores que a explicação */
+.lv .fo-prio .fo-grade .fo-conta{font-size:30px}
+.lv .fo-prio .fo-grade.fo-cheia .fo-conta{font-size:29px}
+.lv .fo-prio .fo-vesp .fo-vt{font-size:var(--p2)}
+/* p, q, g e y em cima da fração: a perna da letra não atravessa o traço */
+.lv .fo-prio .fo-regra .fo-g .fo-perna>i:first-child{padding-bottom:.16em}
+.lv .fo-prio .fo-tab .fo-linha-conta:not(:has(.fo-fr,.fo-mz)){line-height:60px}
+.lv .fo-prio .fo-linha-conta:has(.fo-fr,.fo-mz){font-size:32px}
+.lv .fo-prio.fo-prio p .fo-fr,.lv .fo-prio.fo-prio .fo-ex li>span .fo-fr,.lv .fo-prio.fo-prio .fo-cuid .fo-fr,.lv .fo-prio.fo-prio .fo-n .fo-fr{font-size:1.02em}
+/* o texto dos passos usa a largura que a conta deixa */
+.lv .fo-prio .fo-ex ol{grid-template-columns:26px minmax(226px,330px) minmax(max-content,1fr)}
+/* folha que não cabe na janela baixa (Caderno.tsx): a conta do exemplo desce um ponto, ainda bem acima do texto */
+.lv .fo-prio .fo-dir.fo-cheia{--p2m:31px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-conta{line-height:32px}
+.lv .fo-prio .fo-dir.fo-cheia .fo-ex u.fo-r{font-size:44px}
+/* regra à mão de 5 linhas ou mais: uma linha não encosta na outra */
+/* regra de 5 linhas ou mais, na janela baixa */
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-txt:not(.fo-dobro) b.fo-f{font-size:min(28px,var(--rt,28px))}
+/* regra com fração na janela baixa: linha de duas pautas e meia */
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-dobro:not(.fo-txt):has(tr.fo-alta) tbody td:not(.fo-fala){font-size:min(41px,var(--rt,41px))}
+/* janela baixa: a pergunta e o erro um pouco menores, ainda acima do apoio */
+.lv .fo-prio.fo-curta{--p2:24px}
+.lv .fo-prio .fo-cuid b.fo-f .fo-fr{font-size:.82em}
+/* o nome da linha é do apoio: a mesma letra; a conta não encosta na borda da caixa */
+.lv .fo-prio .fo-tab tbody th{font:600 19px/29px var(--fonte)}
+.lv .fo-prio .fo-regra.fo-quadro tbody td:last-child{padding-right:14px}
+/* LETRA MIÚDA (31/12/2026). O expoente e o índice continuam com 62% da letra (dono, 27/11/2026); onde eles ficariam menores que os do texto
+   normal da página (10,5 px na tela, e 9,2 na folha baixa), quem cresce é o número inteiro, base e expoente juntos. Tudo na tela, já com o zoom:
+   --pt = a letra de quem tem expoente ou índice; --pf = número da fração e nome do desenho; --pe = fração dentro de fração */
+.lv .fo-prio{--pe:10.5px;--pf:12px;--pt:16.95px}
+.lv .fo-prio.fo-curta{--pe:9.2px;--pf:11px;--pt:14.85px}
+.lv .fo-prio .fo-nw:has(sup,sub){font-size:max(1em,calc(var(--pt)/var(--k)));line-height:1}
+.lv .fo-prio .fo-fr>i{font-size:max(.78em,calc(var(--pf)/var(--k)))}
+.lv .fo-prio .fo-fr:has(sup,sub)>i{font-size:max(.78em,calc(var(--pt)/var(--k)))}
+.lv .fo-prio .fo-grade>button>i,.lv .fo-prio .fo-vesp a>i{font-size:max(14px,calc(var(--pf)/var(--k)))}
+.lv .fo-prio :is(.fo-fr,sup,sub) .fo-fr>i{font-size:max(.78em,calc(var(--pe)/var(--k)))}
+/* na frase, essa fração é mais apertada por dentro, para não encostar na linha de cima */
+.lv .fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub){margin-block:-12px}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i{line-height:.8;padding-block:0 .07em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:first-child:has(sub){padding-bottom:.2em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr.fo-perna:has(sup,sub)>i:first-child{padding-bottom:.18em}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:last-child{padding-block:.1em 0}
+.lv .fo-prio.fo-prio :is(p,.fo-q,li>span,.fo-cuid,.fo-n) .fo-fr:has(sup,sub)>i:last-child:has(sup){padding-top:.16em}
+/* o índice não encosta no traço da fração, nem o expoente no traço da raiz */
+.lv .fo-prio .fo-fr>i:first-child:has(sub){padding-bottom:.18em}
+.lv .fo-prio .fo-rz-x{padding-right:.2em}
+.lv .fo-prio .fo-figura .f-t:has(tspan:is([font-size],[style*="font-size"]):not([style*="1.32em"])){font-size:min(21px,calc(17px*var(--ff)))}
+/* 5. os nomes do desenho: o mesmo tamanho na tela, seja qual for a figura */
+.lv .fo-prio .fo-figura .f-t{font-size:max(min(18px,calc(13.2px*var(--ff))),calc(var(--pf)*var(--ff)))}
+.lv .fo-prio .fo-figura .f-t.t-m{font-size:min(21px,calc(17px*var(--ff)))}
+/* conta com raiz desenhada: a letra fica do tamanho em que a raiz foi medida; e o índice não apaga a letra ao lado */
+.lv .fo-prio .fo-figura .f-t.t-raiz{font-size:18px}
+.lv .fo-prio .fo-figura .f-t.t-m.t-raiz{font-size:21px}
+.lv .fo-prio .fo-figura .f-t tspan[dy]{stroke:none}
+.lv .fo-prio .fo-ex li>i{font-size:var(--p5)}
+/* o botão leva adiante, mas não ensina: calmo, para não vencer a regra */
+.lv .fo-prio .fo-bt-ir{height:46px;padding:0 20px;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p);font-size:var(--p4)}
+.lv .fo-prio .fo-bt-ir:hover{background:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
+.lv .fo-prio .fo-bt-2,.lv .fo-prio .fo-toc button{font-size:max(16px,calc(13.5px/var(--k)))}
+
+/* ---------- A PAUTA MANDA (folha-caderno; cadernos de verdade em docs/revisao/mat/referencias-caderno/LEIA.md). Uma unidade só, a linha de 30:
+   todo texto, passo, conta e tabela ocupa linhas inteiras, a fração ocupa duas com o traço em cima da pauta, e pauta.ts assenta a base de cada um.
+   As caixas são pintadas por cima da pauta, com cor que deixa a linha aparecer, como marcador no papel. Nenhuma letra muda de tamanho. ---------- */
+.lv .fo-prio :is(.fo-q,.fo-conta,.fo-g,.fo-t,.fo-n,.fo-cel,.fo-cuid,h2,p),.lv .fo-prio .fo-ex li>span{position:relative}
+/* as caixas fecham em volta da tinta (--cima e --baixo, pauta.ts), com o mesmo respiro em cima e embaixo */
+.lv .fo-prio :is(.fo-regra,.fo-regra.fo-quadro,.fo-tab,.fo-ex,.fo-cuid){background:none;box-shadow:none;position:relative}
+.lv .fo-prio.fo-prio :is(.fo-regra,.fo-regra.fo-mao:has(.fo-n),.fo-regra.fo-quadro,.fo-tab,.fo-ex,.fo-cuid)::before{content:"";position:absolute;inset:var(--cima,-8px) 0 var(--baixo,-8px);border-radius:12px;pointer-events:none}
+.lv .fo-prio.fo-prio .fo-regra.fo-regra::before{background:color-mix(in srgb,var(--lv-p) 10%,transparent)}
+.lv .fo-prio.fo-prio .fo-cuid::before{background:color-mix(in srgb,var(--errado) 9%,transparent)}
+.lv .fo-prio.fo-prio .fo-tab::before{border:1.5px solid var(--borda2)}
+.lv .fo-prio.fo-prio .fo-ex::before{border:1.5px solid color-mix(in srgb,var(--lv-p) 26%,transparent)}
+/* o exemplo: uma linha vazia antes da caixa, uma depois do enunciado e uma entre os passos; folha cheia se aperta (pauta.ts, reparte) */
+.lv .fo-prio .fo-ex{margin:30px -14px 0}
+.lv .fo-prio .fo-ex .fo-q{padding:0;min-height:0;line-height:30px;margin-bottom:30px}
+.lv .fo-prio .fo-ex ol{row-gap:30px}
+/* folha cheia demais: o subtítulo entra na linha do texto, como num livro */
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>:is(h2,h2+p){display:inline}
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>h2{line-height:0}
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>h2::after{content:".";margin-right:.5em}
+.lv .fo-prio .fo-ex li{height:auto;align-items:start;box-shadow:none}
+.lv .fo-prio .fo-ex li>i,.lv .fo-prio .fo-ex li>.fo-num{margin-top:2px}
+.lv .fo-prio .fo-ex li>span,.lv .fo-prio .fo-conta,.lv .fo-prio .fo-dir.fo-cheia .fo-conta,.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r),.lv .fo-prio .fo-dir.fo-cheia .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:30px}
+/* folha cheia: o exemplo é um cartão colado por cima da pauta, com linhas dele e o mesmo espaço entre os passos (--ge; pauta.ts, reparte) */
+.lv .fo-prio.fo-prio .fo-colado .fo-ex::before{background:var(--folha)}
+.lv .fo-prio .fo-colado .fo-ex ol{position:relative;row-gap:var(--ge)}
+.lv .fo-prio .fo-colado .fo-ex .fo-q{margin-bottom:var(--ge);line-height:27px}
+.lv .fo-prio .fo-colado .fo-ex li{height:auto!important;align-items:baseline}
+.lv .fo-prio .fo-colado .fo-ex li>span{line-height:25px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta{line-height:34px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta:has(br):has(.fo-rz){line-height:39px}
+.lv .fo-prio .fo-colado.fo-junto .fo-ex .fo-conta{line-height:31px}
+.lv .fo-prio .fo-colado.fo-junto .fo-ex li>span{line-height:24px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:40px}
+.lv .fo-prio .fo-colado.fo-junto .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:36px}
+.lv .fo-prio .fo-colado .fo-ex .fo-pula{height:32px}
+.lv .fo-prio .fo-rente .fo-ex{margin-top:10px}
+.lv .fo-prio .fo-colado.fo-rente .fo-ex .fo-conta{line-height:30px}
+.lv .fo-prio .fo-colado.fo-rente .fo-ex li>span{line-height:23px}
+/* no cartão a linha do motivo é mais baixa: a fração abre o lugar dela e não encosta na frase de cima */
+.lv .fo-prio.fo-prio .fo-colado .fo-ex li>span .fo-fr{margin-block:3px -5px}
+.lv .fo-prio .fo-pe>*{translate:0 var(--desce,0px)}
+.lv .fo-prio.fo-prio .fo-ex u.fo-r.fo-r,.lv .fo-prio.fo-prio .fo-dir .fo-ex u.fo-r.fo-r:is(:has(.fo-fr),:has(.fo-mz)){line-height:30px;margin-block:0;vertical-align:baseline}
+/* a letra maior não empurra a linha: a resposta e a parte que se guarda sobem pela linha de cima, que está vazia */
+.lv .fo-prio.fo-prio .fo-ex u.fo-r.fo-r:not(:has(.fo-fr,.fo-mz)){display:inline;line-height:0}
+.lv .fo-prio.fo-prio.fo-fich .fo-folha b.fo-f.fo-f{line-height:0}
+.lv .fo-prio :is(.fo-conta,.fo-g,.fo-cel) .fo-rz{margin-block:-8px}
+/* o risco verde logo abaixo da base da resposta, no tamanho que ela tiver */
+.lv .fo-prio.fo-prio .fo-ex u.fo-r.fo-r:not(:has(.fo-fr,.fo-mz))::after{bottom:calc(.3em - 16px)}
+/* a matriz: uma linha da pauta para cada linha dela */
+.lv .fo-prio :is(.fo-conta,.fo-g,td .fo-cel) .fo-mz{line-height:30px;top:0}
+/* a fração da conta: duas linhas, o traço entre elas */
+.lv .fo-prio :is(.fo-conta,.fo-regra .fo-g,td .fo-cel) .fo-fr:not(.fo-fr .fo-fr,sup .fo-fr,sub .fo-fr){top:0;vertical-align:middle;line-height:30px}
+.lv .fo-prio :is(.fo-conta,.fo-regra .fo-g,td .fo-cel) .fo-fr:not(.fo-fr .fo-fr,sup .fo-fr,sub .fo-fr)>i{min-height:30px;line-height:30px;padding-block:0;box-sizing:border-box}
+/* na regra a letra é maior que a linha: o de cima e o de baixo se afastam do traço */
+.lv .fo-prio .fo-regra .fo-g .fo-fr:not(.fo-fr .fo-fr)>i:first-of-type{position:relative;top:-.06em}
+.lv .fo-prio .fo-regra .fo-g .fo-fr:not(.fo-fr .fo-fr):is(.fo-perna,:has(>i:first-of-type sub))>i:first-of-type{top:-.2em;padding-bottom:0}
+.lv .fo-prio .fo-regra .fo-g .fo-fr:not(.fo-fr .fo-fr)>i:last-of-type{padding-top:.12em}
+.lv .fo-prio .fo-regra.fo-dobro td .fo-cel .fo-fr:not(.fo-fr .fo-fr)>i:first-of-type{position:relative;top:-.1em}
+.lv .fo-prio .fo-regra.fo-dobro td .fo-cel .fo-fr:not(.fo-fr .fo-fr)>i:last-of-type{position:relative;top:.1em}
+/* as tabelas: a linha escrita em cima do fio */
+/* o fio de cima é sombra: a borda somava um pixel em cada linha, e a tabela comprida saía da pauta */
+.lv .fo-prio .fo-folha :is(th,td){height:30px;line-height:30px;vertical-align:top;border-top:0!important}
+.lv .fo-prio .fo-folha tr+tr>*,.lv .fo-prio .fo-folha thead+tbody tr:first-child>*{box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-prio .fo-folha tr.fo-alta>*{height:60px}
+.lv .fo-prio .fo-cel{display:block;line-height:30px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-folga tbody tr+tr>*{padding-top:30px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-cab tbody tr:first-child>*{padding-top:30px}
+/* folha cheia: a tabela é um cartão colado por cima da pauta, com linhas dela, todas iguais (pauta.ts, cartao) */
+.lv .fo-prio.fo-prio .fo-regra.fo-quadro.fo-justa::before{background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa table{position:relative}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody :is(th,td){height:var(--la);padding-block:0;vertical-align:middle}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody td:has(.fo-fr,.fo-mz){padding-block:3px}
+/* linha com a regra e uma frase embaixo: a frase fica perto da regra dela, e o respiro vai para entre as linhas */
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody .fo-cel:has(>br){line-height:25px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr:has(.fo-cel>br)>*{height:calc(var(--la) + 14px)}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa td .fo-cel .fo-fr:not(.fo-fr .fo-fr,sup .fo-fr,sub .fo-fr)>i{min-height:25px;line-height:25px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr>*{box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa:not(:has(thead)) tbody tr:first-child>*{box-shadow:none}
+.lv .fo-prio .fo-regra .fo-t{line-height:30px}
+.lv .fo-prio .fo-regra.fo-aberta .fo-t{line-height:60px;margin-top:-30px;text-wrap:balance}
+.lv .fo-prio .fo-regra.fo-nota .fo-n{margin-top:30px}
+.lv .fo-pula{display:inline-block;width:0;height:52px}
+.lv .fo-prio .fo-regra.fo-mao.fo-alta .fo-g{top:0;line-height:30px}
+/* o nome do desenho: só um fio de papel em volta, para a pauta passar por trás dele */
+.lv .fo-prio .fo-figura .f-t{stroke-width:3px}
+/* número pequeno de uma cena (M14.1): a cena pode diminuir, ele não passa do mínimo */
+.lv .fo-prio .fo-figura .f-t[style*="font-size:14.4px"]{font-size:max(14.4px,calc(var(--pf)*var(--ff)))!important}
+/* o nome em cima de uma linha do desenho: a linha abre um vão para ele */
+.lv .fo-prio .fo-figura .f-t.t-corta{stroke-width:7px}
+

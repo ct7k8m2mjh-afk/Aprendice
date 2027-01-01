@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=Ig5Gc3Qf7kM | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 #  Renato Palmeira
 
+> Nota de 22/12/2026: em 1808 o Brasil ainda era dividido em capitanias, que só viraram províncias em 1821; o que já tinha acabado eram as capitanias hereditárias (período pombalino). A letra B não pode ser eliminada por "não haver mais capitanias": o texto da questão (ENEM 2025, questão 83, gabarito D) fala em legitimar e sustentar o novo império na América, e não em levar normas às capitanias.
+
 - Canal: Plataforma Memorize 
 - Link: https://www.youtube.com/watch?v=Ig5Gc3Qf7kM
 - Duração: 6 min

@@ -1,0 +1,396 @@
+{
+ "_sobre": "Lente de fatos de novo (16/12/2026), outro agente, sobre q3-didatica.json: só os cartões com mudou = true ou com alerta_fato. Regra: nenhuma resposta em quase pode estar certa; nenhuma forma em aceita_nova pode estar errada; nos alertas, a resposta certa que estava fora das listas entra em aceita só se, testada, não deixa passar resposta errada. Cada lista testada no corretor do working tree (app/src/logica/correcao.ts + grafia.ts) com os 60 cartões da matéria (393 respostas de prova, certas e erradas): todo verso e toda forma aceita dos 20 cartões dá certo, todo quase dá quase, e o verso de nenhum outro cartão muda de veredito. grafia.test.ts (24 testes) passa com o final.json novo. final.json foi regravado com 'quase' e com aceita = aceita anterior + aceita_nova final (sem repetir); o anterior ficou em final-sem-quase.json.",
+ "pendencias_do_corretor": [
+  "Números: a correção difusa só lê o número. Passam por CERTO, com as listas antigas e sem quase: fis-d052 '3,6·10^6 kJ', '3,6·10^6 Wh', '3,6 x 10^6 W'; fis-d053 '2,5 Wh', '2,5 MWh', '2,5 kVA', '2,5 kW/h'. A resposta numérica precisa comparar valor e unidade.",
+  "Respostas certas com outra unidade ou prefixo (3,6 MJ, 3600 kJ, 2500 Wh, 10 kcal, calor em J) continuam dando ERRADO: só podem entrar numa lista conferida por igualdade exata, que o corretor ainda não tem.",
+  "Resposta composta: 'aumenta até ficar constante' / 'fica constante e depois aumenta' (fis-d031) e 'tráfico de drogas' (his-d015) passam por certo; já acontecia antes destas listas."
+ ],
+ "nao_conferidos": "fis-d032, fis-d005, fis-d045 e his-d059 (mudou = false, sem alerta_fato): listas do q3 levadas sem mudança.",
+ "fis": [
+  {
+   "id": "fis-d052",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "3600 J",
+    "3,6·10^3 J",
+    "3,6 kJ",
+    "3,6·10^6 W",
+    "3600000 W",
+    "3600"
+   ],
+   "aceita_nova": [
+    "3,6·10⁶ J",
+    "3,6.10^6 J",
+    "3,6 * 10^6 J",
+    "3,6 x 10^6 joules"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Conta refeita: 1 kWh = 1000 W × 3600 s = 3,6·10^6 J. Os seis quase estão errados para 'quantos joules': 3600 J, 3,6·10^3 J e 3,6 kJ são 1 Wh; 3,6·10^6 W e 3600000 W trocam energia por potência; '3600' sem unidade, lido em joule (a pergunta fixa o joule), é 1000 vezes menor. Nenhum é certo.",
+    "aceita_nova conferida: as quatro formas são 3,6·10^6 J escritas de outro jeito. Ficam todas.",
+    "Alerta: 3,6 MJ e 3600 kJ estão certos e continuam fora de aceita. Testado: com eles em aceita, a correção difusa (que só lê o número) passaria 3,6 J, 3,6·10^6 kJ e 3,6 GJ. Ficam como ERRADO até existir uma lista conferida só por igualdade exata. '3600 kJ' não cai no quase '3600' (testado: dá errado, não quase).",
+    "Falha do corretor, anterior a estas listas (testado com o aceita original e sem quase): '3,6·10^6 kJ', '3,6·10^6 Wh' e '3,6 x 10^6 W' dão CERTO, porque o essencial é só o número."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d053",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "2500 kWh",
+    "2,5 kW",
+    "9·10^6 J",
+    "9000000 J",
+    "2500"
+   ],
+   "aceita_nova": [
+    "2,50 kWh",
+    "2,5 kW.h",
+    "2,5 kilowatt-hora"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Conta refeita: 5 kW × 0,5 h = 2,5 kWh = 9·10^6 J. Quase conferidos: 2500 kWh e '2500' (não passou W para kW), 2,5 kW (potência), 9·10^6 J e 9000000 J (valor certo, mas a pergunta fixa o kWh). Nenhum responde 'em kWh'.",
+    "aceita_nova conferida: 2,50 kWh, 2,5 kW.h e 2,5 kilowatt-hora (grafia corrente de quilowatt-hora) são a mesma resposta.",
+    "Alerta: 2500 Wh fica fora de aceita (deixaria passar 2,5 Wh; testado). Não cai no quase '2500' (testado: dá errado).",
+    "Falha do corretor, anterior a estas listas: '2,5 Wh', '2,5 MWh', '2,5 kVA' e '2,5 kW/h' dão CERTO (só lê o número)."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d054",
+   "conferido_por": "mudou",
+   "quase": [
+    "0,5 Ω",
+    "1/2 Ω",
+    "0,5",
+    "1/2",
+    "0,5 ohm"
+   ],
+   "aceita_nova": [
+    "2,0 Ω",
+    "dois ohms",
+    "2,0 ohms"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Conta refeita: 6·3/(6+3) = 2 Ω; 1/6 + 1/3 = 1/2, então 0,5 é o inverso da resistência equivalente (faltou inverter). Os cinco quase estão errados; nenhum é certo em leitura nenhuma.",
+    "aceita_nova conferida: 2,0 Ω, dois ohms e 2,0 ohms. Testado: 9 Ω, 18 Ω, 4,5 Ω, 3 Ω e 1,5 Ω dão errado."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d055",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "carga elétrica",
+    "carga",
+    "ampère",
+    "cargas"
+   ],
+   "aceita_nova": [
+    "amperagem",
+    "intensidade da corrente",
+    "intensidade de corrente elétrica",
+    "fluxo de cargas"
+   ],
+   "entrou_em_quase": [
+    "cargas"
+   ],
+   "entrou_em_aceita_nova": [
+    "fluxo de cargas"
+   ],
+   "conferencia": [
+    "Quase conferidos: 'carga'/'carga elétrica' (o que é igual é a carga por unidade de tempo, isto é, a corrente; 'carga igual' é a regra dos capacitores em série) e 'ampère' (unidade, não grandeza). Nenhum é certo.",
+    "aceita_nova conferida: amperagem (nome popular da intensidade de corrente, registrado nos dicionários), intensidade da corrente, intensidade de corrente elétrica.",
+    "Alerta decidido: 'fluxo de cargas' (definição de corrente) ENTRA em aceita. Testado: tensão, ddp, resistência, potência, fluxo magnético, fluxo de calor e fluxo de energia continuam errado.",
+    "Efeito colateral corrigido: com 'fluxo de cargas' no vocabulário, 'cargas' deixava de cair em quase e passava a errado; 'cargas' (plural do quase 'carga') ENTRA em quase. Testado: cargas, carga, cargas elétricas e ampères dão quase."
+   ],
+   "ok": false
+  },
+  {
+   "id": "fis-d030",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "10 cal",
+    "10000 kcal",
+    "10000 J",
+    "10"
+   ],
+   "aceita_nova": [
+    "10.000 calorias",
+    "1·10⁴ cal",
+    "1.10^4 cal"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Conta refeita: Q = 200 · 1 · 50 = 10000 cal. Quase conferidos: 10 cal (massa em kg com c em cal/g·°C), 10000 kcal (mil vezes mais), 10000 J (10000 cal = 41860 J), '10' sem unidade (lido em cal, como o '10000' do aceita). Nenhum é certo.",
+    "Ressalva sobre '10': escrito sem unidade, só seria certo se o aluno quisesse dizer kcal. Fica em quase (não em errado nem em certo); quem pensou em 10 kcal vê a resposta e marca Acertei. '10 kcal' não cai nesse quase (testado: dá errado).",
+    "aceita_nova conferida: 10.000 calorias, 1·10⁴ cal, 1.10^4 cal.",
+    "Alerta: 10 kcal e o calor em joules (41800 J, 41860 J, 42000 J, 4,18·10^4 J, 4,2·10^4 J) estão certos e ficam fora de aceita: com 10 kcal em aceita, '10 J' passaria por certo (a correção difusa só lê o número). Ficam ERRADO até existir a lista de igualdade exata."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d031",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "calor latente"
+   ],
+   "aceita_nova": [
+    "estável",
+    "permanece estável",
+    "inalterada",
+    "não se altera",
+    "mantém-se constante",
+    "fica igual"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "fica igual"
+   ],
+   "conferencia": [
+    "Quase conferido: 'calor latente' é o porquê, não o que ocorre com a temperatura. Não é certo.",
+    "aceita_nova conferida: estável, permanece estável, inalterada, não se altera, mantém-se constante.",
+    "Alerta decidido: 'fica igual' ENTRA em aceita. 'igual' sozinho NÃO entra: testado, com ele em aceita 'não é igual', 'aumenta igual' e 'diminui igual' davam CERTO. 'igual' continua dando errado.",
+    "Com 'fica igual': aumenta, sobe, fica maior, fica menor, diminui, varia, muda, 'não fica igual' e 'fica igual a 100 °C' dão errado (testado). 'Aumenta até ficar igual' dá certo, a mesma falha que já existe com o verso ('aumenta até ficar constante' e 'fica constante e depois aumenta' já davam certo antes): falha do corretor em resposta composta, não da lista."
+   ],
+   "ok": false
+  },
+  {
+   "id": "fis-d006",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [],
+   "aceita_nova": [
+    "eixo x",
+    "componente x",
+    "v0x",
+    "v0·cos θ",
+    "velocidade em x",
+    "paralela ao solo",
+    "paralela ao chão"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "paralela ao solo",
+    "paralela ao chão"
+   ],
+   "conferencia": [
+    "Quase vazio conferido: vertical, componente vertical, eixo y, vy, v0y e v0·sen θ dão errado (testado).",
+    "aceita_nova conferida: eixo x, componente x, v0x, velocidade em x (com x horizontal, a convenção das provas) e v0·cos θ (θ medido da horizontal, a convenção das provas).",
+    "Alerta decidido: 'paralela ao solo' e 'paralela ao chão' ENTRAM em aceita. Testado: perpendicular ao solo, perpendicular ao chão, normal ao solo, ortogonal ao solo, paralela à parede, paralela ao eixo y, paralela à gravidade e paralela ao peso dão errado."
+   ],
+   "ok": false
+  }
+ ],
+ "his": [
+  {
+   "id": "his-d030",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "direitos políticos",
+    "mandado de segurança",
+    "direito de ir e vir",
+    "liberdade de locomoção"
+   ],
+   "aceita_nova": [
+    "garantia de habeas corpus"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Conferido no texto do AI-5 (Planalto): art. 10, 'Fica suspensa a garantia de habeas corpus, nos casos de crimes políticos, contra a segurança nacional, a ordem econômica e social e a economia popular'. Art. 4: suspensão de direitos políticos; art. 5, IV: liberdade vigiada e domicílio determinado para quem teve os direitos políticos suspensos; art. 6: suspensas as garantias de vitaliciedade, inamovibilidade e estabilidade (não ligadas aos crimes políticos).",
+    "Quase conferidos: 'direitos políticos' (art. 4; não é garantia nem é a regra dos crimes políticos), 'mandado de segurança' (remédio vizinho, não suspenso), 'direito de ir e vir'/'liberdade de locomoção' (o direito que o habeas corpus protege, não a garantia suspensa). Nenhum responde 'que garantia'.",
+    "aceita_nova conferida: 'garantia de habeas corpus' é o texto do art. 10.",
+    "Alerta confirmado: com o recorte 'nos crimes políticos' o habeas corpus é a única resposta; vitaliciedade, inamovibilidade e estabilidade (art. 6) continuam dando errado (testado). Se o recorte sair da pergunta, ela fica ambígua."
+   ],
+   "ok": true
+  },
+  {
+   "id": "his-d031",
+   "conferido_por": "alerta_fato (mudou = false)",
+   "quase": [
+    "congelamento salarial",
+    "congelamento dos salários",
+    "teoria do bolo",
+    "PAEG"
+   ],
+   "aceita_nova": [
+    "achatamento salarial",
+    "achatamento dos salários",
+    "política de arrocho salarial",
+    "compressão dos salários",
+    "desvalorização salarial",
+    "reajuste abaixo da inflação"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "desvalorização salarial",
+    "reajuste abaixo da inflação"
+   ],
+   "conferencia": [
+    "Quase conferidos: congelamento (os salários tinham reajuste, abaixo da inflação; não houve congelamento), teoria do bolo (a justificativa), PAEG (o plano de 1964 que criou a fórmula, não a política do milagre). Nenhum é certo.",
+    "aceita_nova conferida: achatamento salarial, achatamento dos salários, política de arrocho salarial, compressão dos salários.",
+    "Alerta decidido: 'desvalorização salarial' e 'reajuste abaixo da inflação' ENTRAM em aceita (descrevem o arrocho, como 'achatamento salarial'). Testado: reajuste acima da inflação, reajuste igual à inflação, reajuste pela inflação, valorização salarial, desvalorização cambial, desvalorização da moeda, desvalorização do cruzeiro, reajuste e correção monetária dão errado."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d032",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [],
+   "aceita_nova": [
+    "bipartidismo",
+    "regime bipartidário",
+    "Arena e MDB",
+    "dois partidos"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "Arena e MDB",
+    "dois partidos"
+   ],
+   "conferencia": [
+    "Quase vazio conferido: Arena sozinha, MDB sozinho, partido único, um partido, três partidos, vários partidos e pluripartidarismo dão errado (testado).",
+    "aceita_nova conferida: bipartidismo (variante dicionarizada) e regime bipartidário.",
+    "Alerta decidido: 'Arena e MDB' e 'dois partidos' ENTRAM em aceita: nomeiam o sistema de dois partidos (estavam fora das listas e davam ERRADO). Testado: MDB e Arena, Arena, MDB, sistema de dois partidos e 2 partidos dão certo; Arena, MDB, PSD e UDN, Arena e PSD, Arena e UDN, PDS e PMDB, PTB e MDB, dois (sozinho), 4 partidos, nenhum partido e partido único dão errado."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d033",
+   "conferido_por": "mudou + alerta_fato",
+   "quase": [
+    "Estatuto da Terra",
+    "Ligas Camponesas",
+    "SUPRA",
+    "reforma agrícola"
+   ],
+   "aceita_nova": [
+    "redistribuição de terras",
+    "distribuição de terras",
+    "reforma fundiária",
+    "desapropriação de terras"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "desapropriação de terras"
+   ],
+   "conferencia": [
+    "Quase conferidos: Estatuto da Terra (Lei 4.504/1964, de Castelo Branco), Ligas Camponesas (movimento que pedia a reforma), SUPRA (o órgão de 1962), reforma agrícola (nome trocado: agrícola é a produção, agrária é a posse da terra). Nenhum é o nome da Reforma de Base.",
+    "aceita_nova conferida: redistribuição de terras, distribuição de terras, reforma fundiária.",
+    "Alerta decidido: 'desapropriação de terras' ENTRA em aceita (descreve a reforma agrária, como 'redistribuição de terras'). Testado: reforma urbana, bancária, tributária, desapropriação de imóveis, de imóveis urbanos, de refinarias, de empresas, encampação de refinarias e concentração de terras dão errado."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d015",
+   "conferido_por": "mudou",
+   "quase": [
+    "comércio triangular",
+    "acumulação primitiva",
+    "comércio atlântico"
+   ],
+   "aceita_nova": [
+    "tráfico transatlântico",
+    "comércio negreiro",
+    "tráfico de africanos",
+    "trato negreiro"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Tese conferida: Novais, Portugal e Brasil na crise do Antigo Sistema Colonial: é a partir do tráfico negreiro que se entende a escravidão africana colonial, e não o contrário.",
+    "Quase conferidos: comércio triangular (o circuito que contém o tráfico; não é o termo de Novais), acumulação primitiva (o fim, não o negócio), comércio atlântico (largo demais, inclui o açúcar). Nenhum é certo. Testado: comércio atlântico de escravos/escravizados e tráfico atlântico de escravos dão certo (o quase não captura a resposta certa).",
+    "aceita_nova conferida: tráfico transatlântico, comércio negreiro, tráfico de africanos, trato negreiro.",
+    "Falha do corretor, anterior a estas listas: 'tráfico de drogas' dá CERTO (o essencial é só 'tráfico')."
+   ],
+   "ok": true
+  },
+  {
+   "id": "his-d016",
+   "conferido_por": "alerta_fato (mudou = false)",
+   "quase": [
+    "usina",
+    "fazenda"
+   ],
+   "aceita_nova": [
+    "engenho de cana",
+    "engenho açucareiro",
+    "engenho colonial",
+    "engenho real",
+    "trapiche"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [
+    "trapiche"
+   ],
+   "conferencia": [
+    "Quase conferidos: usina (a sucessora do séc. XIX) e fazenda (genérico; a unidade com moenda é o engenho). Nenhum é certo com 'colonial' e 'senzala' na pergunta.",
+    "aceita_nova conferida: engenho de cana, engenho açucareiro, engenho colonial, engenho real.",
+    "Alerta decidido: 'trapiche' ENTRA em aceita. Conferido no Priberam: 'trapiche: pequeno engenho de cana-de-açúcar' (Brasil), o engenho movido por animais, em oposição ao engenho real, movido a água. É um tipo de engenho, como 'engenho real', já aceito. Testado: armazém, porto, feitoria, plantation, latifúndio, quilombo, capitania e sesmaria dão errado; 'trapicheiro' (o dono) passa por certo, resposta improvável."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d007",
+   "conferido_por": "mudou",
+   "quase": [
+    "investidura"
+   ],
+   "aceita_nova": [
+    "beneficium",
+    "feudum"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Quase conferido: investidura é a cerimônia em que o suserano entrega o feudo, não o bem. Não é certo.",
+    "aceita_nova conferida: beneficium e feudum (formas latinas). Testado: homenagem, manso senhorial, servidão, talha, suserania, alódio e castelo dão errado."
+   ],
+   "ok": true
+  },
+  {
+   "id": "his-d008",
+   "conferido_por": "mudou",
+   "quase": [],
+   "aceita_nova": [
+    "corveias",
+    "corvéias",
+    "jeira"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Quase vazio conferido: talha, banalidades, capitação, mão-morta, dízimo, formariage, peagem, vassalagem e homenagem dão errado (testado).",
+    "aceita_nova conferida: corveias, corvéias (grafia anterior ao Acordo de 1990) e jeira. Jeira conferida no Priberam: '[História] Antigo foro que consistia em serviço obrigatório e gratuito de lavoura', o equivalente português da corveia. 'feira' continua errado (testado)."
+   ],
+   "ok": true
+  },
+  {
+   "id": "his-d060",
+   "conferido_por": "mudou",
+   "quase": [],
+   "aceita_nova": [
+    "Organização do Tratado de Varsóvia",
+    "Warsaw Pact"
+   ],
+   "entrou_em_quase": [],
+   "entrou_em_aceita_nova": [],
+   "conferencia": [
+    "Quase vazio conferido: Comecon, Cominform, OTAN, Pacto de Moscou, Pacto de Bagdá, SEATO, Cortina de Ferro, Muro de Berlim e Pacto Ribbentrop-Molotov dão errado (testado).",
+    "aceita_nova conferida: Organização do Tratado de Varsóvia e Warsaw Pact."
+   ],
+   "ok": true
+  }
+ ],
+ "fontes_consultadas": [
+  "Ato Institucional nº 5 (Planalto) — https://www.planalto.gov.br/ccivil_03/ait/ait-05-68.htm",
+  "Priberam, jeira — https://dicionario.priberam.org/jeira",
+  "Priberam, trapiche — https://dicionario.priberam.org/trapiche"
+ ]
+}

@@ -356,6 +356,8 @@ Extras rápidos de 1 linha: "Sinônimo de '[palavra]' neste contexto?" (Unesp e 
 
 ## 5. Implicações diretas para os cards
 
+> Nota (decisões do dono de 16 e 17/12/2026, no `CLAUDE.md`): o flashcard tem resposta de uma palavra ou palavra composta e é de conteúdo teórico, para decorar, sem conta. Onde este mapa sugere resposta em frase, reescrita, justificativa ou micro-passo de conta (itens abaixo e moldes das seções 1 a 4), valem o `CLAUDE.md` e o `padrao_cartoes.md`; o mapa continua como referência do que as provas pedem.
+
 1. **Bio/Quí no estilo Vunesp = pares.** Um card de nomeação e um card de mecanismo para o mesmo assunto imitam o par a/b da prova.
 2. **Mecanismo em uma frase com conector causal.** "porque/pois/o que leva a" é o formato que a resolução oficial premia.
 3. **Química na Santa Casa é 80% "nomear/classificar + escrever".** Vale fazer cards visuais: estrutura → função; molécula → geometria e polaridade.

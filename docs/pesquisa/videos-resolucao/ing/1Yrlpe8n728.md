@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=1Yrlpe8n728 | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM 2025 Inglês – Questão 3 
 
+> Nota de 22/12/2026: o ENEM 2025 não é fictício: é prova real, e a questão (Angela Davis) é a 02 de Inglês em `app/conteudo-fonte/provas/enem-2025`, gabarito D.
+
 - Canal: Aprova Total
 - Link: https://www.youtube.com/watch?v=1Yrlpe8n728
 - Duração: 3 min

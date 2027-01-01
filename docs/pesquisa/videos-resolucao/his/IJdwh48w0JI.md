@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=IJdwh48w0JI | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Ancient History Exercises - World History - Enem Prep
 
+> Nota de 22/12/2026: o sítio da Questão 2 é a Toca do **Pajaú** (PI), como na legenda da prova (ENEM 2007, questão 53 do caderno amarelo, gabarito C), e não "Toca do Pajé".
+
 - Canal: Curso Dominantes Online
 - Link: https://www.youtube.com/watch?v=IJdwh48w0JI
 - Duração: 23 min

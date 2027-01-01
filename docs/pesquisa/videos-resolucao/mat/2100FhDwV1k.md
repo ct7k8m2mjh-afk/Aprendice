@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=2100FhDwV1k | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # Exercício: Semelhança de Triângulos - Fuvest
 
+> Nota de 22/12/2026: no passo 10, o segmento que mede 1/2 é CH, e não FH; FH mede 5/6, como nos passos 12 a 14. A área final, 5/4, está certa.
+
 - Canal: Exercícios Resolvidos de Matemática
 - Link: https://www.youtube.com/watch?v=2100FhDwV1k
 - Duração: 12 min

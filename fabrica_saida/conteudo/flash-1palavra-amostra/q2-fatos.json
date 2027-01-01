@@ -1,0 +1,189 @@
+{
+ "_sobre": "Lente de fatos sobre q1-escritor.json (16/12/2026). quase = resposta aparentada, errada para a pergunta, que mostra que o aluno chegou perto; aceita_nova = formas equivalentes certas. Contas refeitas; datas, nomes e termos conferidos; cada lista testada no corretor local (app/src/logica/correcao.ts) com os 60 cartões da matéria. ok = true quando as listas do escritor ficaram iguais.",
+ "aviso_geral": "O casamento com 'quase' não pode reaproveitar o corretor difuso: testado, 'movimento uniformemente variado' (o oposto, a vertical) casa com o quase 'movimento uniforme' pela regra de prefixo, e os quase numéricos ('1 L', '2,5 kW') casam com a resposta certa porque o corretor só lê o número. Conferir 'quase' só depois de 'certo' falhar e com igualdade exata (número + unidade).",
+ "fis": [
+  {
+   "id": "fis-d052",
+   "quase": ["3600 J", "3,6·10^3 J", "3,6 kJ", "3,6·10^6 W"],
+   "aceita_nova": ["3,6·10⁶ J", "3,6.10^6 J", "3,6 * 10^6 J", "3,6 x 10^6 joules"],
+   "mudancas": [
+    "Sem mudança. 1 kWh = 1000 W × 3600 s = 3,6·10^6 J (conferido). Os quatro quase estão errados e são aparentados (faltou o quilo; unidade de potência).",
+    "3,6 MJ e 3600 kJ (certa_mas_fora_de_aceita) estão certos: não podem ir para quase.",
+    "Aviso: o corretor hoje dá certo a '3,6·10^6 W' e também a '3,6·10^6 kJ' (mil vezes maior), porque só lê o número."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d053",
+   "quase": ["2500 kWh", "2,5 kW", "9·10^6 J"],
+   "aceita_nova": ["2,50 kWh", "2,5 kW.h", "2,5 kilowatt-hora"],
+   "mudancas": [
+    "'9·10^6 J' saiu de aceita_nova e foi para quase. A conta está certa (2,5 × 3,6·10^6 J), mas a pergunta pede o consumo em kWh e o joule é outra unidade. Testado: com ele em aceita, '9·10^6 kWh' passava como certo.",
+    "2500 Wh continua fora das duas listas: é a unidade pedida com outro prefixo, está certo (como 3,6 MJ no d052).",
+    "Conta conferida: 5 kW × 0,5 h = 2,5 kWh; o erro_comum (150) é 5000 × 30 ÷ 1000."
+   ],
+   "ok": false
+  },
+  {
+   "id": "fis-d054",
+   "quase": ["0,5 Ω", "1/2 Ω"],
+   "aceita_nova": ["2,0 Ω", "dois ohms", "2,0 ohms"],
+   "mudancas": ["Sem mudança. 6·3/(6+3) = 2 Ω; 1/6 + 1/3 = 1/2 (somou os inversos e não inverteu): quase correto."],
+   "ok": true
+  },
+  {
+   "id": "fis-d055",
+   "quase": ["carga elétrica", "carga"],
+   "aceita_nova": ["amperagem", "intensidade da corrente", "intensidade de corrente elétrica"],
+   "mudancas": ["Sem mudança. 'Amperagem' é o nome popular da intensidade de corrente: equivalente. 'Carga' fica em quase: a mesma carga atravessa cada resistor, mas a grandeza pedida é a corrente."],
+   "ok": true
+  },
+  {
+   "id": "fis-d030",
+   "quase": ["10 cal", "10000 kcal", "10000 J"],
+   "aceita_nova": ["10.000 calorias", "1·10⁴ cal", "1.10^4 cal"],
+   "mudancas": [
+    "Sem mudança. Q = 200 · 1 · 50 = 10000 cal; 0,2 · 1 · 50 = 10 (quase de unidade); o erro_comum dá 14000 cal.",
+    "Aviso: o corretor hoje dá certo a '10000 kcal' e '10000 J'."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d031",
+   "quase": ["calor latente", "Q = m·L"],
+   "aceita_nova": ["estável", "permanece estável", "inalterada", "não se altera", "mantém-se constante"],
+   "mudancas": ["Sem mudança. As formas novas são equivalentes a 'constante'. Testado: aumenta, sobe, diminui, varia, muda e 'se altera' continuam errado."],
+   "ok": true
+  },
+  {
+   "id": "fis-d032",
+   "quase": ["1 Pa"],
+   "aceita_nova": ["760 mmHg", "1,0·10^5 Pa", "1,01·10^5 Pa", "101325 Pa"],
+   "mudancas": [
+    "'1 L' saiu de quase. É o volume inicial dado no enunciado: repetir o dado não mostra que o aluno chegou à resposta. E litro não é unidade de pressão.",
+    "aceita_nova conferida: 1 atm = 760 mmHg = 101325 Pa ≈ 1,01·10^5 Pa ≈ 1,0·10^5 Pa (2 algarismos, o valor usado nas provas). Boyle: 2 · 1 = p · 2, p = 1 atm.",
+    "Aviso: com 760 mmHg em aceita, '760 atm' passa como certo (o corretor só lê o número). É um erro improvável; o risco foi mantido."
+   ],
+   "ok": false
+  },
+  {
+   "id": "fis-d005",
+   "quase": ["média harmônica", "48 m/s"],
+   "aceita_nova": ["13,3 m/s", "13,33 m/s", "48 km por hora"],
+   "mudancas": ["Sem mudança. Contas conferidas: 2 · 60 · 40 / 100 = 48 km/h e 48 ÷ 3,6 = 13,33 m/s. Testado: 13,9 m/s (= 50 km/h) e 13 m/s continuam errado."],
+   "ok": true
+  },
+  {
+   "id": "fis-d006",
+   "quase": ["movimento uniforme", "MU"],
+   "aceita_nova": ["eixo x", "componente x", "v0x", "v0·cos θ", "velocidade em x"],
+   "mudancas": [
+    "Sem mudança nas listas. 'v0·cos θ' vale com θ medido a partir da horizontal (a convenção das provas).",
+    "Aviso: num casamento difuso, 'movimento uniformemente variado' (a vertical, o oposto) cairia no quase 'movimento uniforme' (testado). O quase precisa de igualdade exata; senão, retirar 'movimento uniforme'."
+   ],
+   "ok": true
+  },
+  {
+   "id": "fis-d045",
+   "quase": ["2 m/s", "2 Hz"],
+   "aceita_nova": ["200 cm", "2,0 m"],
+   "mudancas": ["Sem mudança. λ = 340/170 = 2 m; 340 × 170 = 57800 (erro_comum). Nenhum quase coincide com um dado do enunciado."],
+   "ok": true
+  }
+ ],
+ "his": [
+  {
+   "id": "his-d030",
+   "quase": ["direitos políticos", "garantias constitucionais", "mandado de segurança", "direito de ir e vir"],
+   "aceita_nova": ["garantia de habeas corpus"],
+   "mudancas": [
+    "'hábeas-córpus' e 'hábeas córpus' saíram de aceita_nova. A grafia acentuada não foi confirmada: o VOLP registra a locução latina, sem acento. O corretor já aceita a forma porque ignora acentos (testado).",
+    "Confere: o art. 10 do AI-5 suspende 'a garantia de habeas corpus, nos casos de crimes políticos'; o art. 4 permite suspender direitos políticos por 10 anos, e por isso esse é um quase correto."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d031",
+   "quase": ["congelamento salarial", "congelamento dos salários", "teoria do bolo", "PAEG"],
+   "aceita_nova": ["achatamento salarial", "achatamento dos salários", "política de arrocho salarial", "compressão dos salários"],
+   "mudancas": ["Sem mudança. Confere: o PAEG (1964) criou a fórmula de reajuste abaixo da inflação, que é a origem do arrocho; não houve congelamento. A 'teoria do bolo' (Delfim Netto) é a justificativa, não a política."],
+   "ok": true
+  },
+  {
+   "id": "his-d032",
+   "quase": ["Arena e MDB"],
+   "aceita_nova": ["bipartidismo", "regime bipartidário"],
+   "mudancas": [
+    "'Arena' e 'MDB' sozinhos saíram de quase. Uma sigla só não mostra quantos partidos havia, que é o centro da pergunta; 'Arena' sozinha coincide com o erro clássico do 'partido único'.",
+    "'Bipartidismo' está no Priberam como sinônimo de bipartidarismo. Datas conferidas: AI-2 em 27/10/1965, Ato Complementar nº 4 em 20/11/1965, pluripartidarismo de volta com a Lei 6.767/1979."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d033",
+   "quase": ["Estatuto da Terra", "Ligas Camponesas", "SUPRA"],
+   "aceita_nova": ["redistribuição de terras", "distribuição de terras", "reforma fundiária"],
+   "mudancas": ["Sem mudança. Confere: Estatuto da Terra = Lei 4.504, de 30/11/1964 (Castelo Branco); SUPRA criada em 1962; o decreto da SUPRA (nº 53.700) foi assinado em 13/03/1964, no Comício da Central. Testado: as reformas urbana, bancária, eleitoral, universitária e tributária continuam errado."],
+   "ok": true
+  },
+  {
+   "id": "his-d015",
+   "quase": ["comércio triangular", "exclusivo metropolitano", "pacto colonial", "acumulação primitiva"],
+   "aceita_nova": ["tráfico transatlântico", "comércio negreiro", "tráfico de africanos", "trato negreiro"],
+   "mudancas": ["Sem mudança. Os quatro quase são peças do quadro de Novais (ou o circuito que contém o tráfico), mas não são o negócio pedido. 'Trato negreiro' é uso corrente na historiografia. Testado: açúcar, lavoura, plantation, escravidão e 'comércio de açúcar' continuam errado."],
+   "ok": true
+  },
+  {
+   "id": "his-d016",
+   "quase": ["usina", "fazenda"],
+   "aceita_nova": ["engenho de cana", "engenho açucareiro", "engenho colonial", "engenho real"],
+   "mudancas": [
+    "'latifúndio' saiu de quase. É a estrutura da terra, o mesmo erro do erro_comum (plantation = o sistema, não a unidade): não pode ser quase se plantation é erro.",
+    "'sesmaria' saiu de quase. É a concessão jurídica de terra, não uma unidade produtiva, e não mostra que o aluno chegou perto.",
+    "'Engenho real' (Antonil: o engenho completo, movido a água) é um tipo de engenho; vale."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d007",
+   "quase": ["investidura", "vassalagem"],
+   "aceita_nova": ["beneficium", "feudum"],
+   "mudancas": [
+    "'terras' saiu de quase. A palavra está na própria pergunta ('em geral terras'): repetir o enunciado não mostra que o aluno chegou perto.",
+    "'manso senhorial' saiu de quase. É a reserva que o senhor guarda para si, o contrário do bem cedido.",
+    "As formas latinas beneficium e feudum estão certas."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d008",
+   "quase": ["servidão", "trabalho servil", "trabalho compulsório", "manso senhorial"],
+   "aceita_nova": ["corveias", "corvéias", "jeira"],
+   "mudancas": ["Sem mudança. 'Jeira' foi conferida, como o escritor pediu: o Priberam a registra como '[História] antigo foro que consistia em serviço obrigatório e gratuito de lavoura', o equivalente português da corveia. Testado: 'feira' e as outras obrigações (talha, banalidades, capitação, mão-morta, dízimo) continuam errado."],
+   "ok": true
+  },
+  {
+   "id": "his-d059",
+   "quase": ["OECE"],
+   "aceita_nova": ["Programa de Reconstrução Europeia", "Plano de Reconstrução Europeia", "Marshall Plan"],
+   "mudancas": [
+    "'New Deal' saiu de quase: é o programa interno dos EUA nos anos 1930, outra década e outro lugar, apesar de a pergunta dar 1947 e a Europa.",
+    "'Plano Dawes' saiu de quase: são os empréstimos de 1924 à Alemanha, em outra época e para outro fim (as reparações).",
+    "'Plano Marshal' saiu de aceita_nova. É erro de grafia do nome próprio, não forma certa, e o corretor de hoje já o aceita pela tolerância de digitação (testado: dá certo). O motivo do escritor ('o corretor hoje recusa') não se confirma.",
+    "OECE confere: criada em 16/04/1948 para distribuir a ajuda do Plano Marshall. O discurso de Marshall foi em 05/06/1947."
+   ],
+   "ok": false
+  },
+  {
+   "id": "his-d060",
+   "quase": ["bloco soviético"],
+   "aceita_nova": ["Organização do Tratado de Varsóvia", "Warsaw Pact"],
+   "mudancas": [
+    "'Cominform' saiu de quase. É outra organização não militar do bloco soviético (1947), o mesmo erro do erro_comum (Comecon): não pode ser quase se o Comecon é erro.",
+    "'Cortina de Ferro' saiu de quase. É a expressão de Churchill (1946) para a divisão da Europa, não é uma aliança nem uma organização.",
+    "'Tratado de Amizade, Cooperação e Assistência Mútua' saiu de aceita_nova por ser ambíguo. É o nome oficial do tratado de 14/05/1955, mas a URSS usou o mesmo nome em outros tratados (ex.: com a Finlândia em 1948 e com a Mongólia em 1966)."
+   ],
+   "ok": false
+  }
+ ]
+}

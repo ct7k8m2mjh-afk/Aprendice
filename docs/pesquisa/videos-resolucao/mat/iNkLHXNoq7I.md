@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=iNkLHXNoq7I | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # LCM and GCD in the ENEM exam 
 
+> Nota de 22/12/2026: na Questão 02 são 40 tábuas de 540 cm, então a conta é 4 × 40 = 160 (e não "4 × 4"). O total de 420 peças está certo.
+
 - Canal: Escola de Números com Thyago Araujo
 - Link: https://www.youtube.com/watch?v=iNkLHXNoq7I
 - Duração: 24 min

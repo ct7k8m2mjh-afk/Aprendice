@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Livro de revisão · Modelo 4: Bloco de cima</title>
+<link rel="stylesheet" href="../comum/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<script>
+// tema antes da primeira pintura: ?tema=escuro
+(function () { var q = new URLSearchParams(location.search); document.documentElement.dataset.theme = q.get('tema') === 'escuro' ? 'dark' : 'light'; })();
+</script>
+</head>
+<body>
+<header class="topo">
+  <nav class="trilha" aria-label="Você está em">
+    <a class="volta" href="#" data-parado><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg>Revisão</a>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg>
+    <a class="nome" href="#" data-parado>Matemática</a>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg>
+    <span class="fim" id="migalha">Ciclo trigonométrico e arcos</span>
+  </nav>
+  <label class="busca">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+    <input type="search" placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar no livro">
+    <kbd>/</kbd>
+  </label>
+  <div class="ferr">
+    <button class="bt" id="btMateria" type="button" data-parado>A matéria inteira</button>
+    <button class="bt" id="btSumario" type="button" data-parado>Sumário do livro</button>
+    <button class="bt bt-regua" id="btRegua" type="button" aria-pressed="false" title="Régua de leitura: acompanha a linha com o mouse ou com as setas ↑ ↓. Esc desliga.">
+      <svg viewBox="0 0 22 12" aria-hidden="true"><rect x="1" y="1.5" width="20" height="9" rx="1.5"/><path d="M5 1.5v3.5M8 1.5v2.2M11 1.5v3.5M14 1.5v2.2M17 1.5v3.5"/></svg><span>Régua</span>
+    </button>
+    <button class="bt bt-tema" id="btTema" type="button">Noite</button>
+  </div>
+</header>
+
+<main class="mesa" id="mesa">
+  <section class="bloco" id="bloco" data-pauta style="--pauta:30px;--pauta-y0:36px" aria-label="Bloco de revisão">
+    <div class="lombada" id="lombada"></div>
+    <div class="picote" aria-hidden="true"></div>
+    <div class="folha" id="folha">
+      <div class="rola" id="rola" tabindex="-1"><div class="pag" id="pag"></div></div>
+      <footer class="pe" id="pe"></footer>
+      <button class="mais" id="mais" type="button" data-livre hidden aria-label="Ver o resto da folha"><svg viewBox="0 0 16 9" aria-hidden="true"><path d="m1.5 1.5 6.5 6 6.5-6"/></svg></button>
+    </div>
+  </section>
+  <nav class="abas" id="abas" aria-label="Paradas do capítulo" data-livre></nav>
+</main>
+<p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+<script src="../comum/conteudo.js"></script>
+<script src="../comum/dados-reais.js"></script>
+<script src="ciclo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

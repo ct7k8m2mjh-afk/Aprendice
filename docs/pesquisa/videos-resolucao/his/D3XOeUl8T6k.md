@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=D3XOeUl8T6k | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM 2024 - OLD REPUBLIC - Question 49 - Blue Booklet - Prof. Anderson
 
+> Nota de 22/12/2026: a Constituição de 1891 tornou leigo o ensino nos estabelecimentos públicos (art. 72, § 6º); o que faltou foi um projeto nacional de educação. A letra C não cai por falta de ensino laico: cai porque o texto da questão trata de inventos e modernização, e não de educação.
+
 - Canal: Juntos na História
 - Link: https://www.youtube.com/watch?v=D3XOeUl8T6k
 - Duração: 6 min

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=-LLkNDEwF5s | modelo: gemini-3.5-flash-lite -->
 #  Renato Palmeira
 
+> Nota de 22/12/2026: a questão das fibras musculares é da aplicação regular do ENEM 2024 (questão 109 em `app/conteudo-fonte/provas/enem-2024`, gabarito B), e não da PPL.
+
 - Canal: Plataforma Memorize 
 - Link: https://www.youtube.com/watch?v=-LLkNDEwF5s
 - Duração: 4 min

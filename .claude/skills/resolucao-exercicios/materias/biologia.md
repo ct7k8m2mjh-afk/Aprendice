@@ -69,7 +69,8 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B08.5 hormônios: insulina e glucagon, tireoide, cortisol e adrenalina **[muito cobrado]**
 - B08.6 imunidade inata e adaptativa, vacina × soro e memória imunológica **[muito cobrado]**
 - B08.7 ciclo menstrual, fecundação, clivagem e folhetos embrionários **[cobrado]**
-- B08.8 (novo) métodos contraceptivos e reprodução humana: pílula, DIU, barreira, vasectomia e laqueadura **[cobrado]**
+- B08.8 reprodução sexuada e assexuada, partenogênese e reprodução assistida (conteúdo novo, 20/11/2026)
+- B08.9 (novo) métodos contraceptivos e reprodução humana: pílula, DIU, barreira, vasectomia e laqueadura **[cobrado]**
 
 **B09 Ecologia**
 - B09.1 cadeias e teias alimentares, níveis tróficos **[muito cobrado]**
@@ -78,7 +79,8 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B09.4 relações ecológicas **[cobrado]**
 - B09.5 sucessão ecológica e dinâmica de populações **[cobrado]**
 - B09.6 biomas brasileiros e impactos **[muito cobrado]**
-- B09.7 (novo) poluição e desequilíbrios: biomagnificação, eutrofização, efeito estufa, chuva ácida e camada de ozônio **[muito cobrado]**
+- B09.7 conceitos básicos de ecologia: níveis de organização, hábitat e nicho (conteúdo novo, 20/11/2026)
+- B09.8 (novo) poluição e desequilíbrios: biomagnificação, eutrofização, efeito estufa, chuva ácida e camada de ozônio **[muito cobrado]**
 
 **B10 Saúde**
 - B10.1 viroses e arboviroses **[muito cobrado]**
@@ -101,7 +103,10 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B12.4 estômatos, transpiração, hormônios vegetais e fotoperiodismo **[cobrado]**
 - B12.5 invertebrados: novidades evolutivas
 - B12.6 vertebrados, classificação, nomenclatura e filogenia **[cobrado]** (cladograma)
-- B12.7 (novo) grupos vegetais e reprodução: briófitas, pteridófitas, gimnospermas, angiospermas, alternância de gerações, flor, fruto e semente **[cobrado]**
+- B12.7 grupos vegetais: briófitas, pteridófitas, gimnospermas e angiospermas **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.8 ciclos de vida das plantas e alternância de gerações **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.9 flor, polinização, fruto e semente **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.10 morfologia vegetal: raiz, caule e folha (conteúdo novo, 20/11/2026)
 
 ## Método da matéria
 
@@ -120,7 +125,7 @@ O que vai em cada campo, específico de Biologia:
 - `antes.simbolos`: todo termo técnico que aparece nos passos (ovócito II, hidrolase, aglutinina, UR, 2pq). Biologia é a matéria do vocabulário; o aluno do 2º ano trava em nome, não em conta. Nos passos, explique o termo entre parênteses na primeira vez, como o app já faz.
 - `pista`: aponte o gatilho ou o primeiro critério ("compare o tamanho dos círculos", "a pergunta é sobre energia, não sobre matéria"), nunca o nome do processo que resolve.
 - `erradas`: em questão conceitual, diga o que a alternativa afirma e qual palavra a derruba, com o fato correto ao lado. Em questão de cálculo, "X sai de…" com a conta.
-- `alerta`: Biologia tem muito enunciado com termo antigo ou impreciso ("fase escura", "DNA descondensado em procariotos", "duas regiões" com três células). Registre aqui, sem mudar o gabarito.
+- `alerta`: Biologia tem muito enunciado com termo antigo ou impreciso ("fase escura", "DNA descondensado em procariotos", "duas regiões" com três células). Registre aqui, sem mudar o gabarito. O aluno não vê este campo: o que ele precisa saber vai no passo em que a dúvida aparece.
 
 ## Roteiros por tipo de questão
 
@@ -229,7 +234,7 @@ O que vai em cada campo, específico de Biologia:
 - **Armadilha:** "vacina passiva"; usar vacina para tratar quem já foi picado.
 - **Distratores típicos:** soro com memória; antibiótico para virose (antibiótico age em estruturas de bactéria); linfócito fazendo fagocitose (quem fagocita são macrófagos e neutrófilos).
 
-### 16. Ecologia: energia, matéria e poluente (B09.1 a B09.3, B09.7 novo)
+### 16. Ecologia: energia, matéria e poluente (B09.1 a B09.3, B09.8 novo)
 - **Reconhecer:** cadeia alimentar com níveis, "maior concentração", metal pesado, DDT, mercúrio, esgoto, adubo, "algas proliferam", ciclo do nitrogênio com tabela.
 - **Roteiro:** (1) diga se a pergunta é sobre energia, matéria ou poluente persistente; (2) energia: entra como luz, cai cerca de 90% por nível, sai como calor, nunca volta; (3) matéria: cicla, decompositores fecham o ciclo; (4) poluente persistente: concentra para cima (biomagnificação); (5) eutrofização: N e P → algas → morte → decompositores aeróbios consomem O₂ → peixes morrem.
 - **Ideia-chave:** "energia desce, veneno sobe" (Mapeado); "receber primeiro não é concentrar mais".
@@ -282,8 +287,8 @@ O que evitar:
 - **Achar a letra e parar.** Muitos resolvem o cálculo e marcam a alternativa sem dizer de onde vêm as outras (Medicina – Gabriel Santana, O Biologista, Prof. Guilherme Goulart na anemia falciforme). No app, cada errada tem origem real ou teste.
 - **Ficar sem conferência.** A maioria das anotações registra "conferência não observada". Toda resolução do app tem `checagem` por outro caminho.
 - **Regra mnemônica invertida ou solta.** As anotações trazem a regra do heredograma escrita ao contrário em dois vídeos. Escreva a regra completa ("pais NORMAIS com filho AFETADO → recessiva").
-- **Termos datados.** "Fase escura" (use ciclo de Calvin, que também ocorre na luz), "fermentação acética de levedura" (é feita por bactérias), "DNA descondensado em procariotos" (o DNA bacteriano é compactado no nucleoide, só não forma nucleossomos como nos eucariotos). Se a prova usar o termo, explique em `alerta`.
-- **Aceitar afirmativa duvidosa "para efeito de vestibular"** sem avisar (Questões de Vestibular, sobre a origem dos protozoários). Se o gabarito depende disso, registre em `alerta`.
+- **Termos datados.** "Fase escura" (use ciclo de Calvin, que também ocorre na luz), "fermentação acética de levedura" (é feita por bactérias), "DNA descondensado em procariotos" (o DNA bacteriano é compactado no nucleoide, só não forma nucleossomos como nos eucariotos). Se a prova usar o termo, explique no passo em que ele aparece (o aluno não vê o `alerta`).
+- **Aceitar afirmativa duvidosa "para efeito de vestibular"** sem avisar (Questões de Vestibular, sobre a origem dos protozoários). Se o gabarito depende disso, diga no passo em que a afirmativa aparece (o aluno não vê o `alerta`).
 - **Linguagem de vídeo** ("barbada", "corre pro abraço", "não seja idiota"). O tom do app é direto e gentil.
 
 ## Exemplo completo
