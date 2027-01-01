@@ -22,6 +22,11 @@ for (x0,x1),(e0,e1) in zip(CIL,EMB):
     for x in np.where(colunas)[0]:
         if not x0<=x<x1: continue
         e=ant[:,x1-1-(x-x0)]; m=np.zeros(len(a),bool); m[e0-3:e1+3]=True; m&=(e[...,3]>60)&(e[...,:3].astype(int).sum(-1)<345); a[m,x]=e[m]
+# a bolinha encostada no risco, no segundo cilindro, é trocada por uma cópia da do meio
+q=a[...,:3].astype(int); az=(q[...,2]>215)&(q[...,0]<200)&(a[...,3]>200); lz,_=nd.label(az); bs=[o for k,o in enumerate(nd.find_objects(lz),1) if (lz==k).sum()>600]; cen=[((o[0].start+o[0].stop-1)/2,(o[1].start+o[1].stop-1)/2) for o in bs]; dois=sorted([c_ for c_ in cen if c_[1]>400])
+alvo=min(dois[:2],key=lambda v:v[1]); meio=sorted(dois)[2]; RB=25; yy,xx=np.mgrid[-RB:RB+1,-RB:RB+1]; disco=np.hypot(yy,xx)<=24
+ay,ax=int(round(alvo[0])),int(round(alvo[1])); my,mx=int(round(meio[0])),int(round(meio[1])); print('bolas',cen,'troca',alvo,'pela',meio)
+src=a[my-RB:my+RB+1,mx-RB:mx+RB+1].copy(); dst=a[ay-RB:ay+RB+1,ax-RB:ax+RB+1]; dst[disco]=src[disco]
 col=(a[...,3]>40).any(0); l,n=nd.label(col); fx=[(s[0].start,s[0].stop) for s in nd.find_objects(l)]; print('faixas',fx)
 cil=[f for f in fx if f[1]-f[0]>150]; p=[a[:,x0:x1] for x0,x1 in cil]; vao=92; N=np.zeros((a.shape[0],p[0].shape[1]+vao+p[1].shape[1],4),a.dtype); N[:,:p[0].shape[1]]=p[0]; N[:,-p[1].shape[1]:]=p[1]; salva(N,'novo-fis-d071.webp')
 # octanol: o copo fica só com água; some a camada de cima
@@ -48,6 +53,10 @@ for y in range(128,186):
     for x in list(range(int(x0)+2,int(x0)+14))+list(range(int(x1)-13,int(x1)-1)):
         v=N[y,x,:3].astype(int); yt=fim.get(x,0)+5
         if y>yt and ((v[0]>200 and v[2]<235) or (v.sum()<420 and y>=158 and x0+3<x<x1-2)): N[y,x,:3]=(155,217,242)
+for y in range(150,188):
+    e_,d_=558+(y-190)*.107,766-(y-190)*.108
+    for x in list(range(int(e_)-1,int(e_)+16))+list(range(int(d_)-15,int(d_)+2)):
+        if e_+1.7<x<d_-1.7 and y>fim.get(x,0)+5: N[y,x,:3]=(155,217,242)
 # a cadeia tinha 11 carbonos (10 curvas e a ponta); o octan-1-ol tem 8: ficam 7 curvas e a ponta
 X0=124; coluna=np.where(N[:330,X0,3]>120)[0]; coluna=coluna[coluna>250]; yc=(coluna.min()+coluna.max())/2; re=(coluna.max()-coluna.min()+1)/2; E=8
 from PIL import ImageDraw
