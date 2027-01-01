@@ -595,17 +595,27 @@
 .lv .fo-prio .fo-ex{margin:30px -14px 0}
 .lv .fo-prio .fo-ex .fo-q{padding:0;min-height:0;line-height:30px;margin-bottom:30px}
 .lv .fo-prio .fo-ex ol{row-gap:30px}
-.lv .fo-prio .fo-sem-enun .fo-ex .fo-q{margin-bottom:0}
-.lv .fo-prio .fo-sem-tab .fo-sec>h2+.fo-tab{margin-top:-5px}
-.lv .fo-prio .fo-junto .fo-ex ol{row-gap:0}
 /* folha cheia demais: o subtítulo entra na linha do texto, como num livro */
 .lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>:is(h2,h2+p){display:inline}
-.lv .fo-prio .fo-corrido .fo-sec>h2+p::before{content:"  "}
 .lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>h2{line-height:0}
-.lv .fo-prio .fo-junto .fo-ex li+li{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lv-p) 30%,transparent)}
+.lv .fo-prio .fo-corrido .fo-sec:has(>h2+p)>h2::after{content:".";margin-right:.5em}
 .lv .fo-prio .fo-ex li{height:auto;align-items:start;box-shadow:none}
 .lv .fo-prio .fo-ex li>i,.lv .fo-prio .fo-ex li>.fo-num{margin-top:2px}
 .lv .fo-prio .fo-ex li>span,.lv .fo-prio .fo-conta,.lv .fo-prio .fo-dir.fo-cheia .fo-conta,.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r),.lv .fo-prio .fo-dir.fo-cheia .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:30px}
+/* folha cheia: o exemplo é um cartão colado por cima da pauta, com linhas dele e o mesmo espaço entre os passos (--ge; pauta.ts, reparte) */
+.lv .fo-prio.fo-prio .fo-colado .fo-ex::before{background:var(--folha)}
+.lv .fo-prio .fo-colado .fo-ex ol{position:relative;row-gap:var(--ge)}
+.lv .fo-prio .fo-colado .fo-ex .fo-q{margin-bottom:var(--ge);line-height:27px}
+.lv .fo-prio .fo-colado .fo-ex li{height:auto!important;align-items:baseline}
+.lv .fo-prio .fo-colado .fo-ex li>span{line-height:25px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta{line-height:34px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta:has(br):has(.fo-rz){line-height:39px}
+.lv .fo-prio .fo-colado.fo-cheia .fo-ex .fo-conta{line-height:30px}
+.lv .fo-prio .fo-colado.fo-cheia .fo-ex li>span{line-height:24px}
+.lv .fo-prio .fo-colado .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:40px}
+.lv .fo-prio .fo-colado.fo-cheia .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:34px}
+.lv .fo-prio .fo-colado .fo-ex .fo-pula{display:none}
+.lv .fo-prio .fo-rente .fo-ex{margin-top:10px}
 .lv .fo-prio.fo-prio .fo-ex u.fo-r.fo-r,.lv .fo-prio.fo-prio .fo-dir .fo-ex u.fo-r.fo-r:is(:has(.fo-fr),:has(.fo-mz)){line-height:30px;margin-block:0;vertical-align:baseline}
 /* a letra maior não empurra a linha: a resposta e a parte que se guarda sobem pela linha de cima, que está vazia */
 .lv .fo-prio.fo-prio .fo-ex u.fo-r.fo-r:not(:has(.fo-fr,.fo-mz)){display:inline;line-height:0}
@@ -636,7 +646,8 @@
 .lv .fo-prio.fo-prio .fo-regra.fo-quadro.fo-justa::before{background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa table{position:relative}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody :is(th,td){height:var(--la);padding-block:0;vertical-align:middle}
-.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody td:has(.fo-fr,.fo-mz){padding-block:5px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody td:has(.fo-fr,.fo-mz){padding-block:3px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa td .fo-cel .fo-fr:not(.fo-fr .fo-fr,sup .fo-fr,sub .fo-fr)>i{min-height:25px;line-height:25px}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr>*{box-shadow:inset 0 1px 0 var(--linha)}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa:not(:has(thead)) tbody tr:first-child>*{box-shadow:none}
 .lv .fo-prio .fo-regra .fo-t{line-height:30px}
