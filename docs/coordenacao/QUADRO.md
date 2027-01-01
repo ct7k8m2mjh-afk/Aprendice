@@ -8,7 +8,7 @@ CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta d
 
 ## No ar
 
-Commit `c9179ecd5` (01/01/2027, 09h34 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `ea9fa01cc` (01/01/2027, 10h44 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -77,10 +77,10 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- "Ampliar" na linha de cima do cartão da questão, sempre à vista; no simulado, a questão seguinte abre do começo; a pergunta não some mais do painel; cinco questões da São Camilo escritas (Ateliê).
+Nenhuma.
 
 Pedidas ao Ateliê, sem pressa:
+- Ao fechar a imagem ampliada, o foco do teclado volta ao "Ampliar" (acessibilidade).
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
 - Cadernos que os sites recusam: UEMA 2020 e 2026, UFRR 2022 (cinco questões com print incompleto; dá para responder em todas).
 
