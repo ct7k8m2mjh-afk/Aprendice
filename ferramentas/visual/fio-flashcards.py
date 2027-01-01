@@ -6,6 +6,11 @@ Uso: python3 ferramentas/visual/fio-flashcards.py        (as três janelas, cerc
 Sai com 1 se algum trecho reto (fila de 6 pontos ou mais) tiver falha. Por ponto da borda firme do desenho, olha se há fio até 1 ponto de
 distância. Mede também a grossura nas retas e nas curvas (tinta somada na largura do fio; 1 = um ponto da tela; na curva o corte é inclinado,
 por isso dá mais) e o quanto ele entra em brilho, sombra e fumaça.
+
+Referência: como se faz um contorno externo, só o anel, de grossura constante e sem falhas, em volta de uma imagem com fundo transparente?
+- W3C, Filter Effects: dilatar pega o maior valor em volta, e serve para engordar a transparência (https://www.w3.org/TR/filter-effects-1/)
+- Codrops: engorda a transparência e tira a figura com feComposite "out"; sobra só o anel (https://tympanus.net/codrops/2019/01/22/svg-filter-effects-outline-text-with-femorphology/)
+- MDN, feComposite: "out" guarda só o que fica fora da outra imagem; por isso as duas têm de ser a mesma mancha (https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feComposite)
 """
 import glob, json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
