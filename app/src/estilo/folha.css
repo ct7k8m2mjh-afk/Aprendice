@@ -655,6 +655,9 @@
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa table{position:relative}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody :is(th,td){height:var(--la);padding-block:0;vertical-align:middle}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody td:has(.fo-fr,.fo-mz){padding-block:3px}
+/* linha com a regra e uma frase embaixo: a frase fica perto da regra dela, e o respiro vai para entre as linhas */
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody .fo-cel:has(>br){line-height:25px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr:has(.fo-cel>br)>*{height:calc(var(--la) + 14px)}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa td .fo-cel .fo-fr:not(.fo-fr .fo-fr,sup .fo-fr,sub .fo-fr)>i{min-height:25px;line-height:25px}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa tbody tr>*{box-shadow:inset 0 1px 0 var(--linha)}
 .lv .fo-prio .fo-regra.fo-quadro.fo-justa:not(:has(thead)) tbody tr:first-child>*{box-shadow:none}
@@ -665,6 +668,8 @@
 .lv .fo-prio .fo-regra.fo-mao.fo-alta .fo-g{top:0;line-height:30px}
 /* o nome do desenho: só um fio de papel em volta, para a pauta passar por trás dele */
 .lv .fo-prio .fo-figura .f-t{stroke-width:3px}
+/* número pequeno de uma cena (M14.1): a cena pode diminuir, ele não passa do mínimo */
+.lv .fo-prio .fo-figura .f-t[style*="font-size:14.4px"]{font-size:max(14.4px,calc(var(--pf)*var(--ff)))!important}
 /* o nome em cima de uma linha do desenho: a linha abre um vão para ele */
 .lv .fo-prio .fo-figura .f-t.t-corta{stroke-width:7px}
 
