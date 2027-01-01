@@ -155,6 +155,24 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     t.tecla('Enter');
     expect([teoria().getAttribute('aria-selected'), t.parte()]).toEqual(['false', expect.stringMatching(/^Parte 2/)]);
   });
+  it('clicou num botão da barra com o mouse e respondeu pelo teclado: a letra solta o botão, e o Enter confirma (01/01/2027)', async () => {
+    const t = await abre(), quadro = () => act(() => new Promise<void>((r) => { requestAnimationFrame(() => r()); }));
+    const cheia = [...t.el.querySelectorAll<HTMLElement>('button')].find((b) => /^Tela cheia/.test(b.textContent?.trim() || b.getAttribute('aria-label') || ''))!;
+    act(() => { cheia.focus(); cheia.click(); });
+    act(() => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'D', shiftKey: true, bubbles: true, cancelable: true })); }); await quadro();
+    expect(document.activeElement).toBe(cheia); // riscar não muda o foco
+    t.tecla('A'); await quadro(); t.tecla('B'); await quadro();
+    expect(document.activeElement).toBe(document.body); // como quem não clicou antes: nenhum anel de foco, nem na letra anterior
+    t.tecla('Enter'); await espera();
+    expect(pegaEstado().materias.mat!.q.PQ1.tent.at(-1)!.letra).toBe('B'); // antes, o Enter saía da tela cheia e a resposta nunca era confirmada
+  });
+  it('com o foco numa alternativa, a letra leva o foco junto: o anel não fica na letra anterior', async () => {
+    const t = await abre(), quadro = () => act(() => new Promise<void>((r) => { requestAnimationFrame(() => r()); }));
+    const radio = (i: number) => t.el.querySelectorAll<HTMLElement>('.q-resp [role="radio"]')[i];
+    act(() => radio(0).focus());
+    t.tecla('C'); await quadro();
+    expect([document.activeElement, radio(2).getAttribute('aria-checked')]).toEqual([radio(2), 'true']);
+  });
   it('clique duplo em "Confirmar" não pula a correção: o segundo clique cai no botão que nasce no mesmo lugar', async () => {
     const t = await abre();
     act(() => { (t.el.querySelectorAll('[role="radio"]')[0] as HTMLElement).click(); });
