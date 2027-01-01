@@ -2,21 +2,21 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 05h.
+Atualizado em 01/01/2027, 13h10.
 
-CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta do dono na página; `folha-caderno` com três consertos do revisor; dicas de Filosofia e Sociologia na última conferência e Biologia em leitura (Fábrica); leitura às cegas dos 532 desenhos antigos (Designer dos Flashcards, sem crédito); marca d'água de cursinho nos prints (Ateliê).
+CONTINUAR DE: o título "Cursiva grande" e a folha com duas linhas vazias entre o título e o texto, com a Designer da revisão: **entram direto no site** depois da conferência (ordem do dono, 01/01/2027, perto das 12h55: "Corrija as alterações que eu pedi"). `trecho-no-painel` espera a resposta do dono na página.
 
 ## No ar
 
-Commit `ea9fa01cc` (01/01/2027, 10h44 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `7aed3d547` (01/01/2027, 13h05 de Brasília): questões marcadas na página da matéria.
 
 ## Sessões
 
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` é a próxima a entrar na página. **Parado até a coordenação chamar.** |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | o título aprovado (B) em entrega; depois a proposta `folha-caderno-2`; depois `letras-fixas-3` |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` está na página. **Parado até a coordenação chamar.** |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | o título aprovado (B) e a folha com duas linhas de espaço, em entrega para o site; depois a proposta `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
@@ -40,21 +40,20 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- `trecho-no-painel` (Ateliê, `0fdcf3966`, posta em 01/01/2027, 12h55): em texto longo, a pergunta e o trecho citado sobem para cima das alternativas. Com o Aprovo, juntar o ramo e atualizar "Questão em texto no computador" no `DESIGN.md`.
+- `trecho-no-painel` (Ateliê, `0fdcf3966`, posta em 01/01/2027, 13h01): em texto longo, a pergunta e o trecho citado sobem para cima das alternativas. Com o Aprovo, juntar o ramo e atualizar "Questão em texto no computador" no `DESIGN.md`.
 
-Duas vagas livres: uma é de `folha-caderno-2`. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), junta; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), com a Designer da revisão; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
+Duas vagas livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), com a Designer da revisão; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `folha-caderno-2` (Designer da revisão): a folha com duas linhas vazias entre o título e o texto, em cima do título aprovado.
-2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `folha-caderno-2`.
-4. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-5. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-6. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-7. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+1. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+2. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da entrega da folha.
+3. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+4. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+5. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+6. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -74,8 +73,7 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- Questões marcadas na página da matéria (aprovado às 12h43).
+Já no ramo do site: nada. A caminho: o título "Cursiva grande" e a folha com duas linhas de espaço.
 
 Pedidas ao Ateliê, sem pressa:
 - Ao fechar a imagem ampliada, o foco do teclado volta ao "Ampliar" (acessibilidade).
