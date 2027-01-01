@@ -43,7 +43,7 @@ const ANTIGAS = ler<{ ids: string[] }>(join(__dirname, 'anuladasAntigas.json')).
 function falta(v: Anulada): string[] {
   const f: string[] = [], letra = /^(nenhuma|[A-E]( e [A-E])*)$/;
   if (v.caso === 'banca') {
-    if (v.oficial !== 'anulada') f.push('oficial: "anulada"');
+    if (!/^(anulada|[A-E] e [A-E])$/.test(v.oficial || '')) f.push('oficial: "anulada", ou as duas letras que a banca aceitou ("D e E")');
     if (!/https?:\/\//.test(v.fonte || '')) f.push('fonte: o link do gabarito definitivo');
     return f;
   }
@@ -72,6 +72,8 @@ describe('a linha da anulada diz como se chegou à decisão', () => {
     expect(falta(ok)).toEqual([]);
     expect(falta({ ...base, oficial: 'C', professores: ['C', 'A e C', 'A e C'], caso: 2, fonte: 'https://exemplo.br/norma' })).toEqual([]);
     expect(falta({ ...base, oficial: 'anulada', caso: 'banca', fonte: 'https://exemplo.br/gabarito.pdf' })).toEqual([]);
+    expect(falta({ ...base, oficial: 'D e E', caso: 'banca', fonte: 'https://exemplo.br/retificado.pdf' })).toEqual([]);
+    expect(falta({ ...base, oficial: 'D', caso: 'banca', fonte: 'https://exemplo.br/retificado.pdf' })).toHaveLength(1);
     expect(falta(base)).toHaveLength(4);
     expect(falta({ ...ok, professores: ['E', 'E'] })).toEqual([expect.stringMatching(/^caso 3 não combina/)]);
     expect(falta({ ...ok, caso: 1 })).toEqual([expect.stringMatching(/^caso 1 não combina/)]);
