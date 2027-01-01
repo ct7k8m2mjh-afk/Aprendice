@@ -161,6 +161,16 @@ const q = (id: string, dif: number): Questao => ({ id, escola: 'X', ano: '2024',
   degrau: 0, conceito: '', pista: '', url: '', origem: 'prova', figura: false });
 const tent = (ok: boolean, ts = 1) => ({ letra: 'A' as const, ok, ts, seg: 10 });
 
+describe.skipIf(!TEMAS.length)('descrição das fotos dos slides', () => {
+  // 01/01/2027: 101 das 203 descrições falavam do roteiro ("em seguida, um esquema…") ou de coisa que não está na foto: quem ouve a página recebia uma imagem que não existe.
+  it('diz o que se vê na foto, e não o roteiro da animação', () => {
+    const roteiro = /(?<!\p{L})(?:em seguida|depois,|animaç(?:ão|ões)|esquema|contador|linha do tempo|setas?|riscad[oa]s?|carimbad[oa]s?|surgem?)(?!\p{L})/iu;
+    const fotos = TEMAS.flatMap(({ t }) => Object.entries(t.slides).flatMap(([sub, l]) => l.map((s, k) => ({ onde: `${sub}/${k + 1}`, v: s.visual })))).filter((x) => x.v?.tipo === 'foto' || x.v?.foto);
+    expect(fotos.length).toBeGreaterThan(200);
+    expect(fotos.filter((x) => x.v!.foto && (!x.v!.alt?.trim() || roteiro.test(x.v!.alt))).map((x) => `${x.onde}: ${x.v!.alt}`)).toEqual([]);
+  });
+});
+
 describe('ciclo de 5 tempos', () => {
   it('nenhuma frase para lembrar tem uma palavra só como pista', () => {
     const uma = TEMAS.flatMap(({ t }) => Object.entries(t.slides).flatMap(([sub, l]) => l.flatMap((s, k) => (pedeTentativa(s) === 'frase' ? [s.destaque!] : s.tipo === 'fixe' ? linhasFixe(s) : [])
