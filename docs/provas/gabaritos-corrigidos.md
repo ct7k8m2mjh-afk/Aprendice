@@ -10,6 +10,10 @@ O id da questão e o progresso do aluno não mudam; só a letra do gabarito, qua
 | 2026-11-12 | P9885011a | uft-2024-2 q62 (30 da tarde) | B (preliminar) | anulada | Gabarito definitivo da Copese/UFT, Palmas-TO, 03/06/2024 (https://docs.uft.edu.br/s/jfgYJWwVR3Os4kALusUSog, link "Gabarito Definitivo" da página oficial https://www.uft.edu.br/concursos-e-selecoes/ingresso-na-graduacao/vestibular-1/vestibular-2024-2); marcada como indisponível. |
 | 2026-11-12 | P6972b12f | uft-2024-2 q71 (39 da tarde) | fora (tida como anulada) | A | Gabarito definitivo da Copese/UFT, Palmas-TO, 03/06/2024 (https://docs.uft.edu.br/s/jfgYJWwVR3Os4kALusUSog, link "Gabarito Definitivo" da página oficial https://www.uft.edu.br/concursos-e-selecoes/ingresso-na-graduacao/vestibular-1/vestibular-2024-2); a notícia do Estratégia dava 39 e 40 da tarde como anuladas, mas o PDF oficial anula 29 e 30; a questão voltou ao prova.json (print já existente, B07.5). |
 | 2026-11-12 | Pdd340436 | uft-2024-2 q72 (40 da tarde) | fora (tida como anulada) | D | Gabarito definitivo da Copese/UFT, Palmas-TO, 03/06/2024 (https://docs.uft.edu.br/s/jfgYJWwVR3Os4kALusUSog, link "Gabarito Definitivo" da página oficial https://www.uft.edu.br/concursos-e-selecoes/ingresso-na-graduacao/vestibular-1/vestibular-2024-2); idem, voltou ao prova.json (B10.1). |
+| 2026-12-31 | P7e0163c0 | ime-2024 q8 | B (preliminar) | anulada | Gabarito definitivo do IME, 1ª fase 2023/2024 (https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Gabarito_Prova_Objetiva_1_FASE.pdf); lido por dois agentes em 31/12/2026 |
+| 2026-12-31 | Pacbad98f | uft-2023-2 q8 (manhã) | C (preliminar) | anulada | Gabarito definitivo da Copese/UFT, Palmas-TO, 15/05/2023 (cópia do PDF oficial em https://vestibulares.estrategia.com/portal/wp-content/uploads/2023/05/Vest2023.2-Gabarito-Definitivo.pdf; a UFT não mostra mais o arquivo) |
+| 2026-12-31 | P9ae153ac | uft-2023-2 q21 (Inglês, manhã) | A (preliminar) | anulada | Gabarito definitivo da Copese/UFT, Palmas-TO, 15/05/2023 (cópia do PDF oficial em https://vestibulares.estrategia.com/portal/wp-content/uploads/2023/05/Vest2023.2-Gabarito-Definitivo.pdf; a UFT não mostra mais o arquivo) |
+| 2026-12-31 | P298602be | uft-2023-2 q14 (manhã) | fora (preliminar B) | A (fora até ter resolução) | Gabarito definitivo da Copese/UFT, Palmas-TO, 15/05/2023 (cópia do PDF oficial em https://vestibulares.estrategia.com/portal/wp-content/uploads/2023/05/Vest2023.2-Gabarito-Definitivo.pdf; a UFT não mostra mais o arquivo) |
 
 ## UFT 2024/2: gabarito definitivo oficial (12/11/2026)
 
@@ -22,3 +26,9 @@ Alteração oficial confirmada por segunda fonte; o gabarito fica em C. (1) Reso
 ## Divergências encerradas sem troca (12/11/2026)
 
 Pela regra do dono de 12/11/2026, as 11 divergências restantes foram checadas de novo nos gabaritos definitivos e comunicados das bancas: nenhuma anulação nem errata. Vale a letra oficial, explicada em `nota_gabarito` no `prova.json`: PUC-Campinas 2025 q64, UFPR 2024 q29, UDESC 2023.2 q22, UPE SSA3 2021 q72, UDESC 2024.1 q52 e q41, UEG 2025/2 q40, URCA 2024.2 q62, Mackenzie 2026/2 q11, UFU 2025 q73 e UECE 2022.2 (2ª fase) q11.
+
+## Seis provas com o definitivo (31/12/2026, coordenação geral)
+
+O `gab` passou a ser o oficial depois dos recursos em 319 questões: IME 2023/2024 e 2024/2025, Acafe Medicina Verão 2022, UnirG Medicina 2023/1 e 2027/1 e UFT 2023/2. Um agente achou o documento e leu as letras, outro baixou de novo, releu tudo e comparou: as letras do site já eram as do definitivo; só mudaram as quatro linhas de 31/12 da tabela. Duas ressalvas: o PDF da Acafe ("Gabarito oficial 22_1") e o da UnirG 2023/1 ("Gabarito Definitivo") ainda trazem "preliminar" no título de dentro, mas as datas, as anuladas e a página oficial de cada banca mostram que são os de depois dos recursos. Endereços no campo `fontes.gabarito` de cada `prova.json`.
+
+Ainda sem o definitivo: UFRR 2026 (o Edital 93/25-CPV existe, mas `editais.ufrr.br` derruba a conexão).
