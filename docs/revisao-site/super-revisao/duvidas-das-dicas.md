@@ -44,6 +44,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P26eaa6ca: o texto mostra a Question 31, a resposta é da 30 (leitura do PDF), conferir
 - P9feecaac: 3a afirmativa dada como F, mas o texto ('highest bidder') apoia V; a letra não muda (A), conferir a explicação
 - P72be7ca0 P0d27a44a P21d8b717: redação da certa mais forte que o texto; a letra se sustenta
+- P14aceafa: certa B, mas "access to their diaries" também se aproxima da A (ter acesso à agenda de desejos); conferir com o oficial
 
 ## Geografia
 
@@ -106,3 +107,10 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pcbb7041a: diálise peritoneal, gabarito B (osmose de solução); a passagem das impurezas é difusão, não osmose; única letra possível; ver se a resolução avisa
 - P455ad18f: a certa diz três anéis aromáticos, mas o desenho da eritrosina mostra só dois benzênicos; C se sustenta por eliminação
 - P1b11ffe0: a certa chama o tiofeno de cadeia alicíclica, mas ele é aromático; única letra possível; a resolução poderia avisar
+- P1007c7e0: a D (radiação gama do 99mTc, mais penetrante e menos danosa) também é defensável, além da E, conferir com prioridade
+
+## Matemática
+
+- P3bb5d46e: 100 contaminam outras 120 em 24 h; 250 só fecha lendo 1,2 como fator sobre o grupo (100 x 1,2^5); lendo como pessoas novas acumuladas a conta é outra, conferir com prioridade
+- 021d9373: o enunciado diz ângulo agudo, mas à 1h54 os ponteiros fazem 93 graus; o gabarito (31 cm) fecha com 93, erro de palavra da prova
+- ab40744f: a figura marca 6 m em ME e o enunciado diz 6 cm; o gabarito fecha com cm
