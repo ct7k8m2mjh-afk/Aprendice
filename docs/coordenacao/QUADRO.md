@@ -79,10 +79,10 @@ Na fila, uma de cada vez:
 Já no ramo do site:
 - Caderno da Revisão: a pauta vai até a última linha do pé e a dobra aparece em toda janela (`c86677a75`).
 - Três flashcards antigos com a lista de respostas acertada (`21093e309`).
-- Flashcards: dois Enter colados não pulam mais a correção (`f4c5e5168`).
+- Flashcards: dois Enter colados não pulam mais a correção (`d901852af`).
 - Sete questões de volta ao ar (cinco da Fatec, Einstein 2027 nº 7, UPE 2022 nº 69) e 41 imagens que não mostravam o texto comum, a última linha ou a figura, refeitas pelo caderno original (`3f4e8e9eb`).
 
-Publicar de manhã, a partir das 8h, com o que mais chegar: uma publicação só.
+Conferido em 01/01, 03h45, no commit `8c112b137`: 3.024 testes, telas nos dois temas, dois Enter nas três janelas, Lighthouse 100, 100 e 100. Publicar de manhã, a partir das 8h, com o que mais chegar: uma publicação só (o que entrar depois pede nova conferência).
 
 Pedidas ao Ateliê, sem pressa:
 - Trocar os prints tirados da resolução do cursinho (marca-d'água por cima, erro de cópia como o sinal de menos da Sírio-Libanês 2027 nº 15, `P9563ac2`) pelo print do caderno original da banca: 352 na primeira leva, as 10 primeiras antes; depois a Fatec. Caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
