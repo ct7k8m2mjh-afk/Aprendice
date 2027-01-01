@@ -29,6 +29,7 @@ function bases(es: HTMLElement[], y0: number, k: number): { y: number; fr: boole
 }
 /** a linha da tabela arredonda para o ponto da tela: no fim dela a folha volta para a pauta */
 export function fechaTabelas(f: HTMLElement, k: number): void {
+  f.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => soltaFracoes(q, k));
   f.querySelectorAll<HTMLElement>(':not(.fo-justa)>table').forEach((t) => { const h = t.getBoundingClientRect().height / k; t.style.marginBottom = (Math.round(h / PAUTA) * PAUTA - h).toFixed(2) + 'px'; });
 }
 export function assenta(f: HTMLElement, k: number): void {
@@ -122,6 +123,17 @@ export function tintaDe(e: Element, k: number): { cima: number; baixo: number } 
   e.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => { const s = getComputedStyle(u, '::after'), b = u.getBoundingClientRect(); soma(b.bottom, b.bottom - (parseFloat(s.bottom) || 0) * k); });
   return { cima, baixo };
 }
+/** a fração da tabela da regra: a letra de cima e a de baixo não encostam no traço (a letra grande passa da linha dela). O lugar que ela ocupa não muda */
+const LONGE = 4;
+function soltaFracoes(q: HTMLElement, k: number): void {
+  q.querySelectorAll<HTMLElement>('td .fo-fr').forEach((f) => {
+    const [a, b] = [...f.children].filter((x) => x.tagName === 'I') as HTMLElement[]; if (!b || f.parentElement!.closest('.fo-fr,sup,sub')) return;
+    a.style.top = b.style.paddingTop = b.style.marginBottom = '';
+    const y = b.getBoundingClientRect().top, la = letrasDe(a), lb = letrasDe(b), sobe = LONGE - (y - Math.max(...la.map((l) => l.baixo))) / k, desce = LONGE + 1.5 - (Math.min(...lb.map((l) => l.cima)) - y) / k;
+    if (sobe > 0 && sobe < 20) { a.style.position = 'relative'; a.style.top = (parseFloat(getComputedStyle(a).top) || 0) - sobe + 'px'; }
+    if (desce > 0 && desce < 20) { b.style.paddingTop = (parseFloat(getComputedStyle(b).paddingTop) || 0) + desce + 'px'; b.style.marginBottom = -desce + 'px'; }
+  });
+}
 /** alguma letra de baixo encosta em alguma de cima? */
 const tocam = (em: Letra[], de: Letra[], k: number, /** o respiro que precisa haver */ folga = 1) => em.some((x) => de.some((y) => x.a < y.d && y.a < x.d && y.cima - x.baixo < folga * k));
 /** as linhas de um texto, pela base das letras (o expoente e o índice ficam com a linha deles) */
@@ -158,7 +170,7 @@ export function fecha(f: HTMLElement, k: number): void {
     }
     c.style.setProperty('--cima', ((t.cima - b.top) / k - BORDA).toFixed(1) + 'px'); c.style.setProperty('--baixo', ((b.bottom - t.baixo) / k - BORDA).toFixed(1) + 'px');
     const q = c.querySelector(':scope>table') as HTMLElement | null; if (q) { // o fio das colunas acaba na borda da caixa
-      const x = q.getBoundingClientRect(); q.style.clipPath = `inset(${((t.cima - x.top) / k - BORDA).toFixed(1)}px 0 ${c.querySelector('.fo-n') ? 0 : ((x.bottom - t.baixo) / k - BORDA).toFixed(1)}px)`;
+      const x = q.getBoundingClientRect(); q.style.clipPath = `inset(${((t.cima - x.top) / k - BORDA).toFixed(1)}px 0 ${c.querySelector('.fo-n') ? -14 : ((x.bottom - t.baixo) / k - BORDA).toFixed(1)}px)`;
     }
   }
 }
@@ -175,6 +187,7 @@ export function cartao(q: HTMLElement, la: number, k: number): boolean {
   q.classList.remove('fo-folga', 'fo-cab'); q.classList.add('fo-justa'); q.style.setProperty('--la', la + 'px');
   const t = q.querySelector<HTMLElement>('table')!; t.style.marginBottom = '';
   q.querySelectorAll<HTMLElement>('.fo-cel').forEach((c) => { c.style.top = '0px'; c.style.height = ''; });
+  soltaFracoes(q, k);
   t.style.marginBottom = (PAUTA - (t.offsetHeight % PAUTA)) % PAUTA + 'px';
   const ls = [...t.querySelectorAll('tr')].map((l) => letrasDe(l)); return ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 2));
 }
