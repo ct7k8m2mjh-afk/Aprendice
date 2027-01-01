@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCiclo } from './figura';
-import { parteTitulo, PEQUENA, sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
+import { FRACA, parteTitulo, PEQUENA, sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
@@ -75,7 +75,7 @@ const ij = (x: string) => x.split(/(?<=[^i])(?=ij)|(?<=i)(?=j)/);
  * o começo é só ligação ("O que é / logaritmo"): aí ele fica pequeno em cima e a cursiva leva o assunto (fo-inv).
  */
 export function Titulo({ t, toks }: { t: string; toks?: string[] }) {
-  const C = MISTURA === 'c', [a, b] = parteTitulo(t, C), fraca = a !== '' && a.split(' ').every((x) => PEQUENA.test(x)), emCima = C && !fraca;
+  const C = MISTURA === 'c', [a, b] = parteTitulo(t, C), fraca = a !== '' && a.split(' ').every((x) => PEQUENA.test(x) || FRACA.test(x)), emCima = C && !fraca;
   const cur = (x: string) => {
     const g: { liga: boolean; v: string }[] = [];
     for (const w of x.split(' ')) { const liga = MISTURA !== 'a' && a !== '' && PEQUENA.test(w), u = g[g.length - 1]; if (u && u.liga === liga) u.v += ' ' + w; else g.push({ liga, v: w }); }

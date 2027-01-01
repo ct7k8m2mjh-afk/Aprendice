@@ -217,6 +217,8 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
 /** palavra que liga: vai junto com a seguinte, nunca sozinha no fim da linha */
 /** palavra que nunca vai grande no título; na de baixo entram também os numerais, que não fecham uma linha */
 export const PEQUENA = /^(a|o|as|os|um|uma|e|ou|é|d[aeo]s?|n[ao]s?|aos?|à|em|com|por|para|pel[ao]s?|entre|sem|que|se)$/i;
+/** começo que não diz o assunto: "As duas / bissetrizes", "Quantas / soluções há" */
+export const FRACA = /^(dois|duas|três|quatro|quant[oa]s?|qual|quais|como)$/i;
 const LIGA = /^(a|o|as|os|um|uma|e|ou|é|d[aeo]s?|n[ao]s?|aos?|à|em|com|por|para|pel[ao]s?|entre|sem|dois|duas|três|que|se|próprio)$/i;
 /**
  * O título do caderno em duas linhas (dono, 31/12/2026: "Ocupar duas linhas misturar a fonte atual com a fonte original do aprendice"):

@@ -23,7 +23,7 @@ const DUAS: Record<Mistura, Degrau[]> = {
   c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 3, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1], liga: 0.8 }],
 };
 /** C, quando o começo é só ligação: ele fica pequeno em cima */
-const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3] }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9] }, { ocupa: 3, reta: [1, 1.1], cur: [3, 1.9] }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9] }];
+const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3], liga: 0.9 }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 3, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9], liga: 0.8 }];
 /** C: a segunda linha diz o tema. Ela cede até o primeiro; depois quem cede é a cursiva; só no fim a reta vai ao segundo, em linhas */
 const PISO = [0.78, 0.62];
 /** título de uma palavra só: a cursiva sozinha */
@@ -38,7 +38,7 @@ export const MISTURA = (/[?&]tit=([ABC])/.exec(typeof location === 'undefined' ?
 /** o menor respiro entre as duas linhas, e entre o título e a borda de cima da folha (ele começa 32 abaixo dela) */
 const RESPIRO = 6, BORDA = 6, ALTO = 32;
 const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
-interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean }
+interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean; /** palavra de ligação, na letra reta */ liga: boolean }
 /** a tinta de cada letra de uma linha: onde começa, onde acaba, o alto e o baixo, na medida da folha e a partir do canto do título */
 function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number, /** só a primeira linha do texto */ primeira = 0): Tinta[] {
   const o: Tinta[] = [], r = document.createRange(), x0 = h.getBoundingClientRect().left;
@@ -52,7 +52,7 @@ function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number, /** só
       r.setStart(n, i); r.setEnd(n, i + 1);
       const b = r.getBoundingClientRect(); if (primeira) { if (Number.isNaN(y0)) y0 = b.bottom; else if (b.top > y0 - 4 * k) return o; }
       const m = TELA.measureText(c), x = (b.left - x0) / k, d = m.actualBoundingBoxDescent * fs / 100;
-      o.push({ a: x - m.actualBoundingBoxLeft * fs / 100, b: x + m.actualBoundingBoxRight * fs / 100, cima: apoio - m.actualBoundingBoxAscent * fs / 100, baixo: apoio + d, desce: d > 0.1 * fs });
+      o.push({ a: x - m.actualBoundingBoxLeft * fs / 100, b: x + m.actualBoundingBoxRight * fs / 100, cima: apoio - m.actualBoundingBoxAscent * fs / 100, baixo: apoio + d, desce: d > 0.1 * fs, liga: !!n.parentElement!.closest('.fo-tl') });
     }
   }
   return o;
@@ -122,19 +122,18 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
 }
 
 /** um enfeite só: a faixa de marcador ao lado da cursiva (A) ou o risco curto embaixo do fim dela, fora do caminho das pernas (B). A sombra de C é do CSS */
-function enfeita(h: HTMLElement, mis: Mistura, cur: Tinta[], ret: Tinta[], { bc, sc, lado, larg }: { bc: number; sc: number; lado: boolean; larg: number }): void {
-  const P = h.style, fimC = Math.max(...cur.map((x) => x.b)), iniC = Math.min(...cur.map((x) => x.a));
+function enfeita(h: HTMLElement, mis: Mistura, todas: Tinta[], ret: Tinta[], { bc, sc, lado, larg }: { bc: number; sc: number; lado: boolean; larg: number }): void {
+  const cur = todas.filter((x) => !x.liga), P = h.style, fimC = Math.max(...cur.map((x) => x.b)), iniC = Math.min(...cur.map((x) => x.a));
   const em = (x: number, y: number, w: number, a: number) => { P.setProperty('--fx', x + 'px'); P.setProperty('--fy', y + 'px'); P.setProperty('--fw', w + 'px'); P.setProperty('--fa', a + 'px'); };
   if (mis === 'a') {
     const x = fimC + 12, ate = lado || !ret.length ? 0 : Math.max(...ret.map((t) => t.b)), w = Math.min(larg - x, Math.max(120, ate - x), fimC - iniC); // até o fim da palavra forte, sem passar da largura da cursiva: o verde não vence a palavra
     const meio = bc - 0.17 * sc; // o meio do corpo da cursiva
-    if (w >= 40) em(x, meio - 7.5, w, 15); else em(0, 0, 0, 0);
+    if (w >= 60) em(x, meio - 7.5, w, 15); else em(0, 0, 0, 0);
   } else if (mis === 'b') {
-    // o maior trecho sem perna a partir do meio da palavra; se não houver, o maior trecho dela
-    const pernas = cur.filter((x) => x.desce), cortes = [iniC, ...pernas.flatMap((x) => [x.a - 4, x.b + 5]), fimC];
-    const trechos = Array.from({ length: cortes.length / 2 }, (_, i) => [cortes[2 * i], cortes[2 * i + 1]]).filter(([a, b]) => b - a > 30);
-    const fim = trechos.at(-1), meio = iniC + 0.55 * (fimC - iniC), t = fim && fim[1] >= fimC - 1 && fim[1] - Math.max(fim[0], meio) >= 48 ? [Math.max(fim[0], meio), fim[1]] : [...trechos].sort((a, b) => b[1] - b[0] - a[1] + a[0])[0];
-    if (t) em(t[0], bc + 5, t[1] - t[0] + (t[1] >= fimC - 1 ? 6 : 0), 7); else em(0, 0, 0, 0);
+    // do meio ao fim da última palavra; se uma perna atravessa, só o pedaço depois dela; pedaço curto demais: o risco inteiro, por trás da perna
+    const ult = cur.filter((_, i) => !cur.slice(i + 1).some((y, j) => y.a - cur[i + j].b > 0.14 * sc)), ini = Math.min(...ult.map((x) => x.a)), meio = Math.max(ini, iniC + 0.55 * (fimC - iniC)), perna = Math.max(meio, ...ult.filter((x) => x.desce && x.b < fimC - 1).map((x) => x.b + 5));
+    const de = fimC - perna >= 48 ? perna : Math.min(meio, fimC - 48);
+    em(de, bc + 5, fimC - de + 6, 7);
   }
 }
 
