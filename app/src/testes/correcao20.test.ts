@@ -206,9 +206,11 @@ describe('N11: a fonte não promete o caderno quando o link é a página inicial
     expect(origemDoLink('https://www.uea.edu.br/').rotulo).toBe('Site da instituição (sem link direto para o caderno)');
     expect(origemDoLink('https://vestibular.uemg.br').rotulo).toBe('Site da instituição (sem link direto para o caderno)');
     expect(origemDoLink('https://www.fuvest.br/wp-content/uploads/prova.pdf').rotulo).toBe('Caderno da prova oficial');
-    const h = origemDoLink('https://bkpsitecpsnew.blob.core.windows.net/x/prova.pdf');
+    const h = origemDoLink('https://arquivos.blob.core.windows.net/x/prova.pdf');
     expect(h.rotulo).not.toContain('blob.core');
-    expect(h.nome).toBe('bkpsitecpsnew.blob.core.windows.net');
+    expect(h.nome).toBe('arquivos.blob.core.windows.net');
+    // o da Fatec é da própria banca (Centro Paula Souza, 01/01/2027): conta como oficial, e o domínio também não aparece
+    expect(origemDoLink('https://bkpsitecpsnew.blob.core.windows.net/x/prova.pdf')).toEqual({ tipo: 'oficial', rotulo: 'Caderno da prova oficial' });
   });
 });
 
