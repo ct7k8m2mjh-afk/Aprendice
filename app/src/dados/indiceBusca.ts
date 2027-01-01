@@ -23,7 +23,7 @@ const PAGINAS: readonly [titulo: string, det: string, ir: string, nomes?: string
   ['Flashcards', 'Cartões curtos de todas as matérias', '/flashcards', ['flash cards', 'cartões']],
   ['Treino geral', 'Questões reais de todas as matérias, misturadas', '/treino-geral', ['treinar', 'treino misto']],
   ['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'],
-  ['Revisão', 'O que volta hoje e a revisão geral', '/revisao'],
+  ['Revisão', 'A teoria de cada matéria, para revisar', '/revisao'],
   ['Configurações', 'Tema, cópia do progresso e créditos', '/config'],
   ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
   ['Privacidade', 'Como seus dados são tratados', '/privacidade'],
