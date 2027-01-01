@@ -15,7 +15,7 @@ Commit `c9179ecd5` (01/01/2027, 09h34 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `trecho-no-painel`: proposta do trecho citado junto da pergunta, no painel |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-camilo-escritas`: o "Ampliar" na linha de cima do cartão, sempre à vista; cinco da São Camilo escritas; `trecho-no-painel` entregue, na fila da página |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: falta só a letra que escorrega da linha de medida quando o desenho cresce; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
