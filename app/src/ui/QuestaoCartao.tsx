@@ -238,7 +238,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // questão em duas colunas sem rolagem da página (.q-fixa, dono 02/12/2026): o limite é o pé do cartão, não o da
       // tela, e o que vem depois do print no enunciado ("Ver em texto") também tem de caber
       const fixa = !lado && !!cartao.closest('.q-fixa');
-      const tela = `${Math.round(col)}x${innerHeight}`;
+      // a janela, sem contar a barra de rolagem do cartão: ela aparece e some com o tamanho do print, e a conta recomeçaria a cada vez (o print tremia)
+      const tela = `${Math.round(fixa ? cartao.offsetWidth : col)}x${innerHeight}`;
       if (tela !== medida) { medida = tela; voltas = 0; if (resp) mediuSem = false; }
       const semLetras = fixa && !resp, cedeu = fixa && !!resp;
       const nova = fixa ? `${src}|${tela}|${cedeu ? 'd' : 'a'}` : '', respondeuAgora = cedeu && chave === `${src}|${tela}|a`;
