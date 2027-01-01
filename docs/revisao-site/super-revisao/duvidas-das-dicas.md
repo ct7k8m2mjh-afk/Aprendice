@@ -73,3 +73,21 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P9feecaac: 3a afirmativa dada como F, mas o texto ('highest bidder') apoia V; a letra não muda (A), conferir a explicação
 - P4561bf5c: pede a incorreta; E ('requer' x 'may require') também é discutível, a resolução admite (D)
 - P288bc128 P17e9e576 P4ea82adc: discutíveis, a letra se sustenta por eliminação (P17e9e576: 'certeza' também defensável)
+- P41a6e759: pede voz passiva e nenhuma das cinco frases é passiva (E); a resolução avisa, conferir/anular
+- P0d4050fc Pda679b63 Pd0883ff4: discutíveis, a letra se sustenta; a resolução avisa nas duas primeiras
+- P93946146: a D também não está no texto como foi escrita (C), conferir
+- P72be7ca0 P0d27a44a P21d8b717: redação da certa mais forte que o texto; a letra se sustenta
+- Pa6f4c42d: certa diz 'psicológicas', o texto diz 'physiological' (A), engano da banca; a letra se sustenta
+- P31283777: 13 milhas só sai de 33-20, mas as 20 são de ciclovias protegidas, outro investimento (UEMA 2022 q17), conferir
+- P88857c14: o texto liga competição e pressão ao aumento de universitários, não aos computadores (B); a resolução já avisa
+- P288bc128: trecho entre vírgulas é explicativo; o gabarito diz 'especificativo' e 'explicativo' não está entre as opções
+- P0d4050fc: D também tem apoio no anúncio ("Must be Computer literate"; certa C); a resolução já reconhece
+- Pc3122786: C também se sustenta na fala do motorista (certa E); a resolução já comenta
+
+## Geografia
+
+- P41445ca7: certa fala em 'Arbitragem de 1904'; a de Essequibo é de 1899 (E), a letra não muda
+- Pf99bdc98: a prova não diz o critério de menor custo; Canadá também caberia (E)
+- Pd4c8ba61: área além das 200 milhas é plataforma estendida, não ZEE (C); B traz Margem Equatorial com recurso errado, conferir
+- P035f3269: III (inseticida seleciona insetos resistentes) é aceita em geral; D (I, II e III) seria defensável (A), conferir
+- Pe9cc7515: o Texto I fala de queda dos preços agrícolas, não de sistema financeiro internacional (C), conferir
