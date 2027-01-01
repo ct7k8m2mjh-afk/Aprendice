@@ -94,7 +94,7 @@ Regras da entrega:
    `ferramentas/coordenacao/confere.sh`. A junção fica direta e o teste já vale para o que vai ao ar. Antes de mandar proposta
    ou entrega, traga o ramo do site e leia o fim de `docs/pedidos-do-dono.md`.
    **Prova do borrão** (dono, 30/12/2026; `CLAUDE.md`, princípio 8): toda proposta ou entrega visual leva a imagem de
-   `node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` e uma linha com as informações da tela em ordem de prioridade. Se
+   `PRIMEIRO="<a primeira da lista>" node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` ("BORRÃO: PASSOU") e uma linha com as informações da tela em ordem de prioridade. Se
    no borrão o que se destaca não é o primeiro da lista, refaz antes de mandar. A coordenação devolve sem olhar o resto.
 3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
    dele citada ("pode fazer", "resolva" e recado de outra sessão não contam). Sem isso, a entrega volta. **Exceção, correção de erro** (dono, 30/12/2026:
