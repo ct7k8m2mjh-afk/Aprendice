@@ -6,7 +6,7 @@ Pedido do dono (página, `titulo-caderno`, 31/12/2026, 22h22): "Ocupar duas linh
 Linha para o fim de `const P` (fotos `t3<opção>-<tela>.jpg` desta pasta, em `img/`):
 
 ```json
-{"id": "titulo-caderno-3", "grupo": "Revisão de Matemática: caderno", "titulo": "Título tirado de cadernos de verdade", "texto": "Três jeitos de misturar a letra atual com a cursiva do Aprendice, cada um com o jeito de um caderno real. Escolha um.", "opcoes": [["t3Z", "No ar hoje"], ["t3A", "Palavra forte e faixa"], ["t3B", "Cursiva grande"], ["t3C", "Cursiva em cima"]], "telas": [["pc", "Caderno"], ["duas", "Duas palavras"], ["longo", "Título comprido"], ["uma", "Uma palavra"], ["note", "Janela de notebook"], ["escuro", "Escuro"]]}
+{"id": "titulo-caderno-3", "grupo": "Revisão de Matemática: caderno", "titulo": "Título tirado de cadernos de verdade", "texto": "Três jeitos de misturar a letra atual com a cursiva do Aprendice, cada um com o jeito de um caderno real. Escolha um.", "opcoes": [["t3Z", "No ar hoje"], ["t3A", "Palavra forte e faixa"], ["t3B", "Cursiva grande"], ["t3C", "Cursiva em cima"]], "telas": [["pc", "Caderno"], ["duas", "Duas palavras"], ["longo", "Título comprido"], ["uma", "Uma palavra"], ["note2", "Notebook, duas linhas"], ["note", "Notebook, sem espaço"], ["escuro", "Escuro"]]}
 ```
 
 Recomendo a B: é a que mais ocupa a folha e a que tem mais movimento. A A é a mais discreta.
@@ -27,7 +27,7 @@ Referência: como se faz o título de uma página num caderno bonito? · a pesqu
 | Outra letra que mudou de tamanho (27.000 textos, na B) | 0 | 0 | 0 |
 
 - **As bases:** cada letra assenta 1 px acima da linha 1, 2, 3 ou 4 da pauta, nas três janelas (`folha/titulo.ts`, `baseDaLinha`).
-- **Janela baixa:** duas linhas só onde sobram duas pautas sem encolher desenho nem tabela (a tabela acima diz em quantas). Nas outras, as duas letras ficam lado a lado na linha 1, com respiro até o texto. Os títulos de uma palavra só (14 a 17 páginas) ficam grandes, sozinhos.
+- **Janela baixa:** duas linhas só onde sobram duas pautas sem encolher desenho nem tabela (a tabela acima diz em quantas). Nas outras, as duas letras ficam lado a lado na linha 1, com respiro até o texto: na janela de notebook são 176 das 283, nas três misturas (14 em 1440; 105 ou 106 em 1280). Foto `note2`: Porcentagem simples, em duas linhas; `note`: Regra de três simples, sem espaço. Os títulos de uma palavra só (14 a 17 páginas) ficam grandes, sozinhos.
 - **Palavra de ligação** ("de", "e", "o que é"): reta e pequena na B e na C, também no meio da cursiva ("30°, 45° e 60°", "Regra de três"); na A a cursiva inteira é pequena.
 - **"bijetora":** o i ganhou um respiro antes do j, e os pingos não parecem mais trema.
 - **Verde:** no escuro a faixa e o risco baixam para 60% e ficam abaixo do contraste da cursiva (5,6 contra 5,9).
