@@ -39577,5 +39577,69 @@
    "chave": "Idade menos tempo sem lutar dá a idade em que cada um parou; separar as 29 que pararam aos 28.",
    "cuidado": "O 28 é a idade em que as outras 29 pararam, não a idade em que a mais velha começou."
   }
+ },
+ "b4e59de5": {
+  "antes": {
+   "texto": "Cada espécie aparece em intervalos regulares contados a partir de 2016: a de 13 anos em 2029, 2042, 2055...; a de 17 anos em 2033, 2050, 2067... Para as duas emergirem juntas de novo, o número de anos passados tem de servir aos dois ciclos ao mesmo tempo — ou seja, tem de ser múltiplo de 13 e de 17. O primeiro desses números é o MMC.",
+   "formulas": [
+    "anos da espécie C₁: 2016 + 13, 2016 + 26, 2016 + 39, ...",
+    "anos da espécie C₂: 2016 + 17, 2016 + 34, 2016 + 51, ...",
+    "MMC de dois números primos = o produto deles: MMC (13, 17) = 13 × 17"
+   ],
+   "simbolos": [
+    [
+     "MMC (13, 17)",
+     "mínimo múltiplo comum: o menor número que é múltiplo de 13 e de 17 ao mesmo tempo"
+    ],
+    [
+     "número primo",
+     "número maior que 1 que só é divisível por 1 e por ele mesmo; 13 e 17 são primos"
+    ],
+    [
+     "C₁ e C₂",
+     "os nomes que o enunciado dá às duas espécies de cigarra"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva o que cada espécie faz a partir de 2016",
+    "conta": "C₁: 2016, 2029, 2042, ... (de 13 em 13); C₂: 2016, 2033, 2050, ... (de 17 em 17)",
+    "porque": "As duas emergiram juntas em 2016 e, dali em diante, cada uma volta no seu próprio ritmo.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Descubra que tipo de número é o intervalo do reencontro",
+    "conta": "intervalo múltiplo de 13 e de 17 ao mesmo tempo → MMC (13, 17)",
+    "porque": "Para as duas estarem na superfície no mesmo ano, o número de anos decorridos tem de fechar um número inteiro de ciclos de 13 e também um número inteiro de ciclos de 17. O primeiro reencontro é o menor número com essa propriedade.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Calcule o MMC",
+    "conta": "13 × 17 = 221",
+    "porque": "13 e 17 são primos: fatorando, 13 = 13 e 17 = 17, sem nenhum fator repetido. O MMC leva todos os fatores, então é o próprio produto, 221.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o intervalo ao ano de partida",
+    "conta": "2016 + 221 = 2237",
+    "porque": "O reencontro acontece 221 anos depois do encontro de 2016.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 2237",
+  "checagem": "Teste o ano pelos dois ciclos: 2237 − 2016 = 221; 221 ÷ 13 = 17 exato (a espécie C₁ emergiu 17 vezes) e 221 ÷ 17 = 13 exato (a C₂ emergiu 13 vezes). Como as duas divisões são exatas, as duas estão na superfície nesse ano.",
+  "erradas": {
+   "A": "2271 fica 255 anos depois de 2016, e 255 = 15 × 17 é múltiplo de 17, mas não de 13 (255 ÷ 13 ≈ 19,6). Nesse ano só a C₂ emerge.",
+   "C": "2145 fica 129 anos depois de 2016, e 129 não é múltiplo de 13 (≈ 9,9) nem de 17 (≈ 7,6). O reencontro vem após 13 × 17 = 221 anos.",
+   "D": "2033 é 17 anos depois de 2016: é o ano em que só a espécie C₂ volta. Quem soma um único ciclo responde 'quando uma delas reaparece', não 'quando as duas se reencontram'.",
+   "E": "2029 é 13 anos depois de 2016: é o ano em que só a espécie C₁ volta. A C₂ ainda está no subsolo, porque 13 não é múltiplo de 17."
+  },
+  "armadilha": "O reencontro não é em 13 + 17 = 30 anos nem no fim de um ciclo isolado: é em 13 × 17 = 221 anos, porque o intervalo precisa servir aos dois ciclos ao mesmo tempo.",
+  "essencial": {
+   "pede": "Em que ano as duas espécies de cigarras voltam a emergir juntas.",
+   "chave": "O intervalo tem de ser múltiplo de 13 e de 17: o MMC é 13 × 17 = 221 anos.",
+   "cuidado": "O reencontro não é em 30 anos nem no fim de um ciclo só: 2029 e 2033 trazem uma espécie cada."
+  }
  }
 }
