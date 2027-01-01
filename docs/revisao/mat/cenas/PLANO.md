@@ -323,6 +323,8 @@ O progresso do aluno é guardado por tópico e não se perde. Os termos da busca
 
 ## 7. As próximas 20 cenas
 
+> **Registro; a regra de hoje está em `docs/revisao/FORMATO-LICAO.md`.** Daqui ainda valem a ordem e a página de cada cena; como elas vão ao dono está em `TAREFAS.md`.
+
 **Como foi feita a ordem.** O campo `caiu` de `geral.json` existe, mas conta por **capítulo**, e capítulo sem questão classificada aparece com 0 (Triângulos, Cônicas), o que não quer dizer que não caia. Por isso contei por **conteúdo**, no mesmo banco e com o mesmo corte (provas de 2020 em diante): 3.723 questões, 267 do Enem. **Peso** = metade a parte do conteúdo em todas as provas, metade a parte dele no Enem. Só entraram páginas com ganho 3 (o vaso entra primeiro porque já está pronto e falta pouco). Todas têm ao menos 279 px livres nas duas janelas medidas.
 
 | # | Página | A cena | Máquina | Questões (Enem) | Peso |

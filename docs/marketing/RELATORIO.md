@@ -1,5 +1,7 @@
 # Relatório da equipe de marketing e visual (21/11/2026)
 
+> **Aviso de 31/12/2026.** Registro de 21/11/2026. Não é estado de hoje. As telas mudaram depois: antes de usar um texto daqui, confira no código.
+
 Pedido do dono (20/11/2026): textos curtos, diretos e profissionais que façam o aluno voltar. Cada papel foi feito por
 um agente separado (redator, retenção, revisor de marca, direção de arte, aplicação). Quem escreveu não aprovou.
 

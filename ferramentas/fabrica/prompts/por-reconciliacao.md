@@ -34,9 +34,9 @@ banca publicou. Você recebe a questão, o **print** (que é a questão), a letr
 
 **(a) `decisao: "oficial"`** — a letra oficial é defensável (polêmica de leitura, critério da
 banca, convenção da área, ou o especialista simplesmente leu o comando errado). Escreva a
-resolução INTEIRA ensinando a chegar à letra oficial, no esquema abaixo, e explique no `alerta` o
-ponto sutil ou polêmico e a leitura que faz a letra oficial ser a certa, sem frases como "o gabarito
-oficial prevalece" (erro 5, abaixo). Esta é a saída esperada na maioria dos casos.
+resolução INTEIRA ensinando a chegar à letra oficial, no esquema abaixo, e explique, no passo em
+que a dúvida aparece, o ponto sutil ou polêmico e a leitura que faz a letra oficial ser a certa (o aluno não
+vê o `alerta`), sem frases como "o gabarito oficial prevalece" (erro 5, abaixo). Esta é a saída esperada na maioria dos casos.
 
 **(b) `decisao: "anular"`** — o gabarito oficial contraria FATO verificável (a afirmação oficial é
 falsa; a regra gramatical diz o contrário; a alternativa oficial não se sustenta no texto de jeito
@@ -52,8 +52,9 @@ isso é (a).
 
 ## Se `decisao: "oficial"`
 Escreva a resolução completa como o resolvedor escreveria (campos e regras abaixo), com a
-`resposta` começando por "Alternativa <letra oficial> — ". A resolução não pode dar a entender que
-o gabarito é discutível no corpo dos passos: o ponto polêmico vive só no `alerta`.
+`resposta` começando por "Alternativa <letra oficial> — ". A resolução não diz que o gabarito é
+discutível: o passo em que a dúvida aparece mostra a leitura que faz a letra oficial ser a certa. O `alerta` é
+só registro para quem revisa; o aluno não o vê.
 
 {{REGRAS_CAMPOS}}
 

@@ -120,7 +120,7 @@ O roteiro que os melhores professores dos vídeos têm em comum, já traduzido p
 
 **Pontos de atenção específicos de Física**
 
-- **Constantes e dados:** use o g, o π, o sen e o cos que o enunciado der (g = 10 m/s², π = 3 são comuns). Se o enunciado não der, diga no `antes` qual valor foi adotado. Se a prova esconde um dado na tabela de constantes da capa, avise no `alerta`, como no exemplo de Química de `Q04.3`.
+- **Constantes e dados:** use o g, o π, o sen e o cos que o enunciado der (g = 10 m/s², π = 3 são comuns). Se o enunciado não der, diga no passo em que o valor entra qual foi adotado. Se a prova esconde um dado na tabela de constantes da capa, avise no passo em que o dado é usado (o aluno não vê `antes` nem `alerta`), como no exemplo de Química de `Q04.3`.
 - **Notação:** escreva as fórmulas em linha, com ×, potências em sobrescrito Unicode (10⁻³, m²) e frações como `a/b` ("v²/R"), que o site empilha; nunca escreva fração com "÷". Não use LaTeX. Letras gregas (λ, θ, Δ, η, µ) entram em `simbolos`.
 - **Respostas literais** (expressão em letras, como na Fuvest): os passos mantêm as letras até o fim, e a `checagem` testa a expressão com números simples ou por unidade.
 - **Questões de afirmativas** (I, II, III ou somatória): um passo `eliminar` ou `comparar` por afirmativa. Nas `erradas`, cada letra diz qual afirmativa ela inclui ou exclui indevidamente e por quê.

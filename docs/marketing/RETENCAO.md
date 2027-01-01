@@ -1,5 +1,7 @@
 # Retenção: os momentos que fazem o aluno voltar
 
+> **Aviso de 31/12/2026.** Registro de 20 e 21/11/2026. Não é estado de hoje. As telas mudaram depois: antes de usar uma mensagem daqui, confira no código.
+
 Estrategista de retenção, 20/11/2026. Base: `CLAUDE.md`, `PRODUCT.md`, `ferramentas/fabrica/agentes/marketing/RETENCAO.md`,
 `docs/estrategia-revisao.md` (Método Aprendice de Revisão) e o código do site em `app/src` (ramo `app-prototipo-completo`).
 
