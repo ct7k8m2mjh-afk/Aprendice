@@ -19,7 +19,7 @@ Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site está à fre
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | corretor das frases dos slides: aceitar resposta certa dita de outro jeito (`docs/coordenacao/em-espera/nota-curta/`) |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | parada: entregou as frases e o corretor em 01/01 |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -55,7 +55,7 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
 8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
 9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu nada do que o aluno escreveu.
+10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -79,6 +79,8 @@ Já no ramo do site:
 - Seis desenhos de flashcard que entregavam a resposta (`0c58c5ca5`, 1,5 crédito).
 - Clicar num botão com o mouse e responder pelo teclado confirma a resposta (`9b8fea70c`).
 - 88 frases dos slides que pediam o que o texto não diz (`b859d3196`); as 2.184 foram varridas.
+- Corretor das frases dos slides (`da046df41`): número, símbolo, sigla e sinônimo valem; em 960 respostas, certas aceitas de 422 para 450 de 480 e erradas aceitas de 11 para 5.
+- Cinco ferramentas que avisam (`97390a0db`), sem efeito no site.
 
 Pedidas, para a próxima:
 - Ateliê, erro sem pressa: na revisão em slides, o Enter não confirma com o foco num botão; no simulado, o anel do mouse passa para a questão seguinte; em uma coluna (1280x720 com o menu aberto), recarregar a questão respondida muda a imagem (17 de 212).
