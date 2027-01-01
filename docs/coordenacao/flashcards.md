@@ -60,4 +60,5 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
 - A pergunta nova parou de explicar o assunto e o desenho antigo passou a dar a resposta: `geo-d038`, `geo-d033`, `fs-d062`, `fis-d071`, `bio-d001` e `qui-d066` (01/01/2027). Olhe também o que o corretor aceita (`aceita`): se a cena, dita em palavras comuns, vale como certa, o desenho entrega.
 - O cartão mudou e os botões da matéria e do Início ficaram 8 dias com o antigo (22 a 30/12).
+- Redesenhei por código os blocos e as bolinhas de `qui-d078`, e a coordenação recusou (01/01/2027): o dono quer ilustração gerada (22/12). Por programa, só defeito pequeno: limpar o fundo, fechar um contorno, acertar uma ponta, mudar uma cor. Peça que já foi gerada pode ser recortada e repetida.
 - Clique duplo desfazia o que o primeiro clique fez (30/12): todo botão que troca de função espera 600 ms.

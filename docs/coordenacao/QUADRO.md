@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 02h30.
 
-CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
+CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), a conta dos 51 desenhos e o fio do tema escuro (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
 
 ## No ar
 
@@ -16,9 +16,9 @@ Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à fre
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-2` | fecha o `titulo-caderno-2` com o revisor; depois termina a ordem de 07/12 (aba Revisão sem questões) |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3` no revisor (três títulos tirados de cadernos de verdade); depois `folha-caderno`: seis consertos nas dez páginas e as 283 (resposta em `tarefas/folha-caderno.md`); depois a ordem de 07/12 (aba Revisão sem questões) e `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | `his-d075`, `mat-d073` e `por-d084` aprovados pela coordenação; refaz `bio-d070` e `qui-d078`; conta quantos dos outros 51 dá para reaproveitar. Gasto até 03h: 9 de 60 créditos. O lote inteiro não cabe no teto: a conta vem dela e a decisão é do dono |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados (01/01, 03h30). Dos outros 51: 9 com peças já geradas, 42 a gerar (63 créditos; 75,6 com folga). Autorizados dentro do teto: os 9 e os 11 que passaram na crítica. As outras 31 esperam a segunda crítica da coordenação. Gasto: 12 de 60 créditos. Antes, o fio claro do tema escuro |
 | Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | parada: entregou os 56 cartões, com link de referência em cada pergunta e cena (`21093e309`, junto ao ramo, fora do site) e o corretor (no ar). Próximo: segundo lote, depois dos desenhos do primeiro |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
@@ -64,6 +64,7 @@ Feitas em 31/12/2026, sem resposta ainda:
 1. Respondida em 01/01/2027: o repositório no GitHub **fica aberto por enquanto** ("Nao vou fechar por enquanto. Continue seu trabalho"). Não perguntar de novo; quem fecha é ele, na tela do GitHub (a ferramenta daqui não muda essa configuração). Se um dia fechar: o Vercel só publica, de repositório privado, commit de quem tem acesso ao projeto lá (vercel.com/docs/git), e os nossos são assinados por "Claude"; o commit de publicação terá de sair com a conta dele do GitHub (endereço noreply), como em `7d22b76ca`, ainda sem teste. Continuam à espera de limpeza 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos.
 2. As resoluções novas passam também pelo auditor, como na super revisão, mesmo ficando mais lentas? Muda a regra dele de 11/11/2026 ("sem rodadas extras").
 3. Abrir conversas novas para a Designer da revisão e para a Designer dos Flashcards (as atuais estão compridas, lentas e caras)?
+4. Subir de 60 para 90 o teto de créditos dos desenhos dos flashcards novos, para os 56 saírem com desenho (pergunta de 01/01/2027, 03h55). Sem resposta, param em 60.
 
 Na fila, uma de cada vez:
 - Resolução animada da questão: o botão Tocar/Pausar fica? (A ordem "sem pausa" de 29/12 foi aplicada na Revisão.)
@@ -79,10 +80,10 @@ Na fila, uma de cada vez:
 Já no ramo do site:
 - Caderno da Revisão: a pauta vai até a última linha do pé e a dobra aparece em toda janela (`c86677a75`).
 - Três flashcards antigos com a lista de respostas acertada (`21093e309`).
-- Flashcards: dois Enter colados não pulam mais a correção (`f4c5e5168`).
+- Flashcards: dois Enter colados não pulam mais a correção (`d901852af`).
 - Sete questões de volta ao ar (cinco da Fatec, Einstein 2027 nº 7, UPE 2022 nº 69) e 41 imagens que não mostravam o texto comum, a última linha ou a figura, refeitas pelo caderno original (`3f4e8e9eb`).
 
-Publicar de manhã, a partir das 8h, com o que mais chegar: uma publicação só.
+Conferido em 01/01, 03h45, no commit `8c112b137`: 3.024 testes, telas nos dois temas, dois Enter nas três janelas, Lighthouse 100, 100 e 100. Publicar de manhã, a partir das 8h, com o que mais chegar: uma publicação só (o que entrar depois pede nova conferência).
 
 Pedidas ao Ateliê, sem pressa:
 - Trocar os prints tirados da resolução do cursinho (marca-d'água por cima, erro de cópia como o sinal de menos da Sírio-Libanês 2027 nº 15, `P9563ac2`) pelo print do caderno original da banca: 352 na primeira leva, as 10 primeiras antes; depois a Fatec. Caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
