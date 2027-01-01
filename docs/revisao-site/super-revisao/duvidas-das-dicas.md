@@ -28,6 +28,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P750336e1: E também correta? sufixo -ção (A), conferir
 - Pae752153: E também aceitável? concordância com posposto (C), conferir
 - P0d7c1401: função expressiva discutível (D)
+- P288bc128 P17e9e576 P4ea82adc ing: discutíveis, a letra se sustenta por eliminação (P17e9e576: 'certeza' também defensável)
 
 ## História
 
@@ -51,9 +52,24 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pc5080929: IV cai só por 'ferro' no lugar de 'aço' (D)
 - Pb5317aaf P0f0831b0 P8a180327 Pfe4894eb: redação frouxa, letra por eliminação
 - P93b5d002: Taunay deputado por Goiás em 1863? (nasceu em 1843) (B), conferir
+- P27384f69: Lei Mosaica 'proibia' escravizar hebreus? permitia servidão por dívida (A, por eliminação)
+- P5f2acbb3 Pcc43938f: fato da banca discutível (primeiro país a reconhecer a independência; origem de 'Idade das Trevas'), a letra não muda
+- Pd0d00db1: III cita hunos (séc. IV e V) e chama a corveia de imposto; com rigor tem erro (II e III), conferir
+- Pc7461707: pede nação sul-americana e a certa é o Grito de Dolores (México); nenhuma atende ao pé da letra (E), conferir/anular
+- P0b8f78ef: III (Constituição de 1824) parece verdadeira e nenhuma alternativa traz I, III, IV e V (D), conferir gabarito
+- P5a87d16d: V põe cacau e café nas capitanias em 1534 (C, por eliminação)
+- P86b7c108: certa diz Estado de Israel em 1947; é 1948 (D, por eliminação)
 
 ## Inglês
 
 - P33b01e9f: A e D também só têm frases corretas; o comando não pede a lista completa (B)
 - P5ca769f5: 'They' também é plural e retoma o mesmo (D)
 - P6ef47deb: item I (somewhat x rather muda o sentido) discutível; A por eliminação
+- Pb35bd16d: 'as' de 'as they are' chamado de preposição (é conjunção); a resolução já comenta
+- Paf01def4: 'and has over' sem inversão na certa (C), a melhor das cinco
+- P26eaa6ca: o texto mostra a Question 31, a resposta é da 30 (leitura do PDF), conferir
+- P456c8bf7: a V também é certa pela resolução e nenhuma alternativa traz I, III e V ('Apenas I e III', A), conferir
+- Pf2aab3c7: a V parece certa pelo texto e nenhuma alternativa traz I, IV e V (D), conferir
+- P9feecaac: 3a afirmativa dada como F, mas o texto ('highest bidder') apoia V; a letra não muda (A), conferir a explicação
+- P4561bf5c: pede a incorreta; E ('requer' x 'may require') também é discutível, a resolução admite (D)
+- P288bc128 P17e9e576 P4ea82adc: discutíveis, a letra se sustenta por eliminação (P17e9e576: 'certeza' também defensável)
