@@ -28,6 +28,11 @@ const IGUAIS: [string, string][] = [
   ['ocidente', 'oeste'], ['oriente', 'leste'], ['sentido\\s+unico|(?:um|1)\\s+(?:so\\s+)?sentido(?:\\s+so)?|unidireciona(?:l|is)', 'unidirecional'],
   ['vegeta(?:l|is)', 'planta'], ['enterrad([oa]s?)', 'soterrad$1'], ['tributos?', 'imposto'], ['monarcas?', 'rei'], ['escrav[oa]s?|cativ[oa]s?', 'escravizado'], ['indi[oa]s?', 'indigena'],
   ['(?:da\\s+)?atmosfer(?:a|ica)', 'do ar'], ['forcas\\s+armadas', 'exercito'], ['lugar(?:es)?', 'local'], ['operari[oa]s?', 'trabalhador'],
+  [`busc${V}`, 'procura'], [`receb${V}`, 'ganha'], [`divid${V}|dividid[oa]s?`, 'separa'], [`comprov${V}`, 'prova'], [`fiscaliz${V}`, 'vigia'], [`compreend${V}`, 'entende'], [`ajud${V}`, 'favorece'],
+  [`deduz(?:a|am|em|ir|iu)?`, 'descobre'], [`descubr${V}|descobr${V}`, 'descobre'], [`retir${V}`, 'tira'], [`transform${V}-?(?:se)?(?:\\s+em)?|vir${V}|torn${V}-?(?:se)?`, 'vira'], [`castig${V}`, 'pune'], 
+  ['significados?', 'sentido'], ['radica(?:l|is)', 'raiz'], ['povao', 'povo'], ['lixo', 'residuos solidos'], ['carros?|automove(?:l|is)', 'automobilistica'],
+  ['diferenca\\s+de\\s+potencial|ddp|tensao\\s+eletrica', 'tensao'], ['trajetorias?', 'caminho'], ['ingles(?:es|as|a)?', 'inglaterra'], ['alema(?:o|es)?', 'alemanha'],
+  ['energia\\s+eletrica', 'eletricidade'], ['autor(?:es)?|escritor(?:es)?|quem\\s+escreve', 'autor'], ['finalidades?', 'objetivo'], ['just[oa]s?|equitativ[oa]s?', 'justo'], ['pessoas?|individuos?', 'pessoa'],
   // o nome em inglês da figura de linguagem
   ['metaphors?', 'metafora'], ['irony', 'ironia'], ['hyperboles?', 'hiperbole'], ['simile', 'comparacao'], ['metonymy', 'metonimia'],
 ];

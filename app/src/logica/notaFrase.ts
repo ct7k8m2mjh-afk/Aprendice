@@ -75,7 +75,7 @@ function confere(falta: string, escrito: string, pista: string, vizinhas?: Reado
   const numero = nn.length > 0 && !/=/.test(nucleo) && frases(texto).length < 2 && /^\d/.test(so[0] ?? '') && !/^(?:1\d|20)\d\d$/.test(so[0]) && num(so).join(' ') === nn.join(' ')
     && ` ${cheias.join(' ')} `.includes(` ${so.join(' ')} `);
   // palavra da pista no lugar da que falta: "temperatura, energia em trânsito" troca a temperatura pelo calor, que já estava à vista
-  const daPista = p < 1 && cheia(dito).some((w) => !dentro(w, todas) && dentro(w, termos(dica)));
+  const daPista = p < 1 && cheia(dito).some((w, i) => (i > 0 || /[,;:]/.test(texto)) && !dentro(w, todas) && dentro(w, termos(dica)));
   // "não tem onda", para "tem uma onda associada"
   const negada = nuc.length < 3 && contrario && negadas(termos(semContraste(texto))).some((x) => x.nao && dentro(x.w, nuc));
   // o começo da resposta, até "em", "com", "para", já responde: "as pontas", para "as pontas em células germinativas"
