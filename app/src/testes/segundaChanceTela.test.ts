@@ -77,6 +77,23 @@ describe('uma tentativa a mais, só uma', () => {
     expect([vivas(t.el), t.el.querySelector('.resolucao'), t.el.querySelector('.certa')]).toEqual([['B', 'C', 'D', 'E'], null, null]);
     expect(tent()).toMatchObject([{ letra: 'A', ok: false }]);
   });
+  it('clique duplo em "Confirmar": o segundo clique cai numa letra da última tentativa e não a marca; um clique novo marca', async () => {
+    const t = await abre(), clica = (e: Element, detail: number) => act(() => { e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail })); });
+    t.tecla('A'); clica(t.el.querySelector('.btn-conf')!, 1);
+    relogio += 120;
+    const d = () => t.el.querySelectorAll<HTMLElement>('.alts .alt')[3];
+    clica(d(), 2);
+    expect([t.el.querySelector('.sc-tit') !== null, d().getAttribute('aria-checked')]).toEqual([true, 'false']);
+    clica([...t.el.querySelectorAll('button')].find((b) => b.textContent === 'Ver a resposta')!, 2);
+    expect(t.el.querySelector('.resolucao')).toBeNull();
+    clica(d(), 1);
+    expect(d().getAttribute('aria-checked')).toBe('true');
+  });
+  it('confirmou com o foco no botão: o foco vai para o aviso, e o Tab segue dali para as letras', async () => {
+    const t = await abre();
+    t.tecla('A'); act(() => t.el.querySelector<HTMLElement>('.btn-conf')!.focus()); t.tecla('Enter'); await espera(30);
+    expect(document.activeElement).toBe(t.el.querySelector('.sc'));
+  });
   it.each([['C', 'Você marcou A e depois C.'], ['B', 'Agora sim: é a B.']])('na segunda (%s) a correção abre, sem terceira, e a questão fica nos erros', async (letra, diz) => {
     const t = await abre();
     t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500;

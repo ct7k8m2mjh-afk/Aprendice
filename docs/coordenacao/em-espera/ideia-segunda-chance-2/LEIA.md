@@ -20,6 +20,7 @@ Linha pronta do `const P`:
 - Prioridade da tela: 1. "Não é a A. Última tentativa."; 2. a folha com a marca no erro; 3. a dica; 4. o rótulo da folha.
 - **Na folha**, a conta está certa e fica inteira, a lápis azul, com os dois 11 circulados pelo aluno. O vermelho aparece uma vez só: a onda da caneta embaixo da fila fora de ordem, que é o erro.
 - **Questão em texto:** título e dica no alto do painel, sem rolar; as alternativas embaixo, com a que ele errou riscada. **Com imagem:** título, folha, dica, letras e "Confirmar" no painel, e a questão inteira ao lado. Em uma coluna (1280 px com o menu aberto), entre a imagem e as letras.
+- Onde vale: na tela da questão, na revisão da matéria e na Revisão de hoje. No Treino geral e no simulado a correção abre direto, como hoje.
 - Alcance: 26.377 das 27.537 questões com gabarito têm dica que serve. Nas outras (377 sem dica, 783 com dica que traz uma letra de A a E solta) a correção abre direto, como hoje: a dica não pode entregar nem descartar resposta.
 - Folha: só a da questão 148 do ENEM 2021, letra A. Dez roteiros conferidos por dois professores esperam o Aprovo em `ROTEIROS-FOLHAS.md` (nada desenhado).
 - **Revisor:** PARECER_DO_REVISOR

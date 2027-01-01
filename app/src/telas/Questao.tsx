@@ -183,6 +183,8 @@ export function QuestaoTela() {
     reveladoEm.current = Date.now();
     setAba('res');
     if (chance) {
+      // "Confirmar" se apaga até a nova letra: quem confirmou nele pelo teclado perdia o lugar, e o Tab recomeçava a página. O foco vai para o aviso
+      if (document.activeElement?.closest('.btn-conf')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.sc')?.focus({ preventScroll: true }));
       setErrou(escolha); setEscolha(null); setChegando(true);
       // numa coluna só, ela entra em cima das letras: a tela desce o mínimo para as duas aparecerem (scroll-margin em segunda-chance.css)
       // de novo quando a letra da dica chega: com ela a dica pode passar de uma para duas linhas, e a segunda ficava atrás das letras
@@ -408,8 +410,9 @@ export function QuestaoTela() {
           <button className="btn" onClick={crono.alterna}>Continuar <Icone nome="play" tam={16} /></button>
         </div>
       ) : (
-        // clique duplo em "Confirmar" (30/12/2026): o segundo clique caía no botão que nasce no mesmo lugar e pulava a correção
-        <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) { ev.stopPropagation(); ev.preventDefault(); } }}
+        // clique duplo em "Confirmar" (30/12/2026): o segundo clique caía no botão que nasce no mesmo lugar e pulava a correção; na última tentativa,
+        // caía numa das letras, que descem para lá, e a marcava sozinho
+        <div onClickCapture={(ev) => { if (ev.detail > 1 && (revelado || errou) && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) { ev.stopPropagation(); ev.preventDefault(); } }}
           className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
