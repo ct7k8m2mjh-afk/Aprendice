@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 05h.
 
-CONTINUAR DE: `questoes-marcadas-casa` espera a resposta do dono na página; `titulo-caderno-3` volta com o respiro da janela de notebook e vai para a página na hora; `folha-caderno` no revisor; dicas de História e Inglês na amostra cega; leitura às cegas dos 532 desenhos antigos (Designer dos Flashcards, sem crédito).
+CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta do dono na página; `folha-caderno` com três consertos do revisor; dicas de Filosofia e Sociologia na última conferência e Biologia em leitura (Fábrica); leitura às cegas dos 532 desenhos antigos (Designer dos Flashcards, sem crédito); marca d'água de cursinho nos prints (Ateliê).
 
 ## No ar
 
@@ -41,17 +41,17 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 ## Na página, esperando o dono
 
 - `questoes-marcadas-casa` (Designer da revisão, posta em 01/01/2027, 06h26): a questão marcada em "Revisar depois" ganha lugar na página da matéria. Com o Aprovo, juntar o ramo `questoes-marcadas-casa` (b76107437) e acertar a linha 424 do `DESIGN.md`.
+- `titulo-caderno-3` (Designer da revisão, posta em 01/01/2027, 07h25): três títulos tirados de cadernos reais; recomendação B, "Cursiva grande". Com a escolha, juntar o ramo `titulo-caderno-3` (7153f319a) só com a opção escolhida, tirar as outras duas do código e resolver M06.3-1 no notebook, em que o "2" do desenho ficou 17% maior que o título.
 
-Duas vagas livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
+Uma vaga livre. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49).
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `titulo-caderno-3` (Designer da revisão): três títulos tirados de cadernos reais. Tarefa pronta: `tarefas/titulo-caderno-3.md`. Pesquisa: `docs/revisao/mat/referencias-caderno/LEIA.md`.
-2. `folha-caderno` (Designer da revisão): as linhas da folha organizadas como num caderno de verdade. Tarefa: `tarefas/folha-caderno.md`.
-3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
+1. `folha-caderno` (Designer da revisão): as linhas da folha organizadas como num caderno de verdade. Tarefa: `tarefas/folha-caderno.md`.
+2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
 5. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
 6. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
 7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
