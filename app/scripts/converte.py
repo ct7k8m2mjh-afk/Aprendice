@@ -262,9 +262,10 @@ def bool_(v):
     return str(v).strip().lower() in ('true', '1', 'sim')
 
 
-# quem fez a prova, onde o banco antigo trazia outra banca (01/01/2027): 135 da Fatec e 12 do Sírio-Libanês apareciam como
-# "© Vunesp", com o link dela, e uma da Famema 2022 também. Chave: escola, ou (escola, ano); vale só para as questões antigas
-BANCA_CERTA = {'Fatec': 'Centro Paula Souza', 'Sírio-Libanês': 'Sírio-Libanês', ('Famema', '2022'): 'FGV'}
+# quem fez a prova, onde o banco antigo trazia outra banca (01/01/2027): 135 da Fatec apareciam como "© Vunesp", com o link
+# dela, e uma da Famema 2022 também; 11 das 23 do Sírio-Libanês, feitas pela Vunesp (concursos HSLI2501, HSLI2505 e HSLI2604),
+# levavam o nome da faculdade. Chave: escola, ou (escola, ano); vale só para as questões antigas
+BANCA_CERTA = {'Fatec': 'Centro Paula Souza', 'Sírio-Libanês': 'Vunesp', ('Famema', '2022'): 'FGV'}
 
 
 def questao(q):
