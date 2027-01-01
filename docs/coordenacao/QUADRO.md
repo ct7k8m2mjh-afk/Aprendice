@@ -2,20 +2,20 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 00h35.
+Atualizado em 01/01/2027, 00h55.
 
-CONTINUAR DE: pôr na página `titulo-caderno-2` (Designer da revisão), a última vaga; publicar o que está junto assim que chegar o conserto do teclado e do clique duplo nos slides (Ateliê, no revisor). O ramo do site em `cdd4ce5c1` já passou no confere (2.975 testes), na lista de imagens, na fumaça e no Lighthouse (100).
+CONTINUAR DE: pôr na página `titulo-caderno-2` (Designer da revisão), a última vaga, assim que ela entregar. A próxima publicação espera juntar mais coisa (conta do Vercel).
 
 ## No ar
 
-Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | teclado e clique duplo dos slides; descrição das fotos dos slides |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
@@ -76,15 +76,12 @@ Na fila, uma de cada vez:
 ## Entregas esperando publicação
 
 Já no ramo do site:
-- Seis desenhos de flashcard que entregavam a resposta (`0c58c5ca5`, 1,5 crédito).
-- Clicar num botão com o mouse e responder pelo teclado confirma a resposta (`9b8fea70c`).
-- 88 frases dos slides que pediam o que o texto não diz (`b859d3196`); as 2.184 foram varridas.
-- Corretor das frases dos slides (`da046df41`): número, símbolo, sigla e sinônimo valem; em 960 respostas, certas aceitas de 422 para 450 de 480 e erradas aceitas de 11 para 5.
-- Em uma coluna, recarregar ou voltar não muda mais o tamanho da imagem da questão respondida (`9800cefdb`): 17 de 189 antes, 0 agora.
-- Cinco ferramentas que avisam (`97390a0db`), sem efeito no site.
+- Descrição de 154 fotos dos slides, para quem ouve a página (`69eb9c607`): falavam do roteiro da animação, não da foto.
 
-Pedidas, para a próxima:
-- Ateliê, erro sem pressa: na revisão em slides, o Enter não confirma com o foco num botão; no simulado, o anel do mouse passa para a questão seguinte. Clique duplo nos slides ("Confirmar" e "Não lembro: mostrar"). Descrição das 203 fotos dos slides, conferida contra a imagem.
+Pedidas ao Ateliê, sem pressa:
+- Print do protótipo com o número da questão no meio do texto (cerca de 220).
+- Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`) e dos prints que esperam caderno.
+- Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (item 9 da fila).
 
 ## Da outra conta, sem resposta fechada
 
