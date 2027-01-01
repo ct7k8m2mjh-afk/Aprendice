@@ -23,8 +23,8 @@ const PERFIL = process.env.ESTADO ? require('fs').readFileSync(process.env.ESTAD
   const [width, height] = janela.split('x').map(Number), b = await chromium.launch();
   const p = await (await b.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   await p.addInitScript((v) => { if (!localStorage.getItem('aprendice.v1')) localStorage.setItem('aprendice.v1', v); }, PERFIL);
-  await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector(area, { timeout: 20000 }); await p.waitForTimeout(+process.env.ESPERA || 2500);
-  if (process.env.ANTES) { await require(require('path').resolve(process.env.ANTES))(p); await p.waitForTimeout(600); }
+  await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector(process.env.ANTES ? 'main' : area, { timeout: 20000 }); await p.waitForTimeout(+process.env.ESPERA || 2500);
+  if (process.env.ANTES) { await require(require('path').resolve(process.env.ANTES))(p); await p.waitForSelector(area, { timeout: 20000 }); await p.waitForTimeout(600); }   // a área pode só existir depois dos cliques
   const nitida = (await p.screenshot()).toString('base64');
   const { o: textos, primeiro } = await p.evaluate(([sel, primeira]) => {
     const junta = (x) => x.replace(/\s+/g, ' ').trim().toLowerCase(), alvo = junta(primeira), vistos = [];
