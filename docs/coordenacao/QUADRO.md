@@ -2,9 +2,9 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 00h55.
+Atualizado em 01/01/2027, 02h05.
 
-CONTINUAR DE: pôr na página `titulo-caderno-2` (Designer da revisão), a última vaga, assim que ela entregar. A próxima publicação espera juntar mais coisa (conta do Vercel).
+CONTINUAR DE: pesquisa de cadernos de verdade (linha, título, espaço, cor) → pedido `titulo-caderno-3` à Designer da revisão → última vaga da página. Publicar quando chegar o conserto do corretor da Fábrica. A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
 
 ## No ar
 
@@ -16,10 +16,10 @@ Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à fre
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-2` | fecha o `titulo-caderno-2` com o revisor; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | espera os textos da Fábrica para desenhar os cartões novos (teto de 60 créditos) |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | flashcards dos 57 conteúdos que mais caem e não têm nenhum: `tarefas/flashcards-que-faltam.md` |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | cinco desenhos de teste dos cartões novos (`flash-desenhos-novos`); teto do lote, 60 créditos |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | 56 cartões entregues; aplica os 66 achados da leitura independente (`fabrica_saida/conteudo/flash-que-faltam/lentes/coordenacao.json`) e conserta o corretor, que recusa a resposta certa com complemento |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -47,9 +47,9 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `titulo-caderno-2` (Designer da revisão): título em duas linhas, com a letra atual e a cursiva, e as linhas do pé usadas. Tarefa: `docs/coordenacao/tarefas/titulo-caderno-2.md`.
+1. `titulo-caderno-3` (Designer da revisão): título e linhas do caderno, refeitos a partir de cadernos de verdade (dono, 01/01/2027). A pesquisa está com a coordenação; o pedido sai com ela pronta. `titulo-caderno-2` saiu da página sem resposta.
 2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno-2`.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
 4. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
 5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
 6. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
@@ -60,7 +60,7 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
 Feitas em 31/12/2026, sem resposta ainda:
-1. O repositório no GitHub está público: qualquer pessoa vê as provas, os documentos internos e as frases dele. Fecha ou fica aberto? Nos documentos há também primeiros nomes de pessoas da equipe. Há ainda 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos para limpar.
+1. Respondida em 01/01/2027: o repositório no GitHub **fica aberto por enquanto** ("Nao vou fechar por enquanto. Continue seu trabalho"). Não perguntar de novo; quem fecha é ele, na tela do GitHub (a ferramenta daqui não muda essa configuração). Se um dia fechar: o Vercel só publica, de repositório privado, commit de quem tem acesso ao projeto lá (vercel.com/docs/git), e os nossos são assinados por "Claude"; o commit de publicação terá de sair com a conta dele do GitHub (endereço noreply), como em `7d22b76ca`, ainda sem teste. Continuam à espera de limpeza 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos.
 2. As resoluções novas passam também pelo auditor, como na super revisão, mesmo ficando mais lentas? Muda a regra dele de 11/11/2026 ("sem rodadas extras").
 3. Abrir conversas novas para a Designer da revisão e para a Designer dos Flashcards (as atuais estão compridas, lentas e caras)?
 
@@ -77,11 +77,14 @@ Na fila, uma de cada vez:
 
 Já no ramo do site:
 - Descrição de 154 fotos dos slides, para quem ouve a página (`69eb9c607`): falavam do roteiro da animação, não da foto.
+- Corretor dos flashcards (`f5466543b`): o artigo na frente da resposta ("a metáfora", "uma hemólise") não dá mais "Você errou".
+
+A caminho, erro que está no ar: a resposta certa com complemento da pergunta ("parede celular da bactéria") dá "Você errou" em 71 de 495 testes. Com a Fábrica. A próxima publicação espera este conserto.
 
 Pedidas ao Ateliê, sem pressa:
 - Print do protótipo com o número da questão no meio do texto (cerca de 220).
 - Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`) e dos prints que esperam caderno.
-- Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (item 9 da fila).
+- Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (último item da fila).
 
 ## Da outra conta, sem resposta fechada
 

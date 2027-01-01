@@ -23,7 +23,13 @@ Medido com `python3 ferramentas/fabrica/flash_lacunas.py` (antes, `app/scripts/c
 
 **Desenhos (Designer dos Flashcards, depois do texto pronto):**
 - A Fábrica manda junto, para cada cartão, uma linha com a cena: o que se vê, sem entregar nem contradizer a resposta.
-- Primeiro, o que já temos: procure nos 532 desenhos e nas peças (`conserta.py`, `pecas.py`) antes de gerar.
+- **Referência de cada objeto, antes de gerar** (dono, 01/01/2027: "Voce precisa ser especifico atras da busca de referencias"). Para cada desenho, a pergunta exata ("como é a fachada de uma catedral gótica?"), três lugares ou mais, e a foto ou o desenho de verdade aberto e olhado. No `.txt` de origem: `Referência: <pergunta> · <lugares> · <o que tirou> <link>`. Sem isso o `confere.sh` reprova. Ponto de partida dos cinco primeiros, achado pela coordenação:
+  - `his-d075`: fachada de Reims, https://commons.wikimedia.org/wiki/Category:West_facade_of_Reims_Cathedral (arcos ogivais, rosácea, duas torres).
+  - `bio-d070`: aves comendo mamão, https://commons.wikimedia.org/wiki/Category:Birds_eating_papayas, e dois cambacicas no mesmo galho, https://commons.wikimedia.org/wiki/File:Bananaquits.jpg (como o bico e o pé ficam).
+  - `qui-d078`: https://commons.wikimedia.org/wiki/File:Peptidformationball.svg e https://openstax.org/books/biology-2e/pages/3-4-proteins (de onde sai a água).
+  - `mat-d073`: mão que traça, coleção de desenho técnico da USF, https://etc.usf.edu/clipart/galleries/358-mechanical-drawing/2.
+  - `por-d084`: barraco do Canindé, reportagem e fotos de Audálio Dantas no acervo do IMS, https://carolinamariadejesus.ims.com.br/wp-content/uploads/2024/02/trasncricao_-reportagem_v2.pdf (o lugar e os cadernos, não o rosto dela).
+- Depois, o que já temos: procure nos 532 desenhos e nas peças (`conserta.py`, `pecas.py`) antes de gerar.
 - Gerar: cinco primeiro, olhados ao lado da pergunta por quem não viu a resposta; só depois o resto. Preço visto: 1,5 crédito cada. **Teto do lote: 60 créditos.** Chegou ao teto, pare e me diga quantos faltam.
 - Texto sem desenho pronto espera: nenhum cartão vai ao ar sem desenho.
 

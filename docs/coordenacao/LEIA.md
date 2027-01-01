@@ -77,7 +77,7 @@ permissão: <id da proposta com "Aprovo" na página de aprovação> | ordem dire
 o que mudou: <uma linha>
 telas para olhar: <rotas, ex.: #/flashcards?carta=qui-d002 (digitar SO4, esperar "Foi quase")>
 já conferido: <confere.sh OK; nas janelas do princípio 9, claro e escuro>, ou o que ficou sem conferir
-referência: <link e o que tirou dela; em desenho, uma por objeto> | nenhuma serviu: <por quê> | o aluno não vê
+referência: <a pergunta exata> · <os lugares em que procurou, três ou mais> · <link e o que tirou dele; em desenho, um por objeto> | nenhuma serviu: <por quê> | o aluno não vê
 prioridade e borrão: <1º, 2º, 3º; imagem do borrao.cjs> | não é visual
 caminho do aluno: <Enter repetido, clique duplo, Voltar, sair e voltar, recarregar, só teclado: OK> | a tela não tem resposta
 revisor: PASSA (depois do último conserto) | não é visual
@@ -259,7 +259,7 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
    arquivo e manda uma linha ("MUDA <id>: o que cai, o que fica"). Depois de uma resposta do dono, esperar ele terminar de
    responder antes de mandar.
 2. **Partes, nesta ordem:** Ele disse (as palavras dele, inteiras) · Leitura (até 3 linhas) · O que ele já decidiu sobre isto
-   (`DESIGN.md`, `docs/pedidos-do-dono.md` e respostas da página, com a data) · Referência já buscada · O que fazer (cada item cita
+   (`DESIGN.md`, `docs/pedidos-do-dono.md` e respostas da página, com a data) · Referência já buscada (pergunta exata, lugares e links: pedido sem ela não sai) · O que fazer (cada item cita
    a palavra dele que o pede) · Sugestão da coordenação (medidas, tempos, roteiro: a sessão pode trocar dizendo por quê) · Não
    muda: tudo o que ele não citou · Pronto quando (sim ou não) · Entrega. Lista citada vem conferida: N itens e o caminho.
 3. **Só "Ele disse" é regra.** A leitura não cria medida, ordem de tamanho, "nunca", "só" nem tela que ele não citou. Uma mudança

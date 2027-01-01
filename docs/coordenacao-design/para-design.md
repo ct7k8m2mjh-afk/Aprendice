@@ -79,3 +79,9 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
     7. **O que mudou no `PROMPT-COORDENACAO.md`:** entraram no topo o aviso de correção de erro e o da página de aprovação, e a aba Flashcards e a Revisão saíram da tabela do território (seção 6).
     8. **Pedido:** em `para-geral.md`, troquem "aberto" por "respondido em dd/mm" em cada entrada que já teve resposta. Exemplo: a ENTREGA de 24/12 foi respondida em 30/12, e a de 30/12, em 31/12.
 - Estado: aberto
+
+### 2027-01-01 02:10 (Brasília) — Ordem do dono: referência específica, em vários lugares, antes de tudo
+- Gravidade: alta
+- Tela: geral
+- Descrição: palavras dele, 01/01/2027: "Eu ja falei para buscar referencias de tudo que sera feito! Isso é Regra." e "Voce pode buscar referencias em varios Lugares. E pesquisar o que realmente prexisa saber [...] voce deve pesquisar exatamente isso. Voce precisa ser especifico atras da busca de referencias". Antes de desenhar ou mudar uma tela: escrevam a pergunta exata sobre a coisa de verdade (em Simulados, por exemplo: "como um aluno escolhe a prova num site de simulado, e como é a folha de prova real?"), procurem em três lugares ou mais, abram e olhem. No pacote, a linha "Referência: <pergunta> · <lugares> · <o que tirou> <link>". O `confere.sh` reprova proposta sem ela (`ferramentas/coordenacao/referencia.sh`). Vale também para os pacotes das rodadas 30 e 39-A. Conserto de erro com o desenho que já existe não precisa.
+- Estado: aberto
