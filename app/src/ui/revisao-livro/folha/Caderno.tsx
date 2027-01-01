@@ -155,40 +155,45 @@ function espalha(d: HTMLElement) {
   for (const b of blocos) if (n > 0) mais(b);
 }
 
-/** o desenho cresceu `g` vezes e a letra não (dono, 31/12/2026: "Os outros NAO!"): cada texto encolhe o mesmo tanto em volta do próprio apoio, e os
- *  que estão colados ("log" e o 2 da base, 2 e o expoente) em volta do meio deles, para continuar colados */
-const letraIgual = (svg: string, g: number, apoios: [number, number][]) => { let i = 0; return Math.abs(g - 1) < 0.001 ? svg : svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (t) => {
-  // ao virar a página, o desenho novo sai uma vez com a medida do anterior: sem apoio medido, vale o do próprio texto
-  const [x, y] = apoios[i++] || [/ x="([-\d.]+)"/.exec(t)?.[1] || 0, / y="([-\d.]+)"/.exec(t)?.[1] || 0].map(Number);
+/** o desenho cresceu `g` vezes e a letra não (dono, 31/12/2026: "Os outros NAO!"): cada texto encolhe o mesmo tanto em volta do ponto em que se apoia */
+const letraIgual = (svg: string, g: number) => (Math.abs(g - 1) < 0.001 ? svg : svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (t) => {
+  const x = / x="([-\d.]+)"/.exec(t)?.[1] || '0', y = / y="([-\d.]+)"/.exec(t)?.[1] || '0';
   return `<g transform="translate(${x} ${y}) scale(${(1 / g).toFixed(4)}) translate(${-x} ${-y})">${t}</g>`;
-}); };
-/** o ponto em que cada texto se apoia; num grupo de textos colados, o meio do grupo */
-function apoiosDe(ts: SVGTextElement[]): [number, number][] {
-  const b = ts.map((t) => t.getBBox()), dono = ts.map((_, i) => i), raiz = (i: number): number => (dono[i] === i ? i : raiz(dono[i]));
-  b.forEach((p, i) => b.slice(0, i).forEach((q, j) => { // vizinhos de lado, quase encostados, com a altura em comum
-    const vao = Math.max(p.x, q.x) - Math.min(p.x + p.width, q.x + q.width), junto = Math.min(p.y + p.height, q.y + q.height) - Math.max(p.y, q.y);
-    if (Math.abs(vao) < 0.35 * Math.min(p.height, q.height) && junto > 0.4 * Math.min(p.height, q.height)) dono[raiz(i)] = raiz(j);
-  }));
-  return ts.map((t, i) => {
-    const g = b.filter((_, j) => raiz(j) === raiz(i));
-    if (g.length < 2) return [+(t.getAttribute('x') || 0), +(t.getAttribute('y') || 0)];
-    const x0 = Math.min(...g.map((q) => q.x)), x1 = Math.max(...g.map((q) => q.x + q.width)), y0 = Math.min(...g.map((q) => q.y)), y1 = Math.max(...g.map((q) => q.y + q.height));
-    return [+((x0 + x1) / 2).toFixed(1), +((y0 + y1) / 2).toFixed(1)];
-  });
-}
+}));
+/** textos escritos como um só ("log" e o 2 da base, 2 e o expoente): com a letra parada e o desenho crescendo, eles se separariam */
+const colados = (ts: SVGTextElement[]) => { const b = ts.map((t) => t.getBBox()); return b.some((p, i) => b.slice(0, i).some((q) => {
+  const h = Math.min(p.height, q.height), vao = Math.max(p.x, q.x) - Math.min(p.x + p.width, q.x + q.width), junto = Math.min(p.y + p.height, q.y + q.height) - Math.max(p.y, q.y);
+  return Math.abs(vao) < 0.35 * h && junto > 0.4 * h;
+})); };
 /** até onde vai o que está desenhado na figura pronta, na medida dela (sem a beirada vazia, ela pode crescer mais), e se algum nome encosta em outro */
-function beirada(fe: HTMLElement, f: FigPronta, H: number, /** a escala em que ela vai sair */ s: number, g = 1, apoios: [number, number][] = []) {
+function beirada(fe: HTMLElement, f: FigPronta, H: number, /** a escala em que ela vai sair */ s: number, g = 1) {
   const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  v.setAttribute('style', 'position:absolute;visibility:hidden;width:668px;height:10px'); v.innerHTML = `<g>${letraIgual(svgDaFigura(f, LARGURA_PRONTA, H), g, apoios)}</g>`; fe.append(v);
-  const b = (v.firstElementChild as SVGGElement).getBBox(), z = (v.getBoundingClientRect().width / 668 || 1) / s, nomes = [...v.querySelectorAll('text')], ts = nomes.map((t) => t.getBoundingClientRect()), ap = g === 1 ? apoiosDe(nomes) : apoios;
+  v.setAttribute('style', 'position:absolute;visibility:hidden;width:668px;height:10px'); v.innerHTML = `<g>${letraIgual(svgDaFigura(f, LARGURA_PRONTA, H), g)}</g>`; fe.append(v);
+  const b = (v.firstElementChild as SVGGElement).getBBox(), z = (v.getBoundingClientRect().width / 668 || 1) / s, nomes = [...v.querySelectorAll('text')], ts = nomes.map((t) => t.getBoundingClientRect()), colado = g === 1 && colados(nomes);
   const junto = ts.reduce((n, a, i) => n + ts.slice(i + 1).filter((c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 2.5 * z && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 8 * z).length, 0);
   v.remove();
-  return { larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), /** o vazio em cima */ topo: b.y, junto, apoios: ap };
+  return { larg: 2 * Math.max(LARGURA_PRONTA / 2 - b.x, b.x + b.width - LARGURA_PRONTA / 2) + 36, w: b.width, h: b.height, /** quanto passa por cima ou por baixo da altura dela */ passa: Math.max(0, -b.y, b.y + b.height - H), /** o vazio em cima */ topo: b.y, junto, colado };
 }
 /** quantos nomes o desenho tem nesta altura: a versão baixa de alguns perde a frase de explicação, e não pode entrar no lugar da inteira */
 const nomes = (f: FigFolha, H: number) => (f.tipo === 'svg' ? (f as FigPronta).svgs.find((x) => x.alt === H)?.svg.split('<text').length || 0 : 0);
 /** quanto o desenho pode passar do tamanho que já tinha */
 const CRESCE = 1.4;
+
+/** a letra da regra, do tamanho que cabe. A Figura chama antes de medir: a altura da regra decide o espaço do título e do desenho */
+function acertaRegra(r: HTMLElement) {
+  // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
+  r.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
+    g.style.fontSize = '';
+    for (let d = 54; d >= 36; d -= 2) { g.style.fontSize = d + 'px'; if (g.scrollWidth <= g.clientWidth) return; }
+    g.style.fontSize = '';
+  });
+  // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
+  r.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
+    const t = q.querySelector('table'); if (!t) return;
+    const txt = q.classList.contains('fo-txt'); // a regra ocupa duas pautas por linha
+    for (let d = txt ? 54 : 50; d >= (txt ? 24 : 30); d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
+  });
+}
 
 export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }: {
   M: Mesa; esq: ReactNode; dir: ReactNode; abas: Aba[]; /** tom da área do capítulo nas abas (1 a 6) */ area: number; rotuloAbas: string;
@@ -223,18 +228,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       if (passa() > 0) { d.classList.add('fo-cheia'); cede(passa(), 2); }
       espalha(d);
     });
-    // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
-      g.style.fontSize = '';
-      for (let d = 54; d >= 36; d -= 2) { g.style.fontSize = d + 'px'; if (g.scrollWidth <= g.clientWidth) return; }
-      g.style.fontSize = '';
-    });
-    // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
-      const t = q.querySelector('table'); if (!t) return;
-      const txt = q.classList.contains('fo-txt'); // a regra ocupa duas pautas por linha
-      for (let d = txt ? 54 : 50; d >= (txt ? 24 : 30); d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
-    });
+    if (raiz.current) acertaRegra(raiz.current);
   });
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
   return (
@@ -273,12 +267,13 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number; /** onde cada texto do desenho se apoia */ apoios: [number, number][] } | null>(null);
+  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number } | null>(null);
   const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
     const fe = ref.current, fo = fe?.closest<HTMLElement>('.fo-folha');
     if (!fe || !fo) return;
+    acertaRegra(fo);
     // onde entra a linha pulada, se sobrar (no fim); a da medida anterior sai antes de medir
     const ar = [fe, fe.previousElementSibling, fo.querySelector('.fo-ideia>p+p'), fe] as (HTMLElement | null)[];
     ar.slice(1, 3).forEach((e) => { if (e) e.style.marginTop = ''; });
@@ -311,16 +306,16 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       acertaTitulo(h1, M.k, () => { o = mede(); antes ??= o; return nomes(f, o.H) >= nomes(f, antes.H) && o.H * o.s >= antes.H * antes.s - 0.5 && o.s >= antes.s - 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre); });
     }
     // o desenho ocupa as pautas que sobraram no pé (dono, 31/12/2026); a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
-    const s0 = o.s; let apoios: [number, number][] = [], topo = 0;
+    const s0 = o.s; let topo = 0;
     if (h1 && f.tipo === 'svg') {
       const cabe = Math.floor(o.livre / 30) * 30;
       fe.style.setProperty('--ff', String(1 / (s0 * M.k)));
       if (!pe && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
         const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H, o.s); let area = de.w * de.h * o.s * o.s * 1.01; topo = de.topo * o.s;
-        for (const { alt } of (f as FigPronta).svgs) {
+        if (!de.colado) for (const { alt } of (f as FigPronta).svgs) {
           const b = beirada(fe, f as FigPronta, alt, s0), s = Math.min(cabe / alt, larga / b.larg, s0 * CRESCE);
-          if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || beirada(fe, f as FigPronta, alt, s, s / s0, b.apoios).junto > Math.min(de.junto, b.junto)) continue;
-          area = b.w * b.h * s * s; o = { ...o, H: alt, s }; apoios = b.apoios; topo = b.topo * s;
+          if (s < s0 || nomes(f, alt) < n0 || b.w * s < de.w * s0 - 1 || b.h * s < de.h * s0 - 1 || b.passa * s > Math.max(6, de.passa * s0) || b.w * b.h * s * s <= area || beirada(fe, f as FigPronta, alt, s, s / s0).junto > Math.min(de.junto, b.junto)) continue;
+          area = b.w * b.h * s * s; o = { ...o, H: alt, s }; topo = b.topo * s;
         }
       }
       // ainda sobrou: pula uma linha antes do desenho, antes da regra e entre os parágrafos
@@ -329,7 +324,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
         e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) || 0) + 30 + 'px'; n--; }
     }
     const { H, s } = o;
-    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g && String(a.apoios) === String(apoios) ? a : { W, H, s, g, apoios }));
+    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g ? a : { W, H, s, g }));
   }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
@@ -354,7 +349,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       {t && !pe && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
-          <g dangerouslySetInnerHTML={{ __html: letraIgual(svgDaFigura(f, t.W, t.H, gira ? ang : undefined), t.g, t.apoios) }} />
+          <g dangerouslySetInnerHTML={{ __html: letraIgual(svgDaFigura(f, t.W, t.H, gira ? ang : undefined), t.g) }} />
           {P && <circle className="f-alvo" cx={P.x} cy={P.y} r="16" tabIndex={0} role="slider" aria-label="Ponto P" aria-valuemin={0} aria-valuemax={360} aria-valuenow={Math.round(ang)} aria-valuetext={`${Math.round(ang)} graus`}
             onKeyDown={(e) => { const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 15 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -15 : 0; if (d) { e.preventDefault(); e.stopPropagation(); setAng((a) => (Math.round(a / 15) * 15 + d + 360) % 360); } }} />}
         </svg>
