@@ -144,6 +144,17 @@ export function camposDaFolha(f: Folha): string[] {
   return [f.titulo, ...f.ideia, f.regra.conta || '', f.regra.txt || '', f.regra.nota || '', f.regra.lembrete || '', ...tab(f.regra.tabela), f.porque?.tit || '', ...(f.porque?.txt || []), f.porque?.conta || '',
     ...tab(f.tabela), f.exemplo.p, ...f.exemplo.passos.flatMap((p) => [p.faz, p.conta]), ...(f.mais || []).flatMap((m) => [m.tit, m.txt]), f.cuidado, ...((f.fig as FigPronta | undefined)?.falas || [])].filter(Boolean);
 }
+/**
+ * Quanto o pé da folha sobe (ou desce, se negativo) para a pauta não riscar "Levar para a véspera" no meio das letras.
+ * A pauta passa em y = 57 + 30n; a base do texto fica 30px acima do fim do pé, mais o respiro. Só mexe quando a linha cortaria a letra.
+ */
+export function sobePe(H: number, respiro: number): number {
+  const base = H - respiro - 16, falta = ((57 - base) % 30 + 30) % 30; // da base do texto até a linha de baixo
+  if (falta >= 2 && falta <= 15) return 0;
+  if (falta < 2) return 3 - falta;
+  return falta < 20 ? 15 - falta : 33 - falta; // desce até a linha de cima passar por fora, ou sobe e senta na linha
+}
+
 /** "Não some os denominadores" vira "não some..." depois de "Cuidado:". Letra de conta ("A − B", "P(A)") e sigla ficam. */
 export const minuscula = (s: string): string => s.replace(/^[A-ZÀ-Ú](?=[a-zà-ú])|^[AOEÀÉ](?= [a-zà-ú]{2})/, (c) => c.toLowerCase());
 

@@ -127,3 +127,16 @@ it('o nome do próximo tópico cabe no botão', () => {
   expect(nomeCurto('Isometrias: translação, rotação e reflexões', 'x')).toBe('Isometrias');
   for (const [i, t] of geral.entries()) if (i) expect(nomeCurto(t.titulo, geral[i - 1].titulo).length, t.titulo).toBeLessThanOrEqual(26);
 });
+
+describe('pé da folha: a pauta passa por trás e não risca o texto', () => {
+  it('em toda altura de folha, a linha passa embaixo das letras ou por cima delas, nunca no meio', async () => {
+    const { sobePe } = await import('../logica/folha');
+    for (const respiro of [8, 14]) for (let H = 640; H <= 1100; H++) {
+      const sobe = sobePe(H, respiro), base = H - respiro - sobe - 16, falta = ((57 - base) % 30 + 30) % 30;
+      expect(falta, `folha de ${H}px`).toBeGreaterThanOrEqual(2);
+      expect(falta, `folha de ${H}px`).toBeLessThanOrEqual(15);
+      expect(respiro + sobe, `o botão sai da folha de ${H}px`).toBeGreaterThanOrEqual(4);
+      expect(sobe).toBeLessThanOrEqual(13);
+    }
+  });
+});
