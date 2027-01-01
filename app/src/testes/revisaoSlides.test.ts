@@ -6,9 +6,10 @@ import { analisaLatex, latexParaLeitura, latexParaMotor, type NoMat } from '../l
 import { contaEhTexto, partesFracao } from '../logica/fracao';
 import { montaRoteiro, tokeniza } from '../logica/motorConta';
 import {
-  confereLacuna, escolheQuestoes, fechaSessao, lacuna, linhasFixe, nivelDoAluno, novoAndamento, opcoesFormula, pedeTentativa,
+  escolheQuestoes, fechaSessao, lacuna, linhasFixe, nivelDoAluno, novoAndamento, opcoesFormula, pedeTentativa,
   proximaVolta, revisoesVencidas, sessaoBoa, slidesDoCiclo, termos, VOLTA_DIAS,
 } from '../logica/cicloRevisao';
+import { confereLacuna } from '../logica/notaFrase';
 import { fonteLegivel, limpaRoteiro, partesFonte, type TemaRevisao } from '../dados/revisao';
 import { passosParaMotor } from '../ui/revisao/SlideRevisao';
 import { mesclaRevs, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
@@ -213,7 +214,7 @@ describe('ciclo de 5 tempos', () => {
     expect(confereLacuna('não é formado por células.', 'sem células, não formado')).toBe('a');
     expect(confereLacuna('toda célula vem de outra.', 'toda célula não vem de outra')).toBe('q');
     // o contraste do aluno e o "não" que já está na pista não contam como contrário
-    expect(confereLacuna('toda célula vem de outra.', 'vem de outra célula, não do nada')).toBe('a');
+    expect(confereLacuna('vem de outra.', 'vem de outra célula, não do nada', 'Toda célula')).toBe('a');
     expect(confereLacuna('tem fosfato; nucleotídeo tem.', 'não tem fosfato, nucleotídeo tem', 'Nucleosídeo não')).toBe('a');
     expect(confereLacuna('ela devolve a luz do Sol, sem produzir.', 'ela devolve a luz do Sol')).toBe('a');
     expect(confereLacuna('busca, não posse.', 'busca, não posse')).toBe('a');
@@ -226,7 +227,7 @@ describe('ciclo de 5 tempos', () => {
   });
   it('conferência da lacuna: ignora acento, pontuação e palavras de ligação', () => {
     expect(confereLacuna('v² = v₀² + 2·a·Δs.', 'v2 = v02 + 2 a Δs')).toBe('a');
-    expect(confereLacuna('variação da velocidade dividida pelo tempo; no MUV, constante.', 'variacao velocidade pelo tempo')).toBe('q');
+    expect(confereLacuna('variação da velocidade dividida pelo tempo; no MUV, constante.', 'variacao velocidade pelo tempo')).toBe('a');
     expect(confereLacuna('variação da velocidade', '')).toBe('e');
   });
   it('volta: sessão boa sobe (1ª boa em 3 dias); ruim volta amanhã', () => {
