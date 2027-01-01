@@ -2,9 +2,9 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 22h10.
+Atualizado em 31/12/2026, 22h05.
 
-CONTINUAR DE: receber as ENTREGAS do Ateliê (`atelie-print-consertos`) e da Fábrica (`frases-que-caem` com as 53 trocas); juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
+CONTINUAR DE: receber a ENTREGA do Ateliê (`atelie-print-consertos`), a única que falta; juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
 
 ## No ar
 
@@ -18,8 +18,8 @@ Commit `dc1445d0d` (31/12/2026). O ramo do site (`app-prototipo-completo`) está
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | consertou os defeitos de `print-responder-ao-lado` (`atelie-print-consertos`); o revisor dele está relendo |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | espera a resposta de `titulo-caderno` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | sem tarefa aberta |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | aplica as 53 trocas que os professores pediram |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -75,15 +75,14 @@ Na fila, uma de cada vez:
 ## Entregas esperando publicação
 
 Já no ramo do site:
-- Frases de memória de Biologia revistas (`4f51eb83d`).
+- Frases de memória dos slides de Biologia, Inglês, História, Geografia, Física, Filosofia e Sociologia: pedem o que a prova cobra (`4f51eb83d` e `d185d0218`).
 - Nota sugerida mais justa nos slides (`cfd21443a`).
 - Alternativas não marcadas de volta a 45% (`33c0cd1d4`).
 - Nota sugerida que reconhece a resposta curta (`e9426891f`): em 480 respostas erradas escritas de propósito, "Lembrei" caiu de 345 para 11.
 - Letras ao lado da imagem (`c1bbbf06a`), aprovada pelo dono, com seis defeitos achados pelos revisores da coordenação: lista em `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`. Só publica com o conserto.
 
 Esperando a ENTREGA:
-- `atelie-print-consertos` (Ateliê): os defeitos da lista acima e mais um (a mesma questão abre em dois tamanhos). Segura a publicação.
-- `frases-que-caem` (Fábrica): Inglês, História, Geografia, Física, Filosofia e Sociologia. Lidas por oito professores; faltam as 53 trocas de `docs/coordenacao/em-espera/frases-que-caem/leitura-fil-soc-e-relidas.md`.
+- `atelie-print-consertos` (Ateliê): os defeitos da lista acima. Recarregar, voltar, clique duplo e dica passaram na prova da coordenação; falta a imagem não ficar ilegível depois da resposta. Segura a publicação.
 
 ## Da outra conta, sem resposta fechada
 
