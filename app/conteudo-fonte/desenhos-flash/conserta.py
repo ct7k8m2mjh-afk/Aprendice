@@ -25,8 +25,8 @@ for i in range(4):
     t=[p for p in pts if bolas[i][0]<=p[0]<=bolas[i+1][0] and all(math.dist(p,b)>46 for b in bolas)]
     ac=[0]
     for u,v in zip(t,t[1:]): ac.append(ac[-1]+math.dist(u,v))
-    n=round((ac[-1]+14)/(12+14)); e=(ac[-1]+14)/n
-    for k in range(n): traco([p for p,c in zip(t,ac) if k*e<=c<=k*e+e-14])
+    n=round((ac[-1]+21)/(13+21)); e=(ac[-1]+21)/n
+    for k in range(n): traco([p for p,c in zip(t,ac) if k*e<=c<=k*e+e-21])
 arco=arco.resize((L,A),Image.LANCZOS)
 for x,y in bolas: arco.alpha_composite(g,(math.floor(x-(cx-480)+.5),math.floor(y-(cy-120)+.5)))
 salva(arco,'novo-fis-d006.webp')
