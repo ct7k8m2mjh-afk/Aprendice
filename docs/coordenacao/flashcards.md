@@ -1,6 +1,6 @@
 # Flashcards: por onde começar
 
-Uma página para quem pega os flashcards numa conversa nova. As regras do cartão estão no `CLAUDE.md` (Vocabulário, **Flashcard**); as medidas, no `DESIGN.md` (**Flashcards**); o texto das perguntas é da Fábrica (`fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`). Ramo: `flash-cartao`. Hoje são 559 cartões: 532 com desenho nosso e 27 com figura (`flashImg`, Bio, Quí e Mat).
+Uma página para quem pega os flashcards numa conversa nova. As regras do cartão estão no `CLAUDE.md` (Vocabulário, **Flashcard**); as medidas, no `DESIGN.md` (**Flashcards**); o texto das perguntas é da Fábrica (`fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`). Ramo: `flash-cartao`. Hoje são 615 cartões: 588 com desenho nosso e 27 com figura (`flashImg`, Bio, Quí e Mat).
 
 ## 1. O cartão aparece em seis lugares
 Mudou o cartão (cor, desenho, letra, posição)? Confira os seis.
@@ -59,8 +59,11 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
 ## 5. Erros que já aconteceram
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
 - A pergunta nova parou de explicar o assunto e o desenho antigo passou a dar a resposta: `geo-d038`, `geo-d033`, `fs-d062`, `fis-d071`, `bio-d001` e `qui-d066` (01/01/2027). Olhe também o que o corretor aceita (`aceita`): se a cena, dita em palavras comuns, vale como certa, o desenho entrega.
+- Cartão novo muda a correção dos antigos: as palavras dele entram no vocabulário da matéria e podem ficar perto demais da resposta de outro cartão ("entre" barrava "estre" por "Éster"; "reagentes" fazia "reagent limitante" dar errado). Antes de juntar um lote, compare a correção de todos os cartões, com e sem ele, e rode `prova.sh` (01/01/2027).
 - O cartão mudou e os botões da matéria e do Início ficaram 8 dias com o antigo (22 a 30/12).
 - Redesenhei por código os blocos e as bolinhas de `qui-d078`, e a coordenação recusou (01/01/2027): o dono quer ilustração gerada (22/12). Por programa, só defeito pequeno: limpar o fundo, fechar um contorno, acertar uma ponta, mudar uma cor. Peça que já foi gerada pode ser recortada e repetida.
 - O gerador desenha bem e erra o fato: cigarra com as patas do lado errado, cordão do embrião saindo do traseiro, DNA de bactéria com pontas soltas, poro que não atravessa a parede, lente ampliando o peixe em vez do tentáculo (01/01/2027, cinco em onze). Antes de aceitar, ponha a foto ou o esquema ao lado e confira lado, ligação, contagem e de onde cada coisa sai; depois, um leitor de fatos que não fez o desenho.
+- Mostre o desenho a alguém de fora **sem dizer a pergunta** e peça "o que você vê em dois segundos?" (01/01/2027). Foi assim que apareceram um pão de hambúrguer no lugar da enzima, uma leitura maliciosa na peça do escritor, um fio de bordado com cara de arame farpado e pedras com cara de ovo. Nem o fato, nem o acabamento, nem eu tínhamos visto.
+- Roupa ou peça da cor do fundo pedido vira furo no cartão (a camisa azul da criança em `mat-d068`, 01/01/2027). Olhe cada desenho no claro e no escuro: o que tem a mesma cor do cartão nos dois é buraco. O recorte certo é `app/conteudo-fonte/desenhos-flash/levas/recorta.py`, com a opção `inteiro` quando há no desenho uma cor parecida com a do fundo.
 - Sol e tronco cortados pela borda da imagem viram peça serrada no cartão (01/01/2027): o pedido diz "nothing touches the edge of the image", com folga nos quatro lados.
 - Clique duplo desfazia o que o primeiro clique fez (30/12): todo botão que troca de função espera 600 ms.

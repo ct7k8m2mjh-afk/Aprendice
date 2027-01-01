@@ -468,6 +468,15 @@ describe('achado: singular e plural nas travas (éteres não é éster)', () => 
     expect(corr(c, 'esteres').veredito).toBe('certo');
     expect(corr(c, 'estre').veredito).toBe('certo'); // erro de digitação ("este" é palavra comum: só barra igual)
   });
+  it('faltar o "e" do fim é tropeço, mesmo com o plural da palavra no vocabulário; palavra comum no meio de um nome não barra (01/01/2027)', () => {
+    const vb = criaVocab(['Reagentes', 'contato entre reagentes', 'tipo injuntivo', 'Tempo', 'Éster'], 'qui');
+    expect(comparaGrafia('reagent limitante', ['Reagente limitante'], vb).casa).toBe('grafia');
+    expect(comparaGrafia('estre', ['Éster'], vb).casa).toBe('grafia');
+    expect(comparaGrafia('tmpo', ['Tempo'], vb).casa).toBe('grafia');
+    // digitada igual, a palavra comum continua sendo outra palavra
+    expect(comparaGrafia('entre', ['Éster'], vb).casa).toBe('nao');
+    expect(comparaGrafia('tipo', ['Tempo'], vb).casa).toBe('nao');
+  });
   it('plural de palavra curta e plural especial casam: íons, rins, fenóis', () => {
     expect(g('íons', ['Íon']).casa).toBe('grafia');
     expect(g('ions', ['Íon']).grafia!.aviso).toBe('Faltou o acento.');
