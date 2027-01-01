@@ -8,7 +8,7 @@ CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta d
 
 ## No ar
 
-Commit `141423ce2` (01/01/2027, 06h24 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `25aac946d` (01/01/2027, 07h47 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -16,10 +16,10 @@ Commit `141423ce2` (01/01/2027, 06h24 de Brasília). O ramo do site está à fre
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `trecho-no-painel`: proposta do trecho citado junto da pergunta, no painel |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`: falta só o respiro entre o título e o texto na janela de notebook; `folha-caderno`: sete consertos do revisor; `questoes-marcadas-casa` entregue e na página; depois `letras-fixas-3` |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: três consertos do revisor; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os 56 desenhos do lote estão prontos, aprovados e no ramo do site (82,5 de 90 créditos). Agora: leitura às cegas dos 532 desenhos antigos ("o que você vê em dois segundos?"), para achar leitura maliciosa, objeto trocado ou fato errado; conserto por programa, e lista com custo do que só sai gerando de novo |
-| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português no ar; História e Inglês entregues; Geografia em leitura. O segundo lote de flashcards vem depois |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Agora: `his-d068` e `qui-d044` gerados de novo (3 dos 7,5 créditos que sobram do teto de 90) |
+| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês e Geografia no ar; Filosofia e Sociologia entregue, na amostra cega da coordenação; Biologia em leitura. O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -76,8 +76,7 @@ Na fila, uma de cada vez:
 ## Entregas esperando publicação
 
 Já no ramo do site:
-- Imagens de prova sem a marca d'água do cursinho: 73 trocadas pelo caderno original e 5 escritas (`1df4fccd2`); 13 alternativas recuperam o expoente ou o índice em "Ver em texto".
-- Dicas de História, Inglês e Geografia: 4.264 refeitas pela Fábrica, mais 216 na releitura (com Português), e 112 trocadas nas amostras cegas da coordenação.
+- 167 desenhos dos flashcards corrigidos por programa (Designer dos Flashcards, leitura às cegas dos 532 antigos): fato errado, objeto trocado, resposta à vista, traço que sumia num dos temas. 18 descrições acertadas.
 
 Pedidas ao Ateliê, sem pressa:
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
