@@ -7,7 +7,7 @@
 
 web
 
-(Só site, no navegador de computador, celular e tablet, com layout responsivo. Aplicativo de loja está fora do plano — decisão do dono, 05/11/2026. Por enquanto, só o computador (1280 e 1440 px): celular e tablet parados até o dono retomar (13/12/2026); depois serão feitos de uma vez, com o computador como referência.)
+(Só site, no navegador de computador, celular e tablet, com layout responsivo. Aplicativo de loja está fora do plano — decisão do dono, 05/11/2026. Por enquanto, só o computador (nas janelas do princípio 9 do `CLAUDE.md`): celular e tablet parados até o dono retomar (13/12/2026); depois serão feitos de uma vez, com o computador como referência.)
 
 ## Stack
 
@@ -37,10 +37,13 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 - Vocabulário fixo (CLAUDE.md): nível (básico, intermediário, avançado), Treine sua evolução, treino geral, simulado (prova inteira ou por conteúdo), flashcard, faixa de temas.
 - Ids de questão e de cartão nunca mudam; mudança de formato exige migração.
 - Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; com questões de prova da ingestão das instituições, flashcards, frases para completar e treino geral). Redação não é matéria do site.
+- A aba Revisão não pode ter questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"). A regra inteira, com o que continua na aba, está no `CLAUDE.md`. Ainda não aplicado no site: ver `docs/coordenacao/QUADRO.md`.
 
 ## Brand Commitments
 
 - Nome APRENDICE; logo, ícone e cores oficiais em `docs/identidade-visual/` (cópia da pasta IDENTIDADE VISUAL do Drive; dono, 13/12/2026).
+- Verde da marca: "Mais aceso", `#CFF002` (dono, 30/12/2026, na página de aprovação). No código, vem da variável `--marca-lima`.
+- Mascote: o camaleão do Aprendice. Em toda animação que ensina, ele está dentro do desenho e explica (dono, 30/12/2026: "O camaleao precisa explicar tudo anpartir de agora"). Começa pelas cenas da Revisão de Matemática. Ficha: `docs/mascote/README.md`. Cenas: `docs/revisao/mat/cenas/LEIA.md`.
 - Cores por matéria: paleta aprovada em `docs/cores/paleta.json` (aplicada no site): Biologia verde-folha, Química magenta, Matemática azul-marinho vivo, Português roxo, Física laranja, História marrom cor de couro, Geografia azul-petróleo, Inglês vermelho-cereja, Filosofia e Sociologia amarelo-ouro. Cada matéria pode usar outros tons da própria cor (mais claros, mais suaves ou mais escuros, do mesmo matiz); em áreas grandes (fundos, faixas), um tom suave, e não a cor principal pura e forte (dono, 21/12/2026); o cartão do flashcard usa um tom mais forte que o suave (dono, 22/12/2026).
 - Sem emoji, sem visual "de IA". Ícones sem animação (exceto o salto de 10 px ao passar o mouse; dono, 09/11/2026), trocáveis quando o dono mandar, sempre no lugar e enquadramento do sistema.
 - Sistema de design = o protótipo `app-atual/` (grade, alinhamento, fontes, medidas; CLAUDE.md princípio 8).
@@ -50,6 +53,7 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 
 - 2.261 questões no protótipo (Bio 507, Quí 569, Mat 650, Por 535) com print, fonte e gabarito: 1.473 de prova e 788 de sites didáticos, que não aparecem no site (dono, 05/11/2026); resoluções revisadas; teoria; 240 flashcards; 160 frases; dicionário (`app-atual/`).
 - Provas completas em importação (ENEM, Fuvest, UFPR, UPE e outras do inventário de 82 instituições). Nenhum depoimento, número de usuários ou parceria: não inventar.
+- Em 31/12/2026 há 415 pastas de prova em `app/conteudo-fonte/provas/`, cada uma com o seu `prova.json`.
 
 ## Product Principles
 

@@ -1,6 +1,18 @@
 # Rodada 7: o camaleão explica os carros, melhor em tudo (31/12/2026)
 
-Quem faz: Designer — animações da Revisão. Proposta: `rev-camaleao-carros-2`. É a primeira cena com o camaleão novo; a caixa, a média e as outras só vêm depois do Aprovo.
+Quem faz: a Designer das animações (cena, falas, tempos, conta) e a sessão do mascote (o bicho). Proposta da vez: `rev-camaleao-carros-3`, uma só, com o camaleão em 3D. A caixa, a média e as outras cenas só vêm depois do Aprovo.
+
+## O que o dono disse por último (vale por cima de tudo o que vem abaixo)
+
+**31/12/2026, 17h29 (Brasília), em `rev-camaleao-carros-2`, Peço mudanças:** "Eu quero que o camaleao tenha mais movimentos. Quero que o movimento da boca seja como se estivesse realmente falando cada palavra. E quero que ele olhe mais para o usuario e mexa mais a cabeca. Quero ele mais animado."
+
+**31/12/2026, na sessão do mascote:** "O camaleao no caderno precisa ser 3D igual o modelo original. Ele esta em 2D apenas para voce conseguir identificar onde ele entra no caderno e assim você o aprimora. Movimentos, traços, 2D para 3D, falas, posicoes, comportamento etc..."
+
+- **O corpo é o 3D.** O desenho 2D (`bicho.mjs`, `conversa.mjs`) só marca o lugar e não vai ao dono. O que vale para o 3D está em dados, sem desenho: `figuras/atuacao.mjs` (motor) e `atuacao`, exportada por cada cena (falas, sons, olhar, cabeça, corpo, cor e língua, em milésimos de segundo). Conferência: `CONFERENCIA-3D.md`.
+- **Vida antes da medida.** Se uma regra deste roteiro deixar a cena parada ou séria, faça o que o dono disse e escreva na entrega "mudei <regra> porque ele disse <frase>".
+- **"2 horas" é a maior letra do desenho e nunca é maior que o título da página.** Meça os dois na tela, nas três janelas.
+
+## De onde veio este roteiro
 
 **O dono.** Na página, em `rev-camaleao-carros` (30/12, 23h38): Aprovo, sem comentário. Minutos depois, na conversa com a coordenação, à pergunta "O camaleão explica os carros desse jeito?": "Peço mudanças", "voce pode melhorar." e "tudo".
 
@@ -8,21 +20,36 @@ Quem faz: Designer — animações da Revisão. Proposta: `rev-camaleao-carros-2
 
 **Como este roteiro foi feito.** Quatro críticos de fora viram o vídeo quadro a quadro e deram nota: personagem 4,5; professor 5; aluno 4; arte 4,5. O pior, para todos: o relógio diz "2h" aos 26 s, e a conta só chega a "2 horas" aos 41 s; a cena começa com números, sem pergunta; e em 53% do tempo em que ele fica no lugar nada nele se mexe. Um diretor juntou as críticas num roteiro só, e um sexto tentou derrubá-lo e corrigiu 16 pontos. As imagens de estudo estão em `referencias/camaleao-7/`: `lugar-e-tamanho.webp` (a composição medida, ainda com o camaleão antigo) e `olho.webp` (os raios do olho em tamanho real).
 
-**O que muda nas regras das cenas, por causa desta fala do dono.** A fala do camaleão pode ter duas linhas e até 10 palavras (era até 6), e a cena dele, até 55 s (era 50). O resto continua: número primeiro no desenho, fração empilhada, texto pequeno nunca cinza, sem pausa, "o que importa é maior", referência antes de fazer.
+**O que muda nas regras das cenas, por causa desta fala do dono.** A fala do camaleão pode ter duas linhas e até 10 palavras (era até 6), e a cena dele, até 60 s (era 50). O resto continua: número primeiro no desenho, fração empilhada, texto pequeno nunca cinza, sem pausa, "o que importa é maior", referência antes de fazer.
 
 **Se algo aqui não der certo na tela, melhore e diga o porquê na entrega.** O roteiro manda na ideia e na ordem; as medidas são ponto de partida. Teto: 60 créditos.
+
+
+## 0. Atuação: ele fala com o aluno (31/12/2026, vale por cima do que vem abaixo)
+
+Roteiro, falas, conta, cores e rosto continuam. Ele atua assim:
+
+- **A boca diz cada palavra.** `fala(texto)`, em `atuacao.mjs`, lê a fala som por som (os números por extenso) e dá uma forma de boca a cada um: fechada (m, b, p), aberta (a), meio aberta (e), esticada (i), redonda (o), bico (u), lábio de baixo no de cima (f, v), língua em cima (l, n, t, d), quase fechada (s, z, ch, j). Fecha entre as palavras e na vírgula. As palavras entram no balão uma a uma, na hora em que são ditas. Ele continua sem dente.
+- **Quem fala olha para o aluno.** Cabeça de frente e os dois olhos nele. Só olha o desenho quando algo anda, na hora de buscar o número e enquanto a conta se escreve; depois volta. A virada dura 0,2 s, com uma piscada no meio.
+- **A cabeça mexe em toda fala.** Acena na palavra com número (sem número, na mais comprida), inclina na pergunta, recua antes do bote.
+- **Nunca parado.** Respira, pisca a cada 2 a 4 s, balança a cauda, troca o peso. Dá um salto e ri na resposta, reage quando os carros se encontram e salta no "Fechou!".
+- **A conta manda.** Nenhum movimento dele cobre número, e quando a conta escreve ele olha para ela.
+- **A cena informa só o que é dela:** para onde ele olha e quando (`GESTOS`). Boca, aceno, piscada e respiração saem do texto e do relógio, em qualquer cena.
+- **Duração:** até 60 s, porque a fala agora leva o tempo de ser dita.
 
 ## 1. A ideia
 
 Os carros andam 1 hora e param. Com a estrada parada, o camaleão pergunta, monta e resolve a conta. Só quando a conta diz "2 horas" eles andam a segunda hora e se encontram: o encontro é a prova da conta.
 
-- **Ele nunca vira.** Entra e fica olhando para a direita.
+- **O corpo fica para a direita; a cabeça vira para o aluno** (seção 0).
 - **Tudo o que ele pega está na frente da boca.**
 - **Uma coisa de cada vez:** ou algo anda, ou se lê o balão, ou a conta escreve.
 - **Começa sozinha ao abrir a página,** como as outras cenas; no fim, "Assistir de novo".
 - **Quem pede menos movimento no aparelho** vê o quadro final parado.
 
 ## 2. O camaleão novo
+
+As medidas, as cores e as expressões valem para o 3D. O que fala de traço e de desenho chapado descreve o 2D que marca o lugar.
 
 **Medida:** 126 px andando, 108 px parado com a cauda enrolada, 76 px de altura.
 
@@ -52,15 +79,16 @@ A cor nasce no olho e corre até a cauda em 0,3 s, com borda nítida e sem mistu
 
 **Regras de atuação**
 - O olho chega primeiro, a cabeça depois, o corpo por último.
-- A boca só mexe enquanto o texto está sendo escrito. Com o balão aberto, corpo e cauda ficam quietos.
-- Pisca só ao trocar de cor.
+- **Rosto (31/12, revisão da coordenação):** enquanto o balão está na tela ele tem cara de alegre: fala com a boca de cada som (seção 0) e, dita a fala, fica sorrindo de boca aberta, com a língua à vista. Fechada por mais tempo, só quando ele pensa ou olha o desenho andar. O quadro final termina na boca aberta. Prova: três pessoas que não viram nada dizem "que cara ele faz?" no tamanho real, em 1440 e 1366 x 657.
+- **Resposta grande:** bloco #CFF002 com a letra escura nos dois temas. Com o risco fino do caderno, 3 de 3 viram a barra antes da resposta na tela desfocada.
+- A boca só diz palavra enquanto a fala é dita; o resto do corpo nunca para (seção 0).
 - O balão fecha antes de a língua sair.
 - **Passo:** 40 px. A pinça abre, passa à frente, fecha na borda, e só então o corpo avança.
 - **Bote:** mira 0,17 s, arma 0,08, dispara 0,08, gruda 0,07, volta 0,2. O número fica parado ao lado da boca por 0,4 s, em letra de 22. A entrega leva 0,1. O original continua no desenho.
 
 ## 3. A cena, momento por momento
 
-São 54 s. A última coisa a se mexer para aos 52,2 s; hoje a cena tem 51,5. Cada fala é escrita em até 0,9 s e fica na tela 1 s para cada 13 letras, mais 0,6 s. A barra separa as duas linhas do balão.
+Os segundos da tabela são os do primeiro roteiro (54 s) e mostram a ordem; os de hoje (59,9 s, com as falas ditas palavra por palavra) saem do programa, em `atuacao`. "Parado" quer dizer que ele não sai do lugar: respira, pisca e balança a cauda o tempo todo. A barra separa as duas linhas do balão.
 
 | Segundos | O que se vê | O que ele faz | Fala exata | Entra na conta |
 |---|---|---|---|---|
@@ -71,8 +99,8 @@ São 54 s. A última coisa a se mexer para aos 52,2 s; hoje a cena tem 51,5. Cad
 | **4b.** 20,4 a 26,9 | Aos 21,5 nasce "90 km" no trecho laranja | Ainda azul, anda 2 passos sobre o trecho azul até o km 60 (1,1 s). Para, fica laranja e fala (22,0). Aos 25,0 a língua busca o 90 | E o laranja anda / 90 vezes t. | + 90, e a cópia do t encosta: **60t + 90t** |
 | **5.** 26,9 a 33,1 | A linha dos "300 km" acende das pontas para o meio | Meio a meio: cabeça laranja, cauda azul. Fala (27,6). Aos 30,8 a língua leva o 300 | Os dois juntos andam / os 300 km. | **= 300**. Equação completa, 1,2 s parada |
 | **6.** 33,1 a 38,9 | Acende o trecho azul, depois o laranja | Verde. Olha um trecho, depois o outro, e fala (33,8). No balão, o 60 é azul e o 90 é laranja | 60 mais 90 são / 150 km a cada hora. | Aos 37,2 descem cópias de 60t, 90t e = 300 e viram **150t = 300**, 1 s parada |
-| **7.** 38,9 a 48,8 | O 150 e o 300 da conta acendem. **Pausa de 1,5 s, tudo parado** (41,7 a 43,2) | Pergunta (39,2), depois pensa. Aos 44,0 fala. Aos 46,8 os dois olhos vão para a resposta. Aos 47,5 comemora | Quantos 150 / cabem em 300? — depois — 300 dividido por 150 / dá 2. | Aos 43,4 o "?" vira 300 sobre 150, empilhado. Aos 46,8: = **2 horas**, e então o risco lima |
-| **8.** 48,8 a 54,3 | Os carros andam a 2.ª hora e se encontram (51,0). Nascem "2 h", "60 · 2 = 120 km" e "90 · 2 = 180 km" | Verde, anda com o carro azul até o km 120. Sorri e fala (51,5). Para de verdade | 120 mais 180 são 300. / Fechou! (fica na tela) | nada muda |
+| **7.** 38,9 a 48,8 | O 150 e o 300 da conta acendem. **Pausa de 1,5 s, desenho e conta parados** (41,7 a 43,2) | Pergunta (39,2), depois pensa. Aos 44,0 fala. Aos 46,8 os dois olhos vão para a resposta. Aos 47,5 comemora | Quantos 150 / cabem em 300? — depois — 300 dividido por 150 / dá 2. | Aos 43,4 o "?" vira 300 sobre 150, empilhado. Aos 46,8: = **2 horas**, e então o risco lima |
+| **8.** 48,8 a 54,3 | Os carros andam a 2.ª hora e se encontram (51,0). Nascem "2 h", "60 · 2 = 120 km" e "90 · 2 = 180 km" | Verde, anda com o carro azul até o km 120. Sorri e fala (51,5) | 120 mais 180 são 300. / Fechou! (fica na tela) | nada muda |
 
 **Detalhes de movimento**
 - "60 km" e "90 km" somem quando a 2.ª hora começa. Um tracinho branco fica marcando o fim da 1.ª hora em cada trecho.
@@ -100,7 +128,7 @@ São 54 s. A última coisa a se mexer para aos 52,2 s; hoje a cena tem 51,5. Cad
 - **Conta:** algarismos de 18 px (hoje 15), apoiados nas linhas do caderno, y 266 e 296.
   - Primeira coluna de x 140 a 329, com os iguais alinhados.
   - Segunda coluna a partir de x 360: "t =", fração com centro em x 424, "=" em x 453.
-  - "2 horas" em letra de 52 (hoje 46), de x 475 a 617, com o 2 medindo 29 px.
+  - "2 horas" em letra de 52, de x 475 a 617, com o 2 medindo 29 px: a maior letra do desenho, nunca maior que o título da página.
 - **Língua, sempre reta e para a frente:**
 
 | Número | Pegar | Entregar |
@@ -121,16 +149,16 @@ A ponta gruda na beirada esquerda do número, sem cobrir.
 
 ## 5. O que não muda
 
-- O camaleão dentro do desenho, sem lápis nem objeto, em 2D, mudando de cor, andando na régua e levando número com a língua.
+- O camaleão dentro do desenho, sem lápis nem objeto, mudando de cor, andando na régua e levando número com a língua.
 - Os dois carros. A régua na escala da estrada, com o focinho parando onde o trecho acaba.
-- A fração empilhada, a resposta como maior letra, as letras do caderno.
+- A fração empilhada, a resposta como a maior letra do desenho, as letras do caderno.
 - Sem botão de pausa e sem som.
 - Os textos da página.
 
 ## 6. O molde para as outras cenas
 
 1. **O camaleão mora numa beirada do desenho**, com chão embaixo dos pés, e mede algo com o corpo.
-2. **Olha para um lado só, e só pega o que está na frente da boca.** Se o número ficaria atrás, ele pega antes de andar.
+2. **Fala olhando para o aluno, com a cabeça viva, e só pega o que está na frente da boca.** Se o número ficaria atrás, ele pega antes de andar.
 3. **Ordem fixa:** pergunta, um pedaço do desenho, nome do que falta, conta, uma pergunta com 1,5 s de pausa, resposta, e o desenho termina para provar.
 4. **Cor = de quem ele fala.** Meio a meio = os dois juntos.
 5. **A língua leva cópia do desenho para a conta.** Dentro da conta os termos andam sozinhos.

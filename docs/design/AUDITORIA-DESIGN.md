@@ -1,5 +1,7 @@
 # Auditoria de design do Aprendice
 
+> **Aviso de 31/12/2026.** Registro de 11/11/2026. Não é estado de hoje. As medidas em 390 e 768 px estão paradas (só computador desde 13/12/2026) e o desenho que vale está no `DESIGN.md`. Antes de agir sobre um item daqui, confira no site de hoje.
+
 Data: 11/11/2026 · Etapa 1 (só auditoria; nenhum arquivo do site foi alterado) · Autor: coordenador da revisão de design.
 
 **Como ler:** cada item tem um id (D01, D02…). Para autorizar, marque a linha "AUTORIZO" do item ou responda com os ids (ex.: "AUTORIZO D01, D03, D07"). Só os itens autorizados serão aplicados, na etapa 2.

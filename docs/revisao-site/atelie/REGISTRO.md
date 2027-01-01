@@ -1,5 +1,7 @@
 # Ateliê — registro dos pedidos do dono (correções visuais, de escrita e de design)
 
+> **Aviso de 31/12/2026.** Função e regras do Ateliê: `docs/coordenacao/LEIA.md`, seção 1. Registro encerrado em 22/12/2026. A linha abaixo aponta para a seção 9 de `docs/coordenacao-design/PROMPT-COORDENACAO.md`, que não vale para correção de erro (`CLAUDE.md`, "Correção de erro", 30/12/2026). As entregas de 31/12/2026 têm pasta própria aqui: `resposta-antes-da-hora/`, `entrega-2/` a `entrega-5/` e `print-responder-ao-lado/`.
+
 Prompt antigo da sessão: `docs/resolucoes/PROMPT-SESSAO-ATELIE.md` (substituído em 09/12/2026, não usar). As regras das correções visuais estão em `docs/coordenacao-design/PROMPT-COORDENACAO.md`, seção 9, e as da entrega em `docs/coordenacao/LEIA.md`. Uma linha por pedido, a mais nova embaixo.
 
 | Data | Pedido do dono | O que foi feito | Commit | Publicado |

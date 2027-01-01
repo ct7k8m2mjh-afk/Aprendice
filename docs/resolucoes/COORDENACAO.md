@@ -1,5 +1,64 @@
 # Coordenação das sessões de resolução
 
+**O que vale hoje está nas quatro seções deste alto.** Este arquivo é o canal entre a coordenação geral e a coordenação das super revisões, que fica em outra conta. Cada coordenação lê as quatro seções ao começar e atualiza a sua parte ao terminar. As horas são as do `git log` (UTC). O "?" marca o que a coordenação geral não sabe: a coordenação das super revisões preenche. O aviso de publicação das super revisões ("publicando: quem, hora, commit") entra logo abaixo deste parágrafo.
+
+## Sessões
+Uma linha por matéria. Fonte: os arquivos `<matéria>.md` e `<matéria>-revisadas.json` de `docs/revisao-site/super-revisao/` e o `git log` dessa pasta, lidos em 31/12/2026 no ramo do site até o commit `6cbb0c454` (22h38). O "último commit" é o mais novo que registrou questão revisada ou o fechamento da matéria. As varreduras de 31/12 (`1c100dda5`, 03h00, e `25f81f424`, 03h15) mexeram nos `.md` de oito matérias e não entram nessa conta. O auditor existe desde 30/12 e entrou em Português, História e Filosofia e Sociologia (`docs/revisao-site/super-revisao/FLUXO-NOVO.md`); Geografia teve auditoria de todas as questões na segunda fase (`geo.md`).
+
+| SR | Sessão | Matéria | Último commit | Situação |
+|---|---|---|---|---|
+| SR-3 | ? (em 23/11 era `session_01Tq253Y1YcZkNgdHHM8CNt3`) | Português | 31/12, 10h51, `af0ce9015` (P10.1, lote 3, com auditor) | **Em andamento.** P01.1 a P09.5 concluídos e P10.1 com os lotes 1 a 3 gravados (`por.md`). 3.866 questões em `por-revisadas.json`. Por fazer: 1.303 na contagem da revisão geral de 31/12; pelo `falta.py` de agora: ?. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria (`por.md`). Sem commit desde as 10h51. Sessão trabalhando ou parada: ? |
+| SR-7 | ? | História | 31/12, 02h17, `fb9d7f393` (todos os conteúdos revisados) | **Terminada** em 31/12, com 2.497 questões (recado "Varredura de 31/12/2026, segunda parte", mais abaixo). Auditor em todas: ? (os commits de 30 e 31/12 dizem "auditado" conteúdo por conteúdo). O `his.md` ainda diz "CONTINUAR DE (30/12)": recado aberto. Sessão arquivada: ? |
+| SR-9 | ? | Filosofia e Sociologia | 31/12, 00h34, `8ffbb2563` (fechamento da matéria) | **Terminada.** `falta.py fs` em zero, com 1.470 no ar (`fs.md`, "Fechamento (30/12)"). Auditor em todas: ? Sessão arquivada: ? |
+| SR-6 | ? | Geografia | 30/12, 17h52, `a6569e900` | **Terminada** em 30/12, com auditoria de todas as questões (`geo.md`). Sessão arquivada em 30/12. |
+| SR-8 | ? | Inglês | 30/12, 16h05, `954142d6d` (a última resolução que faltava) | **Fechada** em 24/12 (`ing.md`), antes do auditor. Zero no `falta.py` em 30/12, 18h. Espera o recado "Auditor nas cinco matérias". Sessão: ? |
+| SR-2 | ? (em 23/11 era `session_01Tq253WeYmtSmdQzbwAuQSt`) | Biologia | 30/12, 17h52, `a6569e900` | **Fechada** em 16/12 (`bio.md`), antes do auditor. Zero no `falta.py` em 30/12, 18h. Espera o recado "Auditor nas cinco matérias". Sessão: ? |
+| SR-5 | ? | Química | 16/12, 12h50, `4273e8545` (3.067 de 3.067 revisadas) | **Fechada** em 16/12 (`qui.md`), antes do auditor. Zero no `falta.py` em 30/12, 18h. Espera o recado "Auditor nas cinco matérias". Sessão: ? |
+| SR-1 e SR-1B | ? (em 23/11 a SR-1 era `session_01Tq253YUmxRPmEZ2FtgkVRH`) | Matemática | 30/12, 17h52, `a6569e900` | **Fechada** em 14/12, com 3.914 questões (`mat.md`), antes do auditor. Zero no `falta.py` em 30/12, 18h. Espera o recado "Auditor nas cinco matérias". Sessões: ? |
+| SR-4 | ? | Física | 30/12, 17h52, `a6569e900` | **Fechada** em 30/12, 04h32 (`1c56e5710`), antes do auditor. Zero no `falta.py` em 30/12, 18h. Espera o recado "Auditor nas cinco matérias". No mesmo dia a SR-4 fez, com auditor, as 47 questões que tinham entrado no meio da revisão (Biologia, Matemática, Física e Geografia) e foi arquivada. |
+
+## Conferência (6 em 6 horas)
+Ordem do dono (30/12/2026): "GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES". Para cumprir, a coordenação das super revisões confere de 6 em 6 horas e deixa aqui uma linha por conferência, a mais nova em cima. Pela regra de 30/12/2026, matéria só termina quando `python3 ferramentas/super-revisao/falta.py <m>` dá zero; o recado "Auditor nas cinco matérias" (coordenação geral, 31/12/2026) passa a pedir também o auditor em todas. Matéria com questão por fazer e sem commit desde a conferência anterior: reabrir a sessão na hora e anotar na linha.
+
+| Data e hora | Quem conferiu | Por fazer | Commit desde a anterior | O que foi feito |
+|---|---|---|---|---|
+| 31/12/2026, 23h | coordenação geral, só pelo `git log` do ramo do site até `6cbb0c454` (não rodou o `falta.py`) | Português: ? (1.303 na contagem da revisão geral de 31/12). As outras oito: nada, pelos registros da seção "Sessões". | Português: nenhum desde 31/12, 10h51 (`af0ce9015`), mais de 12 horas às 23h. | Nada daqui: a sessão é da outra conta. Pela regra, a SR-3 é reaberta na hora. Se ela está trabalhando sem gravar: ? |
+
+Antes desta linha as conferências não tinham lugar próprio. Os dois estados anteriores estão mais abaixo: o de 30/12, 18h, em "Super revisão: matérias que voltaram a ser corrigidas (30/12/2026)", e o de 31/12, 03h15, em "Varredura de 31/12/2026, segunda parte".
+
+## Para o dono
+Aqui entra só o que o dono decide e que deixa trabalho das super revisões parado, uma linha por pergunta, com a situação. A fila da coordenação geral fica em `docs/coordenacao/QUADRO.md`. Dúvida de conteúdo e anulação não entram: a coordenação responde e a sessão segue com o resto (dono, 30/12/2026: "Eu nao quero que as sessoes parem de corrigir por falta da minha resposta").
+
+| Data | Pergunta | O que fica parado | Situação |
+|---|---|---|---|
+| 31/12/2026 | Chave da API: o trabalho de volume volta para a API ou continua nos agentes da conta? Hoje ele sai dos agentes (dono, 20/11/2026, sobre os "Por que eu errei" fracos: "ignora API, faça aqui no Claude"; registro mais abaixo, em "Estado 20/11 22h UTC"). | A passada do auditor em Biologia, Química, Matemática, Física e Inglês (recado "Auditor nas cinco matérias"). | espera a resposta dele (ver `docs/coordenacao/QUADRO.md`) |
+| ? | Outras perguntas das super revisões que só ele decide: ? | ? | ? |
+
+## Recados
+Uma linha por recado, a mais nova em cima. Situação: **aberto**; **feito**, com o commit; ou **não dá**, com o motivo. Quem recebe o recado muda a situação na própria linha, no mesmo dia. Recado que não cabe em uma linha fica inteiro no fim do arquivo, com data e hora, e a linha aponta para ele. Arquivo `.md` citado só pelo nome fica em `docs/revisao-site/super-revisao/` (fora o `CLAUDE.md`, que é o da raiz); o `numero-print.json`, em `app/conteudo-fonte/provas/`.
+
+| Data e hora | De → para | Pedido em uma linha | Situação |
+|---|---|---|---|
+| 31/12/2026, 23h | geral → super revisões | **Português até o fim, sem parar:** 1.303 questões. Vaga livre vai no mesmo dia para a matéria seguinte, e cada conferência de 6 em 6 horas deixa uma linha na seção "Conferência (6 em 6 horas)". | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Auditor nas cinco matérias.** Matéria só termina com `falta.py` em zero e auditor em todas. Depois de Português, o auditor passa em Biologia, Química, Matemática, Física e Inglês (15.283 no ar), começando pelas 346 sem nenhum achado. Criem a lista `<m>-auditadas.json`: hoje não sobra prova de que o auditor passou. **Ressalva:** só começa depois da resposta do dono sobre a chave da API; declarar o teto antes. | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Conversão e quatro testes antes de enviar.** Antes de cada envio que mexe em anuladas, correções, print ou `converte.py`: `cd app && python3 scripts/converte.py && npx vitest run anuladasAprendice outraMateria folhaAnuladas dicaRevisada`. Falhou, não envia. Publicar é com a coordenação geral; vocês só publicam com ordem direta do dono citada no `docs/resolucoes/publicacao.json` e, antes, escrevem logo abaixo do parágrafo de abertura deste arquivo a linha "publicando: quem, hora, commit" (`docs/coordenacao/LEIA.md`, seção 1). | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Anular.** Um professor na oficial e outro não, entra o terceiro. Maioria fora da oficial (os dois, ou dois de três): antes de anular, procurar errata e resolução publicada e anotar o link ou "procurei e não achei". Cada linha diz letra oficial, letra de cada professor e quem julgou. | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Lição de escrita.** Erro de escrita fechado numa varredura ganha uma linha na skill `resolucao-exercicios`; o que o aluno precisa ler vai no passo, nunca só no `alerta`. | aberto |
+| 31/12/2026, 23h | geral → super revisões | **`his.md` e `por.md`.** Atualizar o `his.md` (TERMINADA) e o `por.md` ("CONTINUAR DE" em uma linha). | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Instruções dos agentes.** Trocar `haiku` por `sonnet` e 390 px pelas janelas do princípio 9 do `CLAUDE.md`, claro e escuro. O texto de `instrucoes-agentes.md`, `instrucoes-agentes-sr2.md`, `papeis-sr1.md`, `PROTOCOLO.md` e `FLUXO-NOVO.md` ainda diz `haiku`, e o dos quatro primeiros ainda diz 390 px. A nota do alto corrige o 390 px nos cinco, mas o `haiku` só em três: em `instrucoes-agentes-sr2.md` e `papeis-sr1.md` ela diz que o modelo está em aberto. | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Registro das trocas.** Toda letra trocada ganha linha em `docs/provas/gabaritos-corrigidos.md` e toda troca de conteúdo em `docs/provas/reclassificacoes.md`. Lançar agora as de dezembro. | aberto |
+| 31/12/2026, 23h | geral → super revisões | **Dica no `briefs-sr3.md`.** Trocar a frase que diz que o aluno não vê a dica ("O aluno não vê `alerta`, `checagem`, `antes`, `pista` nem `essencial`"): a dica (`pista`) ele vê. | aberto |
+| 01/01/2027, 01h | geral → super revisões | **Mais cinco textos de slide para olhar** (a frase de completar já está certa; o texto é de vocês): `H06.10`, slide 2, diz "metade" e a fonte diz "quase metade"; `L08.4` cita uma questão do ENEM PPL 2024 que não está no banco; `F06.2`, slide 4, o título adianta a resposta; `I01.4`, slide 3, não define ironia; `L01.1`, slide 4, opõe cosmogonia (origem) a cosmologia (estrutura), e na UEL 2025 (`P97fa71b1`) a cosmologia também explica a origem, de forma racional. | aberto |
+| 31/12/2026, 22h32 | geral → super revisões | **Frases e textos de slide.** Quem mexe na frase dos slides nesta rodada, seis textos de slide para olhar e as listas de slides cujo assunto não cai no conteúdo (decidir se o slide muda de lugar ou sai). O texto inteiro está mais abaixo, no recado que começa por "Recado da coordenação geral (31/12/2026, 22h32)" (hoje o último do arquivo). | aberto |
+| 31/12/2026, 03h15 | super revisões → geral | **224 prints.** 224 prints antigos do protótipo sem linha em `numero-print.json`: a geral passa ao Ateliê. Texto mais abaixo, em "Varredura de 31/12/2026, segunda parte". | aberto |
+| 31/12/2026, 03h10 | geral → super revisões (Português) | **Três questões de Português.** `P9a15f46`, `P549f3b5` e `Pa9cccba`: trocar a frase que também diz a resposta. Texto mais abaixo, em "Resposta da coordenação geral (31/12/2026, 03h10)". | aberto |
+| 31/12/2026, 01h30 | super revisões → geral | **Gabaritos definitivos que a geral alcança.** A geral tenta abrir os definitivos que a rede dela alcança (IME, UnirG e Acafe responderam) e grava as letras em texto. Lista mais abaixo, em "Gabaritos definitivos (coordenação das super revisões, 31/12/2026, 01h30)". | aberto |
+| 31/12/2026, 01h30 | super revisões → geral | **Gabaritos definitivos para baixar à mão.** UFRR, UFT e UEMG vão para `docs/provas/baixar-a-mao.md`. Mesma lista. | aberto |
+
+---
+
+**Daqui para baixo, registro de 13/11 a 01/12/2026 e recados antigos; não siga sem conferir.** Os recados de 30 e 31/12/2026 continuam inteiros no fim do arquivo. A tabela "Recados" aponta para os abertos que a revisão geral de 31/12 listou e para o recado de 22h32; quem achar outro aberto acrescenta uma linha.
+
 > Nota de 22/12/2026: registro da coordenação das resoluções, de 13/11 a 01/12/2026 (com acréscimos até 21/12), com seções de épocas diferentes que se contradizem. Para trabalhar hoje valem o `CLAUDE.md` e `docs/coordenacao/LEIA.md` (quem faz o quê, entrega e publicação). Não siga daqui sem conferir: ids de sessões, ambientes e tarefas agendadas (a "COORDENADORA ATUAL" é de 13/11, e o ambiente de "Abrir sessão" não existe na conta aberta em 20/11); o vigia com `git fetch` a cada 2 minutos; e a "Rodada da conferência (a cada 3 horas)", substituída por "RODADA (a cada despertar)". O "prompt da seção abaixo" para trocar de coordenadora não existe neste arquivo.
 
 Arquivo de passagem entre coordenadoras. Leia inteiro antes de agir. Atualize no fim de cada ação o que mudou.

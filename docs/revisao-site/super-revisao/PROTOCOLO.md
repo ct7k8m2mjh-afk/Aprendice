@@ -1,6 +1,6 @@
 # Super revisão (pedido do dono, 23/11/2026)
 
-> Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
+> Nota de 22/12/2026 (coordenação geral): **tela** só no computador, nas janelas do princípio 9, claro e escuro (regra do dono de
 > 13/12/2026; nada de 390). **Divisão:** a tabela é a inicial, de 23/11/2026, e mudou depois; ver o registro de cada matéria,
 > em `<m>.md`. **Fim de matéria:** os três comandos rodam dentro de `app/`; na raiz, `ferramentas/coordenacao/confere.sh` faz
 > as mesmas conferências e monta o site. **Mensagens:** a contagem de andamento é para o chat e o resumo da própria sessão; a
@@ -23,7 +23,7 @@ Palavras do dono: "a resolução tem que estar de uma forma que o aluno entenda 
 ela". Não é para acrescentar linhas nem texto: é para a resolução ficar **clara e completa no essencial**. Encurtar
 também vale.
 
-## Divisão (no máximo 3 sessões de trabalho ao mesmo tempo, regra do dono 21/11)
+## Divisão (limite de sessões ao mesmo tempo: `docs/pedidos-do-dono.md`, 21/11 e 30/12)
 
 | Sessão | Matérias, nesta ordem | Questões |
 |---|---|---|
@@ -49,8 +49,8 @@ houver figura ou quando o texto estiver estranho**), o gabarito oficial e a reso
    por linha, linha certa no passo certo, sem linha repetida, termo que muda de lado com o sinal certo, fração
    empilhável (`a/b`), resultado novo no lugar. Bio e Quí: o desenho mostra o fenômeno que a questão pede.
 4. Devolve, por questão: `ok` ou a lista de problemas, cada um com **campo, o que está errado, como deve ficar**.
-Gabarito oficial que parecer errado: **não muda nada**; segue a regra de `docs/resolucoes/PROMPT-SESSAO-RESOLUCOES.md`
-(web, errata, anulação; "anular" vai para a coordenadora).
+Gabarito suspeito: **não mude a letra**; liste o caso com o motivo e as fontes. Quem decide é a super revisão da matéria,
+pelo critério de `docs/coordenacao/LEIA.md`, seção 1.
 
 ### 2. Aluno (mesmo lote, agente diferente do professor)
 Estudante de 3º ano do ensino médio, bom mas não especialista; usa só o que um aluno sabe.
@@ -64,8 +64,8 @@ Estudante de 3º ano do ensino médio, bom mas não especialista; usa só o que 
 
 ### 3. Crítico de tela (por conteúdo, agente diferente)
 Abre o site (build local, `npx vite` em `app/`, login de demonstração) e percorre o conteúdo como usuário: lista de
-questões, responder, correção, **animação do início ao fim**, revisão, flashcards e teoria do conteúdo, em 390 e
-1280 px, tema claro e escuro (princípio 9). Procura: texto cortado, sobreposição, rolagem lateral, animação que trava
+questões, responder, correção, **animação do início ao fim**, revisão, flashcards e teoria do conteúdo, nas janelas do
+princípio 9, tema claro e escuro. Procura: texto cortado, sobreposição, rolagem lateral, animação que trava
 ou desenha errado, fração na linha, botão que não responde, contagem errada, erro no console. Uma a três questões por
 conteúdo (as que o professor ou o aluno marcaram primeiro). Achado de código vale para o site todo: registra uma vez.
 
@@ -113,7 +113,7 @@ A partir do próximo lote, cada sessão segue `FLUXO-NOVO.md`: programa `checa.p
 aluno leigo (`haiku`) em paralelo, segundo professor só com sinal de risco, correção em massa para erro repetido e
 auditoria por amostra da coordenação. O aluno comum (2 etapas) sai. Motivo e números do teste em `FLUXO-NOVO.md`.
 
-## Como contar o andamento nas mensagens (pedido do Aaron, 13/12/2026)
+## Como contar o andamento nas mensagens (pedido do responsável pelo design, 13/12/2026)
 Toda mensagem de andamento para a pessoa que acompanha (chat, resumo de turno, aviso à coordenação) usa esta contagem simples, nesta ordem, em português do dia a dia:
 
 1. **Matéria inteira:** "Matemática: 1.234 de 2.000 questões revisadas (62%)."
