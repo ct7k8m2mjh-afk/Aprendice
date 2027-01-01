@@ -1156,3 +1156,417 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | cmmg-2022-1 | 6 | — | 958x1033 | 958x1019 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 1 | — | 984x1328 | 984x1314 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 2 | — | 955x1302 | 955x1288 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 3 | — | 977x1315 | 977x1301 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 4 | — | 999x1619 | 999x1605 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 5 | — | 1000x1317 | 1000x1303 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 6 | — | 955x1269 | 955x1255 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 7 | — | 999x1325 | 999x1311 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 8 | — | 955x1268 | 955x1254 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 9 | — | 982x1348 | 982x1334 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 10 | — | 998x1047 | 998x1033 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2024-2 | 1 | — | 1000x1315 | 1000x1303 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 2 | — | 1000x1664 | 1000x1651 | vão em branco de 13 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 6 | — | 1000x729 | 1000x717 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 21 | — | 1000x802 | 1000x790 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 26 | P0a240e7 | 785x545 | 958x625 | caderno original (alberteinstein2019_prova): 11: 0,378,297,567 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 28 | P4f909ea | 785x787 | 958x904 | caderno original (alberteinstein2019_prova): 11: 299,24,595,291 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 29 | P36d0b87 | 700x1320 | 958x1608 | caderno original (alberteinstein2019_prova): 11: 299,291,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 27 | P003f179 | 700x1176 | 958x1375 | caderno original (alberteinstein2027_prova): 10: 299,356,595,611; 11: 0,24,297,207 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 30 | P10a1825 | 700x1500 | 958x2072 | caderno original (alberteinstein2027_prova): 12: 0,24,297,811 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 26 | P9e970f3 | 785x1284 | 953x1382 | caderno original (fuvest2019_1fase_prova): 8: 299,388,595,771 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 30 | Pbfd00a7 | 785x1414 | 952x1399 | caderno original (fuvest2019_1fase_prova): 9: 299,39,595,442 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 32 | P23b5e48 | 700x1288 | 981x1472 | caderno original (fuvest2019_1fase_prova): 10: 0,39,296,450 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 33 | P6bbd922 | 785x1362 | 954x1160 | caderno original (fuvest2019_1fase_prova): 10: 0,456,296,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 34 | P03bc2b3 | 700x1489 | 954x1692 | caderno original (fuvest2019_1fase_prova): 10: 299,39,595,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 45 | Pbc2830b | 700x1486 | 951x1399 | caderno original (fuvest2019_1fase_prova): 14: 299,39,595,803 |
+| 2027-01-01 | protótipo (Unesp 2021) | 42 | Pae997be | 700x1216 | 958x1421 | caderno original (unesp2021_2fase_prova): 16: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 45 | Pf6d4ecb | 785x1081 | 959x1075 | caderno original (unesp2021_2fase_prova): 17: 299,496,595,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 42 | Pa3fea10 | 700x1372 | 958x1507 | caderno original (unesp2023_2fase_prova): 16: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 43 | P5ee2557 | 700x2063 | 958x2457 | caderno original (unesp2023_2fase_prova): 17: 0,23,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 41 | Pe1d4e32 | 700x1179 | 960x1529 | caderno original (santacasa2018_2dia_prova): 14: 0,294,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 42 | P04e21cc | 785x1312 | 959x1321 | caderno original (santacasa2018_2dia_prova): 14: 299,24,595,399 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 44 | P1ff66e3 | 700x1013 | 960x1087 | caderno original (santacasa2018_2dia_prova): 15: 0,24,297,342 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 45 | P9478a0b | 787x1137 | 959x1194 | caderno original (santacasa2018_2dia_prova): 15: 0,342,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 48 | Pa62a9f0 | 700x1144 | 959x1642 | caderno original (santacasa2018_2dia_prova): 16: 0,24,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 52 | P0e6c3a7 | 785x1137 | 959x1201 | caderno original (santacasa2018_2dia_prova): 17: 299,290,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 45 | P023b4d8 | 700x974 | 959x1073 | caderno original (santacasa2019_2dia_prova): 14: 299,24,595,342 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 49 | P9dc2eb5 | 785x1132 | 959x1184 | caderno original (santacasa2019_2dia_prova): 15: 299,402,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 27 | P726efe3 | 785x1216 | 958x1347 | caderno original (alberteinstein2023_2_prova): 10: 0,24,297,420 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 28 | P5c2bccb | 700x1062 | 958x1250 | caderno original (alberteinstein2023_2_prova): 10: 0,420,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 29 | Pe83b95f | 785x1344 | 958x1652 | caderno original (alberteinstein2023_2_prova): 10: 299,24,595,505 |
+| 2027-01-01 | protótipo (Unesp 2014) | 50 | Pe9cd4ec | 785x616 | 907x812 | caderno original (unesp2014_2_1fase_prova): 14: 285,222,567,460 |
+| 2027-01-01 | protótipo (Unesp 2014) | 61 | Pba2e96e | 785x1814 | 907x2260 | caderno original (unesp2014_2_1fase_prova): 19: 0,22,283,749 |
+| 2027-01-01 | protótipo (Unesp 2014) | 62 | Pc1f1b79 | 700x1476 | 907x1736 | caderno original (unesp2014_2_1fase_prova): 19: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2014) | 66 | Pd97360b | 700x2145 | 914x2617 | caderno original (unesp2014_2_1fase_prova): 21: 0,22,283,749 |
+| 2027-01-01 | protótipo (Unesp 2015) | 63 | P7d7b52a | 785x1034 | 958x1346 | caderno original (unesp2015_2_1fase_prova): 20: 299,212,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 64 | P417a109 | 700x1118 | 959x1447 | caderno original (unesp2015_2_1fase_prova): 21: 0,22,297,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 65 | P9d433b0 | 700x1411 | 958x1766 | caderno original (unesp2015_2_1fase_prova): 21: 299,22,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 62 | P6366dc2 | 785x1614 | 958x2037 | caderno original (unesp2016_2_1fase_prova): 19: 299,22,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 62 | P3938e58 | 700x2357 | 908x2615 | caderno original (unesp2016_1fase_prova): 22: 0,22,283,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 63 | P9fe29fb | 700x1164 | 907x1437 | caderno original (unesp2016_1fase_prova): 22: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 64 | P6208cc4 | 700x1372 | 958x1790 | caderno original (unesp2016_2_1fase_prova): 20: 299,22,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 65 | Pf1ab0ed | 785x1095 | 958x1253 | caderno original (unesp2016_2_1fase_prova): 21: 0,22,297,391 |
+| 2027-01-01 | protótipo (Unesp 2016) | 65 | P93754a4 | 700x1691 | 907x2115 | caderno original (unesp2016_1fase_prova): 23: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 63 | P21f2bab | 700x1424 | 908x1745 | caderno original (unesp2018_1fase_prova): 24: 0,23,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 65 | Pa99e300 | 700x1283 | 906x1660 | caderno original (unesp2018_1fase_prova): 25: 0,23,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 66 | Pe3c9fb6 | 785x926 | 907x981 | caderno original (unesp2018_1fase_prova): 25: 285,23,567,312 |
+| 2027-01-01 | protótipo (Unesp 2018) | 68 | Pc072608 | 700x1110 | 907x1498 | caderno original (unesp2018_1fase_prova): 26: 0,23,283,456 |
+| 2027-01-01 | protótipo (Unesp 2019) | 61 | P5eabc52 | 700x1005 | 958x1219 | caderno original (unesp2019_1fase_prova): 23: 299,23,595,375 |
+| 2027-01-01 | protótipo (Unesp 2019) | 62 | Pcabc2a2 | 785x1012 | 960x1042 | caderno original (unesp2019_1fase_prova): 23: 299,375,595,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 63 | P5be1302 | 785x1564 | 959x1850 | caderno original (unesp2019_1fase_prova): 24: 0,23,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 67 | P5c11987 | 785x614 | 957x688 | caderno original (unesp2019_1fase_prova): 25: 0,620,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 71 | P468912c | 700x1657 | 958x2283 | caderno original (unesp2019_1fase_prova): 26: 0,18,297,263; 26: 299,23,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 53 | Pea7d145 | 785x839 | 959x973 | caderno original (santacasa2018_2dia_prova): 18: 0,24,297,308 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 55 | P1355857 | 760x1517 | 961x1634 | caderno original (santacasa2018_2dia_prova): 18: 299,24,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 57 | P5370885 | 785x1014 | 959x1007 | caderno original (santacasa2018_2dia_prova): 19: 299,24,595,318 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 58 | Pedb4230 | 785x1023 | 959x1201 | caderno original (santacasa2018_2dia_prova): 19: 299,318,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 53 | Pdf93f05 | 785x1143 | 959x1434 | caderno original (santacasa2019_2dia_prova): 17: 0,395,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 55 | P15247b2 | 785x1016 | 959x1336 | caderno original (santacasa2019_2dia_prova): 17: 299,432,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 58 | Pca6647a | 760x1322 | 959x1720 | caderno original (santacasa2019_2dia_prova): 18: 299,24,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 59 | P038fc5d | 785x774 | 959x1045 | caderno original (santacasa2019_2dia_prova): 19: 0,24,297,328 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 60 | Pc1b5ccc | 700x1279 | 959x1728 | caderno original (santacasa2019_2dia_prova): 19: 0,328,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 66 | Pff4ddad | 785x780 | 959x1102 | caderno original (santacasa2019_2dia_prova): 21: 299,463,595,811 |
+| 2027-01-01 | protótipo (Unesp 2014) | 70 | Pe746347 | 700x1333 | 911x1745 | caderno original (unesp2014_2_1fase_prova): 22: 285,18,567,203; 22: 285,390,567,749 |
+| 2027-01-01 | protótipo (Unesp 2014) | 71 | P0b75911 | 700x1194 | 911x1502 | caderno original (unesp2014_2_1fase_prova): 22: 285,18,567,203; 23: 0,22,283,263 |
+| 2027-01-01 | protótipo (Unesp 2015) | 68 | P37051df | 785x751 | 907x831 | caderno original (unesp2015_1fase_prova): 26: 0,22,283,265 |
+| 2027-01-01 | protótipo (Unesp 2015) | 69 | P32f4d6d | 786x1140 | 958x1253 | caderno original (unesp2015_2_1fase_prova): 23: 0,19,297,223; 23: 0,410,297,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 70 | P17da837 | 785x589 | 958x701 | caderno original (unesp2015_2_1fase_prova): 23: 299,22,595,232 |
+| 2027-01-01 | protótipo (Unesp 2015) | 73 | P3512cbc | 700x3054 | 958x3935 | caderno original (unesp2015_2_1fase_prova): 24: 0,19,297,811; 24: 299,18,595,269; 24: 299,504,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 74 | P6f2221b | 700x2997 | 958x3745 | caderno original (unesp2015_2_1fase_prova): 24: 0,19,297,811; 24: 299,18,595,269; 25: 0,22,297,197 |
+| 2027-01-01 | protótipo (Unesp 2015) | 74 | P1d0b21c | 785x862 | 907x974 | caderno original (unesp2015_1fase_prova): 27: 285,316,567,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 69 | Pdcbce32 | 785x645 | 958x857 | caderno original (unesp2016_2_1fase_prova): 22: 0,22,297,278 |
+| 2027-01-01 | protótipo (Unesp 2016) | 74 | P8ad840f | 700x1427 | 958x1767 | caderno original (unesp2016_2_1fase_prova): 23: 299,22,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 75 | Pedb6b29 | 700x1783 | 907x2350 | caderno original (unesp2016_1fase_prova): 26: 285,19,567,516; 27: 0,331,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 62 | P4a2ba30 | 785x1209 | 958x1784 | caderno original (unesp2018_2_1fase_prova): 19: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 68 | P6357fd4 | 700x1040 | 958x1181 | caderno original (unesp2018_2_1fase_prova): 21: 299,23,595,364 |
+| 2027-01-01 | protótipo (Unesp 2018) | 69 | P2449554 | 785x567 | 906x624 | caderno original (unesp2018_1fase_prova): 26: 0,456,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 71 | P887dfa9 | 785x1098 | 959x1361 | caderno original (unesp2018_2_1fase_prova): 22: 0,349,297,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 72 | P6d7b8ac | 785x537 | 958x581 | caderno original (unesp2018_2_1fase_prova): 22: 299,23,595,200 |
+| 2027-01-01 | protótipo (Unesp 2018) | 73 | P41156ac | 700x1583 | 958x1849 | caderno original (unesp2018_2_1fase_prova): 22: 299,200,595,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 74 | P4651f0d | 785x898 | 907x1069 | caderno original (unesp2018_1fase_prova): 27: 285,23,567,344 |
+| 2027-01-01 | protótipo (Unesp 2018) | 75 | P5694fbe | 785x778 | 958x805 | caderno original (unesp2018_2_1fase_prova): 23: 0,343,297,582 |
+| 2027-01-01 | protótipo (Unesp 2018) | 75 | P4adb03c | 785x778 | 907x885 | caderno original (unesp2018_1fase_prova): 27: 285,344,567,749 |
+| 2027-01-01 | protótipo (Unesp 2019) | 63 | P0b76d36 | 785x1564 | 959x1850 | caderno original (unesp2019_1fase_prova): 24: 0,23,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 73 | P03fc37d | 700x2048 | 958x2507 | caderno original (unesp2019_1fase_prova): 27: 0,18,297,811; 27: 299,498,595,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 74 | P8b790a8 | 700x1508 | 958x1843 | caderno original (unesp2019_1fase_prova): 28: 0,23,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 75 | Pd3d97aa | 785x1037 | 958x1089 | caderno original (unesp2019_1fase_prova): 28: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 48 | P4005266 | 785x948 | 958x1049 | caderno original (unesp2021_2fase_prova): 18: 299,23,595,336 |
+| 2027-01-01 | protótipo (Unesp 2021) | 49 | Pd3d723d | 661x673 | 958x764 | caderno original (unesp2021_2fase_prova): 18: 299,336,595,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 46 | Pcb00447 | 700x1161 | 958x1414 | caderno original (unesp2022_2fase_prova): 16: 0,368,297,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 50 | P10dea44 | 785x731 | 957x814 | caderno original (unesp2022_2fase_prova): 17: 0,292,297,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 47 | Pa49bb58 | 785x1198 | 958x1251 | caderno original (unesp2023_2fase_prova): 18: 299,459,595,811 |
+| 2027-01-01 | protótipo (Unesp 2024) | 68 | P0dfb369 | 700x1452 | 958x1819 | caderno original (unesp2024_1fase_prova): 25: 299,23,595,811 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 27 | Pa46ca0c | 700x1412 | 953x1678 | caderno original (fuvest2019_1fase_prova): 9: 0,39,296,507 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 42 | P845fd22 | 785x987 | 952x910 | caderno original (fuvest2019_1fase_prova): 13: 299,39,595,306 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 45 | Pffed101 | 700x1486 | 951x1399 | caderno original (fuvest2019_1fase_prova): 14: 299,39,595,803 |
+| 2027-01-01 | protótipo (Fuvest 2020) | 12 | P888c4fc | 700x1806 | 933x2530 | caderno original (fuvest2020_1fase_prova): 6: 0,39,296,803 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 31 | Pd43e13d | 700x1174 | 959x1282 | caderno original (alberteinstein2019_prova): 12: 0,407,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 32 | Pe808bcc | 785x839 | 958x990 | caderno original (alberteinstein2019_prova): 12: 299,24,595,315 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 35 | P4fac166 | 785x770 | 958x946 | caderno original (alberteinstein2019_prova): 13: 0,431,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 34 | P6bdd7ca | 785x678 | 958x961 | caderno original (alberteinstein2023_2_prova): 11: 299,24,595,310 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 34 | P115a3a8 | 700x1554 | 958x1773 | caderno original (alberteinstein2027_prova): 13: 0,18,297,322; 13: 299,24,595,243 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 52 | Pf3393ca | 785x1134 | 959x1201 | caderno original (santacasa2018_2dia_prova): 17: 299,290,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 56 | P2e8e8c0 | 785x1145 | 959x1149 | caderno original (santacasa2018_2dia_prova): 19: 0,24,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 59 | P9b49bc8 | 785x1413 | 959x1917 | caderno original (santacasa2018_2dia_prova): 20: 0,24,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 60 | Pf7012c2 | 785x1378 | 959x1602 | caderno original (santacasa2018_2dia_prova): 20: 299,24,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 56 | Pb30a68b | 785x1238 | 959x1319 | caderno original (santacasa2019_2dia_prova): 18: 0,24,297,404 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 57 | P641df45 | 785x1068 | 959x1027 | caderno original (santacasa2019_2dia_prova): 18: 0,404,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 52 | P859363c | 785x1105 | 959x1241 | caderno original (santacasa2019_2dia_prova): 17: 0,24,297,395 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 51 | Pf8747c6 | 785x681 | 959x908 | caderno original (santacasa2018_2dia_prova): 17: 299,24,595,290 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 54 | P3d4d047 | 785x1423 | 959x1680 | caderno original (santacasa2018_2dia_prova): 18: 0,308,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 51 | P17b126d | 700x1326 | 959x2014 | caderno original (santacasa2019_2dia_prova): 16: 299,24,595,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 46 | P672e976 | 700x1177 | 958x1531 | caderno original (unesp2023_2fase_prova): 18: 299,23,595,459 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 54 | P416eedc | 785x1010 | 959x1419 | caderno original (santacasa2019_2dia_prova): 17: 299,24,595,432 |
+| 2027-01-01 | protótipo (Unesp 2018) | 73 | P90ceb98 | 785x895 | 908x1123 | caderno original (unesp2018_1fase_prova): 27: 0,333,283,749 |
+| 2027-01-01 | protótipo (Albert Einstein 2023/2) | 41 | d463edb8 | 745x1201 | 958x1219 | caderno original (alberteinstein2023_2_prova): 14: 0,24,297,378 |
+| 2027-01-01 | protótipo (Unesp 2016) | 90 | 4c8a0383 | 745x652 | 907x765 | caderno original (unesp2016_1fase_prova): 33: 285,319,567,749 |
+| 2027-01-01 | protótipo (Albert Einstein 2023/2) | 42 | ff77e026 | 745x665 | 958x840 | caderno original (alberteinstein2023_2_prova): 14: 0,378,297,811 |
+| 2027-01-01 | protótipo (Famema 2018) | 11 | 997a85b7 | 745x794 | 958x893 | caderno original (famema2018_prova): 18: 0,23,297,298 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 11 | 907bcd2a | 746x953 | 958x1009 | caderno original (siriolibanes2025_2_prova): 5: 299,23,595,323 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 87 | 081b01af | 700x1474 | 958x2009 | caderno original (unesp2015_2_1fase_prova): 30: 299,22,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 79 | deb002c4 | 700x1604 | 959x1822 | caderno original (santacasa2018_2dia_prova): 29: 0,18,297,322; 29: 299,24,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016/2) | 83 | 02199bcc | 745x941 | 958x1037 | caderno original (unesp2016_2_1fase_prova): 27: 299,22,595,331 |
+| 2027-01-01 | protótipo (Famema 2017) | 11 | 2eba8a7e | 745x644 | 958x738 | caderno original (famema2017_prova): 17: 0,23,297,244 |
+| 2027-01-01 | protótipo (Unesp 2016) | 84 | cfdb1b41 | 745x972 | 907x1038 | caderno original (unesp2016_1fase_prova): 31: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2019) | 89 | 6bbd3dce | 745x691 | 958x796 | caderno original (unesp2019_1fase_prova): 35: 299,23,595,255 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 71 | 50e72dfc | 745x828 | 959x844 | caderno original (santacasa2019_2dia_prova): 24: 0,24,297,273 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 72 | 092f005d | 746x765 | 959x865 | caderno original (santacasa2019_2dia_prova): 24: 0,273,297,811 |
+| 2027-01-01 | protótipo (Famema 2019) | 13 | 2cade94d | 745x252 | 958x566 | caderno original (famema2019_prova): 18: 0,369,297,813 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 88 | 5557e7da | 745x1311 | 958x1566 | caderno original (unesp2015_2_1fase_prova): 31: 0,22,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023/2) | 49 | f0c51255 | 745x790 | 959x1077 | caderno original (alberteinstein2023_2_prova): 16: 0,414,297,811 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 86 | f1019154 | 745x591 | 958x811 | caderno original (unesp2018_2_1fase_prova): 26: 299,455,595,811 |
+| 2027-01-01 | protótipo (Famema 2019) | 15 | b1d0baae | 745x291 | 958x583 | caderno original (famema2019_prova): 18: 299,219,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 12 | 18781451 | 747x828 | 959x854 | caderno original (siriolibanes2026_prova): 6: 0,291,297,813 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 73 | 49eb6f37 | 745x747 | 959x802 | caderno original (santacasa2018_2dia_prova): 27: 0,24,297,258 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 85 | 06592d5b | 745x972 | 958x1152 | caderno original (unesp2015_2_1fase_prova): 29: 299,411,595,811 |
+| 2027-01-01 | protótipo (Famema 2017) | 18 | 098bfb3c | 745x683 | 959x807 | caderno original (famema2017_prova): 18: 0,446,297,813 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 73 | 9b3337a4 | 700x1200 | 959x1391 | caderno original (santacasa2019_2dia_prova): 24: 299,24,595,424 |
+| 2027-01-01 | protótipo (Unesp 2016) | 85 | 835f0385 | 745x588 | 907x839 | caderno original (unesp2016_1fase_prova): 32: 0,22,283,276 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 14 | 7afcff46 | 746x600 | 958x941 | caderno original (siriolibanes2025_2_prova): 6: 0,320,297,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 16 | f00105b5 | 746x337 | 958x621 | caderno original (siriolibanes2025_2_prova): 6: 299,437,595,813 |
+| 2027-01-01 | protótipo (Unesp 2019) | 87 | 49fda58b | 745x1105 | 957x1510 | caderno original (unesp2019_1fase_prova): 35: 0,23,297,458 |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 88 | b3b7d1ec | 745x910 | 907x1163 | caderno original (unesp2014_2_1fase_prova): 33: 0,205,283,749 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 77 | 8ab917de | 745x967 | 959x1188 | caderno original (santacasa2019_2dia_prova): 26: 0,24,297,811 |
+| 2027-01-01 | protótipo (Famema 2019) | 12 | 54d89954 | 745x299 | 958x566 | caderno original (famema2019_prova): 18: 0,196,297,369 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 89 | 9a609adb | 745x855 | 958x1089 | caderno original (unesp2018_2_1fase_prova): 27: 299,23,595,339 |
+| 2027-01-01 | protótipo (Famema 2017) | 17 | e152c887 | 745x527 | 958x625 | caderno original (famema2017_prova): 18: 0,245,297,446 |
+| 2027-01-01 | protótipo (Unesp 2019) | 90 | ff5b91a2 | 700x2058 | 958x1988 | caderno original (unesp2019_1fase_prova): 35: 299,255,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 76 | 3fe6b770 | 700x1336 | 959x1963 | caderno original (santacasa2018_2dia_prova): 28: 0,24,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 79 | 87dcc32b | 700x1592 | 959x2112 | caderno original (santacasa2019_2dia_prova): 27: 0,24,297,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 84 | 4f16a337 | 745x941 | 907x1056 | caderno original (unesp2015_1fase_prova): 32: 285,22,567,331 |
+| 2027-01-01 | protótipo (Unesp 2018) | 83 | db122a84 | 745x705 | 907x947 | caderno original (unesp2018_1fase_prova): 31: 0,23,283,305 |
+| 2027-01-01 | protótipo (Famema 2017) | 16 | 199d4719 | 745x536 | 958x692 | caderno original (famema2017_prova): 18: 0,23,297,245 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 12 | 5ea79163 | 746x995 | 958x1381 | caderno original (siriolibanes2025_2_prova): 5: 299,323,595,813 |
+| 2027-01-01 | protótipo (Famema 2019) | 11 | 25c420f4 | 745x252 | 958x566 | caderno original (famema2019_prova): 18: 0,23,297,196 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 88 | 04bcdd69 | 745x933 | 958x1117 | caderno original (unesp2018_2_1fase_prova): 27: 0,292,297,811 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 13 | 15c23baf | 746x1386 | 958x1671 | caderno original (siriolibanes2026_prova): 6: 299,23,595,501 |
+| 2027-01-01 | protótipo (Unesp 2016/2) | 84 | e898f319 | 745x1024 | 960x1367 | caderno original (unesp2016_2_1fase_prova): 27: 299,331,595,811 |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 84 | 021d9373 | 745x951 | 907x1081 | caderno original (unesp2014_2_1fase_prova): 31: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 84 | 6f378c36 | 745x1182 | 958x1344 | caderno original (unesp2015_2_1fase_prova): 29: 299,22,595,411 |
+| 2027-01-01 | protótipo (Unesp 2015) | 86 | b4eadbcb | 700x1666 | 907x2260 | caderno original (unesp2015_1fase_prova): 33: 0,22,283,749 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 19 | 3ed4f15e | 747x975 | 958x1250 | caderno original (siriolibanes2026_prova): 8: 299,23,595,813 |
+| 2027-01-01 | protótipo (Unesp 2019) | 85 | 2f1c959d | 745x899 | 958x1276 | caderno original (unesp2019_1fase_prova): 34: 299,23,595,393 |
+| 2027-01-01 | protótipo (Unesp 2015) | 83 | 11b1e878 | 745x2191 | 907x1650 | caderno original (unesp2015_1fase_prova): 32: 0,22,283,749 |
+| 2027-01-01 | protótipo (Famema 2018) | 18 | f9551064 | 745x1022 | 958x1475 | caderno original (famema2018_prova): 19: 299,380,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 15 | fe5adf2a | 746x1234 | 958x1492 | caderno original (siriolibanes2026_prova): 7: 0,23,297,813 |
+| 2027-01-01 | protótipo (Unesp 2018) | 89 | ef109583 | 745x855 | 907x1042 | caderno original (unesp2018_1fase_prova): 33: 0,392,283,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 89 | ea6ade90 | 745x863 | 909x1015 | caderno original (unesp2016_1fase_prova): 33: 285,22,567,319 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 17 | 7565e0e4 | 746x489 | 958x747 | caderno original (siriolibanes2026_prova): 7: 299,436,595,813 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 86 | ccb2d05f | 700x1403 | 959x1755 | caderno original (unesp2015_2_1fase_prova): 30: 0,22,297,811 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 84 | 927c29a6 | 745x1377 | 957x1749 | caderno original (unesp2018_2_1fase_prova): 26: 0,23,297,811 |
+| 2027-01-01 | protótipo (Famema 2019) | 20 | 3a7ec1ed | 745x377 | 958x652 | caderno original (famema2019_prova): 20: 299,321,595,813 |
+| 2027-01-01 | protótipo (Famema 2018) | 19 | 5e043739 | 747x622 | 958x717 | caderno original (famema2018_prova): 20: 0,23,297,238 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 80 | 49fc5bf1 | 745x1398 | 959x1548 | caderno original (santacasa2019_2dia_prova): 27: 299,24,595,811 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 90 | 34d15a77 | 745x908 | 958x1317 | caderno original (unesp2018_2_1fase_prova): 27: 299,339,595,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 86 | 77b2e057 | 745x822 | 958x917 | caderno original (unesp2019_1fase_prova): 34: 299,393,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015/2) | 90 | 7cac20c7 | 745x722 | 958x857 | caderno original (unesp2015_2_1fase_prova): 31: 299,511,595,811 |
+| 2027-01-01 | protótipo (Famema 2018) | 12 | 36541f44 | 745x933 | 958x1121 | caderno original (famema2018_prova): 18: 0,298,297,813 |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 90 | c6944ef3 | 745x1281 | 907x1526 | caderno original (unesp2014_2_1fase_prova): 34: 0,22,283,749 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 75 | 10b415ed | 745x1201 | 959x1615 | caderno original (santacasa2019_2dia_prova): 25: 0,24,297,811 |
+| 2027-01-01 | protótipo (Famema 2019) | 14 | 100e9c64 | 745x408 | 958x670 | caderno original (famema2019_prova): 18: 299,23,595,219 |
+| 2027-01-01 | protótipo (Albert Einstein 2023/2) | 43 | 755b27c3 | 745x374 | 958x667 | caderno original (alberteinstein2023_2_prova): 14: 299,24,595,236 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 19 | 582157df | 746x559 | 958x793 | caderno original (siriolibanes2025_2_prova): 8: 0,23,297,263 |
+| 2027-01-01 | protótipo (Famema 2017) | 15 | 5395cc99 | 745x605 | 958x652 | caderno original (famema2017_prova): 17: 299,551,595,813 |
+| 2027-01-01 | protótipo (Unesp 2016/2) | 88 | 6829b9c8 | 745x894 | 958x1023 | caderno original (unesp2016_2_1fase_prova): 29: 0,430,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 76 | a2b339b5 | 745x734 | 959x822 | caderno original (santacasa2019_2dia_prova): 25: 299,24,595,811 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 13 | ea7808d7 | 746x636 | 959x998 | caderno original (siriolibanes2025_2_prova): 6: 0,23,297,320 |
+| 2027-01-01 | protótipo (Unesp 2015) | 90 | 2025497c | 745x1197 | 907x1239 | caderno original (unesp2015_1fase_prova): 34: 285,338,567,749 |
+| 2027-01-01 | protótipo (Famema 2019) | 19 | 89d39359 | 745x824 | 958x1015 | caderno original (famema2019_prova): 20: 299,23,595,321 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025/2) | 20 | 526f9fe7 | 746x753 | 958x1009 | caderno original (siriolibanes2025_2_prova): 8: 0,263,297,813 |
+| 2027-01-01 | protótipo (Unesp 2015) | 85 | 0b9716e8 | 745x1336 | 907x1295 | caderno original (unesp2015_1fase_prova): 32: 285,331,567,749 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 80 | 132d6e89 | 700x1468 | 959x1996 | caderno original (santacasa2018_2dia_prova): 30: 0,24,297,811 |
+| 2027-01-01 | protótipo (Unesp 2018/2) | 85 | c2d95026 | 745x1205 | 958x1498 | caderno original (unesp2018_2_1fase_prova): 26: 299,23,595,455 |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 89 | 2761e41f | 745x1114 | 907x1501 | caderno original (unesp2014_2_1fase_prova): 33: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2016/2) | 90 | bc294c0c | 745x971 | 958x1137 | caderno original (unesp2016_2_1fase_prova): 29: 299,347,595,811 |
+| 2027-01-01 | protótipo (Famema 2017) | 19 | 6b8b2db6 | 745x561 | 958x690 | caderno original (famema2017_prova): 18: 299,23,595,244 |
+| 2027-01-01 | protótipo (Famema 2018) | 14 | 6ba3e595 | 745x577 | 958x803 | caderno original (famema2018_prova): 18: 299,311,595,813 |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 87 | 5f0d282a | 745x303 | 907x601 | caderno original (unesp2014_2_1fase_prova): 33: 0,22,283,205 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 74 | 30709d40 | 745x484 | 959x586 | caderno original (santacasa2019_2dia_prova): 24: 299,424,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 87 | d6793422 | 745x516 | 907x615 | caderno original (unesp2015_1fase_prova): 33: 285,22,567,749 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 14 | P7a272fd | 785x931 | 954x1276 | caderno original (fuvest2019_1fase_prova): 6: 0,423,296,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 48 | P2672015 | 785x426 | 954x763 | caderno original (fuvest2019_1fase_prova): 15: 0,469,296,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 50 | P107f227 | 785x684 | 953x688 | caderno original (fuvest2019_1fase_prova): 15: 299,588,595,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 51 | Pd58ea77 | 785x1042 | 952x763 | caderno original (fuvest2019_1fase_prova): 16: 0,39,296,263 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 52 | Pba74ed3 | 785x1017 | 954x1022 | caderno original (fuvest2019_1fase_prova): 16: 0,269,296,556 |
+| 2027-01-01 | protótipo (Unesp 2021) | 56 | P2ea2843 | 700x1718 | 958x2210 | caderno original (unesp2021_2fase_prova): 22: 0,18,297,496; 22: 0,496,297,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 57 | P6a37d19 | 785x2248 | 958x2554 | caderno original (unesp2021_2fase_prova): 22: 0,18,297,496; 22: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 58 | Pf440dfb | 700x1328 | 958x1455 | caderno original (unesp2021_2fase_prova): 23: 0,18,297,220; 23: 0,220,297,811 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 53 | P515fd1c | 687x654 | 954x705 | caderno original (fuvest2019_1fase_prova): 16: 0,562,296,803 |
+| 2027-01-01 | protótipo (Unesp 2022) | 58 | Pe41b829 | 785x1037 | 957x1043 | caderno original (unesp2022_2fase_prova): 21: 0,23,297,328 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 46 | Pe53a666 | 785x528 | 952x592 | caderno original (fuvest2019_1fase_prova): 15: 0,39,296,220 |
+| 2027-01-01 | protótipo (Unesp 2021) | 60 | P461b692 | 700x1989 | 959x1893 | caderno original (unesp2021_2fase_prova): 24: 0,23,297,811 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 47 | P116f0d5 | 785x598 | 954x770 | caderno original (fuvest2019_1fase_prova): 15: 0,226,296,463 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 33 | Pe8d7ee0 | 785x826 | 958x955 | caderno original (alberteinstein2019_prova): 12: 299,315,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 47 | P77b38ad | 700x1194 | 959x1730 | caderno original (alberteinstein2019_prova): 17: 0,221,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 49 | Pb0bae23 | 700x1989 | 958x2734 | caderno original (alberteinstein2019_prova): 18: 0,24,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 50 | Pc66b793 | 760x1218 | 958x1421 | caderno original (alberteinstein2019_prova): 18: 299,24,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 42 | P327a043 | 786x1176 | 958x1320 | caderno original (alberteinstein2027_prova): 16: 299,288,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 44 | P74805b7 | 786x1287 | 958x1607 | caderno original (alberteinstein2027_prova): 17: 0,275,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 47 | Pb0574b0 | 786x1260 | 958x1365 | caderno original (alberteinstein2027_prova): 18: 0,346,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 48 | P9cf2821 | 786x732 | 958x814 | caderno original (alberteinstein2027_prova): 18: 299,24,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 49 | Pd37f2ee | 786x1329 | 958x1687 | caderno original (alberteinstein2027_prova): 19: 0,24,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 50 | P40630c1 | 786x1168 | 958x1166 | caderno original (alberteinstein2027_prova): 19: 299,24,595,811 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 54 | Ped0bb37 | 785x1120 | 974x1505 | caderno original (fuvest2019_1fase_prova): 16: 299,39,595,465 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 55 | P28e377c | 785x698 | 953x1096 | caderno original (fuvest2019_1fase_prova): 16: 299,471,595,774 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 13 | P027ff1a | 700x934 | 958x1584 | caderno original (siriolibanes2027_prova): 6: 299,23,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 15 | P9563ac2 | 786x1593 | 958x1843 | caderno original (siriolibanes2027_prova): 7: 299,23,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 16 | P76a859d | 786x1115 | 958x1385 | caderno original (siriolibanes2027_prova): 8: 0,23,297,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 17 | P25568e4 | 786x1034 | 958x1240 | caderno original (siriolibanes2027_prova): 8: 299,23,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 18 | P806a6ef | 786x1382 | 958x1633 | caderno original (siriolibanes2027_prova): 9: 0,23,297,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 19 | P0e279d9 | 760x1229 | 958x1414 | caderno original (siriolibanes2027_prova): 9: 299,23,595,441 |
+| 2027-01-01 | protótipo (Unesp 2023) | 58 | P501e69c | 791x1071 | 958x1455 | caderno original (unesp2023_2fase_prova): 23: 0,392,297,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 60 | P5879ccf | 785x1129 | 958x1422 | caderno original (unesp2023_2fase_prova): 23: 299,319,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 41 | P15f5be1 | 785x864 | 958x1033 | caderno original (alberteinstein2019_prova): 15: 299,24,595,327 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 42 | P3bef75f | 785x1028 | 958x1193 | caderno original (alberteinstein2019_prova): 15: 299,327,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 44 | P23effe7 | 785x1081 | 958x1169 | caderno original (alberteinstein2019_prova): 16: 0,395,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 48 | P9cbf11e | 785x1364 | 958x1647 | caderno original (alberteinstein2019_prova): 17: 299,24,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 41 | P85f1025 | 786x960 | 958x894 | caderno original (alberteinstein2027_prova): 16: 299,24,595,288 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 43 | P9d83ee2 | 785x651 | 958x825 | caderno original (alberteinstein2027_prova): 17: 0,24,297,275 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 45 | P30923db | 786x2229 | 958x1867 | caderno original (alberteinstein2027_prova): 17: 299,24,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 46 | P3c8ff70 | 786x974 | 959x1046 | caderno original (alberteinstein2027_prova): 18: 0,24,297,346 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 3 | Pf387c35 | 700x2355 | 960x2925 | caderno original (alberteinstein2019_prova): 3: 0,313,297,811; 3: 299,18,595,140; 3: 299,311,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 4 | Pf36c478 | 700x2132 | 960x2691 | caderno original (alberteinstein2019_prova): 3: 0,313,297,811; 3: 299,18,595,140; 4: 0,24,297,227 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 1 | Pfb9f733 | 700x2203 | 958x2571 | caderno original (alberteinstein2023_2_prova): 3: 0,18,297,811; 3: 299,24,595,219 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 3 | Pb122203 | 700x2302 | 958x2615 | caderno original (alberteinstein2023_2_prova): 3: 0,18,297,811; 3: 299,487,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 5 | P7db84a0 | 760x1489 | 958x1962 | caderno original (alberteinstein2023_2_prova): 4: 0,18,297,366; 4: 0,547,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 6 | Pf9fe85d | 785x824 | 958x974 | caderno original (alberteinstein2023_2_prova): 4: 299,24,595,302 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 9 | P011aa8f | 700x2313 | 960x2529 | caderno original (alberteinstein2023_2_prova): 5: 0,196,297,811; 5: 299,24,595,248 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 10 | Pa5e0299 | 700x2256 | 960x2498 | caderno original (alberteinstein2023_2_prova): 5: 0,196,297,811; 5: 299,248,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 2 | P558ee20 | 700x2162 | 958x2466 | caderno original (alberteinstein2027_prova): 2: 0,18,297,811; 2: 299,203,595,474 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 4 | P8ed6d25 | 785x1416 | 958x1791 | caderno original (alberteinstein2027_prova): 3: 0,18,297,398; 3: 0,398,297,589 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 8 | P8ab796f | 700x2361 | 958x2963 | caderno original (alberteinstein2027_prova): 3: 299,18,595,811; 4: 0,530,297,811 |
+| 2027-01-01 | protótipo (Famema 2018) | 9 | Pa1925e8 | 700x2212 | 958x2632 | caderno original (famema2018_prova): 17: 0,209,297,813; 17: 299,268,595,519 |
+| 2027-01-01 | protótipo (Famema 2019) | 10 | P35e0df8 | 760x1285 | 958x1740 | caderno original (famema2019_prova): 17: 299,23,595,813 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 6 | P045d440 | 700x1738 | 959x2001 | caderno original (santacasa2018_2dia_prova): 3: 299,181,595,511; 4: 0,251,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 9 | P5dcff68 | 700x2356 | 959x2512 | caderno original (santacasa2018_2dia_prova): 4: 299,18,595,811; 5: 299,24,595,311 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 3 | Pa7ab2ea | 700x1760 | 959x1955 | caderno original (santacasa2019_2dia_prova): 3: 0,18,297,384; 3: 299,24,595,249 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 5 | P386ed83 | 700x1126 | 959x1316 | caderno original (santacasa2019_2dia_prova): 4: 0,24,297,396 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 6 | P5bd44e6 | 700x2538 | 959x2825 | caderno original (santacasa2019_2dia_prova): 4: 0,396,297,811; 4: 299,24,595,427 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 7 | Pb70c234 | 700x1973 | 959x2294 | caderno original (santacasa2019_2dia_prova): 4: 0,396,297,811; 4: 299,427,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 9 | Pe9f9900 | 700x1664 | 959x1804 | caderno original (santacasa2019_2dia_prova): 5: 0,331,297,811; 5: 299,24,595,189 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 10 | P2fdec4c | 700x1760 | 959x1921 | caderno original (santacasa2019_2dia_prova): 5: 0,331,297,811; 5: 299,189,595,811 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025) | 10 | Peff416d | 700x1482 | 959x1637 | caderno original (siriolibanes2025_2_prova): 4: 0,407,297,813; 5: 0,203,297,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 10 | P6d33a1f | 700x1346 | 958x1533 | caderno original (siriolibanes2026_prova): 5: 0,18,297,237; 5: 299,227,595,813 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 9 | Pc3c02fc | 785x1471 | 958x1727 | caderno original (siriolibanes2027_prova): 4: 299,226,595,547; 5: 0,23,297,235 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 10 | P56a35fb | 760x1424 | 958x1790 | caderno original (siriolibanes2027_prova): 4: 299,226,595,547; 5: 0,235,297,813 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 60 | Pbc9765c | 700x1358 | 1011x1490 | caderno original (fuvest2019_1fase_prova): 18: 0,39,296,468 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 61 | Pb00ded4 | 700x914 | 954x979 | caderno original (fuvest2019_1fase_prova): 18: 0,474,296,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 64 | Pb5bf5d9 | 700x1211 | 952x1329 | caderno original (fuvest2019_1fase_prova): 19: 0,39,296,419 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 65 | Pe492a84 | 785x870 | 954x913 | caderno original (fuvest2019_1fase_prova): 19: 0,425,296,803 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 67 | Pb676a24 | 760x1261 | 964x1236 | caderno original (fuvest2019_1fase_prova): 19: 299,38,595,253; 19: 299,541,595,670 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 69 | Pd96fbaa | 700x2475 | 977x1765 | caderno original (fuvest2019_1fase_prova): 20: 0,36,296,353; 20: 299,39,595,224 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 70 | Pd7ff7b1 | 700x1106 | 964x1355 | caderno original (fuvest2019_1fase_prova): 20: 299,230,595,605 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 72 | P0a8887f | 700x1595 | 954x1705 | caderno original (fuvest2019_1fase_prova): 21: 0,36,296,361; 21: 0,649,296,803 |
+| 2027-01-01 | protótipo (Unesp 2015) | 1 | Pefdff7a | 700x1647 | 907x2231 | caderno original (unesp2015_1fase_prova): 3: 0,47,283,500; 3: 0,500,283,673 |
+| 2027-01-01 | protótipo (Unesp 2015) | 6 | Pe4a06bd | 700x2531 | 958x3131 | caderno original (unesp2015_2_1fase_prova): 4: 0,19,297,811; 4: 299,22,595,244 |
+| 2027-01-01 | protótipo (Unesp 2015) | 14 | Pe185be5 | 700x2635 | 907x3232 | caderno original (unesp2015_1fase_prova): 5: 0,462,283,749; 5: 285,18,567,498; 6: 0,383,283,555 |
+| 2027-01-01 | protótipo (Unesp 2015) | 19 | P041a37d | 700x2240 | 907x2731 | caderno original (unesp2015_1fase_prova): 6: 285,19,567,749; 7: 285,22,567,196 |
+| 2027-01-01 | protótipo (Unesp 2015) | 20 | P94b990a | 700x2991 | 959x3936 | caderno original (unesp2015_2_1fase_prova): 6: 0,19,297,811; 6: 299,18,595,183; 7: 0,420,297,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 8 | Pe8787c4 | 700x2445 | 907x2945 | caderno original (unesp2016_1fase_prova): 4: 0,19,283,749; 5: 0,22,283,227 |
+| 2027-01-01 | protótipo (Unesp 2016) | 9 | P81006b7 | 700x1124 | 908x1427 | caderno original (unesp2016_1fase_prova): 5: 0,227,283,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 12 | P549f3b5 | 700x1295 | 958x1599 | caderno original (unesp2016_2_1fase_prova): 5: 0,19,297,311; 5: 299,22,595,216 |
+| 2027-01-01 | protótipo (Unesp 2016) | 13 | P0cc77b6 | 700x1630 | 958x1738 | caderno original (unesp2016_2_1fase_prova): 5: 299,216,595,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 14 | Pab40fff | 700x1809 | 959x2279 | caderno original (unesp2016_2_1fase_prova): 6: 0,19,297,482; 6: 0,482,297,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 14 | P4466b34 | 700x1380 | 907x2049 | caderno original (unesp2016_1fase_prova): 6: 0,167,283,589; 6: 0,589,283,749 |
+| 2027-01-01 | protótipo (Unesp 2016) | 18 | Pd32b4ee | 700x1542 | 907x2006 | caderno original (unesp2016_1fase_prova): 6: 0,167,283,589; 6: 285,588,567,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 5 | P90f64ba | 700x3164 | 958x3704 | caderno original (unesp2018_2_1fase_prova): 3: 0,293,297,811; 3: 299,18,595,395; 4: 0,327,297,502 |
+| 2027-01-01 | protótipo (Unesp 2018) | 10 | P69bd8b2 | 760x1453 | 957x1564 | caderno original (unesp2018_2_1fase_prova): 4: 299,18,595,320; 5: 0,173,297,336 |
+| 2027-01-01 | protótipo (Unesp 2019) | 10 | Pbb37a0c | 700x1578 | 957x1949 | caderno original (unesp2019_1fase_prova): 6: 0,23,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 20 | P3df8b10 | 700x2733 | 960x2835 | caderno original (unesp2019_1fase_prova): 8: 299,18,595,233; 9: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 9 | P32aef52 | 785x912 | 958x933 | caderno original (unesp2021_2fase_prova): 5: 0,23,297,291 |
+| 2027-01-01 | protótipo (Unesp 2015) | 3 | Pb9496dd | 700x2139 | 958x2667 | caderno original (unesp2015_2_1fase_prova): 3: 0,19,297,609; 3: 299,209,595,396 |
+| 2027-01-01 | protótipo (Unesp 2015) | 5 | P36c79c4 | 700x2139 | 958x2623 | caderno original (unesp2015_2_1fase_prova): 3: 0,19,297,609; 3: 299,572,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 8 | P9292190 | 700x2372 | 958x2915 | caderno original (unesp2015_2_1fase_prova): 4: 0,19,297,811; 4: 299,407,595,570 |
+| 2027-01-01 | protótipo (Unesp 2015) | 13 | P3a8cd97 | 700x1488 | 958x1747 | caderno original (unesp2015_2_1fase_prova): 5: 0,193,297,540; 5: 299,197,595,372 |
+| 2027-01-01 | protótipo (Unesp 2015) | 3 | Pc5d6dff | 700x1606 | 907x2163 | caderno original (unesp2015_1fase_prova): 3: 0,47,283,500; 3: 285,260,567,422 |
+| 2027-01-01 | protótipo (Unesp 2015) | 4 | Pd983e4b | 700x1640 | 907x2206 | caderno original (unesp2015_1fase_prova): 3: 0,47,283,500; 3: 285,422,567,596 |
+| 2027-01-01 | protótipo (Unesp 2015) | 5 | Pd30eef7 | 700x1605 | 907x2119 | caderno original (unesp2015_1fase_prova): 3: 0,47,283,500; 3: 285,596,567,749 |
+| 2027-01-01 | protótipo (Unesp 2015) | 7 | Pf431023 | 700x2233 | 908x2911 | caderno original (unesp2015_1fase_prova): 4: 0,19,283,749; 4: 285,244,567,461 |
+| 2027-01-01 | protótipo (Unesp 2015) | 9 | P57c715b | 700x2329 | 908x2950 | caderno original (unesp2015_1fase_prova): 4: 0,19,283,749; 5: 0,22,283,244 |
+| 2027-01-01 | protótipo (Unesp 2015) | 16 | P84a675f | 700x2267 | 907x2807 | caderno original (unesp2015_1fase_prova): 6: 285,19,567,749; 7: 0,22,283,220 |
+| 2027-01-01 | protótipo (Unesp 2015) | 20 | Pd0f38e5 | 700x2174 | 907x2652 | caderno original (unesp2015_1fase_prova): 6: 285,19,567,749; 7: 285,196,567,345 |
+| 2027-01-01 | protótipo (Unesp 2016) | 3 | Pdd3f1cc | 700x2552 | 958x2842 | caderno original (unesp2016_2_1fase_prova): 3: 0,314,297,811; 3: 299,18,595,206; 3: 299,357,595,507 |
+| 2027-01-01 | protótipo (Unesp 2016) | 15 | Pd93f1a0 | 700x1770 | 959x2210 | caderno original (unesp2016_2_1fase_prova): 6: 0,19,297,482; 6: 299,22,595,209 |
+| 2027-01-01 | protótipo (Unesp 2016) | 2 | P16af87f | 700x1605 | 908x1989 | caderno original (unesp2016_1fase_prova): 3: 0,47,283,462; 3: 285,50,567,230 |
+| 2027-01-01 | protótipo (Unesp 2016) | 10 | P167a982 | 700x1303 | 909x1645 | caderno original (unesp2016_1fase_prova): 5: 285,19,567,341; 5: 285,341,567,496 |
+| 2027-01-01 | protótipo (Unesp 2016) | 11 | Pc2900f5 | 700x1251 | 909x1559 | caderno original (unesp2016_1fase_prova): 5: 285,19,567,341; 5: 285,496,567,627 |
+| 2027-01-01 | protótipo (Unesp 2016) | 17 | P2dc451e | 700x1680 | 907x2242 | caderno original (unesp2016_1fase_prova): 6: 0,167,283,589; 6: 285,367,567,588 |
+| 2027-01-01 | protótipo (Unesp 2016) | 19 | P9d76ea0 | 700x2718 | 907x2604 | caderno original (unesp2016_1fase_prova): 7: 0,22,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 6 | P7e0dc85 | 700x3174 | 958x3768 | caderno original (unesp2018_2_1fase_prova): 3: 0,293,297,811; 3: 299,18,595,395; 4: 0,502,297,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 11 | Pbcd612f | 700x1519 | 957x1773 | caderno original (unesp2018_2_1fase_prova): 4: 299,18,595,320; 5: 0,336,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 16 | Pb797330 | 700x2861 | 958x3004 | caderno original (unesp2019_1fase_prova): 7: 0,18,297,811; 8: 0,209,297,400 |
+| 2027-01-01 | protótipo (Unesp 2019) | 17 | Pa908a52 | 700x2775 | 958x2940 | caderno original (unesp2019_1fase_prova): 7: 0,18,297,811; 8: 0,400,297,574 |
+| 2027-01-01 | protótipo (Famema 2018) | 2 | P2f748b7 | 700x1665 | 958x2009 | caderno original (famema2018_prova): 15: 0,18,297,314; 15: 299,23,595,329 |
+| 2027-01-01 | protótipo (Famema 2018) | 7 | Paa55997 | 700x2428 | 962x2804 | caderno original (famema2018_prova): 16: 0,18,297,813; 17: 0,23,297,209 |
+| 2027-01-01 | protótipo (Famema 2019) | 2 | P2549c74 | 700x3227 | 960x3988 | caderno original (famema2019_prova): 15: 0,362,297,813; 15: 299,18,595,422; 15: 299,422,595,813 |
+| 2027-01-01 | protótipo (Famema 2019) | 6 | Pfb69b7d | 700x1157 | 958x1441 | caderno original (famema2019_prova): 16: 299,23,595,450 |
+| 2027-01-01 | protótipo (Famema 2019) | 8 | P565d893 | 785x892 | 958x996 | caderno original (famema2019_prova): 17: 0,23,297,327 |
+| 2027-01-01 | protótipo (Unesp 2022) | 8 | P229c0df | 700x1614 | 957x1765 | caderno original (unesp2022_2fase_prova): 4: 0,18,297,387; 4: 0,669,297,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 11 | Pc959f02 | 700x3339 | 958x3439 | caderno original (unesp2022_2fase_prova): 4: 299,18,595,811; 5: 0,408,297,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 6 | Pd4e528b | 700x1702 | 958x2075 | caderno original (unesp2023_2fase_prova): 3: 299,18,595,434; 4: 0,433,297,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 7 | P4c6551e | 700x1420 | 960x1887 | caderno original (unesp2023_2fase_prova): 4: 299,18,595,393; 4: 299,393,595,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 8 | Pebe0b2b | 700x1493 | 960x1861 | caderno original (unesp2023_2fase_prova): 4: 299,18,595,393; 5: 0,23,297,201 |
+| 2027-01-01 | protótipo (Unesp 2023) | 10 | P18ae243 | 700x1612 | 960x1968 | caderno original (unesp2023_2fase_prova): 4: 299,18,595,393; 5: 0,403,297,811 |
+| 2027-01-01 | protótipo (Unesp 2023) | 11 | Pbe4a169 | 700x1860 | 958x2193 | caderno original (unesp2023_2fase_prova): 5: 299,18,595,476; 5: 299,476,595,635 |
+| 2027-01-01 | protótipo (Unesp 2023) | 12 | P54ae861 | 700x1849 | 958x2150 | caderno original (unesp2023_2fase_prova): 5: 299,18,595,476; 5: 299,635,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 2 | P5a0609d | 700x2059 | 960x2580 | caderno original (alberteinstein2019_prova): 3: 0,313,297,811; 3: 299,18,595,140; 3: 299,140,595,311 |
+| 2027-01-01 | protótipo (Albert Einstein 2019) | 10 | P360657c | 700x1542 | 958x2182 | caderno original (alberteinstein2019_prova): 5: 0,244,297,811; 5: 299,255,595,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 2 | P197ca19 | 700x2429 | 958x2831 | caderno original (alberteinstein2023_2_prova): 3: 0,18,297,811; 3: 299,219,595,487 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 8 | P3af4242 | 760x1594 | 958x1659 | caderno original (alberteinstein2023_2_prova): 4: 299,302,595,616; 5: 0,24,297,196 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 5 | P25e7edc | 700x1372 | 958x1884 | caderno original (alberteinstein2027_prova): 3: 0,18,297,398; 3: 0,589,297,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 1 | P472e37e | 700x1664 | 959x1932 | caderno original (santacasa2018_2dia_prova): 3: 0,18,297,371; 3: 0,371,297,590 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 3 | Pe83cca0 | 700x1508 | 959x1739 | caderno original (santacasa2018_2dia_prova): 3: 0,18,297,371; 3: 299,24,595,181 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 5 | P388ad2f | 700x1618 | 959x1836 | caderno original (santacasa2018_2dia_prova): 3: 299,181,595,511; 4: 0,24,297,251 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2018) | 7 | Pf57ad1c | 700x2793 | 959x2883 | caderno original (santacasa2018_2dia_prova): 4: 299,18,595,811; 5: 0,24,297,405 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2026) | 8 | P6b1dc44 | 700x1289 | 958x1641 | caderno original (siriolibanes2026_prova): 5: 0,18,297,237; 5: 0,237,297,813 |
+| 2027-01-01 | protótipo (Famema 2017) | 9 | P73b9740 | 700x2140 | 958x2576 | caderno original (famema2017_prova): 16: 0,270,297,813; 16: 299,23,595,348 |
+| 2027-01-01 | protótipo (Famema 2017) | 10 | Pd175bc2 | 700x2040 | 958x2396 | caderno original (famema2017_prova): 16: 0,270,297,813; 16: 299,348,595,813 |
+| 2027-01-01 | protótipo (Famema 2019) | 9 | Pf05d903 | 760x1084 | 958x1253 | caderno original (famema2019_prova): 17: 0,327,297,813 |
+| 2027-01-01 | protótipo (Famema 2017) | 3 | P5c33e0b | 700x1402 | 958x1711 | caderno original (famema2017_prova): 14: 0,19,297,342; 14: 299,23,595,203 |
+| 2027-01-01 | protótipo (Famema 2017) | 6 | P14df1d9 | 700x2223 | 958x2608 | caderno original (famema2017_prova): 15: 0,552,297,813; 15: 299,18,595,257; 15: 299,257,595,536 |
+| 2027-01-01 | protótipo (Famema 2017) | 7 | Pb95836e | 700x1984 | 958x2331 | caderno original (famema2017_prova): 15: 0,552,297,813; 15: 299,18,595,257; 15: 299,536,595,813 |
+| 2027-01-01 | protótipo (Unesp 2023) | 2 | P89a582d | 700x1239 | 957x1595 | caderno original (unesp2023_2fase_prova): 3: 0,18,297,323; 3: 0,534,297,811 |
+| 2027-01-01 | protótipo (Unesp 2021) | 12 | P2e725a7 | 700x2719 | 959x3035 | caderno original (unesp2021_2fase_prova): 5: 0,291,297,811; 5: 299,380,595,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 12 | P649b3d2 | 700x2661 | 907x3242 | caderno original (unesp2015_1fase_prova): 5: 0,462,283,749; 5: 285,18,567,498; 6: 0,22,283,196 |
+| 2027-01-01 | protótipo (Unesp 2015) | 15 | P8d8fa63 | 785x1632 | 958x1704 | caderno original (unesp2015_2_1fase_prova): 5: 0,193,297,540; 5: 299,548,595,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 7 | P341e044 | 700x3041 | 958x3779 | caderno original (unesp2019_1fase_prova): 3: 0,443,297,811; 3: 299,18,595,551; 4: 299,456,595,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 17 | P360a4da | 700x2384 | 959x2710 | caderno original (unesp2018_2_1fase_prova): 6: 0,18,297,811; 7: 0,200,297,363 |
+| 2027-01-01 | protótipo (Unesp 2023) | 9 | P0360148 | 700x1447 | 960x1947 | caderno original (unesp2023_2fase_prova): 4: 299,18,595,393; 5: 0,201,297,403 |
+| 2027-01-01 | protótipo (Unesp 2015) | 18 | Pf5c512a | 700x2920 | 959x3850 | caderno original (unesp2015_2_1fase_prova): 6: 0,19,297,811; 6: 299,18,595,183; 7: 0,22,297,203 |
+| 2027-01-01 | protótipo (Unesp 2019) | 15 | Pf689789 | 700x2879 | 958x2983 | caderno original (unesp2019_1fase_prova): 7: 0,18,297,811; 8: 0,23,297,209 |
+| 2027-01-01 | protótipo (Unesp 2016) | 7 | P50c8490 | 700x2623 | 958x2911 | caderno original (unesp2016_2_1fase_prova): 3: 0,314,297,811; 3: 299,18,595,206; 4: 0,420,297,811 |
+| 2027-01-01 | protótipo (Unesp 2015) | 11 | P5b7c954 | 700x1689 | 958x2024 | caderno original (unesp2015_2_1fase_prova): 5: 0,193,297,540; 5: 0,540,297,811 |
+| 2027-01-01 | protótipo (Unesp 2019) | 5 | P9a843fa | 700x3130 | 958x3801 | caderno original (unesp2019_1fase_prova): 3: 0,443,297,811; 3: 299,18,595,551; 4: 299,23,595,221 |
+| 2027-01-01 | protótipo (Fatec 2014) | 7 | P58c5a85 | 700x1241 | 896x1505 | caderno original (fatec2014_2_prova): 5: 0,26,298,462 |
+| 2027-01-01 | protótipo (Fatec 2016) | 49 | P9c08290 | 785x973 | 897x1051 | caderno original (fatec2016_2_prova): 20: 298,25,595,319 |
+| 2027-01-01 | protótipo (Fatec 2018) | 40 | P571a54e | 785x606 | 897x687 | caderno original (fatec2018_2_prova): 16: 298,295,595,507 |
+| 2027-01-01 | protótipo (Fatec 2019) | 46 | Pcd173d3 | 700x1490 | 923x1908 | caderno original (fatec2019_2_prova): 19: 0,28,298,559 |
+| 2027-01-01 | protótipo (Fatec 2019) | 48 | P5e0c59e | 700x922 | 899x1219 | caderno original (fatec2019_2_prova): 19: 298,28,595,386 |
+| 2027-01-01 | protótipo (Fatec 2019) | 49 | Pde6ab4d | 760x925 | 897x1138 | caderno original (fatec2019_2_prova): 19: 298,386,595,722 |
+| 2027-01-01 | protótipo (Fatec 2014) | 20 | P7d837fb | 785x636 | 896x669 | caderno original (fatec2014_2_prova): 8: 0,481,298,722 |
+| 2027-01-01 | protótipo (Fatec 2014) | 21 | P64dab51 | 785x456 | 896x735 | caderno original (fatec2014_2_prova): 8: 298,481,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 7 | P9bed29d | 700x1435 | 920x2224 | caderno original (fatec2015_prova): 4: 298,53,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 20 | Pd553910 | 771x1194 | 924x1181 | caderno original (fatec2015_prova): 9: 298,383,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 21 | P5f8d622 | 700x1413 | 922x2326 | caderno original (fatec2015_prova): 10: 0,20,298,393; 10: 0,393,298,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 24 | P26d3188 | 765x753 | 924x1010 | caderno original (fatec2015_2_prova): 10: 0,433,298,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 24 | P694024d | 771x1007 | 924x1105 | caderno original (fatec2015_prova): 11: 0,29,298,342 |
+| 2027-01-01 | protótipo (Fatec 2017) | 21 | P2e0d44c | 700x1262 | 926x1867 | caderno original (fatec2017_2_prova): 9: 0,52,298,373; 9: 0,528,298,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 21 | P7e5fad2 | 700x1414 | 924x1811 | caderno original (fatec2017_prova): 10: 0,55,298,354; 10: 0,482,298,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 23 | Pb19b943 | 785x1331 | 897x1565 | caderno original (fatec2017_2_prova): 9: 298,284,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 23 | Pc019706 | 760x1426 | 923x1807 | caderno original (fatec2017_prova): 10: 298,207,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 21 | P30d7378 | 785x653 | 897x730 | caderno original (fatec2018_2_prova): 10: 298,489,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 24 | Pb5728af | 700x1917 | 924x2637 | caderno original (fatec2018_prova): 11: 0,470,298,722; 11: 298,188,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 22 | P064d54a | 785x1128 | 923x1452 | caderno original (fatec2019_2_prova): 9: 298,307,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 23 | P736801d | 785x614 | 924x724 | caderno original (fatec2019_prova): 11: 0,31,298,233 |
+| 2027-01-01 | protótipo (Fatec 2019) | 24 | P1dfb107 | 785x903 | 924x917 | caderno original (fatec2019_prova): 11: 0,233,298,492 |
+| 2027-01-01 | protótipo (Fatec 2015) | 14 | 72fdc10b | 731x795 | 897x1042 | caderno original (fatec2015_prova): 8: 0,385,298,722 |
+| 2027-01-01 | protótipo (Fatec 2019/2) | 11 | 14854ecf | 745x849 | 897x1177 | caderno original (fatec2019_2_prova): 6: 0,332,298,722 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 33 | a49f1684 | 700x1317 | 922x1550 | caderno original (fatec2014_2_prova): 11: 298,49,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 10 | 9682e0ac | 745x644 | 901x819 | caderno original (fatec2019_prova): 6: 0,60,298,410 |
+| 2027-01-01 | protótipo (Fatec 2015) | 33 | 7196b27b | 700x1219 | 897x1426 | caderno original (fatec2015_prova): 13: 0,313,298,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 31 | e9da05d6 | 745x613 | 897x746 | caderno original (fatec2018_prova): 14: 0,30,298,248 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 30 | 4095ec33 | 700x1117 | 923x1564 | caderno original (fatec2014_2_prova): 10: 298,75,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 34 | 4d0a1b65 | 731x947 | 924x998 | caderno original (fatec2015_prova): 13: 298,313,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019/2) | 13 | 72f79e3a | 745x730 | 897x953 | caderno original (fatec2019_2_prova): 6: 298,427,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 14 | d6c67084 | 744x691 | 899x840 | caderno original (fatec2016_prova): 5: 298,484,595,722 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 32 | bbe1880a | 745x674 | 895x1018 | caderno original (fatec2014_2_prova): 11: 0,433,298,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 34 | 6ffa59df | 745x1002 | 899x1213 | caderno original (fatec2019_prova): 14: 0,28,298,370 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 11 | 9fb8887c | 745x730 | 897x1293 | caderno original (fatec2016_2_prova): 5: 298,67,595,469 |
+| 2027-01-01 | protótipo (Fatec 2019) | 31 | dea8a503 | 745x1372 | 915x1123 | caderno original (fatec2019_prova): 12: 298,413,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015) | 13 | 7628b85f | 731x803 | 897x1054 | caderno original (fatec2015_prova): 8: 0,53,298,385 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 14 | cb871319 | 745x472 | 896x803 | caderno original (fatec2014_2_prova): 6: 298,486,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 7 | 6421ab82 | 745x774 | 913x817 | caderno original (fatec2016_prova): 4: 0,490,298,722 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 10 | 5d1362cf | 700x1719 | 897x2241 | caderno original (fatec2016_2_prova): 5: 0,67,298,722 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 34 | 2342cfb9 | 700x1293 | 912x1393 | caderno original (fatec2018_2_prova): 15: 0,26,298,434 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 13 | 0e9877e3 | 745x331 | 896x620 | caderno original (fatec2014_2_prova): 6: 298,303,595,486 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 31 | 75b9d5aa | 745x994 | 919x1335 | caderno original (fatec2014_2_prova): 11: 0,49,298,433 |
+| 2027-01-01 | protótipo (Fatec 2016) | 12 | 2771d2fc | 745x536 | 898x652 | caderno original (fatec2016_prova): 5: 298,60,595,249 |
+| 2027-01-01 | protótipo (Fatec 2019) | 11 | 8af89e28 | 745x833 | 899x1050 | caderno original (fatec2019_prova): 6: 0,410,298,722 |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 12 | 19f9155e | 745x652 | 896x838 | caderno original (fatec2014_2_prova): 6: 298,67,595,303 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 12 | d6c37770 | 745x441 | 897x678 | caderno original (fatec2016_2_prova): 5: 298,469,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019/2) | 10 | a3814d09 | 745x722 | 897x910 | caderno original (fatec2019_2_prova): 6: 0,61,298,332 |
+| 2027-01-01 | protótipo (Fatec 2016) | 10 | 86d8ea24 | 745x794 | 923x927 | caderno original (fatec2016_prova): 5: 0,60,298,331 |
+| 2027-01-01 | protótipo (Fatec 2017) | 53 | P996fe42 | 785x841 | 926x1954 | caderno original (fatec2017_prova): 21: 298,16,595,343; 21: 298,343,595,551 |
