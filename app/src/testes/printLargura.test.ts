@@ -76,24 +76,24 @@ async function abre(id = 'PQ1', f5 = false) {
 }
 
 describe('tamanho da imagem da questão', () => {
-  it('a imagem que cabe com o pé a 55% da escala de leitura cede só a linha da resposta, e "Ampliar" e "Fonte" continuam à vista', async () => {
+  it('a imagem não encolhe para mostrar a "Fonte": quando a linha da resposta só ocupa o lugar do pé, ela fica do mesmo tamanho', async () => {
     const t = await abre(), antes = largura(t.pr());
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM);
     t.tecla('a'); t.tecla('Enter'); await espera(400);
     expect(t.el.querySelector('.q-cartao .q-resp')).toBeTruthy();
-    expect(largura(t.pr())).toBeLessThan(antes);
-    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
+    expect(largura(t.pr())).toBe(antes);
+    expect(fundo(t.el.querySelector('.q-print-img')!)).toBeLessThanOrEqual(FIM - RESP + 2);
   });
   // a escala de leitura destas imagens é 700 px: o piso de 55% são 385
-  it('legível primeiro: "Ver em texto" fica para rolar antes de a letra passar de 55% da escala de leitura para baixo', async () => {
+  it('legível primeiro: "Ver em texto" e a fonte ficam para rolar antes de a letra passar de 55% da escala de leitura para baixo', async () => {
     const t = await abre('PQ3'), ver = () => fundo(t.el.querySelector('.q-ver-txt')!);
     expect(ver()).toBeLessThanOrEqual(FIM);
     t.tecla('a'); t.tecla('Enter'); await espera(400);
     expect(largura(t.pr())).toBeGreaterThanOrEqual(385);
-    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
+    expect(fundo(t.el.querySelector('.q-print-img')!)).toBeLessThanOrEqual(FIM - RESP + 2);
     expect(ver()).toBeGreaterThan(FIM - RESP);
   });
-  it('legível primeiro: se com o pé não cabe a 55%, a questão aparece inteira e "Ampliar" e "Fonte" ficam para rolar', async () => {
+  it('legível primeiro: se com o pé não cabe a 55%, a questão aparece inteira e a "Fonte" fica para rolar', async () => {
     const t = await abre('PQ4'), antes = largura(t.pr());
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM);
     t.tecla('a'); t.tecla('Enter'); await espera(400);
@@ -110,14 +110,14 @@ describe('tamanho da imagem da questão', () => {
     expect(largura(t.pr())).toBe(antes);
     expect(largura((await abre('PQ5', true)).pr())).toBe(antes);   // e continua igual ao recarregar
   });
-  it('a barra de rolagem que aparece com a resposta não muda a conta: o pé continua à vista, com movimento, e recarregar mantém a largura', async () => {
+  it('a barra de rolagem que aparece com a resposta não muda a conta: a questão continua inteira, com movimento, e recarregar mantém a largura', async () => {
     barra = 10;
-    const t = await abre('PQ1', true); t.tecla('a'); t.tecla('Enter'); await espera(20);
+    const t = await abre('PQ4', true); t.tecla('a'); t.tecla('Enter'); await espera(20);
     expect(t.el.querySelector('.q-cartao')!.classList.contains('cede')).toBe(true);
     await espera(400);
     const w = largura(t.pr());
-    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
-    expect(largura((await abre('PQ1', true)).pr())).toBe(w);
+    expect(fundo(t.el.querySelector('.q-print-img')!)).toBeLessThanOrEqual(FIM - RESP + 2);
+    expect(largura((await abre('PQ4', true)).pr())).toBe(w);
   });
   it('em uma coluna, a linha das letras cresce depois da resposta, e recarregar ou voltar mantém o tamanho em que o aluno deixou a imagem', async () => {
     umaColuna = true;

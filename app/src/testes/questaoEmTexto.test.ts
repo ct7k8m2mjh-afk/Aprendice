@@ -59,6 +59,31 @@ describe('texto ou imagem se decide no primeiro desenho da questão (01/01/2027)
   });
 });
 
+describe('"Ampliar" na linha de cima do cartão (01/01/2027)', () => {
+  // no pé da imagem ele ficava fora da vista em 131 de 216 questões em 1366 × 657
+  const abre = (q: Questao) => {
+    const el = document.createElement('div');
+    document.body.appendChild(el);
+    raiz = createRoot(el);
+    act(() => raiz!.render(createElement(MemoryRouter, null, createElement(EnunciadoQuestao, { q, print: '/x.webp', acao: createElement('button', { className: 'q-marca' }) }))));
+    return el;
+  };
+  it('com a imagem: antes do marcador, uma vez só, e no pé da imagem fica a fonte', () => {
+    const el = abre(base);
+    expect([...el.querySelectorAll('.q-meta button')].map((b) => b.className)).toEqual(['q-amplia', 'q-marca']);
+    expect(el.querySelectorAll('.q-amplia')).toHaveLength(1);
+    expect(el.querySelector('.q-print-pe')!.textContent).toMatch(/^Fonte:/);
+    act(() => el.querySelector<HTMLButtonElement>('.q-amplia')!.click());
+    expect(document.querySelector('.lupa-np, .lupa, [role="dialog"]')).not.toBeNull();
+  });
+  it('questão em texto não tem o botão, só quando mostra a imagem da prova', () => {
+    const el = abre(emTexto);
+    expect(el.querySelector('.q-amplia')).toBeNull();
+    act(() => el.querySelector<HTMLButtonElement>('.q-ver-txt')!.click());
+    expect(el.querySelector('.q-meta .q-amplia')).not.toBeNull();
+  });
+});
+
 describe('o botão que abre a imagem diz o que ela é (São Camilo, 01/01/2027)', () => {
   it('"print da prova" só quando a imagem é do caderno, nunca a da página de quem publicou a resolução', () => {
     const rotulo = (url: string) => {
