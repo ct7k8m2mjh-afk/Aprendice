@@ -3,7 +3,8 @@
 Critério e palavras do dono em `CRITERIO.md`. Conteúdo com menos de 10 questões no ar aceita questão de outro conteúdo do mesmo tema; com 10 ou mais, só as dele (coordenação, 31/12/2026; está no teste). Medidor: `ferramentas/revisao/frases_que_caem.py`. Trava: `app/src/testes/frasesQueCaem.test.ts`.
 
 ## Seis travas da frase nova (coordenação, 31/12/2026)
-1. A frase se confere no slide e não o contradiz.
+1. A frase se confere no texto que o aluno lê (o do slide ou, no "Para levar", os do conteúdo), nunca no roteiro da animação, e não o contradiz (01/01/2027).
+   A lacuna tem de ser quase do tamanho da pista: se o ":" passa de 55% da frase, o site corta a pista no meio.
 2. Nada de regra sem exceção quando o banco tem a exceção.
 3. A pista pergunta uma coisa só.
 4. No "Para levar", uma linha não entrega a resposta da seguinte.
@@ -38,6 +39,7 @@ Lista: `docs/revisao-site/atelie/entrega-6/pistas-abertas.md` (nela o slide cont
 acima. Das 82 que sobravam, 73 ganharam pista nova, com o mesmo fato e as mesmas questões que a sustentam; passaram por leitura às cegas e por
 lente de fatos (`pistas-abertas/<m>.json`). 9 ficaram: 8 em slide que não cai (B02.4#3, G08.2#3, G08.5#3, H03.3#4, H05.7#3, L02.2#3, L06.6#9:1,
 S01.3#4) e S06.3#8:2, cuja questão citada (P03acc0c2) trata do direito à moradia, não da função social da propriedade.
+Na segunda leitura, 22 das 73 mudaram de novo (`segunda_leitura` em `pistas-abertas/<m>.json`): 10 pediam o que só o roteiro dizia.
 
 ## A primeira medida (31/12/2026, antes da leitura)
 Química, Matemática e Português não têm slides, e por isso nenhuma frase pedida.

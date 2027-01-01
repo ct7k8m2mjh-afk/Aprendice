@@ -192,3 +192,5 @@ questões e nenhum cartão tem prioridade nas trocas.
   (`app/src/testes/flashCriterio.test.ts`). Exceção nova entra na lista do teste com o porquê.
 - **Por leitor às cegas:** sinônimo evidente, eliminação, segunda resposta, nível, e o desenho ao lado da pergunta.
 - Erro apontado em um cartão é procurado em todos antes da entrega (princípio 3 do `CLAUDE.md`).
+- **Nas frases dos slides, o que se confere é o texto que o aluno lê**, nunca o roteiro da animação: o texto do slide ou, no
+  "Para levar", os textos do conteúdo (coordenação, 01/01/2027).
