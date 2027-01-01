@@ -56,7 +56,7 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   // visual: só o que o motor desenha de verdade (a foto que entra). O roteiro de produção nunca aparece (auditoria A1)
   const temVisual = !!s.visual?.foto?.img;
   // lembrar sem olhar (proposta `slide-sem-olhar`): o texto fica à vista para ler, se cobre enquanto o aluno escreve a frase e volta quando ele confere
-  // (ou apaga tudo). Em um de cada cinco slides, ele trazia as palavras que faltavam
+  // (ou apaga tudo). Em quatro de cada dez slides, ele trazia as palavras que faltavam
   const [fase, setFase] = useState<FaseFrase>('le');
   const coberto = tent === 'frase' && !revelado && fase === 'escreve';
   const cartao = useRef<HTMLElement>(null);
