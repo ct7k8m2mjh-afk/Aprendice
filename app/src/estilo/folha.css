@@ -73,7 +73,8 @@
 .lv .fo-folha>*{position:relative}
 .lv .fo-folha.fo-esq{left:0;border-radius:3px 0 0 3px;padding-left:44px;padding-right:72px}
 .lv .fo-folha.fo-dir{left:calc(var(--Wf) + 1px);border-radius:0 3px 3px 0;padding-left:72px;padding-right:44px}
-.lv .fo-fio{position:absolute;left:var(--Wf);top:0;width:1px;height:var(--H);background:var(--lv-fio)}
+/* a dobra tem 1px de tela em qualquer janela: com a folha encolhida, 1px da folha some no arredondamento */
+.lv .fo-fio{position:absolute;z-index:1;left:var(--Wf);top:0;width:max(1px,calc(1px/var(--k)));height:var(--H);background:var(--lv-fio);pointer-events:none}
 .lv .fo-argolas{position:absolute;left:calc(var(--Wf) - 35.5px);top:0;width:72px;height:var(--H);z-index:6;pointer-events:none;overflow:visible}
 .lv .fo-ag-furo{fill:var(--lv-furo);stroke:var(--lv-furo-borda);stroke-width:1}
 .lv .fo-ag-c{fill:none;stroke-linecap:round}
@@ -198,7 +199,8 @@
 .lv .fo-figura{margin:30px -72px 0 -44px;display:flex;justify-content:center;flex:none}
 .lv .fo-figura svg{display:block;overflow:visible}
 .lv .fo-figura.fo-topo0{margin:-30px -44px 0 -72px}
-.lv .fo-pe{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:18px;background:var(--folha);margin-left:-72px;margin-right:-44px;padding-left:72px;margin-bottom:-14px;padding-bottom:14px}
+/* o pé não tem fundo: a pauta passa por trás dele até a última linha, como no papel; --sobe-pe (logica/folha.ts) tira o texto do caminho da linha */
+.lv .fo-pe{margin-top:auto;padding-top:max(0px,calc(12px - var(--sobe-pe,0px)));display:flex;align-items:center;gap:18px;margin-bottom:-14px;padding-bottom:calc(14px + var(--sobe-pe,0px))}
 .lv .fo-bt-ir{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border:0;border-radius:11px;background:var(--lv-p);color:var(--lv-p-ink);font:700 18px var(--fonte)}
 .lv .fo-bt-ir svg{width:8px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lv .fo-bt-2{border:0;background:none;padding:6px 4px;font:600 16.5px var(--fonte);color:var(--lapis)}
@@ -219,7 +221,7 @@
 /* janela baixa: a tabela com título encosta nele, e os textos pequenos crescem para continuar legíveis */
 .lv .fo-baixa .fo-sec>h2+.fo-tab,.lv .fo-baixa .fo-sec>p+.fo-tab{margin-top:2px;margin-bottom:-2px}
 .lv .fo-baixa .fo-bt-2,.lv .fo-baixa .fo-toc button,.lv .fo-baixa thead th,.lv .fo-baixa .fo-regra .fo-n{font-size:18.5px}
-.lv .fo-baixa .fo-pe{padding-top:12px;padding-bottom:8px}
+.lv .fo-baixa .fo-pe{padding-bottom:calc(8px + var(--sobe-pe,0px))}
 .lv .fo-baixa .fo-bt-ir{height:44px}
 
 /* figura */
