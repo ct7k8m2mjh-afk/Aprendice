@@ -9,6 +9,7 @@ import { ListaMaterias, Materia } from './telas/Materia';
 import { Tema } from './telas/Tema';
 import { Escada } from './telas/Escada';
 import { QuestaoTela } from './telas/Questao';
+import { Marcadas } from './telas/Marcadas';
 import { Treino } from './telas/Treino';
 import { TreinoMisto } from './telas/TreinoMisto';
 import { FlashcardsGeral } from './telas/FlashcardsGeral';
@@ -67,6 +68,7 @@ function Rotas() {
         <Route path="/m/:m/tema/:mod" element={<Tema />} />
         <Route path="/m/:m/escada/:sub" element={<Escada />} />
         <Route path="/m/:m/q/:id" element={<QuestaoTela />} />
+        <Route path="/m/:m/marcadas" element={<Marcadas />} />
         <Route path="/m/:m/treino" element={<Treino />} />
         <Route path="/treino-geral" element={<TreinoMisto />} />
         <Route path="/m/:m/revisao/:sub" element={<RevisaoSlides />} />

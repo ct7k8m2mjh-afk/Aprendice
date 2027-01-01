@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { conceitoMarcada, rotuloNaFila, textoDegrau } from '../logica/escada';
+import { rotuloNaFila, textoDegrau } from '../logica/escada';
 import { temaDaResposta } from '../logica/rodadaTreino';
 
 const APP = join(__dirname, '..', '..');
@@ -52,12 +52,10 @@ describe('o que a lista mostra', () => {
     expect(rotuloNaFila({ ...q, ent: 1 }, 1, 'Barroco e Arcadismo', false)).toBe('Barroco e Arcadismo');
     expect(rotuloNaFila(q, 1, 'Barroco e Arcadismo', true)).toBe('Barroco e Arcadismo');
   });
-  it('conceito: na lista do conteúdo e nas marcadas', () => {
+  it('conceito: na lista do conteúdo', () => {
     expect(textoDegrau({ ...q, ent: 3 }, true, true)).toEqual({ titulo: 'Einstein 2023', apoio: '' });
     expect(textoDegrau({ ...q, ent: 3 }, true, false)).toEqual({ titulo: q.conceito, apoio: 'Einstein 2023' });
     expect(textoDegrau({ ...q, ent: 1 }, true, true)).toEqual({ titulo: q.conceito, apoio: 'Einstein 2023' });
-    expect(conceitoMarcada({ ...q, ent: 2 }, true, true)).toBe('');
-    expect(conceitoMarcada({ ...q, ent: 2 }, true, false)).toBe(q.conceito);
   });
   it('flashcards: o tema que diz a resposta de um cartão da sessão', () => {
     expect(temaDaResposta('Impulso e quantidade de movimento', [{ verso: 'Colisão' }, { verso: 'Impulso' }])).toBe(true);

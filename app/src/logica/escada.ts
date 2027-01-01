@@ -26,10 +26,3 @@ export function textoDegrau(q: Pick<Questao, 'escola' | 'ano' | 'n' | 'nq' | 'co
   const fonte = fonteDegrau(q), titulo = respondida && q.conceito ? rotuloNaFila(q, 2, q.conceito, naFila) : fonte;
   return { titulo, apoio: titulo === fonte ? '' : fonte };
 }
-
-/** Revisão > Marcadas (revisão de 20/11/2026, dados 4): a mesma regra do degrau. O `conceito` (até 80 letras) só
- *  aparece em questão que o aluno já respondeu; marcada sem responder mostra só a matéria e a fonte. */
-export function conceitoMarcada(q: Pick<Questao, 'escola' | 'ano' | 'n' | 'nq' | 'conceito' | 'ent'>, respondida: boolean, naFila = false): string {
-  const t = textoDegrau(q, respondida, naFila);
-  return t.apoio ? t.titulo.slice(0, 80) : '';
-}

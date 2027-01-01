@@ -18,7 +18,8 @@ export interface Tentativa {
   ctx?: string;
 }
 
-export interface EstadoQuestao { tent: Tentativa[]; rev?: boolean }
+/** `rev`: marcada em "Revisar depois"; `revEm`: quando (só nas marcadas a partir de 01/2027; serve para a última vir primeiro) */
+export interface EstadoQuestao { tent: Tentativa[]; rev?: boolean; revEm?: number }
 
 export interface FlashRec { etapa: number; vence: number; hist: { ts: number; v: 'a' | 'q' | 'e'; c?: string }[] }
 

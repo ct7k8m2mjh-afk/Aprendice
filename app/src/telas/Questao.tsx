@@ -6,6 +6,7 @@ import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type Mat
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
+import { marcadasPorTema, rotaMarcadas } from '../logica/marcadas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
 import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoDaLetra, letraDaTecla } from '../logica/teclas';
@@ -35,8 +36,22 @@ export function registraTentativa(m: MateriaId, id: string, t: Tentativa) {
 export function alternaMarcada(m: MateriaId, id: string) {
   atualizaMateria(m, (s) => {
     const eq = s.q[id] || { tent: [] };
-    return { ...s, q: { ...s.q, [id]: { ...eq, rev: !eq.rev } } };
+    const { revEm: _, ...resto } = eq;
+    return { ...s, q: { ...s.q, [id]: { ...resto, rev: !eq.rev, ...(eq.rev ? {} : { revEm: Date.now() }) } } };
   });
+}
+
+/** O marcador da questão: marca ou tira a marca e, ao marcar, diz ao lado onde ela fica guardada. */
+function Marcador({ m, id, marcada }: { m: MateriaId; id: string; marcada: boolean }) {
+  const [aviso, setAviso] = useState('');
+  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 3200); return () => clearTimeout(t); }, [aviso]);
+  return (
+    <span className="q-marca-lugar">
+      <span role="status">{aviso && <span className="q-guardou">{aviso}</span>}</span>
+      <button className={'q-marca' + (marcada ? ' marcado' : '')} onClick={() => { alternaMarcada(m, id); setAviso(marcada ? '' : `Guardada na página de ${infoMateria(m)?.nome || 'sua matéria'}`); }}
+        aria-pressed={marcada} aria-label="Revisar depois" title={marcada ? 'Tirar a marca' : 'Revisar depois'}><Icone nome="marcador" /></button>
+    </span>
+  );
 }
 
 /** Responde a uma questão: escolha, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
@@ -111,7 +126,7 @@ export function QuestaoTela() {
   // a fila da revisão é fixada ao abrir (responder não muda a ordem no meio da sessão)
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
-  const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
+  const filaRev = useRef<{ m: string; l: Questao[] } | null>(null), filaMarc = useRef<{ m: string; l: Questao[] } | null>(null);
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -122,6 +137,13 @@ export function QuestaoTela() {
       const v = soDaRegiao(v0, regiaoDoEstado(pegaEstado()).conj);
       const l = v.some((x) => x.id === q.id) ? v : v0.some((x) => x.id === q.id) ? v0 : [q, ...v];
       filaRev.current = { m, l };
+      return l;
+    }
+    if (ctx === 'marcadas') { // a lista das marcadas, na ordem da tela delas; tirar a marca não muda a sessão aberta
+      const g = filaMarc.current;
+      if (g && g.m === m && g.l.some((x) => x.id === q.id)) return g.l;
+      const v = marcadasPorTema(mc, pegaEstado().materias[m] || s).flatMap((x) => x.l), l = v.some((x) => x.id === q.id) ? v : [q, ...v];
+      filaMarc.current = { m, l };
       return l;
     }
     const l0 = mc.porSub.get(q.sub) || [q];
@@ -154,7 +176,7 @@ export function QuestaoTela() {
   // a próxima da sessão pode ser de outra matéria: ela chega antes, enquanto o aluno resolve esta
   const chaveProx = doDia && prox ? `${prox.m}/${prox.id}` : '';
   useEffect(() => { if (chaveProx) adiantaQuestao(...(chaveProx.split('/') as [MateriaId, string])); }, [chaveProx]);
-  const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
+  const voltarPara = ctx === 'revisao' ? '/' : ctx === 'marcadas' ? rotaMarcadas(m) : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
   const reveladoEm = useRef(0);
@@ -348,7 +370,7 @@ export function QuestaoTela() {
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')} onClickCapture={umCliqueSo}>
       {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
-      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {lista.length}</h1>
+      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : ctx === 'marcadas' ? `${nomeMat}, marcadas` : nomeMat}: questão {pos + 1} de {lista.length}</h1>
       <div className="q-barra">
         <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
@@ -381,7 +403,7 @@ export function QuestaoTela() {
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
               depois={<>{revelado && sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
-              acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+              acao={<Marcador key={q.id} m={m} id={q.id} marcada={!!eq?.rev} />} />
             {!respNoPainel && resposta}
             {altTexto && <LinhaFonte q={q} />}
           </article>
@@ -505,7 +527,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
           <EnunciadoQuestao m={m} q={q}
             antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
             depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etq}</>}
-            acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+            acao={<Marcador key={q.id} m={m} id={q.id} marcada={!!eq?.rev} />} />
           {/* o pé da questão normal ("Sua resposta" + letras), com o rótulo "Questão indisponível" e uma linha no lugar das letras */}
           <div className={'q-resp q-indisp' + (questaoEmTexto(q, urlPrint(m, q.id)) ? ' com-texto' : '')}>
             <div className="q-bolhas" role="status" aria-label={q.indisponivel ? 'Questão indisponível' : ETIQUETA_OCULTO}><p className="q-indisp-txt">{q.indisponivel ? 'Erro no gabarito oficial, sem errata da banca. Apenas para consulta.' : `Oculta para o aluno: ${q.pendente || 'fora do ar'}.`}</p></div>
