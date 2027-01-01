@@ -96,13 +96,18 @@ function apoiosDe(svg: SVGElement): { a: Apoio[]; /** a distância do meio de ca
     const c = getComputedStyle(g), m = g.getCTM(); if (c.stroke === 'none' || !m || g.closest('defs,clipPath,mask,marker,symbol')) return;
     const total = g.getTotalLength(), b = g.getBBox(), meia = (parseFloat(c.strokeWidth) || 1) / 2 + 1;
     const perto = nomes.filter((n) => { if (!n.m || n.m.b) return false; const q = new DOMPoint(n.cx, n.cy).matrixTransform(m.inverse().multiply(n.m)); const w = Math.max(n.bx, n.rx) + meia, h = n.ry + meia; return q.x > b.x - w && q.x < b.x + b.width + w && q.y > b.y - h && q.y < b.y + b.height + h; });
-    if (perto.length) for (let i = 0; i <= total; i += 1.5) {
-      const p = g.getPointAtLength(i).matrixTransform(m);
-      for (const n of perto) {
-        const q = p.matrixTransform(n.m!.inverse()), dx = q.x - n.cx, dy = q.y - n.cy, d = Math.hypot(dx, dy);
+    // longe de todos os nomes, anda de uma vez o que falta para chegar perto de um (o ponto não se afasta mais do que o tanto de linha andado): sem
+    // isso, um desenho de linha comprida segurava a página quase um segundo ao abrir
+    const voltas = perto.map((n) => { const z = n.m!.inverse(), u = z.multiply(m); return { n, z, passo: Math.hypot(u.a, u.b, u.c, u.d) }; });
+    if (perto.length) for (let i = 0; i <= total;) {
+      const p = g.getPointAtLength(i).matrixTransform(m); let livre = Infinity;
+      for (const { n, z, passo } of voltas) {
+        const q = p.matrixTransform(z), dx = q.x - n.cx, dy = q.y - n.cy, d = Math.hypot(dx, dy);
         if (Math.abs(dx) < n.bx + meia && Math.abs(dy) < n.by + meia) n.toca = Math.min(n.toca, d);
         if (Math.abs(dx) <= n.rx && Math.abs(dy) <= n.ry && d < n.d) { n.d = d; n.a = [q.x - n.x, q.y - n.y]; }
+        livre = Math.min(livre, Math.hypot(Math.max(0, Math.abs(dx) - Math.max(n.bx + meia, n.rx)), Math.max(0, Math.abs(dy) - Math.max(n.by + meia, n.ry))) / passo);
       }
+      i += 1.5 * Math.max(1, Math.floor(livre / 1.5)); // sempre nos mesmos pontos de 1,5 em 1,5
     }
   });
   return { a: nomes.map((n) => n.a), toca: nomes.map((n) => n.toca) };
