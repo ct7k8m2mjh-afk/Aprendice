@@ -18,8 +18,8 @@ type Justificativa = { frase: string; questoes?: string[]; porque?: string; font
 
 /** Matérias com todas as frases lidas: nelas não se aceita frase da lista antiga. */
 const PRONTAS = ['bio', 'ing', 'fis', 'his', 'geo', 'fs'];
-/** Conteúdo que também aceita questão de outro do mesmo tema: o tipo de frase (simple, complex) só cai em I03.10 (coordenação, 31/12/2026). */
-const TAMBEM: Record<string, string> = { 'I03.7': 'I03.10' };
+/** Conteúdo que também aceita questão de outro do mesmo tema: o tipo de frase (simple, complex) só cai em I03.10; "by and large", do slide de I02.4, está numa questão de I02.1 (coordenação, 31/12/2026). */
+const TAMBEM: Record<string, string> = { 'I03.7': 'I03.10', 'I02.4': 'I02.1' };
 /** Palavra que deixa a pista pela metade: "G1, S e G2 formam:". Pista que começa por "O que", "Como", "Quem"… é pergunta inteira; "A regra que a cidadania exige:" é rótulo inteiro. */
 const PELA_METADE = /(?:^| )(?:a|ao|com|como|contra|de|do|da|e|em|para|por|pelo|pela|que|é|são|foi|tem|têm|faz|gera|exige|pede|expressa|retoma|formam?|leva|levam|digere|sofrem|garante|dificulta|valoriza|substituiu|dizem|serve|antecipa|desconfiava|desacreditar|obedece-se):$/;
 const PERGUNTA = /^(?:(?:A|Com|Contra|De|Do|Em|No|Para|Por) )?(?:o que|quem|como|onde|quando|qual) | que /i;
