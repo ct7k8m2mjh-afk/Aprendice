@@ -40,5 +40,7 @@ Não entrega, e fica como está: citar dado do enunciado que todo aluno usa, o c
 
 **Ordem:** Português, História, Inglês, Geografia, Filosofia e Sociologia, Biologia, Física, Química, Matemática. **Uma entrega por matéria**, no ramo `dicas-sem-resposta`, trazendo o ramo do site antes: as super revisões gravam nos mesmos arquivos. Na entrega: lidas, refeitas, quantas o segundo professor mudou e 10 exemplos, antes e depois.
 
+**Dicas que faltam:** 327 questões antigas de Matemática, com resolução, não têm dica: o botão nem aparece, e quem erra não ganha a última tentativa. Com a leitura de Matemática, escreva a dica de cada uma pela regra acima; elas entram em `correcoes-res/mat.json`, no campo `pista`. Lista em `docs/revisao-site/super-revisao/mat-sem-dica.json`.
+
 **Não muda:** gabarito, resolução, enunciado, nem outro campo.
 **Pronto quando:** `dicas-lidas.json` tem todas as questões no ar das nove matérias. A varredura em `VARREDURAS.md` fecha aí.
