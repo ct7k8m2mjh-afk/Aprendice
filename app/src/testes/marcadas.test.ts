@@ -5,7 +5,7 @@ import type { MateriaCarregada } from '../dados/conteudo';
 import { estadoVazio, type EstadoMateria } from '../estado/tipos';
 import { mesclaQ } from '../estado/migracao';
 import { pegaEstado, substituiSemMarcar } from '../estado/loja';
-import { conteudoMarcada, marcadasDe, marcadasPorSituacao, situacao } from '../logica/marcadas';
+import { conteudoMarcada, esqueceSessao, guardaSessao, marcadasDe, marcadasPorSituacao, sessaoMarcadas, situacao } from '../logica/marcadas';
 import { alternaMarcada } from '../telas/Questao';
 
 const q = (id: string, modulo: string, mais: Partial<Questao> = {}) => ({ id, modulo, sub: modulo + '.1', escola: 'Fuvest', ano: '2023', n: '1', ...mais } as Questao);
@@ -26,6 +26,10 @@ describe('questões marcadas', () => {
   it('a lista separa pelo que houve da última vez, sem dizer o tema', () => {
     const e = s({ a: { tent: [t(true)], rev: true }, b: { tent: [], rev: true, revEm: 5 }, c: { tent: [t(false)], rev: true }, d: { tent: [], rev: true, revEm: 9 } });
     expect(marcadasPorSituacao(mc, e).map((g) => [g.id, g.l.map((y) => y.id)])).toEqual([['errada', ['c']], ['nova', ['d', 'b']], ['certa', ['a']]]);
+  });
+  it('a sessão aberta guarda a ordem ao recarregar, só na matéria dela, e acaba na volta à lista', () => {
+    guardaSessao('mat', ['c', 'a']); expect(sessaoMarcadas('mat')).toEqual(['c', 'a']); expect(sessaoMarcadas('bio')).toEqual([]);
+    esqueceSessao(); expect(sessaoMarcadas('mat')).toEqual([]);
   });
   it('diz como foi a última vez', () => {
     expect([undefined, { tent: [] }, { tent: [t(false), t(true)] }, { tent: [t(false)] }].map(situacao)).toEqual(['nova', 'nova', 'certa', 'errada']);

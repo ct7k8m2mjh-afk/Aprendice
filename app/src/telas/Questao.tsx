@@ -6,7 +6,7 @@ import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type Mat
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
-import { marcadasPorSituacao, rotaMarcadas } from '../logica/marcadas';
+import { guardaSessao, marcadasPorSituacao, rotaMarcadas, sessaoMarcadas } from '../logica/marcadas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
 import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoDaLetra, letraDaTecla } from '../logica/teclas';
@@ -151,7 +151,8 @@ export function QuestaoTela() {
     if (ctx === 'marcadas') { // a lista das marcadas, na ordem da tela delas; tirar a marca não muda a sessão aberta
       const g = filaMarc.current;
       if (g && g.m === m && g.l.some((x) => x.id === q.id)) return g.l;
-      const v = marcadasPorSituacao(mc, pegaEstado().materias[m] || s).flatMap((x) => x.l), l = v.some((x) => x.id === q.id) ? v : [q, ...v];
+      const antes = sessaoMarcadas(m), v = antes.includes(q.id) ? antes.flatMap((id) => mc.porId.get(id) || []) : marcadasPorSituacao(mc, pegaEstado().materias[m] || s).flatMap((x) => x.l), l = v.some((x) => x.id === q.id) ? v : [q, ...v];
+      guardaSessao(m, l.map((x) => x.id));
       filaMarc.current = { m, l };
       return l;
     }

@@ -28,3 +28,10 @@ export const SITUACOES = ['errada', 'nova', 'certa'] as const;
 export function marcadasPorSituacao(mc: Pick<MateriaCarregada, 'banco'>, s: Pick<EstadoMateria, 'q'>): { id: (typeof SITUACOES)[number]; l: Questao[] }[] {
   const l = marcadasDe(mc, s); return SITUACOES.map((id) => ({ id, l: l.filter((q) => situacao(s.q[q.id]) === id) })).filter((g) => g.l.length);
 }
+
+/** A sessão aberta pela lista, com a ordem de quando ela abriu: responder muda a questão de grupo, e recarregar a tela não pode mudar o lugar nem pular
+ *  questão. Vale até o aluno voltar à lista ou à página da matéria. */
+const SESSAO = 'aprendice.marcadas';
+export function guardaSessao(m: MateriaId, ids: string[]): void { try { sessionStorage.setItem(SESSAO, JSON.stringify({ m, ids })); } catch { /* sem memória da aba: a ordem é refeita */ } }
+export function sessaoMarcadas(m: MateriaId): string[] { try { const x = JSON.parse(sessionStorage.getItem(SESSAO) || 'null'); return x?.m === m && Array.isArray(x.ids) ? x.ids : []; } catch { return []; } }
+export function esqueceSessao(): void { try { sessionStorage.removeItem(SESSAO); } catch { /* idem */ } }

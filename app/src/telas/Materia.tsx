@@ -9,7 +9,7 @@ import { useEstado, useMateriaEstado } from '../estado/loja';
 import { cartoesAtivos, progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { feita, ultimaResposta } from '../logica/respostas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
-import { conteudoMarcada, marcadasDe, rotaMarcadas } from '../logica/marcadas';
+import { conteudoMarcada, esqueceSessao, marcadasDe, rotaMarcadas } from '../logica/marcadas';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
@@ -255,6 +255,7 @@ export function Materia() {
 const FITAS = 3;
 function BlocoMarcadas({ mc, s }: { mc: MateriaCarregada; s: EstadoMateria }) {
   const l = useMemo(() => marcadasDe(mc, s), [mc, s]);
+  useEffect(esqueceSessao, []);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   if (!l.length) return null;
   return (

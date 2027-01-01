@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import type { MateriaId } from '../dados/tipos';
 import { useMateriaEstado } from '../estado/loja';
-import { conteudoMarcada, marcadasPorSituacao } from '../logica/marcadas';
+import { conteudoMarcada, esqueceSessao, marcadasPorSituacao } from '../logica/marcadas';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
@@ -20,6 +20,7 @@ const SITUACAO = { errada: 'Errou na última vez', nova: 'Ainda não respondidas
 export function Marcadas() {
   const m = useParams().m as MateriaId, mc = useMateria(m), s = useMateriaEstado(m), info = infoMateria(m);
   useTitulo('Questões marcadas');
+  useEffect(esqueceSessao, []);
   const [inicio, setInicio] = useState<{ m: string; g: ReturnType<typeof marcadasPorSituacao> } | null>(null);
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (!mc) return <div className="conteudo"><Carregando /></div>;
