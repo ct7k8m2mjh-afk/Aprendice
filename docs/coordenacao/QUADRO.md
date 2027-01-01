@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 00h55.
+Atualizado em 01/01/2027, 02h00.
 
 CONTINUAR DE: pôr na página `titulo-caderno-2` (Designer da revisão), a última vaga, assim que ela entregar. A próxima publicação espera juntar mais coisa (conta do Vercel).
 
@@ -18,8 +18,8 @@ Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à fre
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | espera os textos da Fábrica para desenhar os cartões novos (teto de 60 créditos) |
-| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | flashcards dos 57 conteúdos que mais caem e não têm nenhum: `tarefas/flashcards-que-faltam.md` |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | cinco desenhos de teste dos cartões novos (`flash-desenhos-novos`); teto do lote, 60 créditos |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | 56 cartões entregues; aplica os 66 achados da leitura independente (`fabrica_saida/conteudo/flash-que-faltam/lentes/coordenacao.json`) e conserta o corretor, que recusa a resposta certa com complemento |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -60,7 +60,7 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
 Feitas em 31/12/2026, sem resposta ainda:
-1. O repositório no GitHub está público: qualquer pessoa vê as provas, os documentos internos e as frases dele. Fecha ou fica aberto? Nos documentos há também primeiros nomes de pessoas da equipe. Há ainda 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos para limpar.
+1. O repositório no GitHub está público: qualquer pessoa vê as provas, os documentos internos e as frases dele. Fecha ou fica aberto? Em 01/01/2027 ele perguntou por que ainda não foi fechado; respondido, à espera do sim. **Antes de fechar, saiba:** com repositório privado, o Vercel só publica commit de quem tem acesso ao projeto lá (vercel.com/docs/git, "Deploying private Git repositories"), e os nossos são todos assinados por "Claude". O site no ar continua; a publicação seguinte é recusada. Saída a testar na hora: o commit de publicação assinado com a conta dele do GitHub (endereço noreply do GitHub, nunca o e-mail pessoal). Nos documentos há também primeiros nomes de pessoas da equipe. Há ainda 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos para limpar.
 2. As resoluções novas passam também pelo auditor, como na super revisão, mesmo ficando mais lentas? Muda a regra dele de 11/11/2026 ("sem rodadas extras").
 3. Abrir conversas novas para a Designer da revisão e para a Designer dos Flashcards (as atuais estão compridas, lentas e caras)?
 
@@ -77,6 +77,9 @@ Na fila, uma de cada vez:
 
 Já no ramo do site:
 - Descrição de 154 fotos dos slides, para quem ouve a página (`69eb9c607`): falavam do roteiro da animação, não da foto.
+- Corretor dos flashcards (`f5466543b`): o artigo na frente da resposta ("a metáfora", "uma hemólise") não dá mais "Você errou".
+
+A caminho, erro que está no ar: a resposta certa com complemento da pergunta ("parede celular da bactéria") dá "Você errou" em 71 de 495 testes. Com a Fábrica. A próxima publicação espera este conserto.
 
 Pedidas ao Ateliê, sem pressa:
 - Print do protótipo com o número da questão no meio do texto (cerca de 220).
