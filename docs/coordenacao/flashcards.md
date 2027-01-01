@@ -24,7 +24,7 @@ Endereços: `?m=bio&so=venc`, `novos` ou `treino` abre a sessão; `&mod=B08`, um
 - **Corretor:** `logica/correcao.ts` (certo, quase, errado) e `logica/grafia.ts` (acento e letra trocada).
 - **Sessão e revisão:** `logica/sessaoFlash.ts`, `logica/revisao.ts`, `estado/notaFlash.ts`, `estado/tirados.ts` (os do "Não").
 - **Texto dos cartões:** `app/conteudo-fonte/flash/<matéria>.json` (Bio, Mat, Por, Quí) e `app/conteudo-fonte/materias/<matéria>.json` (as outras). Trocou o fato, id novo; só a pergunta, mesmo id.
-- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo; `conserta.py`, `pecas.py`, `rede.py` e `cidade.py` mostram como tirar, repetir ou montar peças de desenhos que já temos, sem gastar crédito.
+- **Desenhos:** `app/public/ilustracoes/flash2d/<id>.webp` (até 420 px de altura), a descrição em `app/src/dados/desenhos2d.json` e a origem, com o pedido completo, em `app/conteudo-fonte/desenhos-flash/<id>.txt`. Na mesma pasta: `chave.py` tira o fundo; `conserta.py`, `pecas.py`, `rede.py`, `cidade.py` e `novos.py` mostram como tirar, repetir ou montar peças de desenhos que já temos, sem gastar crédito.
 - **Testes** (`testes/`): `flash*`, `baralhoMateria`, `cartaoVitrine`, `corCartao`, `correcao20`, `fimRodada`, `grafia`, `menuMaterias`, `pistaForca`, `previasFlash`. Conteúdo: `app/scripts/confere_flash.ts`.
 
 ## 3. O que não muda sem Aprovo
@@ -53,7 +53,7 @@ Conserto de erro não precisa de Aprovo (`CLAUDE.md`). O resto volta à página 
    A primeira faz a rodada até o fim, só com teclado, Enter segurado e clique duplo, em 1440×900, 1366×657 e 1280×720, claro e escuro. A segunda fotografa os seis lugares.
 3. **Olhe as fotos.** O programa não vê desenho feio nem letra apagada.
 4. Tamanho, cor ou opacidade: três medidas lado a lado, e a prancha vai no pacote.
-5. Desenho novo ou pergunta nova: um agente que não viu a resposta olha o desenho ao lado da pergunta. Ele não entrega nem contradiz a resposta, e **os números batem** (pergunta "2k e 7k", pilhas de 2 e 7).
+5. Desenho novo ou pergunta nova: um agente que não viu a resposta olha o desenho ao lado da pergunta. Ele não entrega nem contradiz a resposta, e **os números batem** (pergunta "2k e 7k", pilhas de 2 e 7). Em geometria, prolongue a linha e meça: em `mat-d073` o gerador fez a bissetriz no lugar da mediana.
 
 ## 5. Erros que já aconteceram
 - A pergunta mudou e o desenho ficou: `geo-d042`, `geo-d044`, `fis-d006` e `mat-d053` (01/01/2027).
