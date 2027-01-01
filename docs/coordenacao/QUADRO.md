@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 22h30.
+Atualizado em 31/12/2026, 22h35.
 
 CONTINUAR DE: receber a ENTREGA do Ateliê (`atelie-print-consertos`), a única que falta; juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
 
@@ -104,7 +104,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 
 ## Abertos sem data
 
-- Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e, ainda em busca, da UEMG 2022 e da EMESCAM 2022/1. As outras seis provas já têm o oficial (31/12/2026).
+- Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e da Emescam 2022/1 (60 questões; o resultado dos recursos não está no site da Emescam nem no da Fundep). As outras sete provas já têm o oficial (01/01/2027).
 - 224 prints com o número no meio.
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.

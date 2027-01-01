@@ -27,8 +27,10 @@ Alteração oficial confirmada por segunda fonte; o gabarito fica em C. (1) Reso
 
 Pela regra do dono de 12/11/2026, as 11 divergências restantes foram checadas de novo nos gabaritos definitivos e comunicados das bancas: nenhuma anulação nem errata. Vale a letra oficial, explicada em `nota_gabarito` no `prova.json`: PUC-Campinas 2025 q64, UFPR 2024 q29, UDESC 2023.2 q22, UPE SSA3 2021 q72, UDESC 2024.1 q52 e q41, UEG 2025/2 q40, URCA 2024.2 q62, Mackenzie 2026/2 q11, UFU 2025 q73 e UECE 2022.2 (2ª fase) q11.
 
-## Seis provas com o definitivo (31/12/2026, coordenação geral)
+## Sete provas com o definitivo (31/12/2026 e 01/01/2027, coordenação geral)
 
-O `gab` passou a ser o oficial depois dos recursos em 319 questões: IME 2023/2024 e 2024/2025, Acafe Medicina Verão 2022, UnirG Medicina 2023/1 e 2027/1 e UFT 2023/2. Um agente achou o documento e leu as letras, outro baixou de novo, releu tudo e comparou: as letras do site já eram as do definitivo; só mudaram as quatro linhas de 31/12 da tabela. Duas ressalvas: o PDF da Acafe ("Gabarito oficial 22_1") e o da UnirG 2023/1 ("Gabarito Definitivo") ainda trazem "preliminar" no título de dentro, mas as datas, as anuladas e a página oficial de cada banca mostram que são os de depois dos recursos. Endereços no campo `fontes.gabarito` de cada `prova.json`.
+O `gab` passou a ser o oficial depois dos recursos em 366 questões: IME 2023/2024 e 2024/2025, Acafe Medicina Verão 2022, UnirG Medicina 2023/1 e 2027/1, UFT 2023/2 e UEMG 2022. Um agente achou o documento e leu as letras, outro baixou de novo, releu tudo e comparou: as letras do site já eram as do definitivo; só mudaram as quatro linhas de 31/12 da tabela. Duas ressalvas: o PDF da Acafe ("Gabarito oficial 22_1") e o da UnirG 2023/1 ("Gabarito Definitivo") ainda trazem "preliminar" no título de dentro, mas as datas, as anuladas e a página oficial de cada banca mostram que são os de depois dos recursos. Endereços no campo `fontes.gabarito` de cada `prova.json`.
 
-Ainda sem o definitivo: UFRR 2026 (o Edital 93/25-CPV existe, mas `editais.ufrr.br` derruba a conexão).
+O da UEMG 2022 foi lido numa cópia do documento "Gabarito pós recurso" guardada no AcheProvas, porque o site do vestibular recusa o acesso daqui; a única mudança (a 29, anulada) bate com o aviso oficial da UEMG de 25/03/2022. A 48 continua fora: a conta dá a letra da banca, mas os lados 5, 15 e 45 não formam triângulo.
+
+Ainda sem o definitivo: UFRR 2026 (o Edital 93/25-CPV existe, mas `editais.ufrr.br` derruba a conexão) e Emescam 2022/1 (o único quadro do site é de 07/10/2021, antes da prova e dos recursos; o resultado dos recursos não está no site da Emescam nem no da Fundep).
