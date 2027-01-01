@@ -100,7 +100,7 @@ export function BoasVindas() {
               <DiasEstudo dias={dias} aoMudar={(d) => { setDias(d); setRecusou(false); }} aoRecusar={() => setRecusou(true)} rotulo="bv-dias-t" />
             </div>
             <div className="bv-acoes">
-              <button className="btn fantasma" onClick={() => setPasso(1)}><Icone nome="esquerda" /> Voltar</button>
+              <button className="btn fantasma" onClick={() => { setRecusou(false); setPasso(1); }}><Icone nome="esquerda" /> Voltar</button>
               <button className="btn grande" onClick={conclui}>Começar a estudar</button>
             </div>
           </div>
