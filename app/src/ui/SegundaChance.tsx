@@ -28,17 +28,19 @@ function Folha({ f }: { f: FolhaDoErro }) {
 export function SegundaChance({ id, letra, dica }: { id: string; letra: Letra; dica: string }) {
   const f = folhaDoErro(id, letra);
   // dica muito longa em janela baixa: o aviso rola, e aí o Tab para nele, para as setas do teclado rolarem também
-  const ref = useRef<HTMLElement>(null), [rola, setRola] = useState(false);
+  // (e a ponta ganha a mesma sombra das alternativas enquanto há linha escondida embaixo)
+  const ref = useRef<HTMLElement>(null), [rola, setRola] = useState(false), [mais, setMais] = useState(false);
+  const ponta = () => { const e = ref.current; if (e) setMais(e.scrollHeight - e.scrollTop - e.clientHeight > 6); };
   useLayoutEffect(() => {
     const e = ref.current; if (!e) return;
     let vivo = true;
-    const mede = () => { if (vivo) setRola(e.scrollHeight > e.clientHeight + 1); };
+    const mede = () => { if (vivo) { setRola(e.scrollHeight > e.clientHeight + 1); ponta(); } };
     mede(); document.fonts?.ready.then(mede);
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mede) : null; ro?.observe(e);
     return () => { vivo = false; ro?.disconnect(); };
   }, [dica]);
   return (
-    <section ref={ref} className={'sc' + (f ? ' com-folha' : '') + (rola ? ' rola' : '')} role="status" tabIndex={rola ? 0 : -1}>
+    <section ref={ref} className={'sc' + (f ? ' com-folha' : '') + (rola ? ' rola' : '') + (mais ? ' tem-mais' : '')} onScroll={ponta} role="status" tabIndex={rola ? 0 : -1}>
       <h2 className="sc-tit">Não é a {letra}. Última tentativa.</h2>
       {f && <><p className="sc-rot">Quem marca {letra} costuma fazer assim</p><Folha f={f} /></>}
       <p className="sc-dica"><Icone nome="lampada" tam={20} /><span>{dica}</span></p>

@@ -183,8 +183,10 @@ export function QuestaoTela() {
     reveladoEm.current = Date.now();
     setAba('res');
     if (chance) {
-      // "Confirmar" se apaga até a nova letra: quem confirmou nele pelo teclado perdia o lugar, e o Tab recomeçava a página. O foco vai para o aviso
-      if (document.activeElement?.closest('.btn-conf')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.sc')?.focus({ preventScroll: true }));
+      // "Confirmar" e a letra que errou se apagam: quem confirmou num dos dois pelo teclado perdia o lugar, e o Tab recomeçava a página ou caía em
+      // "Ver a resposta". O foco vai para o aviso; o de quem pediu a dica pelo teclado, que já tinha se perdido com o botão dela, também
+      const foco = document.activeElement;
+      if (foco?.closest('.btn-conf, [role="radio"]') || (pista && foco === document.body)) requestAnimationFrame(() => document.querySelector<HTMLElement>('.sc')?.focus({ preventScroll: true }));
       setErrou(escolha); setEscolha(null); setChegando(true);
       // numa coluna só, ela entra em cima das letras: a tela desce o mínimo para as duas aparecerem (scroll-margin em segunda-chance.css)
       // de novo quando a letra da dica chega: com ela a dica pode passar de uma para duas linhas, e a segunda ficava atrás das letras
@@ -198,6 +200,12 @@ export function QuestaoTela() {
     }
     corrige();
   };
+  // numa coluna só, a volta da pausa começa no alto da página, e o aviso ficava escondido atrás das letras (01/01/2027)
+  useEffect(() => {
+    if (crono.pausado || !errou || revelado) return;
+    const r = requestAnimationFrame(() => document.querySelector('.q-cartao > .sc')?.scrollIntoView({ block: 'nearest' }));
+    return () => cancelAnimationFrame(r);
+  }, [crono.pausado, dupla]); // eslint-disable-line react-hooks/exhaustive-deps
   const corrige = () => {
     setRevelado(true);
     requestAnimationFrame(() => {
