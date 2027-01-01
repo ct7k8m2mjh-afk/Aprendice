@@ -18,7 +18,7 @@ Commit `2f574535d` (01/01/2027, 08h13 de Brasília). O ramo do site está à fre
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `trecho-no-painel`: proposta do trecho citado junto da pergunta, no painel |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: três consertos do revisor; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Agora: `his-d068` e `qui-d044` gerados de novo (3 dos 7,5 créditos que sobram do teto de 90) |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia e Filosofia e Sociologia no ar; Biologia junta; Física no fim da leitura; depois Química e Matemática. O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
@@ -78,6 +78,7 @@ Na fila, uma de cada vez:
 
 Já no ramo do site:
 - Dicas de Biologia: 1.488 refeitas pela Fábrica e 29 trocadas na leitura cega da coordenação.
+- Dois desenhos de flashcard gerados de novo: `his-d068` (hilotas) e `qui-d044` (metal de sacrifício).
 
 Pedidas ao Ateliê, sem pressa:
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
