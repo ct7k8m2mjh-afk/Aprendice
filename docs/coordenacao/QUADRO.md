@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 02h30.
 
-CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
+CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
 
 ## No ar
 
