@@ -1555,3 +1555,18 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2019/2) | 10 | a3814d09 | 745x722 | 897x910 | caderno original (fatec2019_2_prova): 6: 0,61,298,332 |
 | 2027-01-01 | protótipo (Fatec 2016) | 10 | 86d8ea24 | 745x794 | 923x927 | caderno original (fatec2016_prova): 5: 0,60,298,331 |
 | 2027-01-01 | protótipo (Fatec 2017) | 53 | P996fe42 | 785x841 | 926x1954 | caderno original (fatec2017_prova): 21: 298,16,595,343; 21: 298,343,595,551 |
+| 2027-01-01 | cmmg-2022-1 | 6 | — | 958x1033 | 958x1019 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 1 | — | 984x1328 | 984x1314 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 2 | — | 955x1302 | 955x1288 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 3 | — | 977x1315 | 977x1301 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 4 | — | 999x1619 | 999x1605 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 5 | — | 1000x1317 | 1000x1303 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 6 | — | 955x1269 | 955x1255 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 7 | — | 999x1325 | 999x1311 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 8 | — | 955x1268 | 955x1254 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 9 | — | 982x1348 | 982x1334 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2023-1 | 10 | — | 998x1047 | 998x1033 | vão em branco de 14 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2024-2 | 1 | — | 1000x1315 | 1000x1303 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 2 | — | 1000x1664 | 1000x1651 | vão em branco de 13 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 6 | — | 1000x729 | 1000x717 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
+| 2027-01-01 | cmmg-2026-2 | 21 | — | 1000x802 | 1000x790 | vão em branco de 12 linhas no meio da caixa do aviso retirado (emenda do recorte) |
