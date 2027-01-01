@@ -22,13 +22,13 @@ Pedido da coordenação: leitura às cegas dos desenhos que já estavam no site.
 Peça já gerada, repetida, girada ou trazida de outro desenho nosso: `bio-d026`, `bio-d043` (cérebro do `bio-d040`), `bio-d047` (lago do `geo-d064`; é a maior troca de cena), `bio-d053`, `geo-d009`, `geo-d012`, `his-d041` (sapatos do `his-d069`), `mat-d011`, `mat-d057`, `qui-d015` e `qui-d066` (átomos do `qui-d054`), `qui-d030` (seta do `fis-d026` no lugar da mão deformada), `por-d035`, `ing-d002`, `ing-d072`, `fs-d023`.
 Pintado ou traçado por programa, porque o erro pedia: a roupa de pedra do `por-d007`, a cor das células do `mat-d045`, a cor do menino e da porta do `por-d004`, o raio da fibra do `fis-d039`, o balcão do `ing-d048`, o painel da mesa do `ing-d067`, o tripé do `por-d046`, a terra arada do `his-d008`, o céu do `ing-d028` e do `geo-d020`, a troca de tom de pele entre dois homens da fila do `fs-d031`.
 
-## O que falta: só gerando de novo (nada foi gerado)
-| Desenho | Defeito | Referência real | Custo |
-|---|---|---|---|
-| `his-d068` (hilotas) | o rosto de um homem curvado encosta no quadril do outro; um leitor em três viu malícia | ceifeiros lado a lado, cada um na sua faixa: https://www-current.chs.harvard.edu/?p=227995 | 1,5 |
-| `qui-d044` (metal de sacrifício) | as placas do casco lembram queijo furado; o aluno entende pelo navio e pelas bolhas | placas de zinco presas ao casco: https://www.marineinsight.com/tech/understanding-sacrificial-anodes-on-ships/ | 1,5 |
+## Os dois que só gerando de novo (feitos em 01/01/2027, 3 créditos, uma tentativa cada)
+| Desenho | Defeito que tinha | Como ficou |
+|---|---|---|
+| `his-d068` (hilotas) | o rosto de um homem curvado encostava no quadril do outro | três homens separados: um ceifa ajoelhado, outro carrega o feixe de pé, o guerreiro vigia atrás do trigal |
+| `qui-d044` (metal de sacrifício) | as placas do casco lembravam queijo furado | três barras de metal em fila: inteira, roída e quase no fim |
 
-Total: 3 créditos; restam 7,5 do teto de 90. Nenhum dos dois impede a publicação.
+Antes e depois: `docs/design/evidencias/flash-dois-gerados.jpg`. Referências, prompt e acertos estão no `.txt` de cada um. `gerados.py` faz os acertos e o recorte a partir da imagem do Higgsfield; `monta.py` não mexe mais nesses dois. Gasto do teto de 90: 85,5; restam 4,5.
 
 ## Refazer tudo
 ```
