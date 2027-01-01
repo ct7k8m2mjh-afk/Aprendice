@@ -1,7 +1,7 @@
 # Flashcards que faltam: primeiro lote (01/01/2027)
 
 57 conteúdos com 30 questões ou mais e nenhum flashcard. Resultado: **48 ganharam cartão (56 cartões)** e **9 ficaram
-sem cartão**, com o motivo. Nada daqui está no site: cada cartão espera o desenho.
+sem cartão**, com o motivo. Nada daqui está no site. Os desenhos estão prontos (01/01/2027; ver `desenhos-51.md`).
 
 | Arquivo | O que é |
 |---|---|
