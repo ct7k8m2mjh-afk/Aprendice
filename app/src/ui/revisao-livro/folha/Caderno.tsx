@@ -269,7 +269,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       if ((o.H * o.s < a.H * a.s - 0.5 || naoCabe(o)) && !encaixa(a) && (naoCabe(o) || o.H * o.s < a.H * a.s * 0.9)) { // folha cheia
         const solta = o, dobro = regra.matches('.fo-dobro,.fo-nome'); let deu = false;
         // a altura de linha que a tabela sempre teve (42 na de destaque grande, 34 na outra), ou mais alta se o desenho continuar grande
-        for (piso of [1, 0.8]) if (!deu) for (const [la, min] of [...(regra.querySelector('tbody .fo-fr,tbody .fo-mz') ? [[76, 0.9], [70, 0.9], [66, 0.8]] : []), ...(dobro ? [[46, 0.9], [42, 0], [38, 0], [34, 0]] : [[46, 0.9], [42, 0.9], [38, 0.9], [34, 0]])]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * min) { deu = true; break; } }
+        for (piso of [1, 0.8]) if (!deu) for (const [la, min] of [...(regra.querySelector('tbody .fo-fr,tbody .fo-mz') ? [[76, 0.9], [70, 0.9], [66, 0.9], [76, 0.8], [70, 0.8]] : []), ...(dobro ? [[46, 0.9], [42, 0], [38, 0], [34, 0]] : [[46, 0.9], [42, 0.9], [38, 0.9], [34, 0]])]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * min) { deu = true; break; } }
         if (!deu) { piso = 1; // nenhum cartão serve: a folga, se ela couber; senão as linhas juntas
           tiraCartao(regra); regra.classList.remove('fo-folga'); assenta(fo, M.k); abreRegra(regra, M.k); const folga = toca && !naoCabe(solta); regra.classList.toggle('fo-folga', folga); assenta(fo, M.k); o = mede(); aperta = toca && !folga;
         }
@@ -280,7 +280,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     if (ref0 && o.H * o.s < ref0.H * ref0.s * 0.995) encaixa(ref0);
     if (ref0 && o.H * o.s < ref0.H * ref0.s * 0.9) { const p = o; piso = 0.8; o = mede(); if (naoCabe(o) || o.H * o.s <= p.H * p.s) { piso = 1; o = mede(); } }
     ref0 ??= o;
-    jeito = regra?.className || '';
+    jeito = (regra?.className || '') + (regra?.classList.contains('fo-justa') ? regra.style.getPropertyValue('--la') : '');
     return naoCabe(o) || aperta ? 0 : o.H * o.s;
     };
     const h1 = fo.querySelector<HTMLElement>('h1.fo-tit');

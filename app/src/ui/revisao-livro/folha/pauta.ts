@@ -98,7 +98,7 @@ function metrica(c: string, fonte: string) {
 }
 interface Letra { a: number; d: number; cima: number; baixo: number; /** a base dela */ y: number; res: boolean; /** é o traço de uma raiz */ raiz?: boolean; /** é o risco verde da resposta */ risco?: boolean }
 /** a tinta de cada letra de um bloco, em px da tela */
-function letrasDe(e: Element): Letra[] {
+function letrasDe(e: Element, /** na tabela da regra, conta também a ponta de baixo da raiz */ pe = false): Letra[] {
   const o: Letra[] = [], r = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
   if (TELA) for (let n: Node | null; (n = w.nextNode());) {
     const p = n.parentElement!; if (p.closest('.sr,.fo-toc')) continue;
@@ -111,7 +111,7 @@ function letrasDe(e: Element): Letra[] {
     }
   }
   // o traço da raiz também é tinta: cruza o pé do que está em cima
-  e.querySelectorAll<HTMLElement>('.fo-rz').forEach((x) => { const b = x.getBoundingClientRect(), s = getComputedStyle(x), z = b.width / (x.offsetWidth || 1), em = parseFloat(s.fontSize) * z, y = b.top + 0.05 * em; if (b.width) o.push({ a: b.left + 0.5 * em, d: b.right, cima: y, baixo: y + 2, y: b.bottom - 0.25 * em, res: !!x.closest('u.fo-r'), raiz: true }); });
+  e.querySelectorAll<HTMLElement>('.fo-rz').forEach((x) => { const b = x.getBoundingClientRect(), s = getComputedStyle(x), z = b.width / (x.offsetWidth || 1), em = parseFloat(s.fontSize) * z, y = b.top + 0.05 * em; if (b.width) o.push({ a: b.left + 0.5 * em, d: b.right, cima: y, baixo: y + 2, y: b.bottom - 0.25 * em, res: !!x.closest('u.fo-r'), raiz: true }); if (b.width && pe) o.push({ a: b.left + 0.1 * em, d: b.left + 0.35 * em, cima: b.bottom - 0.3 * em, baixo: b.bottom - 0.06 * em, y: b.bottom - 0.25 * em, res: false }); });
   e.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => { const b = u.getBoundingClientRect(), s = getComputedStyle(u, '::after'), z = b.width / (u.offsetWidth || 1), y = b.bottom - (parseFloat(s.bottom) || 0) * z; if (b.width) o.push({ a: b.left, d: b.right, cima: y - 6 * z, baixo: y, y: y - 14 * z, res: true, risco: true }); });
   return o;
 }
@@ -129,7 +129,7 @@ function soltaFracoes(q: HTMLElement, k: number): void {
   q.querySelectorAll<HTMLElement>('td .fo-fr').forEach((f) => {
     const [a, b] = [...f.children].filter((x) => x.tagName === 'I') as HTMLElement[]; if (!b || f.parentElement!.closest('.fo-fr,sup,sub')) return;
     a.style.top = b.style.paddingTop = b.style.marginBottom = '';
-    const y = b.getBoundingClientRect().top, la = letrasDe(a), lb = letrasDe(b), sobe = LONGE - (y - Math.max(...la.map((l) => l.baixo))) / k, desce = LONGE + 1.5 - (Math.min(...lb.map((l) => l.cima)) - y) / k;
+    const y = b.getBoundingClientRect().top, la = letrasDe(a, true), lb = letrasDe(b), sobe = LONGE - (y - Math.max(...la.map((l) => l.baixo))) / k, desce = LONGE + 1.5 - (Math.min(...lb.map((l) => l.cima)) - y) / k;
     if (sobe > 0 && sobe < 20) { a.style.position = 'relative'; a.style.top = (parseFloat(getComputedStyle(a).top) || 0) - sobe + 'px'; }
     if (desce > 0 && desce < 20) { b.style.paddingTop = (parseFloat(getComputedStyle(b).paddingTop) || 0) + desce + 'px'; b.style.marginBottom = -desce + 'px'; }
   });
@@ -176,7 +176,7 @@ export function fecha(f: HTMLElement, k: number): void {
 }
 /** as linhas da tabela se tocam? (o destaque grande passa da linha dele) */
 export function tocaNaTabela(t: HTMLElement, k: number): boolean {
-  const ls = [...t.querySelectorAll('tbody tr')], big = ls.map((l) => letrasDe(l)); return big.some((l, i) => i > 0 && (tocam(big[i - 1], l, k) || tintaDe(ls[i], k).cima - tintaDe(ls[i - 1], k).baixo < 5 * k));
+  const ls = [...t.querySelectorAll('tbody tr')], big = ls.map((l) => letrasDe(l, true)); return big.some((l, i) => i > 0 && (tocam(big[i - 1], l, k) || tintaDe(ls[i], k).cima - tintaDe(ls[i - 1], k).baixo < 5 * k));
 }
 
 /**
@@ -189,7 +189,7 @@ export function cartao(q: HTMLElement, la: number, k: number): boolean {
   q.querySelectorAll<HTMLElement>('.fo-cel').forEach((c) => { c.style.top = '0px'; c.style.height = ''; });
   soltaFracoes(q, k);
   t.style.marginBottom = (PAUTA - (t.offsetHeight % PAUTA)) % PAUTA + 'px';
-  const ls = [...t.querySelectorAll('tr')].map((l) => letrasDe(l)); return ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 2));
+  const ls = [...t.querySelectorAll('tr')].map((l) => letrasDe(l, true)); return ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 2));
 }
 export function tiraCartao(q: HTMLElement): void { q.classList.remove('fo-justa'); const t = q.querySelector('table'); if (t) t.style.marginBottom = ''; }
 
