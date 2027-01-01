@@ -10,6 +10,7 @@
 .sc:not(.com-folha) .sc-dica { margin-top: 12px; }
 /* na correção: a questão foi para os erros, com o caminho até lá */
 .sc-erros { text-decoration: none; }
+.res-gab-ap + .res-gab-ap { margin-top: 12px; }
 .sc-erros:focus-visible { outline-offset: 0; }
 .sc-erros u { text-underline-offset: 2px; }
 .sc-erros:hover u { text-decoration-thickness: 2px; }
@@ -33,7 +34,8 @@
   .q-resp.no-painel:not(.com-texto) > .com-folha .sc-dica { margin-top: 12px; font-size: 16px; }
 }
 /* numa coluna só: dentro do cartão, entre a questão e as letras */
-.q-cartao > .sc { margin: 20px 0 6px; padding-top: 18px; border-top: 1px solid var(--linha); scroll-margin: 70px 0 150px; }
+.q-cartao > .sc { margin: 20px max(0px, (100% - max(var(--q-pw, 100%), var(--q-resp-min, 0px))) / 2) 6px;   /* o mesmo recuo das letras (.q-resp, sistema.css) */
+  padding-top: 18px; border-top: 1px solid var(--linha); scroll-margin: 70px 0 150px; }
 
 /* a folha: papel do caderno, torta como prova devolvida na mesa */
 .sc-folha { position: relative; max-width: 480px; padding: 24px 18px 20px 40px; background: var(--cad-papel); border: 1px solid var(--cad-borda); border-radius: 4px; color: var(--cad-tinta); font: 500 23px/1.2 var(--mao);

@@ -113,8 +113,8 @@ export function QuestaoTela() {
   // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
   useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
-  // a letra da dica e da correção já fica baixada: sem isso, na primeira questão, ela chegava depois e empurrava as letras
-  useEffect(() => { void document.fonts?.load?.('400 17px Literata').catch(() => undefined); }, []);
+  // a letra da dica e da correção, e a do título da última tentativa, já ficam baixadas: sem isso, na primeira questão, chegavam depois e empurravam as letras
+  useEffect(() => { for (const f of ['400 17px Literata', '700 26px "Inter Tight"']) void document.fonts?.load?.(f).catch(() => undefined); }, []);
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
   // a fila da revisão é fixada ao abrir (responder não muda a ordem no meio da sessão)
@@ -207,7 +207,7 @@ export function QuestaoTela() {
     return () => cancelAnimationFrame(r);
   }, [crono.pausado, dupla]); // eslint-disable-line react-hooks/exhaustive-deps
   const corrige = () => {
-    setRevelado(true);
+    setRevelado(true); setChegando(false); // respondeu antes de 3 s: a entrada não recomeça na correção
     requestAnimationFrame(() => {
       mostraPainel(true);
       // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até as duas
