@@ -1108,3 +1108,11 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-31 | ueg-2023-1 | 36 | Pa6f4e564 | 1000x728 | 1000x670 | sem recorte novo: saiu do alto a fonte da questão anterior (aparecia no simulado) |
 | 2026-12-31 | ueg-2023-1 | 48 | P0cceb73c | 1000x473 | 1000x381 | sem recorte novo: saiu do alto a fonte da questão anterior, com o número da folha (aparecia no simulado) |
 | 2026-12-31 | ueg-medicina-2025-2 | 59 | P74755e20 | 1000x977 | 1000x931 | sem recorte novo: saiu do alto a fonte da questão anterior (aparecia no simulado) |
+| 2027-01-01 | ueg-medicina-2025-2 | 5 | Pe94aa0ff | 1000x505 | 1000x469 | 6: 43,136,554,376 (o alto do cartum estava colado 4% para a direita) |
+| 2027-01-01 | ueg-2026-1 | 12 | P13cb480d | 1000x589 | 1000x570 | 8: 43,480,554,771 (uma tira do alto da foto estava solta, com vão branco) |
+| 2027-01-01 | protótipo (Unesp 2023, 2ª fase) | 43 | P5ee2557 | 820x1218 | 700x2063 | PDF do Objetivo, folhas 47 e 48: sem a margem larga, que deixava a letra pequena, e sem as marcas de corte da gráfica |
+| 2027-01-01 | protótipo (Unesp 2014/2) | 66 | Pd97360b | 760x1193 | 700x2145 | PDF do Objetivo, folhas 51 e 52: sem a margem larga e sem o rodapé no meio |
+| 2027-01-01 | protótipo (Unesp 2016) | 62 | P3938e58 | 820x1426 | 700x2357 | PDF do Objetivo, folhas 58 e 59: sem a margem larga e sem o rodapé no meio |
+| 2027-01-01 | protótipo (Unesp 2019) | 20 | P3df8b10 | 700x2849 | 700x2733 | PDF do Objetivo, folhas 21, 23 e 24: volta a primeira linha do texto ("Entre 11 de fevereiro e 03 de junho de 2018, o Museu de") |
+| 2027-01-01 | uema-paes-2026 | 4 | P704392f2 | 1000x549 | 1000x534 | a 2ª linha do texto estava cortada e repetida pela metade na emenda; as duas metades foram encaixadas, sem tocar no resto |
+| 2027-01-01 | uema-paes-2026 | 5 | P3b461aba | 1000x533 | 1000x518 | igual ao nº 4 (mesmo texto de apoio) |

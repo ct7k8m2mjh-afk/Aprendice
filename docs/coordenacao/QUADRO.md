@@ -2,13 +2,13 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 02h05.
+Atualizado em 01/01/2027, 02h30.
 
-CONTINUAR DE: pesquisa de cadernos de verdade (linha, título, espaço, cor) → pedido `titulo-caderno-3` à Designer da revisão → última vaga da página. Publicar quando chegar o conserto do corretor da Fábrica. A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
+CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
 
 ## No ar
 
-Commit `89819f5ec` (01/01/2027, 00h45 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -47,15 +47,16 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `titulo-caderno-3` (Designer da revisão): título e linhas do caderno, refeitos a partir de cadernos de verdade (dono, 01/01/2027). A pesquisa está com a coordenação; o pedido sai com ela pronta. `titulo-caderno-2` saiu da página sem resposta.
-2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
-4. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
-5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-6. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-7. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-8. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-9. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
+1. `titulo-caderno-3` (Designer da revisão): três títulos tirados de cadernos reais. Tarefa pronta: `tarefas/titulo-caderno-3.md`. Pesquisa: `docs/revisao/mat/referencias-caderno/LEIA.md`.
+2. `folha-caderno` (Designer da revisão): as linhas da folha organizadas como num caderno de verdade. Tarefa: `tarefas/folha-caderno.md`.
+3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
+5. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
+6. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -75,15 +76,11 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- Descrição de 154 fotos dos slides, para quem ouve a página (`69eb9c607`): falavam do roteiro da animação, não da foto.
-- Corretor dos flashcards (`f5466543b`): o artigo na frente da resposta ("a metáfora", "uma hemólise") não dá mais "Você errou".
-
-A caminho, erro que está no ar: a resposta certa com complemento da pergunta ("parede celular da bactéria") dá "Você errou" em 71 de 495 testes. Com a Fábrica. A próxima publicação espera este conserto.
+Já no ramo do site: nada que o aluno veja.
 
 Pedidas ao Ateliê, sem pressa:
-- Print do protótipo com o número da questão no meio do texto (cerca de 220).
-- Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`) e dos prints que esperam caderno.
+- Os 520 prints antigos do mesmo cursinho, comparados linha a linha com o PDF (texto cortado); caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).
+- Achar o caderno oficial das cinco questões da Fatec que estão fora do ar (`d6e49c70`, `b4a718ae`, `bb65cd86`, `ddea88c2`, `P7ee3116`): achado em 01/01, na folha anterior do mesmo PDF; vem na próxima entrega com a resolução reconferida. E dos prints que esperam caderno.
 - Proposta: não realçar "Não lembrei" quando o site não reconheceu a resposta (último item da fila).
 
 ## Da outra conta, sem resposta fechada
@@ -104,7 +101,6 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 ## Abertos sem data
 
 - Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e da Emescam 2022/1 (60 questões; o resultado dos recursos não está no site da Emescam nem no da Fundep). As outras sete provas já têm o oficial (01/01/2027).
-- 224 prints com o número no meio.
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.
 - Flashcards: 225 de 618 conteúdos sem nenhum (22% das questões). Primeiro lote, os 57 que mais caem, com a Fábrica (01/01/2027). Depois, os outros 168 e os que têm um só. Medida: `ferramentas/fabrica/flash_lacunas.py`.
