@@ -6,13 +6,14 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, LARGURA_PRONTA, medidasDoCiclo } from './figura';
-import { sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
+import { parteTitulo, PEQUENA, sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
 import { abreConta, abreRegra, alinhaIguais, assenta, cartao, fecha, fechaTabelas, reparte, tintaDe, tiraCartao, tocaNaTabela } from './pauta';
+import { acertaTitulo } from './titulo';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -67,17 +68,21 @@ export function useMesa(): Mesa {
 /** uma aba da direita (divisória do caderno) */
 export interface Aba { rot: string; dica?: string; atual?: boolean; lida?: boolean; txt?: boolean; sepAntes?: boolean; ir?: () => void }
 
-/** quanto do título o risco de giz ocupa (--gz), da última palavra até o fim; palavra curta puxa a de antes */
-function medeRisco(h: HTMLElement) {
-  const s = h.firstElementChild as HTMLElement | null, L = s?.getBoundingClientRect();
-  if (!s || !L?.width) return;
-  const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), r = document.createRange(); let parte = 1;
-  for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.nodeValue!.matchAll(/\S+/g)) {
-    r.setStart(n, m.index!); r.setEnd(n, m.index! + m[0].length);
-    const p = (L.right - r.getBoundingClientRect().left) / L.width;
-    if (p < parte && p * s.offsetWidth >= 84) parte = p;
-  }
-  s.style.setProperty('--gz', (parte * 100).toFixed(1) + '%');
+/** "bijetora" na cursiva: os pingos do i e do j, colados, parecem um trema; o i antes do j ganha um respiro */
+const ij = (x: string) => x.split(/(?<=[^i])(?=ij)|(?<=i)(?=j)/);
+/**
+ * O título da página: a letra dos títulos em cima e a cursiva do nome da matéria, grande, embaixo ("Cursiva grande", dono, 01/01/2027). Quem parte é
+ * `parteTitulo`; tamanho, lugar e risco, em titulo.ts. Dentro da cursiva, a palavra de ligação fica na letra reta, pequena.
+ */
+export function Titulo({ t, toks }: { t: string; toks?: string[] }) {
+  const [a, b] = parteTitulo(t), g: { liga: boolean; v: string }[] = [];
+  for (const w of b.split(' ')) { const liga = a !== '' && PEQUENA.test(w), u = g[g.length - 1]; if (u && u.liga === liga) u.v += ' ' + w; else g.push({ liga, v: w }); }
+  return (
+    <h1 className={kf('tit')}>
+      {a && <><T t={a} toks={toks} c="tr" />{' '}</>}
+      <span className="fo-tc">{g.map((y, i) => <span key={i} className={y.liga ? 'fo-tl' : undefined}>{i > 0 && ' '}{y.liga ? <T t={y.v} toks={toks} /> : ij(y.v).map((z, j, v) => <T key={j} t={z} toks={toks} c={j < v.length - 1 && z.endsWith('i') ? 'ti' : undefined} />)}</span>)}</span>
+    </h1>
+  );
 }
 
 /** o nome escrito em cima de uma linha (de medida, de seta, de lado): a distância dele até ela, para continuar no mesmo lugar dela quando o desenho cresce */
@@ -156,13 +161,10 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
     if (!r || reduz()) return;
     r.classList.remove('fo-troca'); void r.offsetWidth; r.classList.add('fo-troca');
   }, [troca]);
-  // título comprido: a letra diminui até caber na linha
   useLayoutEffect(() => {
-    raiz.current?.querySelectorAll<HTMLElement>('h1').forEach((h) => {
-      h.style.fontSize = '';
-      const cabe = h.clientWidth, tem = h.scrollWidth, cheio = parseFloat(getComputedStyle(h).fontSize);
-      if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
-      medeRisco(h);
+    raiz.current?.querySelectorAll<HTMLElement>('h1.fo-tit').forEach((h) => {
+      const f = h.closest<HTMLElement>('.fo-folha');
+      if (!f?.querySelector('.fo-figura')) acertaTitulo(h, k, () => (!f || f.scrollHeight <= f.clientHeight + 1 ? 1 : 0)); // com desenho, quem acerta é a Figura
     });
     if (raiz.current) acertaRegra(raiz.current);
     raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => reparte(d, k));
@@ -241,9 +243,13 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
       return { H, s, livre };
     };
-    assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
     type Medida = ReturnType<typeof mede>;
-    let o = mede(), corta = 0;
+    let o!: Medida, corta = 0, ref0: Medida | null = null, jeito = '';
+    /** arruma a folha com o título do tamanho que ele está, e devolve o tamanho do desenho */
+    const arruma = () => {
+    regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
+    fe.style.marginTop = ''; corta = 0; assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
+    o = mede();
     if (regra?.classList.contains('fo-nota')) { // a linha antes da nota não pode encolher o desenho: sem encostar, ela sai
       const com = o; abreRegra(regra, M.k, 0.5); assenta(fo, M.k); o = mede(); if (!regra.classList.contains('fo-nota') && com.H * com.s > o.H * o.s * 0.97) { regra.classList.add('fo-nota'); assenta(fo, M.k); o = mede(); }
     }
@@ -269,6 +275,14 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
     }
     if (naoCabe(o)) encaixa(o);
+    // o título cresceu: antes de diminuir, o desenho usa o vazio em volta dele
+    if (ref0 && o.H * o.s < ref0.H * ref0.s * 0.995) encaixa(ref0);
+    ref0 ??= o;
+    jeito = regra?.className || '';
+    return naoCabe(o) ? 0 : o.H * o.s;
+    };
+    const h1 = fo.querySelector<HTMLElement>('h1.fo-tit');
+    if (h1) acertaTitulo(h1, M.k, arruma, () => jeito); else arruma();
     // o desenho usa as linhas que sobraram no pé; a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s; let apoios: Apoio[] = [];
     if (!pe && !corta && f.tipo === 'svg' && !fe.classList.contains('fo-topo0') && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce

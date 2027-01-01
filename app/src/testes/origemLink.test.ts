@@ -50,6 +50,16 @@ describe('origem do link da questão', () => {
     expect(noAr.map((q) => q.id).sort()).toEqual([...lista].sort());
   });
   // dono, 27/11/2026: só o crédito básico da banca; quem publicou a cópia fica no registro (`nome`), nunca no rótulo do aluno
+  it('questão repetida: entre as que têm resolução, a que aparece é a do caderno oficial (P113600a, de um blog, escondia a da prova; 01/01/2027)', async () => {
+    const { readFileSync, readdirSync, existsSync } = await import('node:fs'), { join } = await import('node:path');
+    const dest = join(__dirname, '..', '..', 'public', 'conteudo'), erradas: string[] = [];
+    for (const m of readdirSync(dest).filter((x) => existsSync(join(dest, x, 'banco.json')))) {
+      const banco = JSON.parse(readFileSync(join(dest, m, 'banco.json'), 'utf8')) as { id: string; rep?: string; cr?: number; prova?: string; provaOficial?: string }[];
+      const por = new Map(banco.map((q) => [q.id, q])), oficial = (q: { prova?: string; provaOficial?: string }) => !!(q.prova || q.provaOficial);
+      for (const q of banco) { const d = q.rep && por.get(q.rep); if (d && q.cr && d.cr && oficial(q) && !oficial(d)) erradas.push(`${m}/${q.id} -> ${d.id}`); }
+    }
+    expect(erradas).toEqual([]);
+  });
   it('guarda o nome do cursinho e do site de terceiros só no registro, sem mostrar no rótulo', () => {
     expect(origemDoLink('https://cdn.blog.estrategiavestibulares.com.br/x/prova.pdf')).toEqual({ tipo: 'cursinho', nome: 'Estratégia', rotulo: 'PDF de resolução publicada, com a prova' });
     expect(origemDoLink('https://arquivos.qconcursos.com/prova/arquivo_prova/1/p.pdf')).toEqual({ tipo: 'terceiros', nome: 'Qconcursos', rotulo: 'Cópia da prova em site de terceiros' });
