@@ -18,7 +18,7 @@ import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, adiantaPrintMedido, m
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { feita } from '../logica/respostas';
-import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, focoNaAlternativa, letraDaTecla } from '../logica/teclas';
 import { casasDoBanco, gravaTentativas, tentativasDoSimulado, type Irmas } from '../logica/tentativasSimulado';
 import { useIrmas } from '../dados/irmas';
 import { defineTelaCheia } from '../ui/telaCheia';
@@ -427,7 +427,7 @@ export function SimuladoExec() {
       if (pausado) { if (ev.key.toUpperCase() === 'P') pausa(false); return; }
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const k = ev.key.toUpperCase(), l = letraDaTecla(ev.key);
-      if (l && !revelado && (!q || q.alts[l] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else escolhe(l); }
+      if (l && !revelado && (!q || q.alts[l] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else { escolhe(l); focoNaAlternativa(l, ev.target); } }
       else if (ev.key === 'ArrowRight') vai(sim.i + 1);
       else if (ev.key === 'ArrowLeft') vai(sim.i - 1);
       else if (ev.key === 'Enter' && direta) {

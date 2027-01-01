@@ -8,7 +8,7 @@ import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
-import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, letraDaTecla } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoNaAlternativa, letraDaTecla } from '../logica/teclas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -224,11 +224,8 @@ export function QuestaoTela() {
         e.preventDefault();
         const voltou = dupla && aba !== 'res'; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
         if (voltou) setAba('res');
-        requestAnimationFrame(() => {
-          const alt = document.querySelectorAll<HTMLElement>('.q-resp.no-painel [role="radio"]')['ABCDE'.indexOf(l)];
-          alt?.scrollIntoView({ block: 'nearest' });
-          if (voltou) alt?.focus({ preventScroll: true });
-        });
+        requestAnimationFrame(() => document.querySelectorAll<HTMLElement>('.q-resp.no-painel [role="radio"]')['ABCDE'.indexOf(l)]?.scrollIntoView({ block: 'nearest' }));
+        if (voltou || !e.shiftKey) focoNaAlternativa(l, alvo, voltou);
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
       } else if (e.key === 'Enter') {
