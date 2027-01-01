@@ -17,21 +17,23 @@ Recomendo juntar por cima de `titulo-caderno-3`: os dois mexem na folha da esque
 - **Uma linha por linha.** Texto, passo, conta e tabela ocupam linhas inteiras; a fração ocupa duas, com o traço em cima da pauta.
 - **Exemplo.** Uma linha vazia depois do título, do enunciado e de cada passo; o motivo na altura da conta; igual embaixo de igual só dentro do passo, a no máximo 48 px da margem.
 - **Caixas.** A cor deixa a pauta aparecer, e a borda fica sempre a 10 px da tinta, em cima e embaixo.
-- **Desenho.** Cresce até 40% com o que sobra; a letra de dentro não muda de tamanho.
+- **Desenho.** Cresce até 40% com o que sobra; a letra de dentro fica quase igual (até 1 px em 1280).
 - **Folha cheia** (quase sempre na janela de notebook): apertar tudo na pauta ficou pior de ler que hoje (primeira volta do revisor). Então o exemplo vira um cartão colado por cima da pauta, com linhas próprias e o mesmo espaço depois do enunciado e entre todos os passos, o maior que couber; a tabela da regra, a mesma coisa. Se ainda faltar, o subtítulo entra na linha do texto e, em último caso, a resposta grande diminui, como já acontece hoje. É diferente da ordem de aperto da tarefa, e por isso.
 - **Não muda:** o tamanho das letras da folha, os textos, a ordem, as cores. Só na janela de notebook, os nomes de dentro do desenho acompanham o tamanho dele, como já era (em 20 páginas sobem mais de 2 px).
 
 ## Medido nas 283 páginas
 | | 1440 x 900 | 1366 x 657 | 1280 x 720 |
 |---|---|---|---|
-| Textos que assentam na linha (fora os cartões, que têm linhas próprias) | 5948 de 5950 | 4298 de 4299 | 5570 de 5576 |
+| Textos que assentam na linha (fora os cartões, que têm linhas próprias) | 5948 de 5950 | 4190 de 4191 | 5527 de 5533 |
 | Caixas com a borda entre 10 e 14 px da tinta (909) | todas | todas | todas |
-| Letra, ou traço de raiz, que encosta na linha de cima | 0 | 0 | 0 |
+| Letra, traço de raiz ou risco verde que encosta na linha vizinha | 0 | 0 | 0 |
 | Folha que passa do pé | 0 | 0 | 0 |
 | Linhas vazias no pé, esquerda e direita | 3,6 e 3,4 | 0,4 e 0,4 | 1,0 e 1,6 |
-| Desenhos que cresceram · diminuíram | 259 · 0 | 181 · 5 (até 9%) | 253 · 2 (até 6%) |
+| Desenhos que cresceram · diminuíram | 256 · 0 | 185 · 2 (7%) | 249 · 2 (até 6%) |
 
-Os que diminuíram: M11.1-2, M10.5-3, G30-2, M01.4-3, M02.4-1 (1366); G12-3, M09.5-2 (1280). A linha da tabela deles passou a caber inteira na pauta.
+Os que diminuíram: G30-2 e M01.4-3 (1366); G12-3 e M09.5-2 (1280). G06-3 e M06.4-1 ficam mais baixos e mais largos em 1366: o desenho, no total, não diminui.
+
+Como cada folha da direita ficou na janela de notebook (1366), das 283: 143 na pauta; 113 com o exemplo em cartão, sem mais nada; 27 também com o subtítulo dentro da linha do texto. Dessas, 10 com a resposta grande menor (G01-1, G07-1, G08-2, G09-2, G27-3, G28-2, G31-1, M04.1-2, M05.2-1, M06.4-1). Hoje são 9. Em 1440 e 1280, nenhuma diminui a resposta.
 
 Conferidor do livro, 7 janelas: 1981 telas, nenhum defeito.
 
