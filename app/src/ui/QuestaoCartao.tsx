@@ -4,7 +4,7 @@ import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque, perguntaNoFim } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, perguntaNoFim, semMarcas } from '../logica/transcricao';
 import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
@@ -121,7 +121,7 @@ function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (últim
 /** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
 export function PerguntaNoPainel({ q }: { q: Questao }) {
   const t = perguntaNoFim(q.transcricao);
-  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
+  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '') + (negritoNoMeio([t]) ? ' com-negrito' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
@@ -588,7 +588,7 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
 }) {
   const letras = LETRAS.filter((l) => q.alts[l] !== undefined || !Object.keys(q.alts).length);
   return (
-    <div className={'alts' + (mostrarTexto ? ' com-texto' : '')} role="radiogroup" aria-label="Alternativas">
+    <div className={'alts' + (mostrarTexto ? ' com-texto' : '') + (mostrarTexto && negritoNoMeio(Object.values(q.alts)) ? ' com-negrito' : '')} role="radiogroup" aria-label="Alternativas">
       {letras.map((l) => {
         const cls = ['alt'];
         if (escolhida === l) cls.push('sel');
@@ -598,7 +598,7 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
         return (
           <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado || l === jaFoi}
             onClick={() => aoEscolher(l)} onContextMenu={(e) => { e.preventDefault(); aoRiscar(l); }}
-            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${l === jaFoi ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
+            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + semMarcas(q.alts[l]!) : ''}${l === jaFoi ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
             <span className="alt-l">{l}</span>
             {mostrarTexto && q.alts[l] && <span className="alt-t"><TextoBanca t={q.alts[l]!} /></span>}
             {l === jaFoi && <i className="sc-risco" aria-hidden="true" />}

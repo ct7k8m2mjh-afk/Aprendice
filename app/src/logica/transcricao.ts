@@ -104,3 +104,16 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   const curto = t.length < 75 && /^(?:assinale|marque|indique|escolha|mark|choose|select)\b/i.test(t);
   return curto && /(?:\?|:)\s*$|\b(?:which|what|qual|quais)\b/i.test(antes[antes.length - 1] || '') ? null : u.t;
 }
+
+/** Há negrito no meio do texto, e não só texto todo em negrito: a tela tira o peso do resto para a palavra destacada pela
+ *  prova aparecer ("a palavra destacada é", P784699b; 01/01/2027). */
+export function negritoNoMeio(textos: string[]): boolean {
+  // dentro de "**" = pedaços de ordem ímpar
+  const tem = (dentro: number) => textos.some((t) => t.split('**').some((p, i) => i % 2 === dentro && /[\p{L}\p{N}]/u.test(p)));
+  return tem(1) && tem(0);
+}
+
+/** O texto sem as marcas de negrito, itálico e sublinhado (para o leitor de tela). Linha de lacuna ("_____") fica. */
+export function semMarcas(t: string): string {
+  return t.replace(/\*\*|~~|(?<!_)__(?=[^_\s])|(?<=[^_\s])__(?!_)/g, '');
+}
