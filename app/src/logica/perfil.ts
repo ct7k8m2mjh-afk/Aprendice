@@ -1,19 +1,35 @@
 import type { Conta } from '../estado/sessao';
+import type { Perfil } from '../estado/tipos';
 
 /**
  * Regras do painel "Meu perfil" (ui/MenuPerfil.tsx), separadas da tela para serem testadas
  * (testes/perfilPainel.test.ts). Nada aqui grava dados.
  */
 
-/** Questões por dia que o aluno prometeu: a meta semanal do cadastro (perfil.meta, trocável no painel do perfil, no topo) dividida pelos
- *  7 dias da semana, como o próprio cadastro diz ("70: 10 por dia"). Dono, 03/12/2026. A Revisão do Início usa este ritmo. */
-export function metaDoDia(metaSemanal: number | undefined): number { return Math.max(1, Math.round((metaSemanal || 150) / 7)); }
+export const SEMANA_TODA: readonly number[] = [0, 1, 2, 3, 4, 5, 6];
+/** Dias em que o aluno estuda (0 = segunda ... 6 = domingo), escolhidos no cadastro e no painel do perfil. Sem a escolha, a semana inteira. */
+export function diasDeEstudo(p: Pick<Perfil, 'dias'> | null | undefined): readonly number[] {
+  const d = p?.dias?.d, l = Array.isArray(d) ? SEMANA_TODA.filter((x) => d.includes(x)) : [];
+  return l.length ? l : SEMANA_TODA;
+}
+/** O dia da semana de um momento, com segunda = 0. */
+export function diaDaSemana(agora: number): number { return (new Date(agora).getDay() + 6) % 7; }
 
-/** Frase do ritmo, abaixo das opções de meta. "Cerca de" só quando a divisão por 7 não é exata. */
-export function textoRitmo(meta: number | undefined): string {
-  const m = meta || 150;
-  const d = metaDoDia(m);
-  return `${m % 7 === 0 ? `${d} por dia` : `Cerca de ${d} por dia`}, o ritmo da Revisão do Início. Vale toda questão respondida.`;
+/** Questões por dia que o aluno prometeu: a meta da semana dividida pelos dias em que ele estuda, arredondada para cima (dono, 03/12/2026).
+ *  É o número do cadastro ("70: 10 por dia"), do painel do perfil e da Revisão do Início. */
+export function metaDoDia(metaSemanal: number | undefined, quantosDias = 7): number { return Math.max(1, Math.ceil((metaSemanal || 150) / quantosDias)); }
+/** A meta de hoje: 0 quando hoje não é dia de estudo. */
+export function metaDeHoje(p: Pick<Perfil, 'meta' | 'dias'> | null | undefined, agora: number): number {
+  const dias = diasDeEstudo(p);
+  return dias.includes(diaDaSemana(agora)) ? metaDoDia(p?.meta, dias.length) : 0;
+}
+/** "30 por dia", com "cerca de" só quando a divisão não é exata. */
+export function porDia(meta: number, quantosDias: number): string { return `${meta % quantosDias === 0 ? '' : 'cerca de '}${metaDoDia(meta, quantosDias)} por dia`; }
+
+/** Frase do ritmo, abaixo das opções de meta. */
+export function textoRitmo(meta: number | undefined, quantosDias = 7): string {
+  const t = porDia(meta || 150, quantosDias) + (quantosDias < 7 ? ' de estudo' : '');
+  return `${t.charAt(0).toUpperCase()}${t.slice(1)}, o ritmo da Revisão do Início. Vale toda questão respondida.`;
 }
 
 /** Nome digitado: sem espaços nas pontas e sem espaços repetidos. */

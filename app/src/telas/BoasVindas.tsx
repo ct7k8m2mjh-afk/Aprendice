@@ -6,7 +6,8 @@ import { atualiza, pegaEstado } from '../estado/loja';
 import { abreContaNova, voltaAConta } from '../estado/conta';
 import { sair, useConta } from '../estado/sessao';
 import { EscolhaProvas } from './EscolhaProvas';
-import { metaDoDia } from '../logica/perfil';
+import { porDia, SEMANA_TODA } from '../logica/perfil';
+import { DiasEstudo } from '../ui/DiasEstudo';
 import { MATERIAS_PRINCIPAIS } from '../dados/materias';
 import { IluMateria, temIlu } from '../ui/IconeMateria';
 import { Login } from './Login';
@@ -28,6 +29,7 @@ export function BoasVindas() {
   const [email, setEmail] = useState(conta.email || '');
   const [provas, setProvas] = useState<string[]>(['enem']);
   const [meta, setMeta] = useState(150);
+  const [dias, setDias] = useState<number[]>([...SEMANA_TODA]);
 
   // cada etapa abre no topo (revisão de 19/11/2026, casca 9)
   useEffect(() => { window.scrollTo(0, 0); }, [passo]);
@@ -39,7 +41,7 @@ export function BoasVindas() {
   }, [conta.fase]);
   const conclui = () => {
     // conta nova começa do zero; progresso solto de quem saiu antes volta para a conta dele (estado/conta.ts)
-    atualiza((e) => ({ ...abreContaNova(e), perfil: { nome: nome.trim() || 'Estudante', email: email.trim(), provasAlvo: provas, meta, criadoEm: Date.now() } }));
+    atualiza((e) => ({ ...abreContaNova(e), perfil: { nome: nome.trim() || 'Estudante', email: email.trim(), provasAlvo: provas, meta, dias: { d: dias, em: Date.now() }, criadoEm: Date.now() } }));
     nav('/', { replace: true });
   };
 
@@ -84,13 +86,17 @@ export function BoasVindas() {
         {passo === 2 && (
           <div className="bv-corpo">
             <h1>Qual é o seu ritmo?</h1>
-            <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece no seu perfil, no alto da tela, onde a meta também pode ser alterada.</p>
+            <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece no seu perfil, no alto da tela, onde a meta e os dias também podem ser alterados.</p>
             <div className="bv-metas" role="radiogroup" aria-label="Meta semanal">
               {([[70, 'Leve'], [150, 'Firme'], [300, 'Intenso']] as const).map(([n, t]) => (
                 <button key={n} role="radio" aria-checked={meta === n} className={'bv-meta' + (meta === n ? ' sel' : '')} onClick={() => setMeta(n as number)}>
-                  <b className="num">{n}</b><span>{t}</span><small>{n % 7 === 0 ? '' : 'cerca de '}{metaDoDia(n)} por dia</small>
+                  <b className="num">{n}</b><span>{t}</span><small>{porDia(n, dias.length)}</small>
                 </button>
               ))}
+            </div>
+            <div className="bv-dias">
+              <h2 id="bv-dias-t">Em quais dias você estuda?</h2>
+              <DiasEstudo dias={dias} aoMudar={setDias} rotulo="bv-dias-t" />
             </div>
             <div className="bv-acoes">
               <button className="btn fantasma" onClick={() => setPasso(1)}><Icone nome="esquerda" /> Voltar</button>

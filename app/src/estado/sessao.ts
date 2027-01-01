@@ -17,7 +17,7 @@ import { useSyncExternalStore } from 'react';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { nuvem } from '../nuvem/cliente';
 import { inscreve, limpaAparelho, pegaEstado, salvaAgora, substituiSemMarcar } from './loja';
-import { estadoDaNuvem, mesclaEstados, paraNuvem } from './mescla';
+import { comDias, diasDaNuvem, estadoDaNuvem, mesclaEstados, paraNuvem } from './mescla';
 import { chaveConta, dasOutrasContas, voltaAConta } from './conta';
 import { defineAdmin } from '../dados/modoAdmin';
 import { esqueceVisita } from '../logica/historico';
@@ -211,6 +211,8 @@ export async function entraNaConta(user: Pick<User, 'id' | 'email'>): Promise<vo
       const doAparelho = local.perfil || voltaAConta(local, email)?.perfil || null;
       if (doAparelho) { perfil = { ...doAparelho, email }; sobePerfil = true; }
     }
+    // os dias de estudo não têm coluna no perfil da nuvem: vale a escolha mais nova entre o progresso da conta, a cópia pendente e o aparelho
+    for (const d of [diasDaNuvem(rg.data?.dados), diasDaNuvem(pend), herdaLocal ? local.perfil?.dias : null]) perfil = comDias(perfil, d);
     const salvos = { ...(junto.perfisSalvos || {}) };
     delete salvos[chaveConta(email)];
     substituiSemMarcar({ ...junto, perfil, conta: uid, perfisSalvos: salvos, perfilSalvo: null });

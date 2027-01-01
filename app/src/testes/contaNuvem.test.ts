@@ -129,6 +129,36 @@ describe('entrar, enviar e sair (estado/sessao.ts, sem rede)', () => {
     expect(ehAdmin()).toBe(false);
   });
 
+  // proposta `meta-dias-de-estudo`: a tabela do perfil não tem coluna para os dias; eles vão junto do progresso, com a hora da escolha
+  it('dias de estudo: acompanham a conta, vale a escolha mais nova e não passam para outra pessoa', async () => {
+    const banco = { perfis: [linhaPerfil({ completo: true, nome: 'Lia', meta: 100 })], progresso: [{ user_id: UID, dados: {} as Linha, rev: 0 }] };
+    defineClienteNuvem(clienteFalso(banco) as never);
+    await entraNaConta({ id: UID, email: 'lia@x.com' });
+    expect(pegaEstado().perfil!.dias).toBeUndefined();          // conta de antes: continua sem o campo, 7 dias
+    expect(banco.progresso[0].dados.diasEstudo).toBeUndefined();
+    atualiza((e) => ({ ...e, perfil: { ...e.perfil!, dias: { d: [0, 2, 4], em: 50 } } }));
+    expect(await enviaAgora()).toBe(true);
+    expect(banco.progresso[0].dados.diasEstudo).toEqual({ d: [0, 2, 4], em: 50 });
+    // outro aparelho troca os dias; este responde uma questão e não desfaz a troca
+    banco.progresso[0] = { user_id: UID, dados: { ...banco.progresso[0].dados, diasEstudo: { d: [5, 6], em: 90 } }, rev: 9 };
+    substituiSemMarcar(comQ({ ...pegaEstado(), mexidoEm: Date.now() }, 'bio', 'P5', [8]));
+    expect(await enviaAgora()).toBe(true);
+    expect(banco.progresso[0].dados.diasEstudo).toEqual({ d: [5, 6], em: 90 });
+    expect(pegaEstado().perfil).toMatchObject({ nome: 'Lia', meta: 100, dias: { d: [5, 6], em: 90 } });
+    // sair e entrar de novo: os dias voltam da conta
+    await sair();
+    expect(pegaEstado().perfil).toBeNull();
+    await entraNaConta({ id: UID, email: 'lia@x.com' });
+    expect(pegaEstado().perfil!.dias).toEqual({ d: [5, 6], em: 90 });
+    // outra pessoa no mesmo aparelho não herda os dias
+    const OUTRA = '22222222-2222-2222-2222-222222222222';
+    banco.perfis.push({ ...linhaPerfil({ completo: true, nome: 'Rui' }), id: OUTRA }); banco.progresso.push({ user_id: OUTRA, dados: {}, rev: 0 });
+    await sair();
+    await entraNaConta({ id: OUTRA, email: 'rui@x.com' });
+    expect(pegaEstado().perfil).toMatchObject({ nome: 'Rui' });
+    expect(pegaEstado().perfil!.dias).toBeUndefined();
+  });
+
   it('outro aparelho gravou antes (rev mudou): baixa, junta e envia de novo, sem perder nenhum lado', async () => {
     const banco = { perfis: [linhaPerfil({ completo: true, nome: 'Bia' })], progresso: [{ user_id: UID, dados: {}, rev: 0 }] };
     defineClienteNuvem(clienteFalso(banco) as never);

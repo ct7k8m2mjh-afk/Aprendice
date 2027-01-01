@@ -30,6 +30,8 @@ export interface RevisaoDoDia {
   n: number;
   /** para onde o botão leva */
   destino: string;
+  /** hoje não é dia de estudo e há revisões na fila: nenhuma prometida */
+  livre?: boolean;
 }
 
 interface Item {
@@ -319,7 +321,7 @@ export function PlanoEstudos({ e, todas, conteudos, revisao }: {
                         <p className="pz-info">
                           {t.nq > 0
                             ? <><span className="pz-chip"><IcQuestoes />{t.nq} {t.nq === 1 ? 'questão' : 'questões'}</span><span className="pz-chip"><IcTempo />{t.min} min</span></>
-                            : <span className="pz-chip"><IcQuestoes />{t.casa ? 'revisões em dia' : 'sem questões no ar'}</span>}
+                            : <span className="pz-chip"><IcQuestoes />{t.casa ? (revisao.livre ? 'dia livre' : 'revisões em dia') : 'sem questões no ar'}</span>}
                         </p>
                         <div className="bp-bts">
                           <button type="button" className={'pz-tecla ' + (t.casa ? '' : 'pz-tecla-mat ') + 'pz-tecla-g'} disabled={ok} onClick={() => { if (t.refaz) esqueceRespostas(t.refaz); vai(t.destino); }}>{t.acao}</button>

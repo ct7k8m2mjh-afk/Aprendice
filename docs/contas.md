@@ -41,7 +41,8 @@ O site tem login real (e-mail e senha) e o progresso de cada aluno fica salvo na
 
 ## Banco (registro em `supabase/migrations/`)
 - `perfis` (id = id da conta, nome, provas_alvo, datas_prova, meta, completo, papel `aluno`|`admin`, criado_em).
-- `progresso` (user_id, dados jsonb, rev, atualizado_em).
+- `progresso` (user_id, dados jsonb, rev, atualizado_em). Em `dados` vão também os dias de estudo do perfil (`diasEstudo`, com a hora da
+  escolha), porque `perfis` não tem coluna para eles; entre dois aparelhos, vale a escolha mais nova.
 - RLS ligada nas duas: cada conta lê e altera **só a própria linha**. Ninguém insere nem apaga pelo site: as linhas
   nascem no cadastro (gatilho `privado.nova_conta`).
 - **Papel**: o site não tem permissão de alterar a coluna `papel` (privilégio por coluna) e um gatilho recusa qualquer

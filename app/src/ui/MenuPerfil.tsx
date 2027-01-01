@@ -5,7 +5,8 @@ import { baixaProgresso } from '../estado/copia';
 import { atualiza, useEstado } from '../estado/loja';
 import { pegaConta, sair, useConta, type Sincronia } from '../estado/sessao';
 import { semana } from '../logica/estatisticas';
-import { andamentoMeta, estadoDaConta, limpaNome, pedeConfirmacaoAoSair, textoRitmo } from '../logica/perfil';
+import { andamentoMeta, diasDeEstudo, estadoDaConta, limpaNome, pedeConfirmacaoAoSair, textoRitmo } from '../logica/perfil';
+import { DiasEstudo } from './DiasEstudo';
 import { Icone } from './Icone';
 
 /**
@@ -14,7 +15,7 @@ import { Icone } from './Icone';
  * O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, ligado ao nome por uma ponta. De cima para baixo:
  * - o nome e o e-mail, em leitura; o lápis abre a edição do nome (Salvar ou Enter grava; Cancelar ou Esc desfaz);
  * - onde o progresso fica guardado (neste navegador, com "Baixar uma cópia", ou na conta, com o estado do envio);
- * - a meta de questões por semana: quantas desde segunda, a barra, as opções (gravam no clique) e o ritmo por dia;
+ * - a meta de questões por semana: quantas desde segunda, a barra, as opções e os dias de estudo (gravam no clique) e o ritmo por dia;
  * - Configurações e Sair da conta (na conta, pede confirmação se ainda há progresso que não subiu).
  * O e-mail não se edita aqui: no modo local ele é a chave da conta guardada no aparelho (estado/conta.ts).
  * Fecha com Esc, clique fora, foco saindo, troca de tela e novo clique no nome. Fechar nunca grava; um nome em edição
@@ -122,7 +123,7 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
   const est = estadoDaConta(conta, online, demorado);
   const nome = limpaNome(p.nome || '') || 'Estudante';
   const email = conta.fase === 'local' ? p.email : conta.email || p.email;
-  const meta = p.meta || 150;
+  const meta = p.meta || 150, dias = diasDeEstudo(p);
   const and = andamentoMeta(semana(e).semana, meta, new Date().getDay() === 1);
 
   const editando = rascunho !== null;
@@ -188,6 +189,11 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
     atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, meta: n } } : x));
     avisaMeta();
     setViva(`Meta salva: ${n} questões por semana`);
+  };
+  const mudaDias = (d: number[]) => {
+    atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, dias: { d, em: Date.now() } } } : x));
+    avisaMeta();
+    setViva(`Dias salvos. ${textoRitmo(meta, d.length)}`);
   };
   const teclaMeta = (ev: KeyboardEventReact<HTMLDivElement>) => {
     const i = Math.max(0, METAS.indexOf(meta));
@@ -283,7 +289,9 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
                 aria-label={`${n} questões por semana`} tabIndex={meta === n || (!METAS.includes(meta) && i === 0) ? 0 : -1} onClick={() => mudaMeta(n)}>{n}</button>
             ))}
           </div>
-          <p id="mpf-meta-ritmo" className="mpf-ritmo">{textoRitmo(meta)}</p>
+          <span id="mpf-dias-tit" className="mpf-rot mpf-dias-rot">Dias de estudo</span>
+          <DiasEstudo dias={dias} aoMudar={mudaDias} rotulo="mpf-dias-tit" />
+          <p id="mpf-meta-ritmo" className="mpf-ritmo">{textoRitmo(meta, dias.length)}</p>
         </section>
 
         <section className="mpf-acoes">
