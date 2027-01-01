@@ -40,5 +40,6 @@ P
 cd "$C/app"
 npx vite-node scripts/confere_flash.ts "$C/tudo.json" "$RAIZ/fabrica_saida/conteudo/flash-perguntas/ids-trocados.json" > "$C/confere.json" 2> "$C/avisos.txt" || true
 python3 -c "import json;d=json.load(open('$C/confere.json'));print('confere_flash, problemas:', sum(map(len,d.values())));[print(' ',x) for v in d.values() for x in v]"
-npx vitest run src/testes/flash 2>&1 | tail -${LINHAS:-60}
+# os de conteúdo, treino e grafia também contam cartões e medem o corretor com o vocabulário de todos (01/01/2027)
+npx vitest run src/testes/flash src/testes/conteudo src/testes/treinoGeral src/testes/grafia 2>&1 | tail -${LINHAS:-60}
 python3 "$RAIZ/ferramentas/fabrica/flash_lacunas.py" "$C/lacunas" > "$C/lacunas-depois.txt"; grep conteúdos "$C/lacunas-depois.txt"
