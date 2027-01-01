@@ -1,5 +1,7 @@
 # Marca do Aprendice
 
+> **Aviso de 31/12/2026.** Registro de 02/11/2026. Não é estado de hoje. O logo, o ícone e as cores oficiais saem de `docs/identidade-visual/` (dono, 13/12/2026).
+
 Logotipo e animação de abertura usados no protótipo, separados do app para servir de referência.
 
 **Fonte de verdade no código:** `app-atual/design/marca/logo.json`:

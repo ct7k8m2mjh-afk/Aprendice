@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { estadoVazio } from '../estado/tipos';
 import { pegaEstado, substituiSemMarcar } from '../estado/loja';
-import { salvaDataProva } from '../ui/DataProvaNoLugar';
+import { salvaDataProva } from '../estado/dataProva';
 
 describe('salvaDataProva', () => {
   beforeEach(() => {

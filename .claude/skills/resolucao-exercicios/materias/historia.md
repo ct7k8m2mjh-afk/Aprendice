@@ -125,7 +125,7 @@ Regras de redação específicas de História:
 - **Termos de época vão para `simbolos`**: Corte, província, coronel, plebeu, vassalo, AI-5, encomienda, criollo, liberto. Explique o sentido que a palavra tinha na época.
 - **Vocabulário atual e respeitoso**: "escravizado" para a pessoa, "escravidão" para a instituição; mantenha a grafia e o termo da fonte quando citá-la.
 - **Sem juízo moral no lugar de argumento.** "A ditadura foi ruim" não elimina alternativa; "a fonte descreve medo no enterro, e não festa oficial" elimina.
-- `alerta`: use quando a banca erra uma data, quando o texto-base tem imprecisão factual ou quando duas alternativas são defensáveis (houve casos assim nos vídeos, como a letra D "forte" na questão do papel social da mulher no Segundo Reinado).
+- `alerta`: use quando a banca erra uma data, quando o texto-base tem imprecisão factual ou quando duas alternativas são defensáveis (houve casos assim nos vídeos, como a letra D "forte" na questão do papel social da mulher no Segundo Reinado). O aluno não vê este campo: o que ele precisa saber vai no passo em que a dúvida aparece.
 
 ## Roteiros por tipo de questão
 

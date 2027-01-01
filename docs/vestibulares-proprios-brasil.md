@@ -1,5 +1,7 @@
 # Vestibulares próprios do Brasil: ranking por procura
 
+> **Aviso de 31/12/2026.** Registro de 05/11/2026. Não é estado de hoje. Este arquivo não é o catálogo do site: o catálogo que o site usa é `app/conteudo-fonte/catalogo-vestibulares.json`.
+
 **Para a IA que vai usar este arquivo:** é o catálogo de "provas que o usuário pode fazer" no Aprendice.
 
 **O que entra:** instituições com prova própria ou seriada. Quem entra só por ENEM/Sisu fica de fora.

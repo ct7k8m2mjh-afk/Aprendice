@@ -2,7 +2,7 @@
 
 Onde houver diferença, vale o `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md` (22/12/2026).
 
-## O que o Vitor pediu (palavras dele)
+## O que o dono pediu (palavras dele)
 - "Coisas que realmente são úteis para mim. Por exemplo, questões discursivas, só que mais curtas… que eu possa responder com uma frase ou poucas coisas." (01/11; a parte "com uma frase" foi substituída em 16/12/2026: a resposta é de uma palavra ou palavra composta, regra 4.)
 - "Flashcard também são cartões rápidos, então a pergunta não pode ser grande demais."
 - O que ele rejeitou: "Em que prova eu preciso saber que a alternativa que vai além do contexto do que o texto sustenta é extrapolação?" → NADA de metalinguagem que a prova não pede (extrapolação, dêitico, rima rica, paráfrase, inferência…).
@@ -21,7 +21,7 @@ Onde houver diferença, vale o `fabrica_saida/conteudo/flash-perguntas/CRITERIO.
 8. Linguagem direta, português do Brasil, sem jargão desnecessário.
 
 ## Regras de conteúdo
-- Prioridade pelo que as provas cobram (mapa_discursivas.md + raio-x: Santa Casa 2ª fase Bio 8 / Quí 4 / Port 4; Einstein Prova II; Fuvest/Unesp 2ª fase).
+- Prioridade pelo que as provas cobram: a frequência real de cada conteúdo no banco de provas. As listas abaixo são o ponto de partida; onde a contagem do banco disser outra coisa, vale a contagem.
   - Bio: genética nº 1; depois fisiologia humana, citologia, botânica, ecologia, evolução, imunologia/microbiologia.
   - Quí: pH/ionização e gases todo ano; físico-química, soluções, orgânica (funções, isomeria, polímeros, reações), eletroquímica, termoquímica.
   - Mat: geometria, porcentagem/proporção, funções, probabilidade/contagem, PA/PG, log/exponencial. Cartão de Mat = o nome do conceito, da fórmula, da lei ou da propriedade (ex.: "Qual fórmula é usada para descobrir o lado de um triângulo retângulo?" → Pitágoras); nada de conta, problema ou raciocínio para resolver, nem fração ou expressão como resposta (dono, 17/12/2026).

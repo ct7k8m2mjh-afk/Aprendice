@@ -52,6 +52,14 @@ São mais de 1.600 testes (contagem de 21/12/2026). Eles conferem, entre outras 
 - níveis de dificuldade e feedback por nível;
 - migração do progresso.
 
+Antes de entregar ou publicar, rode a conferência por programa, da raiz do repositório (a pasta acima de `app/`). Ela não substitui ver as telas (`CLAUDE.md`, princípio 9):
+
+```bash
+ferramentas/coordenacao/confere.sh
+```
+
+Ele converte o conteúdo (só se a fonte mudou), confere os tipos, roda todos os testes e monta o site. No fim aparece "CONFERE: OK", ou "CONFERE: FALHOU" com a etapa e onde ler os erros.
+
 ```bash
 node scripts/fluxo.cjs
 ```

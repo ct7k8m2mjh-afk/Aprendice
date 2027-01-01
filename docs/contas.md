@@ -1,5 +1,7 @@
 # Contas de verdade (decisão do dono, 20/11/2026)
 
+> **Aviso de 31/12/2026.** No ar, o login é o de demonstração; as contas de verdade só ligam com ordem do dono. A decisão dele, de 21/11/2026, e como ligar estão no fim deste arquivo, em "Interruptor das contas de verdade".
+
 O site tem login real (e-mail e senha) e o progresso de cada aluno fica salvo na nuvem, no serviço de contas
 **Supabase**, projeto `aprendice`, servidor em São Paulo (`sa-east-1`), plano grátis.
 

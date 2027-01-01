@@ -159,7 +159,7 @@ export function RevisaoSlides() {
           aoIr={(i) => { muda((a) => ({ ...a, i })); window.scrollTo({ top: 0 }); }}
           aoLembrar={(k, v) => muda((a) => ({ ...a, lembrou: { ...a.lembrou, [k]: v } }))} aoFim={avanca} />
       ) : (
-        <FaseLembrar sub={sub} and={and} fixe={ciclo.fixe} aoLembrar={(k, v) => muda((a) => ({ ...a, lembrou: { ...a.lembrou, [k]: v } }))} aoFim={avanca} />
+        <FaseLembrar tema={tema} sub={sub} and={and} fixe={ciclo.fixe} aoLembrar={(k, v) => muda((a) => ({ ...a, lembrou: { ...a.lembrou, [k]: v } }))} aoFim={avanca} />
       )}
     </div>
   );
@@ -377,8 +377,8 @@ function FaseVer({ m, tema, sub, and, ciclo, porId, aoIr, aoLembrar, aoFim }: {
 
 /* ================================================================= tempo 3: lembrar sem olhar */
 
-function FaseLembrar({ sub, and, fixe, aoLembrar, aoFim }: {
-  sub: string; and: AndamentoRevisao; fixe: ReturnType<typeof slidesDoCiclo>['fixe']; aoLembrar: (k: string, v: Lembrou) => void; aoFim: () => void;
+function FaseLembrar({ tema, sub, and, fixe, aoLembrar, aoFim }: {
+  tema: TemaRevisao; sub: string; and: AndamentoRevisao; fixe: ReturnType<typeof slidesDoCiclo>['fixe']; aoLembrar: (k: string, v: Lembrou) => void; aoFim: () => void;
 }) {
   const linhas = linhasFixe(fixe?.s);
   const chave = (j: number) => `${sub}#${fixe?.k}:${j}`;
@@ -393,7 +393,7 @@ function FaseLembrar({ sub, and, fixe, aoLembrar, aoFim }: {
         {linhas.map((l, j) => (
           <li key={j} hidden={primeira >= 0 && j > primeira ? true : undefined}>
             <span className="rv-lac-n num" aria-hidden>{j + 1}</span>
-            <Lacuna frase={l} id={`rv-lac-${j}`} valor={and.lembrou[chave(j)]} foco={j === primeira && j > 0} aoResponder={(v) => aoLembrar(chave(j), v)} />
+            <Lacuna tema={tema} frase={l} id={`rv-lac-${j}`} valor={and.lembrou[chave(j)]} foco={j === primeira && j > 0} aoResponder={(v) => aoLembrar(chave(j), v)} />
           </li>
         ))}
       </ol>

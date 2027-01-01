@@ -31,7 +31,7 @@ const TELAS = [
   ['simulados-conteudo', '#/simulados?aba=conteudo'],
   ['simulado-prova', '#/simulados/prova/enem-2025'],
   ['revisao', '#/revisao'],
-  ['revisao-questoes', '#/revisao?aba=questoes'],
+  ['revisar-erros', '#/inicio/revisar?seguir='],
   ['provas', '#/provas'],
   ['prova-detalhe', '#/provas/fuvest'],
   ['materia-fisica', '#/m/fis'],

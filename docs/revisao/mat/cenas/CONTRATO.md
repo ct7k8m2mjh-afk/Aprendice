@@ -1,5 +1,7 @@
 # Matemática que acontece: contrato final (vale no lugar do PLANO.md onde os dois discordam)
 
+> **Registro; a regra de hoje está em `docs/revisao/FORMATO-LICAO.md`.** Das três primeiras cenas: cubo, gráfico e cone.
+
 Pedido do dono (29/12/2026, palavras dele): "Eu quero que você ensine matemática na pratica de forma visual para o usuario… Cubo que se abre / Grafico que se desenha e mostra como é formado / Figura que gira e etc... conforme os movimento de cada informação vai acontecendo a explicação vai aparecendo juntamente na sequencia e tempo correto, sem erros, sem falha."
 Ele decide pela imagem em 5 segundos, odeia lentidão ("a animacao esta muito lenta"), texto comprido e informação inútil. Só computador (1280 e 1440, e janelas de notebook 1366x768, 1366x657, 1280x720, 1440x789), claro e escuro.
 

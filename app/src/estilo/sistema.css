@@ -221,9 +221,9 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-bolhas .alt.sel { border-color: var(--c); background: color-mix(in srgb, var(--c) 11%, var(--folha)); color: var(--t-texto); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent); }
 .q-bolhas .alt.certa { border-color: var(--certo); background: var(--certo-bg); color: var(--certo); box-shadow: none; }
 .q-bolhas .alt.errada { border-color: var(--errado); background: var(--errado-bg); color: var(--errado); box-shadow: none; }
-/* as outras, depois da resposta: mais fracas que a certa e a marcada, mas de leitura fácil (5,4:1 no claro e 6,9:1 no escuro; com .45 eram
-   2,9:1): o aluno volta a elas para entender por que estão erradas (30/12/2026) */
-.q-bolhas .alt[disabled]:not(.certa):not(.errada) { opacity: .65; }
+/* as outras, depois da resposta, ficam apagadas de propósito: "Ela deixa mais apagada para dar foco as alternativas escolhidas e certas"
+   (dono, 22/12/2026). O contraste baixo é decisão dele: não subir sem o Aprovo */
+.q-bolhas .alt[disabled]:not(.certa):not(.errada) { opacity: .45; }
 .q-bolhas .alt.riscada[disabled] .alt-l, .q-bolhas .alt.riscada[disabled] .alt-t { color: inherit; }
 /* depois de responder: "Correta" e "Sua" embaixo das letras */
 .q-grade.respondida .q-bolhas .alts:not(.com-texto) { padding-bottom: 20px; }
@@ -1110,9 +1110,11 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-resp.no-painel:not(.com-texto) .q-bolhas > .q-antes { order: -1; margin: 0 0 16px; }
 .q-resp.no-painel:not(.com-texto) .q-bolhas::before { content: 'Sua resposta'; display: block; margin: 0 0 12px; }
 .q-resp.no-painel:not(.com-texto) .q-bolhas .alt { height: 58px; font-size: 19px; }
-.q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: 0 1 auto; margin: 16px 20px; padding: 0; }
+.q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: none; margin: 16px 20px; padding: 0; overflow: visible; scroll-margin-block: 16px; }
+.q-resp.no-painel:not(.com-texto) { overflow-y: auto; scrollbar-width: thin; }   /* dica comprida em janela baixa: o painel rola até ela */
 .questao-tela.q-fixa .q-resp.no-painel:not(.com-texto) .q-acoes { border: 0; padding: 0; }
-@media (prefers-reduced-motion: no-preference) { .q-fixa .q-grade.respondida:not(.em-texto) .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); } }
+/* só no momento da resposta (.cede, useLarguraPrint): ao recarregar ou voltar, a imagem já chega do tamanho dela */
+.q-fixa .q-cartao.cede .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); }
 /* depois de responder, o print continua grande: as letras, com a marcada e a certa, dividem uma linha só com "Próxima questão" */
 .q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-block: 14px 12px; }
 .q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-bolhas { order: 1; }

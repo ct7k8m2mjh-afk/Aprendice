@@ -1,5 +1,7 @@
 # Super revisão — transcrições (sessão SR-T)
 
+> **Aviso de 31/12/2026.** Registro de 03/12/2026. Não é estado de hoje. Os números do Resumo e a coluna "status" são os daquele dia.
+
 Lista única dos defeitos no TEXTO DA PROVA (enunciado e alternativas transcritos) anotados pelas 9 sessões de matéria
 (`<m>-achados.jsonl`, papel "dados" e afins, e as seções DADO dos `<m>.md`), mais os achados pela varredura da SR-T.
 Cada correção foi feita contra o print oficial e conferida por um agente separado (lente de fatos), lote a lote.

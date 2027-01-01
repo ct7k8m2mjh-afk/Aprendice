@@ -60,6 +60,8 @@ Perfil das provas, segundo os vídeos:
 
 O que os bons professores dos vídeos fazem em comum, já traduzido para os campos do APRENDICE:
 
+Nenhuma letra de A a E nos passos antes do último, nem como rótulo; a alternativa certa é citada e traduzida antes do último passo, sem letra. Detalhes: `docs/revisao-site/super-revisao/instrucoes-ing-sr8.md`.
+
 1. **Comando primeiro.** Leia o comando em português antes do texto e classifique a pergunta: objetivo, ideia global, detalhe, inferência, vocabulário, referência, conectivo ou humor. No app, isso vira o 1º passo (`localizar`) quando o comando não é óbvio: "“tem por objetivo” = para que o texto foi escrito".
 2. **Paratexto antes do corpo.** Título, fonte, imagem, autor e gênero dizem do que se trata antes de qualquer tradução. Quando a fonte ou a imagem decide a questão, isso vai para `antes.texto`.
 3. **Localizar o trecho decisivo (scanning).** Procure no texto as palavras do comando e as palavras-chave das alternativas, seus cognatos e números. Na `conta`, o trecho vai entre aspas, em inglês, com a tradução entre parênteses. Ex.: “will not be charged” (não será cobrado).

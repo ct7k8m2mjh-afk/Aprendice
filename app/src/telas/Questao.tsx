@@ -1,6 +1,6 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as CliqueReact, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -8,7 +8,7 @@ import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
-import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoDaLetra, letraDaTecla } from '../logica/teclas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -215,10 +215,24 @@ export function QuestaoTela() {
   /** "Ver a resposta": sem a segunda tentativa, a correção é a de hoje, da letra que ele marcou */
   const verResposta = () => { if (!errou || revelado) return; setEscolha(errou); reveladoEm.current = Date.now(); setAba('res'); corrige(); };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
+  // clique duplo em "Próxima questão" ou na seta: o segundo caía no que a questão nova tem no mesmo lugar (a imagem ampliava, a fonte abria o
+  // site da banca). O mesmo toque nunca faz duas coisas (31/12/2026)
+  const clique = useRef({ ts: 0, x: 0, y: 0, q: '' });
+  const umCliqueSo = (ev: CliqueReact<HTMLElement>) => {
+    if (!ev.detail) return; // teclado
+    const c = clique.current, agora = Date.now();
+    if (c.q && c.q !== chaveQ && agora - c.ts < ESPERA_DO_CLIQUE_DUPLO && Math.hypot(ev.clientX - c.x, ev.clientY - c.y) < 16) { ev.stopPropagation(); ev.preventDefault(); return; }
+    clique.current = { ts: agora, x: ev.clientX, y: ev.clientY, q: chaveQ };
+  };
   const vaiPara = (x?: ItemRevisao) => {
     if (x) nav(doDia ? enderecoDaRevisao(x) : `/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true });
     else if (doDia) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
     else volta();
+  };
+
+  // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026; com a tecla H, 31/12)
+  const focoNaAbaAberta = (alvo: HTMLElement | null) => {
+    if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
   };
 
   useEffect(() => {
@@ -247,13 +261,13 @@ export function QuestaoTela() {
           alt?.scrollIntoView({ block: 'nearest' });
           if (voltou) alt?.focus({ preventScroll: true });
         });
+        if (!voltou && !e.shiftKey) focoDaLetra(l, alvo);
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (e.repeat) return; // tecla segurada: um toque, um passo
-        // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026)
-        if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
+        focoNaAbaAberta(alvo);
         if (!revelado) { if (dupla && aba !== 'res') setAba('res'); else if (!errou || Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) confirma(); }
         else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
@@ -261,7 +275,7 @@ export function QuestaoTela() {
           else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
         }
       }
-      else if (k === 'H' && !revelado && !errou) { setPista(true); setAba('res'); }
+      else if (k === 'H' && !revelado && !errou) { setPista(true); setAba('res'); focoNaAbaAberta(alvo); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
       else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
@@ -366,7 +380,7 @@ export function QuestaoTela() {
   // Os dois aparecem com a correção (30/12/2026; proposta `questao-conteudo-depois`)
 
   return (
-    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '') + (chegando ? ' sc-chega' : '')}>
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '') + (chegando ? ' sc-chega' : '')} onClickCapture={umCliqueSo}>
       {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
       <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {lista.length}</h1>
       <div className="q-barra">

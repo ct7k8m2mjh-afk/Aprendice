@@ -1,5 +1,7 @@
 # Fábrica de conteúdo pela API (créditos do Console)
 
+> Nota de 31/12/2026 (só fatos; a regra deste documento não muda): o último lote pago pela API rodou em 20/11/2026; desde então o trabalho foi feito por agentes, e em 16/12/2026 a chave foi recusada (`fabrica_saida/gastos.csv`). Hoje não há chave no ambiente e o trabalho de volume sai dos agentes desta conta (dono, 20/11/2026: "ignora API, faça aqui no Claude"); a volta à API espera a resposta dele (ver `docs/coordenacao/QUADRO.md`).
+
 ## Divisão de trabalho
 | Quem | O que faz | Quem paga |
 |---|---|---|
@@ -11,7 +13,7 @@ Créditos mensais cobrem: Messages API, **Message Batches API**, Playground, Age
 ## Linha de produção (cada etapa é um lote; nada entra no site sem passar por todas)
 1. **Ingestão** (sem IA): baixar provas públicas, recortar prints, extrair texto, ler o gabarito publicado. Respeitar robots.txt; registrar a origem de cada print (o dono decide sobre direitos de uso).
 2. **Classificação** — modelo rápido (`claude-haiku-5-5`), Batches: matéria, módulo/conteúdo (taxonomia do `dados.json`), dificuldade 1–10 (no ENEM, a do INEP/TRI, `docs/provas/nivel-tri.md`), conceito em uma linha, se tem figura.
-3. **Resolução (rascunho)** — `claude-sonnet-5-5`, Batches: campos `antes, pista, passos, resposta, checagem, erradas (origem de cada distrator), armadilha, essencial`. O modelo resolve **antes** de ver o gabarito; se divergir do gabarito publicado, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar.
+3. **Resolução (rascunho)** — `claude-sonnet-5-5`, Batches: campos `antes, pista, passos, resposta, checagem, erradas (origem de cada distrator), armadilha, essencial`. O modelo resolve **antes** de ver o gabarito; se divergir do gabarito publicado, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda por que ele é o certo e explique nos passos. O aluno não vê `alerta` nem `antes`: o que ele precisa saber vai no passo em que a dúvida aparece. O aluno vê: `erradas`, `resposta`, `armadilha`, `passos`, o `quadro` e a dica. **Gabarito suspeito:** não mude a letra; liste o caso com o motivo e as fontes. Quem decide é a super revisão da matéria, pelo critério de `docs/coordenacao/LEIA.md`, seção 1. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (decisões do dono de 12/11, 13/11 e 30/12/2026). Nunca ajuste a resolução ao gabarito sem explicar.
 4. **Lente 1 — fatos** — `claude-opus-5-5`, outro prompt, sem ver o raciocínio do rascunho: refaz a questão, confere cada afirmação e número, aponta correções exatas.
 5. **Lente 2 — utilidade e clareza** — `claude-opus-5-5`, prompt diferente: linguagem de aluno, pista que não entrega, distratores honestos.
 6. **Lente 1 de novo** em tudo que mudou.

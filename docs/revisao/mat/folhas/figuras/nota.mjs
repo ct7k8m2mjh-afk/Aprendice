@@ -3,13 +3,13 @@
  * estudar lugates melhores para colocar ele e a fonte esta péssima também, nao chama atencao").
  * Aprovada por ele no mesmo dia (`rev-desenho-frase`, "Ao lado do que muda"): escrita à mão ao lado da parte que muda, com uma seta.
  * A cena que usa exporta `nota(H, e, tela)`, com `e` = o estado do instante (momento, pedaços da frase e valores) e `tela` = { z, extra }:
- * quanto a folha encolhe a figura (a letra cresce para nunca ter menos de 26 px à vista) e quanto ela é mais larga que os 668 px. A frase
+ * quanto a folha encolhe a figura (a letra cresce para ter sempre o mesmo tamanho à vista) e quanto ela é mais larga que os 668 px. A frase
  * vem em dois pedaços: o primeiro diz de que parte se fala; o segundo, o que acontece com ela, maior e na cor da linha do gráfico.
  */
 /**
- * TAMANHO E ESPAÇO DA NOTA, um valor só para todas as cenas (dono, 30/12/2026: "quando os textos ficam muito separados isso da um aspecto
+ * ESPAÇO DA NOTA, um valor só para todas as cenas, e o TAMANHO só do vaso (M05.3-2); cena nova usa `letras(z)`, de letras.mjs: 18 e 21 px (dono, 30/12/2026: "quando os textos ficam muito separados isso da um aspecto
  * puluido" e "Voce tem que testas com varios tipos de tamanhos espacos etc"). Saíram da prancha docs/revisao/mat/cenas/referencias/prancha-espacos.jpg:
- * a mais junta em que nenhuma letra encosta na de baixo. A 1ª linha tem 26 px na tela, seja qual for a folha; a 2ª, 1,15 vez isso; e a
+ * a mais junta em que nenhuma letra encosta na de baixo. No vaso, a 1ª linha tem 26 px na tela e a 2ª, 1,15 vez isso; em todas, a
  * distância entre as duas é 0,82 da letra da 2ª. O que é outra coisa fica a pelo menos o dobro disso.
  */
 export const LETRA = 26.2, MAIOR = 1.15, ENTRELINHA = 0.82;

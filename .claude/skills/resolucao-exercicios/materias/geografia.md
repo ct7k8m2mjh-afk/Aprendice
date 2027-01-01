@@ -97,7 +97,7 @@ Regras específicas para os campos:
 - `pista`: aponte para o comando ou para a legenda ("Olhe primeiro o que a legenda diz que a área pontilhada é"), nunca para o conceito final.
 - `erradas`: nas questões de leitura, diga o que a alternativa afirma e por que não serve: "é fato real, mas o texto fala de X"; "inverte: inseticida aumenta a contaminação"; "é efeito, e o comando pede causa". Nas de conta, "X sai de…" com a conta exata do erro.
 - Somatórias (UFSC, UEM, UEPG): os `passos` julgam cada proposição; a `conta` do último passo é a soma ("04 + 16 = 20"); `erradas` explica as somas vizinhas que vêm de julgar mal uma proposição.
-- Dados de atualidade (blocos, conflitos, matriz energética, números do IBGE) envelhecem: escreva a resolução com o dado do suporte ou da época da prova e, se o mundo mudou, registre em `alerta` ("O NAFTA foi substituído pelo USMCA em 2020; a questão é anterior").
+- Dados de atualidade (blocos, conflitos, matriz energética, números do IBGE) envelhecem: escreva a resolução com o dado do suporte ou da época da prova e, se o mundo mudou, diga no passo em que o dado aparece; o aluno não vê o `alerta` ("O NAFTA foi substituído pelo USMCA em 2020; a questão é anterior").
 
 ## Roteiros por tipo de questão
 
