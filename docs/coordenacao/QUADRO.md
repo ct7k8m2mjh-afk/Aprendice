@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 02h30.
 
-CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), os cartões novos (Fábrica) e os cinco desenhos de teste (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
+CONTINUAR DE: esperar `titulo-caderno-3` e `folha-caderno` (Designer da revisão), a conta dos 51 desenhos e o fio do tema escuro (Designer dos Flashcards). A página tem 497 dos 512 arquivos: ao pôr a próxima proposta, tirar na mesma chamada as 24 fotos `img/t2*`, da proposta retirada.
 
 ## No ar
 
@@ -18,7 +18,7 @@ Commit `78f5390ab` (01/01/2027, 02h27 de Brasília). O ramo do site está à fre
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | prints com o número no meio; cadernos que faltam (Fatec); proposta do "Não lembrei" |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-2` | fecha o `titulo-caderno-2` com o revisor; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | `his-d075`, `mat-d073` e `por-d084` aprovados pela coordenação; refaz `bio-d070` e `qui-d078`; conta quantos dos outros 51 dá para reaproveitar. Gasto até 03h: 9 de 60 créditos. O lote inteiro não cabe no teto: a conta vem dela e a decisão é do dono |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | os cinco desenhos de teste aprovados pela coordenação (01/01, 03h30); conta quantos dos outros 51 dá para reaproveitar; depois, o fio claro do tema escuro, que sai picotado nas bordas retas. Gasto: 12 de 60 créditos. O lote inteiro não cabe no teto: a conta vem dela e a decisão é do dono |
 | Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `flash-que-faltam` | parada: entregou os 56 cartões, com link de referência em cada pergunta e cena (`21093e309`, junto ao ramo, fora do site) e o corretor (no ar). Próximo: segundo lote, depois dos desenhos do primeiro |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
