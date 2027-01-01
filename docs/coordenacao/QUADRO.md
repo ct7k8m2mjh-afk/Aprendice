@@ -2,13 +2,13 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 13h10.
+Atualizado em 01/01/2027, 13h45.
 
-CONTINUAR DE: o título "Cursiva grande" e a folha com duas linhas vazias entre o título e o texto, com a Designer da revisão: **entram direto no site** depois da conferência (ordem do dono, 01/01/2027, perto das 12h55: "Corrija as alterações que eu pedi"). `trecho-no-painel` espera a resposta do dono na página.
+CONTINUAR DE: a folha com duas linhas vazias entre o título e o texto (`folha-caderno`), com a Designer da revisão: **entra direto no site** depois da conferência (ordem do dono, 01/01/2027, perto das 12h55: "Corrija as alterações que eu pedi"). `trecho-no-painel` espera a resposta do dono na página.
 
 ## No ar
 
-Commit `7aed3d547` (01/01/2027, 13h05 de Brasília): questões marcadas na página da matéria.
+Commit `a79086d1e` (01/01/2027, 13h41 de Brasília): título do caderno "Cursiva grande".
 
 ## Sessões
 
@@ -16,7 +16,7 @@ Commit `7aed3d547` (01/01/2027, 13h05 de Brasília): questões marcadas na pági
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` está na página. **Parado até a coordenação chamar.** |
-| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | o título aprovado (B) e a folha com duas linhas de espaço, em entrega para o site; depois a proposta `letras-fixas-3` |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `folha-caderno` | a folha com duas linhas de espaço, em entrega para o site (o título aprovado já está no ar); depois a proposta `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
@@ -42,7 +42,7 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 - `trecho-no-painel` (Ateliê, `0fdcf3966`, posta em 01/01/2027, 13h01): em texto longo, a pergunta e o trecho citado sobem para cima das alternativas. Com o Aprovo, juntar o ramo e atualizar "Questão em texto no computador" no `DESIGN.md`.
 
-Duas vagas livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), com a Designer da revisão; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
+Duas vagas livres. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), no ar às 13h41; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
 
 ## Fila da página (três vagas; nesta ordem)
 
@@ -73,7 +73,7 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site: nada. A caminho: o título "Cursiva grande" e a folha com duas linhas de espaço.
+Já no ramo do site: nada. A caminho: a folha com duas linhas de espaço.
 
 Pedidas ao Ateliê, sem pressa:
 - Ao fechar a imagem ampliada, o foco do teclado volta ao "Ampliar" (acessibilidade).
