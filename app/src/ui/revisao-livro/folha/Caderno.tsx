@@ -217,8 +217,10 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   useLayoutEffect(() => {
     const fe = ref.current, fo = fe?.closest<HTMLElement>('.fo-folha');
     if (!fe || !fo) return;
+    // a folha anterior usa os mesmos elementos: nada do que foi medido nela fica
+    fo.querySelectorAll<HTMLElement>('.fo-regra,.fo-regra *,p,.fo-sec,table').forEach((e) => { e.style.top = e.style.height = e.style.marginTop = e.style.marginBottom = ''; });
+    const regra = fo.querySelector<HTMLElement>('.fo-regra'); regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
     acertaRegra(fo);
-    const regra = fo.querySelector<HTMLElement>('.fo-regra');
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const larga = fe.clientWidth;
@@ -236,7 +238,6 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
       return { H, s, livre };
     };
-    regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
     assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
     type Medida = ReturnType<typeof mede>;
     let o = mede(), corta = 0;

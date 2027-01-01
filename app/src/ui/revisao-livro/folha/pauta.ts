@@ -136,7 +136,7 @@ export function abreConta(c: HTMLElement, k: number): void {
   c.querySelectorAll('br').forEach((br) => {
     const r = document.createRange(); r.setStart(c, 0); r.setEndBefore(br); const fim = r.getBoundingClientRect().bottom, ls = letrasDe(c);
     const em = ls.filter((l) => l.y < fim), de = ls.filter((l) => l.y > fim - 2 * k && l.y < fim + 32 * k && !em.includes(l));
-    if (tocam(em, de, k, de.some((l) => l.res) ? 1 : -1.4) || tocam(em, de.filter((l) => l.raiz), k, 2) || tocam(em.filter((l) => l.risco), de.filter((l) => !l.risco), k, 3)) { const s = document.createElement('span'); s.className = 'fo-pula'; br.after(s); }
+    if (tocam(em, de, k, de.some((l) => l.res) ? 1 : 0) || tocam(em, de.filter((l) => l.raiz), k, 2) || tocam(em.filter((l) => l.risco), de.filter((l) => !l.risco), k, 3)) { const s = document.createElement('span'); s.className = 'fo-pula'; br.after(s); }
   });
 }
 /** a regra: o destaque grande precisa de uma linha livre em cima dele (embaixo do cabeçalho, entre as linhas de uma frase, antes da nota) */
