@@ -1,5 +1,7 @@
 # Ícones de tema — onde entram no site (comandos 19 e 23, dono, 06/11/2026)
 
+> **Aviso de 31/12/2026.** Guia em uso (`CLAUDE.md`, princípio 8), com três ressalvas. A medida "74 px no celular" está parada: só computador desde 13/12/2026. O "Filtro de temas nos flashcards" não existe mais no site: a tela `telas/Flashcards.tsx` saiu em 30/12/2026. A coluna "O que fazer" da tabela dos subtemas é trabalho já feito, e o resultado continua valendo: o ponto está no tema, na questão, no treino e na busca, o título da escada não tem ícone e o cartão de flashcard não tem subtema.
+
 Arquivos: `docs/icones/<matéria>/<id do tema>-<nome>.png`. O id no nome é o `mod.id` do site.
 
 **Todas as matérias já têm ícones novos de tema** (aprovados pelo dono; Biologia e Química em 06/11, as outras sete em 06/11/2026, comando 23):

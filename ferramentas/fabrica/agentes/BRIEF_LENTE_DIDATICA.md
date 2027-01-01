@@ -8,7 +8,7 @@ fazer o aluno APRENDER com a resolução. Não mude fatos, números nem a respos
 
 Para cada questão, confira e melhore editando o JSON:
 - **Palavra por palavra:** leia cada palavra da resolução como um aluno de 17 anos que não domina o assunto. Toda palavra
-  difícil, termo técnico, sigla ou símbolo precisa estar explicado (em `antes.simbolos`) ou ser trocado por palavra simples.
+  difícil, termo técnico, sigla ou símbolo precisa estar explicado no passo em que aparece (e em `antes.simbolos`, que o aluno não vê) ou ser trocado por palavra simples.
   Nenhuma frase pode ter dois sentidos.
 - **Responde exatamente o que foi pedido:** releia o enunciado e confira se a resolução responde a pergunta feita (não
   outra parecida), na ordem em que o aluno pensaria.
@@ -20,8 +20,8 @@ Para cada questão, confira e melhore editando o JSON:
   Inglês, Filosofia e Sociologia) não há resolução animada (dono, 09/11/2026): não proponha visual.
 - **Biologia e Química sem `visual` com `cabe: true` = reprovar.** Matemática: fração em LaTeX (`\frac{}{}`) ou por extenso ("3 sobre 5") em vez de `a/b` = reprovar. Matemática ou Física sem `quadro` = reprovar.
 - **`erradas`:** cada uma precisa dizer o que FALTOU no raciocínio de quem marcou aquela letra — é o bloco "Por que eu errei" da correção.
-- Linguagem de aluno de 17 anos: frases curtas (≤ 30 palavras), voz ativa, sem jargão não explicado; termo técnico em
-  `antes.simbolos` na primeira aparição.
+- Linguagem de aluno de 17 anos: frases curtas (≤ 30 palavras), voz ativa, sem jargão não explicado; termo técnico explicado no
+  passo em que aparece pela primeira vez (e em `antes.simbolos`, que o aluno não vê).
 - `antes` ensina o mínimo necessário para resolver, sem resolver.
 - `pista` faz pensar e não entrega a resposta nem a letra.
 - `passos` (3–6): cada um com uma ação clara (`faz`), o dado/conta (`conta`) e o porquê (`porque`); a ordem é a ordem

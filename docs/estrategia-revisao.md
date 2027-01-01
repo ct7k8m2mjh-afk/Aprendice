@@ -8,13 +8,15 @@ Base: pesquisa de concorrentes e de evidência científica em `docs/pesquisa/est
 ## A ideia em uma frase
 O aluno não "relê a matéria": ele **tenta lembrar antes de ver**, recebe a correção no ponto exato do raciocínio que falhou, e o site decide **quando cada coisa volta**, contando a partir da data da prova dele, até o domínio ser comprovado em questões diferentes.
 
-O que o mercado faz (Descomplica, Me Salva!, Estratégia, Aprova Total, Poliedro, Bernoulli, Anki, Quizlet): revisão = resumo, mapa mental ou aula de reforço (técnicas de baixa utilidade, Dunlosky 2013); priorização pelo ENEM em geral; TRI só como nota do simulado; espaçamento só em cartões feitos pelo próprio aluno. Nenhum pede a certeza antes da resposta, nenhum conta a revisão a partir da data da prova, nenhum volta o *equívoco* (só a questão).
+O que o mercado faz (Descomplica, Me Salva!, Estratégia, Aprova Total, Poliedro, Bernoulli, Anki, Quizlet): revisão = resumo, mapa mental ou aula de reforço (técnicas de baixa utilidade, Dunlosky 2013); priorização pelo ENEM em geral; TRI só como nota do simulado; espaçamento só em cartões feitos pelo próprio aluno. Nenhum conta a revisão a partir da data da prova, nenhum volta o *equívoco* (só a questão).
 
 ## Os 10 pilares (o que só o Aprendice terá)
 
+> **Estado em 31/12/2026.** A escolha de certeza saiu das telas de questão (02/12/2026; ver o pilar 3). A tela "Hoje" foi arquivada (29/11/2026; ver o pilar 7). A aba Revisão não pode ter questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"); hoje, no site, a "Revisão em slides" tem questões (os passos "Pergunta primeiro" e "Aplicar em questão nova"). Ainda não aplicado no site: ver `docs/coordenacao/QUADRO.md`.
+
 ### 1. Ciclo de revisão em 5 tempos (para cada conteúdo)
 A revisão em slides (`docs/revisao/<matéria>/<TEMA>.json`) nunca abre com explicação.
-1. **Pergunta primeiro** — 2 ou 3 questões reais do conteúdo, no nível do aluno, ANTES dos slides, com a certeza marcada (pré-teste: Richland 2009; Pan & Sana 2021).
+1. **Pergunta primeiro** — 2 ou 3 questões reais do conteúdo, no nível do aluno, ANTES dos slides (pré-teste: Richland 2009; Pan & Sana 2021).
 2. **Ver acontecer** — os slides animados (abertura, conceito, fórmula, gráfico, exemplo com a conta se movendo, pegadinha). Os slides que respondem às questões erradas no passo 1 aparecem marcados ("é aqui que você errou") (multimídia, segmentação: Mayer 2021).
 3. **Lembrar sem olhar** — em cada slide `conceito`/`formula`, antes de revelar, o aluno completa a frase-chave ou escolhe a fórmula (geração: Bertsch 2007, d = 0,40). O slide `fixe` vira 3 lacunas a preencher.
 4. **Aplicar em questão nova** — 1 a 3 questões reais diferentes das do passo 1, do mesmo conceito (transferência: Pan & Rickard 2018). Uma delas pode ser de um conteúdo "gêmeo" (pilar 6).
@@ -51,32 +53,32 @@ O site já pergunta "certeza / acho / chute". Agora isso decide a fila:
 
 ### 7. Prioridade = prova-alvo × fraqueza × risco de esquecer
 A tela "Hoje" (aba arquivada pelo dono em 29/11/2026: saiu do menu e do botão da Revisão, e `/hoje` leva ao Início; o código e a regra continuam em `app/src/logica/hoje.ts` — `DESIGN.md`, "Hoje e Escudo TRI") monta a sessão do dia (15–40 min, o aluno escolhe) ordenando por:
-`peso do conteúdo nas provas-alvo do aluno (raio-x)` × `fraqueza (erros, certeza errada, nível travado)` × `risco de esquecer até a prova (pilar 2)`.
+`peso do conteúdo nas provas-alvo do aluno (raio-x)` × `fraqueza (erros, nível travado)` × `risco de esquecer até a prova (pilar 2)`.
 O treino imita o formato da prova-alvo (Yang 2021: o efeito cresce quando o treino se parece com a prova).
 
 ### 8. Painel de domínio real
-Nada de "% assistido" ou "cartões vistos". Por conteúdo: **domínio comprovado** (acertos espaçados em questões diferentes), **nível onde trava** (básico, intermediário ou avançado), **previsão para o dia da prova** e **calibração**. Mostra também o "básico garantido" do pilar 5.
+Nada de "% assistido" ou "cartões vistos". Por conteúdo: **domínio comprovado** (acertos espaçados em questões diferentes), **nível onde trava** (básico, intermediário ou avançado) e **previsão para o dia da prova**. Mostra também o "básico garantido" do pilar 5.
 
 ### 9. Resolução que esmaece com o domínio
 A resolução animada (um único motor) ganha 3 modos que avançam sozinhos: **assistir** → **completar o passo que falta** (o motor esconde um passo e o aluno escolhe/escreve) → **resolver sozinho** (só confere). O aluno que já domina pula a animação (exemplos resolvidos e esmaecimento: Renkl & Atkinson 2003; reversão de especialização: Kalyuga 2003).
 
 ### 10. Hábito saudável e modo véspera
 - Ofensiva diária contada em **recuperações feitas** (questão, frase, flashcard), não em tempo de tela; "pausa" permitida sem perder a ofensiva; nenhuma punição (Metcalfe 2017).
-- **Modo véspera** (últimos 3 dias antes de cada prova): só recuperação leve do que já está dominado e dos erros com certeza; nenhum conteúdo novo; sessão termina cedo; aviso de sono (Gillen-O'Neel 2013; Cousins 2019).
+- **Modo véspera** (últimos 3 dias antes de cada prova): só recuperação leve do que já está dominado e dos erros; nenhum conteúdo novo; sessão termina cedo; aviso de sono (Gillen-O'Neel 2013; Cousins 2019).
 - **Tutor que pergunta**: a IA dá dicas em escada e pede "por que a C está errada?", usando só as resoluções e revisões aprovadas pelas lentes (autoexplicação: Bisra 2018, g = 0,55). Nunca dá resposta pronta antes da tentativa.
 
 ## Dados que o site precisa (resumo técnico)
-- Por tentativa (já existe em parte): questão, letra, certeza, acerto, tempo, dica, data.
+- Por tentativa (já existe em parte): questão, letra, acerto, tempo, dica, data.
 - Por item (questão, frase, flashcard, conteúdo, equívoco): estabilidade S, última revisão, próxima, acertos espaçados, questões diferentes acertadas.
 - Por aluno: provas-alvo com data; preferências de tempo diário.
 - Conteúdo: `docs/revisao/<matéria>/<TEMA>.json` (formato em `docs/revisao/FORMATO.md`); equívocos por distrator (fábrica); gêmeos por matéria (banca); raio-x por instituição.
 - Privacidade: tudo na conta do aluno (LGPD); nada de dado pessoal para terceiros.
 
 ## Ordem de construção (fases)
-1. **Revisão em slides com o ciclo de 5 tempos** (pilar 1), começando por Física; certeza já existente ligada à fila (pilar 3).
+1. **Revisão em slides com o ciclo de 5 tempos** (pilar 1), começando por Matemática (dono, 26/12/2026).
 2. **Agenda pela data da prova + painel de domínio + critério de saída** (pilares 2 e 8), com migração do histórico.
 3. **Hoje por prova-alvo + Escudo TRI** (pilares 5 e 7).
 4. **Equívocos e gêmeos** (pilares 4 e 6), à medida que a fábrica marca os distratores e a banca fecha as listas.
 5. **Esmaecimento, modo véspera, hábito e tutor** (pilares 9 e 10).
 
-Cada fase segue o padrão do CLAUDE.md: sistema de design do protótipo, 1280/1440 claro e escuro (390/768 voltam quando o dono retomar o celular — regra "Só computador, por enquanto", 13/12/2026), agente separado revisando, testes, publicar.
+Cada fase segue o padrão do CLAUDE.md: sistema de design do protótipo, nas janelas do princípio 9, claro e escuro (390/768 voltam quando o dono retomar o celular — regra "Só computador, por enquanto", 13/12/2026), agente separado revisando, testes, publicar.

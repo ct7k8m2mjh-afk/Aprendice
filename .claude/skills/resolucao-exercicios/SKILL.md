@@ -43,6 +43,7 @@ Os bons professores dos vídeos fazem exatamente isso. Os fracos pulam o começo
 Escreva para um aluno que **errou** a questão e está lendo na tela. Use frases curtas, voz ativa, 2ª pessoa ("Converta", "Repare") e nenhum jargão sem explicação.
 
 ### `antes`: o mínimo para começar
+- O aluno não vê este campo. O que ele precisa saber vai no passo em que a dúvida aparece (ver `alerta`, abaixo).
 - `texto`: de 2 a 5 frases com a ideia que destrava a questão, e não um resumo do capítulo. Quando a questão esconde o trabalho real numa conversão, numa palavra ou num gráfico, diga isso aqui ("O enunciado dá o volume em mL de propósito: essa conversão é o trabalho real da questão").
 - `formulas`: de 1 a 4 linhas, só o que vai ser usado nos passos, escrito como a regra é dita em aula ("C = m/V, logo m = C × V"; a fração vai como `a/b`, que o site empilha). Nas matérias sem fórmula, entram as regras em forma de linha ("hipotônico: entra água, o volume sobe").
 - `simbolos`: pares `[termo, explicação curta]` para todo símbolo, sigla ou palavra técnica que aparece na resolução e que um aluno do 2º ano pode não saber.
@@ -89,7 +90,9 @@ Não repita a conta. Confira por um caminho diferente, por exemplo:
 Uma frase com **a** armadilha principal da questão, que é o motivo pelo qual quem errou errou ("A pergunta é quanto SOBROU, não quanto foi usado").
 
 ### `alerta` (opcional)
-Problema da própria prova, como erro de digitação, redação imprecisa da banca ou gabarito discutível com a justificativa. Fica vazio quando não há problema.
+Problema da própria prova, como erro de digitação, redação imprecisa da banca ou gabarito discutível com a justificativa. Fica vazio quando não há problema. É registro para quem revisa.
+
+**O aluno não vê `alerta` nem `antes`:** o que ele precisa saber vai no passo em que a dúvida aparece. O aluno vê: `erradas`, `resposta`, `armadilha`, `passos`, o `quadro` e a dica (`pista`).
 
 ### `essencial`: o resumo que fica
 `{pede, chave, cuidado}`, uma frase cada: o que a questão pede, a ideia que resolve e o cuidado que evita o erro.
@@ -97,14 +100,34 @@ Problema da própria prova, como erro de digitação, redação imprecisa da ban
 ### `nota_dif` (opcional)
 Use quando a dificuldade ou o degrau do banco parecem errados, com a justificativa. Não altere `dif` ou `degrau` por conta própria.
 
+### `equivocos`: um código por letra errada
+- Formato: `<conteúdo>:<erro-com-hífen>` (ex.: `M01.1:dividiu-por-10`). Depois dos dois-pontos, só letras minúsculas, números e hífen, sem acento.
+- Mesmo erro, mesmo código, em todas as questões do conteúdo. O código antes dos dois-pontos é o conteúdo que o aluno precisa rever para não repetir aquele erro (pilar 4 de `docs/estrategia-revisao.md`).
+- Tem exatamente as letras de `erradas` e fica no nível da questão, ao lado de `resolucao`, não dentro dela.
+
 ## Regras que não se quebram
 
-1. **Resolva antes de ver o gabarito.** Se divergir, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
+1. **Resolva antes de ver o gabarito.** Se divergir, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda por que ele é o certo e explique nos passos, porque o aluno não vê o `alerta`. **Gabarito suspeito:** não mude a letra; liste o caso com o motivo e as fontes. Quem decide é a super revisão da matéria, pelo critério de `docs/coordenacao/LEIA.md`, seção 1. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (decisões do dono de 12/11, 13/11 e 30/12/2026). Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
 2. **Toda conta é conferida por código** (Python) antes de entrar, inclusive as contas das `erradas`.
 3. **Nada de fato sem fonte.** Datas, autores, dados biológicos e constantes têm que ser conferíveis. Na dúvida, não afirme. Cuidado com a frase absoluta usada para descartar alternativa ("não houve", "nunca", "só", "o primeiro"): foi onde apareceram os erros de fato já publicados (varredura de 30/12/2026). Confira na web ou diga de quem, de quando e de onde se fala.
 4. **Questão de prova versus Questão Aprendice** (ver `docs/questoes-aprendice.md`). A resolução nunca cita site didático. Na Questão Aprendice, ela nunca chama a questão pelo nome de uma banca.
 5. **Revisão em lentes.** Na fábrica pela API: fatos, didática e fatos de novo (ver `docs/fabrica-de-conteudo-api.md`). Nas sessões de resolução com agentes (dono, 11/11/2026): o resolvedor confere a si mesmo e um conferente por lote faz fatos e didática numa passada, reconferindo só o que foi corrigido. Nada entra no site sem uma dessas duas conferências. Erro achado em uma questão se procura em todas as publicadas (dono, 30/12/2026; `docs/revisao-site/super-revisao/VARREDURAS.md`).
 6. **Sem emoji, sem "Ótima pergunta!", sem enrolação.** O tom é de professor bom de cursinho: direto, seguro e gentil.
+
+## Erros que já apareceram
+
+Saíram das varreduras de 30 e 31/12/2026 nas questões já publicadas (`docs/revisao-site/super-revisao/VARREDURAS.md`). Entre parênteses vai o aviso do programa `ferramentas/super-revisao/checa.py` que pega o erro, quando existe. Confira os oito antes de entregar:
+
+1. **"A banca considera" não é explicação.** "A banca aceita" e "o gabarito toma" também não. Mostre no texto, no fato ou na conta o que sustenta a letra. (Sem aviso no programa.)
+2. **Resposta de questão que pede a INCORRETA** (ou EXCETO, ou a que NÃO): a `resposta` só copia a afirmação falsa, e o aluno a lê como verdade. Diga que é a incorreta e por quê (`resp-falsa`).
+3. **"Também" no começo de `erradas`** ("Erra também", "De novo", "Outra vez"): quem marcou aquela letra lê só ela. Cada letra se explica sozinha. (Sem aviso no programa.)
+4. **"Atualmente", "hoje", "ainda não"** sobre dado que muda: a frase fica velha. Ponha a data da prova ou do dado. (Sem aviso no programa.)
+5. **Dica que entrega:** a `pista` cita a letra certa (`dica-letra`) ou põe um item ou uma palavra sob suspeita (`dica-suspeita`). A regra inteira está em `pista`, acima.
+6. **"Por que eu errei" sem o motivo:** a explicação só diz quais itens entraram ou ficaram de fora ("Inclui a II, falsa, e deixa de fora a III."). Leve à letra o motivo, que está nos passos (`sem-motivo`).
+7. **Passo raso:** `porque` que só dá o veredito ("Correta.", "Erradas.") ou fica quase vazio (`passo-raso`).
+8. **Fim vazio:** último passo que só repete a letra ("Conclua: alternativa D. É a correta."). Leve o resultado e o motivo (`fim-vazio`).
+
+Os outros avisos do programa estão listados no começo dele. A regra de não mostrar letra de alternativa antes do último passo vale só em Português e em Inglês e não entra aqui: está nos guias de Português e de Inglês.
 
 ## O que os vídeos ensinam (vale para todas as matérias)
 
@@ -126,5 +149,6 @@ O que os fracos fazem e deve ser evitado: marcar a letra sem comentar as erradas
 - [ ] A `checagem` usa outro caminho.
 - [ ] Cada letra errada tem origem real ("sai de…") ou teste objetivo ("não confere…"), sem especulação.
 - [ ] A `armadilha` e o `essencial` estão preenchidos.
+- [ ] O que o aluno precisa saber está nos passos (ele não vê `alerta` nem `antes`), e nenhum dos "Erros que já apareceram" ficou no texto.
 - [ ] As contas foram conferidas por código e o JSON é válido.
-- [ ] Vi a resolução renderizada no app (claro e escuro, 1280 e 1440 px — só computador por enquanto, dono 13/12/2026) quando for integrar.
+- [ ] Vi a resolução renderizada no app (nas janelas do princípio 9, claro e escuro; só computador por enquanto, dono 13/12/2026) quando for integrar.

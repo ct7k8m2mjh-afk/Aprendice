@@ -7,8 +7,8 @@ ter sido cometido anteriormente tem que ser revisado todas novamente para corrig
 
 1. Pergunte: o mesmo erro pode estar em outras questões? (A causa costuma ser do processo: um programa, um modelo de frase, um fato decorado
    errado, um corte de print.) Se for só daquela questão, corrija e siga.
-2. Se pode, avise a coordenação das super revisões no fim do lote, com a questão, o erro e como procurar os iguais. Não pare o lote.
-3. A coordenação procura em **todas** as questões publicadas, das nove matérias, revisadas ou não: por programa quando der, por leitor quando
+2. Se pode, avise a sua coordenação no fim do lote (a das super revisões ou a geral), com a questão, o erro e como procurar os iguais. Não pare o lote.
+3. A coordenação avisada põe a linha na tabela abaixo e combina quem procura em **todas** as questões publicadas, das nove matérias, revisadas ou não: por programa quando der, por leitor quando
    não der. Cada suspeita é confirmada por outro agente antes de mudar o texto.
 4. O que dá para achar por programa entra em `ferramentas/super-revisao/` e roda em todo lote dali em diante (`checa.py`, `citacoes.py`).
 5. Registre na tabela abaixo. Varredura só fecha quando as nove matérias foram lidas; o que ficou de fora vai escrito.

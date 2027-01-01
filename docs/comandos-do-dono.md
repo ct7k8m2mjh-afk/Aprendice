@@ -1,5 +1,7 @@
 # Comandos do dono — situação
 
+> **Aviso de 31/12/2026.** Registro encerrado em 13/12/2026 (comando 44). Não é leitura de entrada. O que o dono pediu depois está em `docs/pedidos-do-dono.md`; a regra que vale, no `CLAUDE.md`; o que está aberto, em `docs/coordenacao/QUADRO.md`.
+
 > Nota de 22/12/2026: boa parte da coluna "Situação" parou entre 06 e 11/11. "Não publicado" e "falta publicar" estão vencidos: cada publicação leva o ramo inteiro, e houve mais de 50 até hoje (`docs/resolucoes/publicacao.json`); nessas linhas pode faltar ainda a conferência separada. Comando 20: a correção passou pela revisão final publicada em 23/11 (`docs/revisao-site/2026-11-21/PLANO.md`). Comando 25: desde 11/11 as resoluções são feitas pelas sessões, sem a API, e a fila chegou a zero em 27/11 (`docs/resolucoes/lotes-<matéria>.md`). O mais novo de cada assunto está em `docs/pedidos-do-dono.md`.
 
 Legenda: **feito** · **em andamento** · **em espera** · **aguardando o dono**. Decisões que valem: `docs/pedidos-do-dono.md` (e `CLAUDE.md`). Texto completo de cada comando: `docs/historico/2026-11-09-antes-da-compactacao/comandos-do-dono.md`.

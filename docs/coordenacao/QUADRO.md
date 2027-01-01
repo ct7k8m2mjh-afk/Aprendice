@@ -1,0 +1,117 @@
+# Quadro da coordenação geral
+
+Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
+
+Atualizado em 31/12/2026, 22h10.
+
+CONTINUAR DE: receber as ENTREGAS do Ateliê (`atelie-print-consertos`) e da Fábrica (`frases-que-caem` com as 53 trocas); juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
+
+## No ar
+
+Commit `dc1445d0d` (31/12/2026). O ramo do site (`app-prototipo-completo`) está à frente dele com o que a seção "Entregas esperando publicação" lista.
+
+## Sessões
+
+| sessão | cuida de | ramo | fazendo agora |
+|---|---|---|---|
+| Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | consertou os defeitos de `print-responder-ao-lado` (`atelie-print-consertos`); o revisor dele está relendo |
+| Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | espera a resposta de `titulo-caderno` |
+| Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | sem tarefa aberta |
+| Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | aplica as 53 trocas que os professores pediram |
+| Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
+| Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
+| Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
+
+Quem é dona de cada tela (ideia nova e redesenho vão para ela; erro, ela ou o Ateliê):
+
+| tela | dona |
+|---|---|
+| Início e Simulados | coordenação de design (outra conta) |
+| Aba Flashcards, e o cartão onde ele aparecer | Designer dos Flashcards |
+| Revisão de Matemática: caderno, livro e tabuleiro | Designer da revisão |
+| Cenas da Revisão (roteiro, falas, tempos, conta) | Designer das animações |
+| O camaleão (corpo, rosto, movimento) | sessão do mascote |
+| Questão, correção, resultado do simulado e revisão em slides | Ateliê |
+| As outras (matérias, Teoria, busca, configurações) | sem sessão própria: erro vai ao Ateliê; redesenho, só com pedido do dono |
+
+A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/coordenacao/sessoes.md`.
+
+## Na página, esperando o dono
+
+- `titulo-caderno` (Designer da revisão, `a4b29e29a`): só o título da página do caderno ficou maior. Na página desde 31/12.
+
+## Fila da página (três vagas; nesta ordem)
+
+Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
+
+1. `ideia-segunda-chance-2` (Ateliê): errou, ganha uma dica e só mais uma tentativa; depois conta como errada. Pacote pronto. Entra depois da próxima publicação, porque o "antes" tem de ser o site no ar.
+2. `slide-sem-olhar-2` (Ateliê, `atelie-slide-lembrar` `4ffc1011f`): completar a frase sem o texto à vista. Pacote pronto. Entra depois da próxima publicação, pelo mesmo motivo.
+3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno`.
+5. Aba Revisão sem questões (ordem do dono de 07/12/2026, ainda não aplicada): para onde vão "Questões para revisar" e "Questões marcadas". Designer da revisão, depois de `titulo-caderno`.
+6. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu nada do que o aluno escreveu.
+
+## O que só o dono decide (perguntas curtas, na conversa)
+
+Feitas em 31/12/2026, sem resposta ainda:
+1. O repositório no GitHub está público: qualquer pessoa vê as provas, os documentos internos e as frases dele. Fecha ou fica aberto? Nos documentos há também primeiros nomes de pessoas da equipe. Há ainda 6 pull requests abertos (#1, #3, #10, #14, #16, #19) e 87 ramos antigos para limpar.
+2. As resoluções novas passam também pelo auditor, como na super revisão, mesmo ficando mais lentas? Muda a regra dele de 11/11/2026 ("sem rodadas extras").
+3. Abrir conversas novas para a Designer da revisão e para a Designer dos Flashcards (as atuais estão compridas, lentas e caras)?
+
+Na fila, uma de cada vez:
+- Resolução animada da questão: o botão Tocar/Pausar fica? (A ordem "sem pausa" de 29/12 foi aplicada na Revisão.)
+- Gasto da sessão do mascote com imagens: cerca de 190 créditos; restam 108,5 de 300.
+- Chave da API: criar uma nova ou continuar tudo aqui no Claude (dono, 20/11/2026: "ignora API, faça aqui no Claude").
+- 165 questões em que a própria prova cita Brasil Escola e parecidos: ficam?
+- Print da Unesp 2022 com a marca de um cursinho: fica?
+- Teoria de S01.7 (12 questões sem teoria).
+
+## Entregas esperando publicação
+
+Já no ramo do site:
+- Frases de memória de Biologia revistas (`4f51eb83d`).
+- Nota sugerida mais justa nos slides (`cfd21443a`).
+- Alternativas não marcadas de volta a 45% (`33c0cd1d4`).
+- Nota sugerida que reconhece a resposta curta (`e9426891f`): em 480 respostas erradas escritas de propósito, "Lembrei" caiu de 345 para 11.
+- Letras ao lado da imagem (`c1bbbf06a`), aprovada pelo dono, com seis defeitos achados pelos revisores da coordenação: lista em `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`. Só publica com o conserto.
+
+Esperando a ENTREGA:
+- `atelie-print-consertos` (Ateliê): os defeitos da lista acima e mais um (a mesma questão abre em dois tamanhos). Segura a publicação.
+- `frases-que-caem` (Fábrica): Inglês, História, Geografia, Física, Filosofia e Sociologia. Lidas por oito professores; faltam as 53 trocas de `docs/coordenacao/em-espera/frases-que-caem/leitura-fil-soc-e-relidas.md`.
+
+## Da outra conta, sem resposta fechada
+
+- Coordenação de design: entrega `86d4acbbf` (aba Simulados), esperando desde 30/12. Resposta em `docs/coordenacao-design/para-design.md`.
+- Super revisões: seis textos de slide errados e cinco apontados pela Fábrica e pelos professores, na tabela de recados de `docs/resolucoes/COORDENACAO.md`.
+
+## Revisão geral de 31/12/2026: o que falta
+
+| onda | o quê | quem | até |
+|---|---|---|---|
+| 1 | Regras e documentos acertados: `CLAUDE.md`, `LEIA.md`, `APRENDIZADOS.md`, `DESIGN.md`, revisor, skills, briefs, canais das outras contas, fichas das sessões | coordenação geral | 31/12 (feita) |
+| 2 | Cada sessão recebe a sua ficha e uma tarefa: documentos das cenas (Designer das animações e Designer da revisão); critério e rotina dos flashcards (Fábrica e Designer dos Flashcards); aba Revisão sem questões como proposta (Designer da revisão) | as sessões | 03/01 |
+| 3 | Lições que viram programa: avisos no `confere.sh`, `fumaca.cjs` nas três janelas, `borrao.cjs` com reprovação, busca "o dono já decidiu isso?", teste das anuladas | Ateliê e coordenação geral | 07/01 |
+
+Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/coordenacao/sessoes.md` e diz ao dono se melhorou.
+
+## Abertos sem data
+
+- Gabarito definitivo de 9 provas (501 questões).
+- 224 prints com o número no meio.
+- 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
+- Logo da Unesp; mais visuais em Matemática e Português.
+- Lacunas de flashcards: Biologia (proporções F2 de epistasia e ligação, zoologia, rim e ADH), Química (polímeros de condensação, Le Châtelier com temperatura, estrutura com imagem), Matemática (leitura de gráfico e tabela), Português (expressão idiomática, união de orações, literatura contemporânea).
+- CSS sem uso de telas que saíram.
+- Cubo, cone e gráfico da Revisão ainda sem o camaleão.
+- Cartões para consertar: `geo-d042` e `geo-d044` (o desenho contradiz a resposta: Designer dos Flashcards) e `bio-d012` (a pergunta traduz a resposta: Fábrica).
+- 127 notas de pista aberta nos slides, do Ateliê para a Fábrica: `docs/revisao-site/atelie/entrega-6/pistas-abertas.md`.
+- Gabaritos definitivos que a rede daqui alcança (IME, UnirG e Acafe): a coordenação geral baixa.
+- Cartão de ficha do mascote (`docs/mascote/README.md`) existe nos dois ramos com o mesmo nome: a do ramo do mascote muda para `docs/mascote/FICHA.md` quando for junta.
+- Prints para refazer: `P5a880439` e `P6388b9ba`. Questão `P4db2bbce`.
+- `docs/resolucoes/o-que-falta.json` desatualizado.
