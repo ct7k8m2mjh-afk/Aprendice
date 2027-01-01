@@ -36,6 +36,19 @@ describe('origem do link da questão', () => {
     for (const m of ['bio', 'qui', 'mat', 'por']) for (const q of JSON.parse(readFileSync(`public/conteudo/${m}/banco.json`, 'utf8')) as { id: string; url: string }[]) url.set(q.id, q.url);
     expect(Object.entries(d.questoes).filter(([id, n]) => url.get(id) !== d.cadernos[n]).map(([id]) => id)).toEqual([]);
   });
+  // 01/01/2027: a cópia do cursinho traz a marca-d'água dele por cima do texto; só ficam as que não têm caderno achado
+  it('imagem no ar tirada da resolução de um cursinho: só as da lista, com o motivo', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    const d = JSON.parse(readFileSync('conteudo-fonte/copias-de-cursinho.json', 'utf8')) as { provas: Record<string, { porque: string; questoes: string[] }>; sem_marca: string[] };
+    const lista = Object.values(d.provas).flatMap((p) => p.questoes);
+    for (const [n, p] of Object.entries(d.provas)) expect(p.porque.length, n).toBeGreaterThan(40);
+    expect(d.sem_marca.filter((id) => !lista.includes(id))).toEqual([]);
+    if (!existsSync('public/conteudo/bio/banco.json')) return;
+    type Q = { id: string; url?: string; origem: string; print?: string; transcricao?: unknown; pendente?: string };
+    const noAr = ['bio', 'qui', 'mat', 'por'].flatMap((m) => JSON.parse(readFileSync(`public/conteudo/${m}/banco.json`, 'utf8')) as Q[])
+      .filter((q) => q.origem === 'prova' && !q.print && !q.transcricao && !q.pendente && origemDoLink(q.url ?? '').rotulo === 'PDF de resolução publicada, com a prova');
+    expect(noAr.map((q) => q.id).sort()).toEqual([...lista].sort());
+  });
   // dono, 27/11/2026: só o crédito básico da banca; quem publicou a cópia fica no registro (`nome`), nunca no rótulo do aluno
   it('guarda o nome do cursinho e do site de terceiros só no registro, sem mostrar no rótulo', () => {
     expect(origemDoLink('https://cdn.blog.estrategiavestibulares.com.br/x/prova.pdf')).toEqual({ tipo: 'cursinho', nome: 'Estratégia', rotulo: 'PDF de resolução publicada, com a prova' });
