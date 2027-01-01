@@ -20,19 +20,16 @@ function barra(e: HTMLElement): HTMLElement | null {
 }
 /** de onde parte cada bloco: a base da primeira linha, ou o traço da fração na conta à mão */
 function bases(es: HTMLElement[], y0: number, k: number): { y: number; fr: boolean }[] {
-  const s = es.map((e) => { const x = document.createElement('span'); x.style.cssText = 'display:inline-block;width:0;height:0'; e.prepend(x); return x; });
-  const o = es.map((e, i) => {
-    const b = e.matches('.fo-conta,.fo-g,.fo-cel') ? barra(e) : null, t = b?.lastElementChild;
-    const mz = b ? null : e.matches('.fo-conta') ? e.querySelector(':scope>.fo-mz>i') : null; // matriz: a primeira linha dela
-    if (mz) { const m = mz.getBoundingClientRect(); return { y: (m.top - y0) / k + 21, fr: false }; }
-    return { y: ((t ? t.getBoundingClientRect().top : s[i].getBoundingClientRect().bottom) - y0) / k, fr: !!t };
-  });
+  const fr = es.map((e) => (e.matches('.fo-conta,.fo-g,.fo-cel') ? barra(e) : null));
+  // a conta com matriz assenta pela primeira linha dela
+  const s = es.map((e, i) => { const x = document.createElement('span'); x.style.cssText = 'display:inline-block;width:0;height:0'; ((!fr[i] && e.matches('.fo-conta,.fo-g,.fo-cel') && e.querySelector('.fo-mz>i')) || e).prepend(x); return x; });
+  const o = es.map((_, i) => { const t = fr[i]?.lastElementChild; return { y: ((t ? t.getBoundingClientRect().top : s[i].getBoundingClientRect().bottom) - y0) / k, fr: !!t }; });
   s.forEach((x) => x.remove());
   return o;
 }
 export function assenta(f: HTMLElement, k: number): void {
   const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent), y0 = f.getBoundingClientRect().top;
-  es.forEach((e) => { e.style.top = ''; });
+  es.forEach((e) => { e.style.top = '0px'; });
   const bs = bases(es, y0, k), chao = new Map<Element, number>(); // a linha em que assenta a primeira letra de cada passo e de cada linha de tabela
   es.forEach((e, i) => {
     const { y, fr } = bs[i], par = e.closest('li,tr'), junto = par && chao.get(par);
