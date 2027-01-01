@@ -20,7 +20,7 @@ const DUAS: Record<Mistura, Degrau[]> = {
   // "Tutorial de / Lettering" (Nathalia Prado) e "HAND / Lettering" (Staedtler): a cursiva com quase o dobro da reta
   b: [{ ocupa: 5, reta: [1, 1.5], cur: [4, 2.7], liga: 0.9 }, { ocupa: 4, reta: [1, 1.35], cur: [3, 1.95], liga: 0.8 }, { ocupa: 2, reta: [1, 1.2], cur: [1, 1.9], liga: 0.8 }],
   // "Circulação / fetal" (Nathalia Prado): a cursiva em cima, com sombra, e a reta pequena embaixo
-  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1], liga: 0.8 }],
+  c: [{ ocupa: 5, cur: [2, 2.3], reta: [4, 1.1], liga: 0.9 }, { ocupa: 4, cur: [1, 1.6], reta: [3, 1.1], liga: 0.7 }, { ocupa: 2, cur: [1, 1.75], reta: [1, 1.2], liga: 0.8 }],
 };
 /** C, quando o começo é só ligação: ele fica pequeno em cima */
 const INVERSO: Degrau[] = [{ ocupa: 5, reta: [1, 1.1], cur: [4, 2.3], liga: 0.9 }, { ocupa: 4, reta: [1, 1.1], cur: [3, 1.9], liga: 0.8 }, { ocupa: 2, reta: [1, 1], cur: [1, 1.9], liga: 0.8 }];
@@ -37,7 +37,7 @@ export const MISTURA = (/[?&]tit=([ABC])/.exec(typeof location === 'undefined' ?
 
 /** o menor respiro entre as duas linhas; na tela, da letra mais alta até a borda da folha (o título começa 32 abaixo dela) e do ponto mais baixo do
  *  título (a perna ou o risco) até o topo das maiúsculas do texto */
-const RESPIRO = 6, ALTO = 32, BORDA_TELA = 10.5, TEXTO_TELA = 13.5;
+const RESPIRO = 6, ALTO = 32, BORDA_TELA = 11, TEXTO_TELA = 14.5;
 const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
 interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean; /** palavra de ligação, na letra reta */ liga: boolean }
 /** a tinta de cada letra de uma linha: onde começa, onde acaba, o alto e o baixo, na medida da folha e a partir do canto do título */
