@@ -83,6 +83,45 @@ describe('nota sugerida na frase dos slides', () => {
     }
     expect(erradas).toEqual([]);
   });
+  it('o mesmo dito de outro jeito: número, símbolo, unidade, sigla e sinônimo simples', () => {
+    for (const [frase, escrito] of [
+      ['Parcela urbana do mundo em 2020: cerca de 56%, contra cerca de 30% em 1950.', '56 por cento'],
+      ['Dobrou a velocidade, a energia cinética quadruplica.', 'fica 4 vezes maior'],
+      ['Atraso mínimo para ouvir eco: 0,1 segundo; um pouco antes disso, é reverberação.', '0,1 s'],
+      ['Os peixes morrem por falta de O₂, gasto pelos decompositores.', 'falta de oxigênio'],
+      ['Na superfície, g = GM dividido por R²; acima, use d = R + h.', 'GM/R²'],
+      ['Áreas chinesas abertas ao capital estrangeiro: Zonas Econômicas Especiais, no litoral.', 'ZEEs'],
+      ['Origem do carvão mineral: vegetais soterrados, que vão ficando mais ricos em carbono.', 'plantas soterradas'],
+      ['Rumo que Colombo planejou para chegar à Ásia: o oeste, com apoio de Isabel e Fernando.', 'pelo ocidente'],
+      ['Caminho do comércio de Kilwa e Mombaça: o Índico, oceano que banha o leste da África.', 'Oceano Índico'],
+      ['Marco internacional do movimento LGBTQIA+: a revolta de Stonewall, que ocorreu em Nova York em 1969.', 'Stonewall'],
+      ['Sentido de ‘take after’: puxar a (parecer com) alguém, como o filho que puxa ao pai.', 'parecer com'],
+      ['PSD e PTB varguistas; UDN antivarguista.', 'udn anti-varguista'],
+      ['Em anúncio e tirinha, procure o duplo sentido.', 'procurar o duplo sentido'],
+      ['Telomerase repõe as pontas em células germinativas e tumorais.', 'as pontas'],
+    ]) expect(nota(frase, escrito), escrito).toBe('a');
+  });
+  it('quem diz o contrário não recebe "Lembrei", nem "Quase" quando a resposta é curta', () => {
+    expect(nota('O que o elétron faz ao descer de nível: emite um fóton, com a diferença de energia.', 'absorve um fóton')).toBe('e');
+    expect(nota('Partícula em movimento, para De Broglie: tem uma onda associada, como o elétron.', 'não tem onda')).toBe('e');
+    expect(nota('Menos tempo para o mesmo trabalho: mais potência.', 'para o mesmo trabalho: menos potência')).not.toBe('a');
+    expect(nota('O dono vem antes do \'s; a coisa vem depois.', 'do \'s; a coisa vem antes')).not.toBe('a');
+    expect(nota('Calor é energia em trânsito; temperatura, agitação das partículas.', 'temperatura, energia em trânsito')).not.toBe('a');
+    expect(nota('Coragem fica no meio: covardia é falta, temeridade é excesso.', 'covardia é excesso, temeridade é falta')).not.toBe('a');
+    expect(nota('Rota: retículo granuloso, Golgi (cis para trans), vesícula, exocitose.', 'Golgi, retículo granuloso, vesícula, exocitose')).not.toBe('a');
+  });
+  it('erro de digitação vale também com as palavras do tema à mão', () => {
+    const v = new Set(['atividade', 'maioridade', 'menoridade']);
+    expect(confereLacuna('a atividade cai, não aumenta.', 'a ativdade cai', '', v)).toBe('a');
+    expect(confereLacuna('maioridade antecipada.', 'menoridade', '1840:', v)).toBe('e');
+  });
+  it('960 respostas do ataque da coordenação: o piso do resultado', () => {
+    const l = JSON.parse(readFileSync(join(DOCS, 'coordenacao', 'em-espera', 'nota-curta', 'respostas-do-ataque.json'), 'utf-8')) as { pista: string; falta: string; resposta: string; tipo: string }[];
+    const dadas = l.map((x) => ({ tipo: x.tipo, dada: confereLacuna(x.falta, x.resposta, x.pista) }));
+    // antes: 422 certas e 11 erradas com "Lembrei"
+    expect(dadas.filter((x) => x.tipo === 'certa' && x.dada === 'a').length).toBeGreaterThanOrEqual(445);
+    expect(dadas.filter((x) => x.tipo !== 'certa' && x.dada === 'a').length).toBeLessThanOrEqual(6);
+  });
   it('2.664 respostas corrigidas por professores: errada quase nunca é "Lembrei", e a curta certa cai menos em "Não lembrei"', () => {
     const l = JSON.parse(readFileSync(join(DOCS, 'revisao-site', 'atelie', 'entrega-6', 'respostas-de-aluno.json'), 'utf-8')) as { pista: string; resposta: string; alunos: [string, string, string][] }[];
     const t = l.flatMap((x) => x.alunos.map(([tipo, certa, texto]) => ({ tipo, certa, dada: confereLacuna(x.resposta, texto, x.pista) })));
