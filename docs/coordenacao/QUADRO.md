@@ -15,7 +15,7 @@ Commit `c9179ecd5` (01/01/2027, 09h34 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-camilo-escritas`: o "Ampliar" na linha de cima do cartão, sempre à vista; cinco da São Camilo escritas; `trecho-no-painel` entregue, na fila da página |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` é a próxima a entrar na página. **Parado até a coordenação chamar.** |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`, `folha-caderno` e `questoes-marcadas-casa` entregues e na página; espera as respostas; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
@@ -77,7 +77,8 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Nenhuma.
+Já no ramo do site:
+- "Ampliar" na linha de cima do cartão da questão, sempre à vista; no simulado, a questão seguinte abre do começo; a pergunta não some mais do painel; cinco questões da São Camilo escritas (Ateliê).
 
 Pedidas ao Ateliê, sem pressa:
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
