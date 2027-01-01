@@ -34,7 +34,7 @@ Para rodar assim que o corpo 3D (remendo da sessão do mascote) entrar no `revis
 - Ele e o cenário parecem do mesmo desenho (luz, contorno, tamanho).
 - Quem pede menos movimento vê o quadro final parado.
 - Borrão (`ferramentas/visual/borrao.cjs`), claro e escuro: no fim, "2 horas" é o que mais aparece dentro do desenho.
-- "2 horas" não é maior que o título da página, nas três janelas. Medido em 31/12/2026: 50,6, 39,7 e 43,7 px, com o título em 35 (hoje) e 58 (proposta `titulo-caderno`). Com 58, passa; se o dono recusar, a resposta tem de diminuir.
+- "2 horas" não é maior que o título da página, nas três janelas. A resposta está presa em no máximo 40 px na tela (ramo `revisao-cenas`). Meça de novo com o título "Cursiva grande", no ar desde 01/01/2027: `ferramentas/visual/titulo_maior.cjs`.
 
 ## 3. Três pessoas que não viram nada
 

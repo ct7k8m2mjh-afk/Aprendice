@@ -4,7 +4,7 @@ Quem faz o quê, o que está na página do dono, o que espera na fila e o que s�
 
 Atualizado em 01/01/2027, 18h19.
 
-CONTINUAR DE: a conta nova do caderno (ordem do dono, 01/01/2027, perto das 18h15): prompt e lugar do camaleão em preparo pela coordenação geral; o pacote do camaleão 3D está só na máquina da sessão do mascote, parada por limite de uso. `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
+CONTINUAR DE: a conta nova do caderno (ordem do dono, 01/01/2027, pouco depois das 18h): prompt e lugar do camaleão em preparo pela coordenação geral; o pacote do camaleão 3D está só na máquina da sessão do mascote, parada por limite de uso. `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
 
 ## No ar
 
@@ -21,6 +21,7 @@ Commit `cecadee42` (01/01/2027, 18h19 de Brasília): a meta do dia pelos dias de
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
 | Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
+| Caderno (outra conta do dono) | o caderno da Revisão de Matemática: páginas, animações e o camaleão dentro delas | um ramo por tarefa | ainda não começou. Prompt: `docs/revisao/caderno/PROMPT-INICIAL.md`. Recados: `docs/revisao/caderno/para-coordenacao.md` e `da-coordenacao.md` |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
 
@@ -30,9 +31,10 @@ Quem é dona de cada tela (ideia nova e redesenho vão para ela; erro, ela ou o 
 |---|---|
 | Início e Simulados | coordenação de design (outra conta) |
 | Aba Flashcards, e o cartão onde ele aparecer | Designer dos Flashcards |
-| Revisão de Matemática: caderno, livro e tabuleiro | Designer da revisão |
-| Cenas da Revisão (roteiro, falas, tempos, conta) | Designer das animações |
-| O camaleão (corpo, rosto, movimento) | sessão do mascote |
+| Revisão de Matemática: caderno e cenas, com o camaleão dentro delas | conta do caderno, desde o `COMECEI` dela; até lá, as três de baixo |
+| Revisão de Matemática: tabuleiro | Designer da revisão |
+| Até o `COMECEI` da conta do caderno: páginas, Designer da revisão; cenas, Designer das animações; corpo do camaleão, sessão do mascote | |
+| O camaleão fora do caderno (outras abas) | sessão do mascote |
 | Questão, correção, resultado do simulado e revisão em slides | Ateliê |
 | As outras (matérias, Teoria, busca, configurações) | sem sessão própria: erro vai ao Ateliê; redesenho, só com pedido do dono |
 

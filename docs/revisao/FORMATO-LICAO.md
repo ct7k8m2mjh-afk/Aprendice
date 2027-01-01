@@ -22,7 +22,7 @@ O `<ID>` é o do tópico em `docs/revisao/mat/geral.json` e **não muda**: é a 
 
 | Campo | O que é | Limite |
 |---|---|---|
-| `titulo` | o nome do assunto | cabe em uma linha (até uns 32 caracteres; o título do tópico, se couber) |
+| `titulo` | o nome do assunto | curto, até uns 32 caracteres (o título do tópico, se couber); quem parte em duas linhas e duas letras é o site ("Cursiva grande", `DESIGN.md`) |
 | `ideia` | lista de 1 ou 2 frases curtas: o que é e para que serve | até 4 linhas no total |
 | `regra` | a única caixa azul: `conta` (fórmula à mão), **ou** `txt` (frase para guardar), **ou** `tabela`; e `nota` opcional (o que é cada letra) | 1 fórmula, ou 1 frase, ou 1 tabela |
 | `fig` | a ideia desenhada (ver "A figura") | 1 |
@@ -52,7 +52,7 @@ Para um aluno que está vendo o assunto **pela primeira vez** ou que esqueceu tu
 ## Marcas do texto
 Valem em todo campo:
 - `$…$` conta em LaTeX: fração `$\frac{a}{b}$` (o site empilha), raiz `$\sqrt{x}$`, expoente `$x^{n}$`, índice `$a_{n}$`. Ponha entre `$…$` **frações, raízes, expoentes e índices com letra**; o resto da conta é texto normal: `x = $\frac{3}{9}$ = $\frac{1}{3}$`. Espaço dos dois lados de `=`, `+`, `−`, `·`. "²" e "³" podem ir direto: `x² − 5x`. Dentro de `$…$`, escreva "−" e "·" como sinais mesmo.
-- `[r:…]` a **resposta** do exemplo, marcada num tom suave. Todo exemplo tem ao menos uma; só a resposta final (ou cada resposta, se a pergunta pede várias).
+- `[r:…]` a **resposta** do exemplo, com o sublinhado verde à mão. Todo exemplo tem ao menos uma; só a resposta final (ou cada resposta, se a pergunta pede várias).
 - `[n:…]` trecho que não pode quebrar no fim da linha: use em toda conta curta no meio de uma frase: `[n:x = 3]`, `[n:Δ > 0]`.
 - `**…**` negrito (palavra nova; no máximo 3 por página). `\n` quebra de linha (só em `faz`, `conta` e `regra.txt`).
 - `[cos:…]` terracota e `[sen:…]` azul: a **cor do desenho** (dono, 28/12/2026; ver abaixo).
@@ -84,7 +84,7 @@ Depois: `node app/scripts/figuras_folha.mjs <ID>` (põe o desenho no JSON).
 - Largura 668; o miolo vai de x = 44 a x = 596 e o meio é x = 320. Eixos, bases e topos caem na pauta (`pauta(y)`); os nomes sentam nela (`texto` já faz isso).
 - Poucos nomes, perto do que nomeiam, letra `'m'` nos principais. Duas cores no máximo: azul da matéria e terracota. Nada de sombra, gradiente ou 3D falso na figura parada (a cena ilustrada tem regra própria, abaixo); em sólidos, as arestas de trás são tracejadas (`f-pj`).
 - Proporções verdadeiras: 30° é 30°, a reta passa onde diz, a coluna 6 é o dobro da 3. Calcule as coordenadas; não chute.
-- Alturas: a maior entre 270 e 420, a menor que ainda se lê bem (180 a 300). A folha esquerda tem espaço para cerca de 645px no total (título 60, cada linha de texto 30, caixa da regra 45 a 250).
+- Alturas: a maior entre 270 e 420, a menor que ainda se lê bem (180 a 300). A folha esquerda tem espaço para cerca de 645px no total (título de 90 a 180, já com as duas linhas livres embaixo; cada linha de texto 30; caixa da regra 45 a 250).
 
 ### A figura em que a matemática acontece (cena)
 Pedido do dono em 29/12/2026: "conforme os movimento de cada informação vai acontecendo a explicação vai aparecendo juntamente na sequencia e tempo correto". O arquivo da figura vira uma cena quando exporta também `cena`, `roteiro`, `numeros` e `linha`; a página toca (`app/src/ui/revisao-livro/folha/FiguraCena.tsx`), e o último quadro **é** a figura pronta: sai do mesmo `desenho`. Passo a passo das peças, das fotos e dos testes: `docs/revisao/mat/cenas/GUIA.md`; onde ele disser outra coisa, vale este arquivo.

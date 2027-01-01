@@ -56,7 +56,7 @@ As medidas, as cores e as expressões valem para o 3D. O que fala de traço e de
 **O que vem do rosto aprovado**, redesenhado em 2D chapado:
 - **Olho:** torre de 24 px, 10 raios lima #D8DA45 sobre verde-escuro, íris dourada de 11 px, pupila de 7, um brilho. Os raios não mudam quando a pele muda.
 - **Sobrancelha de osso:** faixa creme #DEC9A8 de 3 px, com 5 ou 6 contas, em peça solta. Sobe 2,5 px na alegria e desce 1 px ao pensar. Nunca inclina para o focinho, porque fica bravo.
-- **Boca:** lábio lima, canto que sobe até embaixo do olho, língua rosa #EE8F93. São 4 bocas: fechada sorrindo, meia, aberta, comemoração.
+- **Boca:** lábio lima, canto que sobe até embaixo do olho, língua rosa #EE8F93. As 4 bocas do primeiro roteiro (fechada sorrindo, meia, aberta, comemoração) viraram uma forma por som (seção 0).
 - **Cabeça:** três quartos, com os dois olhos à vista. Listra lima no capacete e na bochecha, papo serrilhado.
 - **Corpo:** crista creme que afina até a cauda e as três manchas creme. A textura fica em 3 grupos de 5 a 7 escamas (bochecha, ombro, base da cauda), cada escama com 3 px ou mais.
 - **Pés em pinça** que abraçam a borda. O dedo da frente desce no máximo 5 px, para não tocar o número da régua.
@@ -73,7 +73,7 @@ A cor nasce no olho e corre até a cauda em 0,3 s, com borda nítida e sem mistu
 **As 5 expressões** (uma cabeça só; mudam olho, sobrancelha, boca e inclinação):
 1. **Pergunta:** os dois olhos em você, boca aberta, sobrancelha alta.
 2. **Pensando:** olhos para cima, boca fechada em meio sorriso.
-3. **Explicando:** um olho no número, outro em você, boca que fala.
+3. **Explicando:** os dois olhos em você (seção 0), boca que fala.
 4. **Bote:** corpo 3 px mais baixo, cabeça curvada para o número, os dois olhos nele.
 5. **Comemorando:** cabeça 12 graus para trás, olho em arco de riso, boca bem aberta, por 0,7 s. Os pés não soltam.
 
@@ -128,7 +128,7 @@ Os segundos da tabela são os do primeiro roteiro (54 s) e mostram a ordem; os d
 - **Conta:** algarismos de 18 px (hoje 15), apoiados nas linhas do caderno, y 266 e 296.
   - Primeira coluna de x 140 a 329, com os iguais alinhados.
   - Segunda coluna a partir de x 360: "t =", fração com centro em x 424, "=" em x 453.
-  - "2 horas" em letra de 52, de x 475 a 617, com o 2 medindo 29 px: a maior letra do desenho, nunca maior que o título da página.
+  - "2 horas" em letra de no máximo 40 px na tela (era 52 no desenho; preso por teste no ramo `revisao-cenas`), de x 475 a 617, com o 2 medindo 29 px: a maior letra do desenho, nunca maior que o título da página.
 - **Língua, sempre reta e para a frente:**
 
 | Número | Pegar | Entregar |

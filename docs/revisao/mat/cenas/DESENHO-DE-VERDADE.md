@@ -207,6 +207,7 @@ Tire da página o que já tem resposta, menos as três últimas decisões (a pá
 Na M06.3 p. 2 há **15 tamanhos de letra**, e quase todos colados (36, 33, 30, 28,5, 25,5, 22, 21, 20, 18,5, 18…). Desfocando a página, sobram o título, o desenho e o botão "Continuar". A regra e a resposta somem.
 
 ## A prioridade de cada bloco (os blocos das 75 folhas são sempre estes)
+(Registro de 30/12/2026. O título mudou em 31/12: é o maior texto da página. Os tamanhos de hoje estão no `DESIGN.md`, "A letra e os tamanhos do caderno".)
 | Nível | O que é | Bloco | Letra |
 |---|---|---|---|
 | **1. Guardar** | a regra ou a fórmula; a resposta do exemplo | `regra`, última conta do `exemplo` | a maior da página: 38 a 44 |

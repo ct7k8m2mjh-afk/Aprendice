@@ -29,5 +29,6 @@ As regras das rodadas que continuam valendo (o movimento segue o mundo real; obj
 
 ## Quem cuida do bicho e quem cuida da cena
 O dono, em 31/12/2026, na sessão do mascote: "O camaleao no caderno precisa ser 3D igual o modelo original. Ele esta em 2D apenas para voce conseguir identificar onde ele entra no caderno e assim você o aprimora. Movimentos, traços, 2D para 3D, falas, posicoes, comportamento etc..."
+- **Desde 01/01/2027 o dono passou o caderno inteiro (páginas, cenas e o camaleão dentro delas) para uma conta só dela:** `docs/revisao/caderno/PROMPT-INICIAL.md`. A divisão da linha de baixo vale até ela começar.
 - O bicho (corpo 3D, boca, olho, cabeça, comportamento) e a cena (roteiro, falas, tempos, cenário, conta) são de sessões diferentes. Quem cuida de cada um, em que ramo e o que está aberto: `docs/coordenacao/QUADRO.md`.
 - O que o dono decidiu do camaleão: `docs/mascote/README.md`.

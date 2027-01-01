@@ -231,7 +231,7 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 7. Defeito visível descoberto com a montagem em curso: cancelar. Já no ar: voltar à publicação anterior e só então consertar.
 8. Registrar em `docs/resolucoes/publicacao.json`, passar a lição da entrega ao `APRENDIZADOS.md`, avisar a sessão que entregou e
    avisar o dono em poucas linhas (com a ideia da sessão, se houver). Atualizar `ultima` no `publicacao.json` e o
-   `docs/coordenacao/QUADRO.md`; ler `docs/coordenacao-design/para-geral.md` e os recados do `docs/resolucoes/COORDENACAO.md`;
+   `docs/coordenacao/QUADRO.md`; ler `docs/coordenacao-design/para-geral.md`, `docs/revisao/caderno/para-coordenacao.md` e os recados do `docs/resolucoes/COORDENACAO.md`;
    contar as lições (passou de 80, corta antes de gravar). Se `ferramentas/super-revisao/falta.py` acusa questão por revisar e o
    último commit das super revisões tem mais de 12 horas, avisar o dono.
 
@@ -249,6 +249,7 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   escreve). A coordenação de design manda `PROPOSTA` em `para-geral.md`, como qualquer sessão. ENTREGA de lá com "permissão:
   falta" ganha resposta no mesmo dia e entra na fila da página; pergunta que não muda a tela, a coordenação responde ali mesmo. O
   que falta responder fica no `docs/coordenacao/QUADRO.md`.
+- **Caderno da Revisão de Matemática (outra conta, dono, 01/01/2027):** páginas, animações e o camaleão dentro delas. Prompt de início: `docs/revisao/caderno/PROMPT-INICIAL.md`. Recados em `docs/revisao/caderno/para-coordenacao.md` (ela escreve) e `da-coordenacao.md` (a geral escreve).
 - **Super revisões (outra conta):** recados na tabela do alto de `docs/resolucoes/COORDENACAO.md`, com situação (aberto, feito
   com o commit, não dá com o motivo).
 

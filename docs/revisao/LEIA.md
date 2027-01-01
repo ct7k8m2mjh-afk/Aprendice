@@ -18,7 +18,8 @@ A aba só pode ter conteúdo teórico (texto, imagem, animação) e a entrada do
 | Tarefa | Leia | Para que serve |
 |---|---|---|
 | Página do caderno | `FORMATO-LICAO.md` | A regra de hoje do livro: partes da página, como escrever, marcas do texto, figura, cena, lição com paradas e conferência |
-| Cena e camaleão | `mat/cenas/LEIA.md` | Ordem de leitura da pasta das cenas e o que nela é só registro. O que o dono decidiu do camaleão: `docs/mascote/README.md` |
+| Cena e camaleão | `mat/cenas/LEIA.md` e `docs/mascote/VER.md` | Ordem de leitura da pasta das cenas e o que nela é só registro; o camaleão em fotos, gestos e movimento. O que o dono decidiu dele: `docs/mascote/README.md` |
+| Conta do caderno | `caderno/PROMPT-INICIAL.md` | O trabalho da conta que cuida só do caderno de Matemática, e os recados entre ela e a coordenação geral |
 | Tópicos, busca e sumário | `<matéria>/geral.json` | Os tópicos de cada matéria. `valida_geral.py` confere o formato; `INTEGRACAO-SITE.md`, seção 7a, diz como chegam ao site |
 | Resumo de cada conteúdo | `RESUMOS-LEIA.md` | Formato de `<matéria>/resumos.json` e como a imagem do resumo entra no site |
 
