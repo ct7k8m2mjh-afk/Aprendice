@@ -95,8 +95,8 @@ Esperando a ENTREGA:
 | onda | o quê | quem | até |
 |---|---|---|---|
 | 1 | Regras e documentos acertados: `CLAUDE.md`, `LEIA.md`, `APRENDIZADOS.md`, `DESIGN.md`, revisor, skills, briefs, canais das outras contas, fichas das sessões | coordenação geral | 31/12 (feita) |
-| 2 | Cada sessão recebe a sua ficha e uma tarefa: documentos das cenas (Designer das animações e Designer da revisão); critério e rotina dos flashcards (Fábrica e Designer dos Flashcards); aba Revisão sem questões como proposta (Designer da revisão) | as sessões | 03/01 |
-| 3 | Lições que viram programa: avisos no `confere.sh`, `fumaca.cjs` nas três janelas, `borrao.cjs` com reprovação, busca "o dono já decidiu isso?", teste das anuladas | Ateliê e coordenação geral | 07/01 |
+| 2 | Cada sessão lê a sua ficha e faz a sua tarefa de `docs/coordenacao/tarefas/`: `documentos-das-cenas.md` (as duas designers da Revisão), `documento-dos-flashcards.md` (Designer dos Flashcards e Fábrica), `revisao-sem-questoes.md` (Designer da revisão) | as sessões | 03/01 |
+| 3 | Lições que viram programa: `docs/coordenacao/tarefas/ferramentas-que-avisam.md` | Ateliê | 07/01 |
 
 Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/coordenacao/sessoes.md` e diz ao dono se melhorou.
 
