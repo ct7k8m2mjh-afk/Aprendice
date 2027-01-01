@@ -70,7 +70,7 @@ Na fila, uma de cada vez:
 - Gasto da sessão do mascote com imagens: cerca de 190 créditos; restam 108,5 de 300.
 - Chave da API: criar uma nova ou continuar tudo aqui no Claude (dono, 20/11/2026: "ignora API, faça aqui no Claude").
 - 165 questões em que a própria prova cita Brasil Escola e parecidos: ficam?
-- Print da Unesp 2022 com a marca de um cursinho: fica?
+- 41 imagens com a marca d'água de um cursinho (Famema 2023 e São Camilo): baixar à mão, na página da Vunesp, os cadernos FMMA2201 (Prova II), CUSC2301, o de 2021/1 e os de 2014 e 2015, e pôr no Drive?
 - Teoria de S01.7 (12 questões sem teoria).
 
 ## Entregas esperando publicação
