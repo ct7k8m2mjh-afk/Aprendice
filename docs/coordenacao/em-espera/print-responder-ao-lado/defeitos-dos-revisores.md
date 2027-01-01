@@ -25,7 +25,7 @@ Pedido da coordenação geral ao Ateliê (31/12/2026). Entrega revisada: `atelie
    - Causa: o botão passou para o pé do cartão, e a questão nova tem a imagem ou o link da fonte nesse lugar; a trava de clique duplo só vale para o "Confirmar".
    - Regra (DESIGN.md, "Enter na questão"): o mesmo toque nunca faz duas coisas, nem o clique duplo.
 
-4. **Depois de responder, o pé da imagem ("Ampliar" e "Fonte") some atrás da linha da resposta.**
+4. (Mudou em 31/12/2026, 22h30 de Brasília: legível vem primeiro. Depois da resposta a imagem nunca passa de 55% da escala de leitura para baixo; se com o pé ela não cabe a 55%, o pé fica a uma rolagem curta; se nem a questão cabe, a imagem não muda de tamanho e rola. O texto abaixo é o pedido de antes.) **Depois de responder, o pé da imagem ("Ampliar" e "Fonte") some atrás da linha da resposta.**
    - `#/m/fis/q/P4bd9fa8f`, 1366x657: a imagem vai de 320 para 288 px, cede 39 px para uma linha de 80; o cartão passa a rolar 60 px e o pé inteiro fica atrás da linha.
    - Entre as que cabiam inteiras antes da resposta, em 1366x657: Física 8 de 16; Matemática 5 de 20 com o pé atrás da linha e 7 de 20 com rolagem nova ("Ver em texto" escondido). No ANTES: 2 de 14.
    - No código, o ramo `cedeu` usa `Math.min(wAntes * 0.9, ...)`; a variável `piso`, onde está o 0,5, não é lida nesse ramo. O DESIGN.md diz "a imagem inteira cede só essa altura, até 50%". Faça o código cumprir a frase (o que estava à vista antes da resposta continua à vista).
@@ -47,6 +47,6 @@ Pedido da coordenação geral ao Ateliê (31/12/2026). Entrega revisada: `atelie
 ## Pronto quando (sim ou não)
 - Nos passos dos itens 1 e 2, a largura da imagem difere no máximo 3 px, nas quatro janelas, em 30 questões de Matemática e 10 de cada outra matéria?
 - Clique duplo em "Próxima questão" (90, 130 e 250 ms) não abre lupa nem link, nas duas janelas?
-- Nenhuma questão que mostrava "Ampliar" e "Fonte" antes da resposta os esconde depois?
+- Depois da resposta, nenhuma imagem abaixo de 55% da escala de leitura, e "Ampliar" e "Fonte" à vista em todas as que cabem com 55% ou mais?
 - A dica mais comprida aparece inteira ou com rolagem visível em 1366x657?
 - O seu revisor releu depois do último conserto?
