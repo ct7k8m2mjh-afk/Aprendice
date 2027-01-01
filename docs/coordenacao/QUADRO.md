@@ -79,9 +79,9 @@ Na fila, uma de cada vez:
 Já no ramo do site:
 - Seis desenhos de flashcard que entregavam a resposta (`0c58c5ca5`, 1,5 crédito).
 - Clicar num botão com o mouse e responder pelo teclado confirma a resposta (`9b8fea70c`).
+- 88 frases dos slides que pediam o que o texto não diz (`b859d3196`); as 2.184 foram varridas.
 
 Pedidas, para a próxima:
-- Fábrica: 35 frases prontas (`47410c67c`) e a leitura das 464 que têm pouco do texto do slide; vem tudo numa entrega.
 - Ateliê, erro sem pressa: na revisão em slides, o Enter não confirma com o foco num botão; no simulado, o anel do mouse passa para a questão seguinte; em uma coluna (1280x720 com o menu aberto), recarregar a questão respondida muda a imagem (17 de 212).
 
 ## Da outra conta, sem resposta fechada
