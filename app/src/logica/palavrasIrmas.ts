@@ -47,6 +47,7 @@ const IRMAS: Record<string, string[]> = {
     'mitose meiose', 'estômato estômago', 'tradução transdução transcrição transformação', 'conjugação conjunção',
     'cloroplasto cromoplasto leucoplasto amiloplasto', 'aldosterona androsterona testosterona progesterona', 'timina tiamina timidina',
     'citosina citocina citocinina', 'insulina inulina', 'lipase ligase lactase lactose maltase maltose sacarase sacarose amilase protease',
+    'endotérmico ectotérmico exotérmico', 'endotermo ectotermo exotermo', 'endotermia ectotermia',
     'hemizigoto homozigoto heterozigoto', 'hipotônico hipertônico isotônico', 'tirosina tiroxina', 'valina vacina', 'trófico trópico',
     'tropismo tactismo', 'fetal fecal fatal', 'renal real', 'amonificação amplificação nitrificação desnitrificação', 'autossômica autonômica',
     'glicólise glicogênese gliconeogênese glicogenólise', 'osteócito osteoblasto osteoclasto', 'linfócito leucócito', 'floema xilema',

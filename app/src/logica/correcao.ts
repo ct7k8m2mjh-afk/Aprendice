@@ -201,7 +201,7 @@ function soVazias(resp: string, formas: string[]): boolean {
  *  sempre; as palavras comuns de cada matéria somam a ela, contadas nos próprios cartões e no dicionário (criaCorretor). */
 const GENERICAS = new RegExp('^(' + ('leis?|ciclos?|cadeias?|solucao|solucoes|sistemas?|formulas?|equacao|equacoes|relacao|relacoes|teoremas?|principios?|constantes?|'
   + 'velocidades?|forcas?|energias?|cartas?|artigos?|politicas?|poder|poderes|revolucao|revolucoes|tratados?|guerras?|meios?|acidos?|movimentos?|efeitos?|processos?|'
-  + 'periodos?|numeros?|funcao|funcoes|taxas?|graus?|teorias?|metodos?|conferencias?|planos?|estados?|'
+  + 'modelos?|regras?|concilios?|ligacao|ligacoes|pontos?|camadas?|periodos?|numeros?|funcao|funcoes|taxas?|graus?|teorias?|metodos?|conferencias?|planos?|estados?|'
   + 'primeir[oa]s?|segund[oa]s?|terceir[oa]s?|quart[oa]s?') + ')$');
 /** a palavra digitada é a certa muito mal escrita ("boeilee" por "Boyle"): mais da metade igual, com a mesma primeira
  *  letra; com outra primeira letra, só um tropeço ("rebs", "rKebs" por "Krebs"). Fórmula e número (também o romano, "Pedro I" e "Pedro II") não entram. */
@@ -344,16 +344,20 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     return x;
   }
 
-  // "é hemólise", "o nome é lei de Lenz": o que abre a frase não é parte da resposta (antes, o "é" contava como palavra a mais
-  // e a resposta certa dava "errado"; 22/12/2026). Só vale quando melhora: "foi realizado" pode ser a forma do cartão. Em
-  // Português o verbo sozinho pode ser a resposta ("É proibida"): lá só sai a abertura inteira ("o nome é").
-  const ABRE = pt ? /^\s*(?:o nome|a resposta)\s+(?:é|eh|e)\s+(?=\S)/i
+  // "é hemólise", "uma hemólise", "o nome é lei de Lenz": o que abre a frase não é parte da resposta (antes, o "é" e o "uma"
+  // contavam como palavra a mais e a resposta certa dava "errado"; 22/12/2026 e 01/01/2027). Só vale quando melhora: "foi
+  // realizado" pode ser a forma do cartão. Em Português o verbo e o artigo podem ser a resposta ("É proibida", "À escola"):
+  // lá só sai a abertura inteira ("o nome é"), a não ser no cartão de termo (verso de 5 letras ou mais, nenhuma forma começando por "à", "é", "são" ou "não").
+  const FRASE = pt ? /^\s*(?:o nome|a resposta)\s+(?:é|eh|e)\s+(?=\S)/i
     : /^\s*(?:(?:o nome|a resposta|isso|chama-se|chamam-se|se chama|se chamam)\s+)?(?:(?:é|eh|são|foi|foram)\s+)?(?=\S)/i;
+  const ARTIGO = /^\s*(?:(?:é|eh|são|era|eram)\s+)?(?:(?:o|a|os|as|um|uma)\s+)?(?=\S)/i;
+  const podeArtigo = (c: Flashcard) => !pt || (norm(c.verso).length >= 5 && !formasCurtas(c).some((f) => /^\s*(?:às?|é|são|não)\s/i.test(f)));
+  const semAbertura = (c: Flashcard, resp: string) => { const s = resp.replace(FRASE, ''); return podeArtigo(c) ? s.replace(ARTIGO, '') : s; };
   const ORDEM: Record<Veredito, number> = { errado: 0, quase: 1, certo: 2 };
   return function corrige(c: Flashcard, resp: string): Correcao {
     const r = corrigeUma(c, resp);
     if (r.veredito === 'certo' || !cartaoCurto(c)) return r;
-    const semAbre = String(resp || '').replace(ABRE, '');
+    const semAbre = semAbertura(c, String(resp || ''));
     if (!semAbre || semAbre === resp || semAbre === String(resp).trim()) return r;
     const r2 = corrigeUma(c, semAbre);
     return ORDEM[r2.veredito] > ORDEM[r.veredito] ? r2 : r;
