@@ -48,7 +48,11 @@ describe.skipIf(!temConteudo)('conteúdo convertido', () => {
         // ordem são os do protótipo (princípio 7), também nos cartões com imagem
         // cartão que trocou de RESPOSTA tem id novo no mesmo lugar (22/12/2026): só as trocas de ids-trocados.json valem
         const trocas = new Map((ler(join(RAIZ, '..', 'fabrica_saida', 'conteudo', 'flash-perguntas', 'ids-trocados.json')) as { antigo: string; novo: string }[]).map((t) => [t.antigo, t.novo]));
-        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => trocas.get(c.id) ?? c.id));
+        // os do protótipo vêm primeiro, na mesma ordem; cartão novo (01/01/2027: o lote dos conteúdos sem cartão) só entra no fim, com id novo
+        const ids = materia.flash.map((c: { id: string }) => c.id), antigos = orig.flash.map((c: { id: string }) => trocas.get(c.id) ?? c.id);
+        expect(ids.slice(0, antigos.length)).toEqual(antigos);
+        expect(new Set([...ids, ...orig.flash.filter((c: { id: string }) => trocas.has(c.id)).map((c: { id: string }) => c.id)]).size).toBe(ids.length + orig.flash.filter((c: { id: string }) => trocas.has(c.id)).length);
+        for (const id of ids.slice(antigos.length)) expect(id).toMatch(new RegExp(`^${m}-d\\d{3}$`));
         expect(materia.flashImg.map((c: { id: string }) => c.id)).toEqual((orig.flash_img || []).map((c: { id: string }) => c.id));
         expect(materia.essencial.completar.map((c: { id: string }) => c.id)).toEqual(orig.essencial.completar.map((c: { id: string }) => c.id));
         expect(materia.modulos.length).toBe(Object.keys(orig.teoria).length);

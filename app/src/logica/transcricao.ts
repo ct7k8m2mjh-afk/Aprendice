@@ -94,6 +94,16 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   if (/^dados?\s*:/i.test(t)) return null;
   // "Essa passagem inicia…" fala do parágrafo de cima: longe dele não se entende
   if (/^(?:(?:sobre|com base|a partir|a respeito|segundo|conforme|quanto a|em rela[cç][aã]o a|de acordo com|considerando|ao ler|ap[oó]s ler|por meio)\s+)?(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t)) return null;
+  // o mesmo no meio da pergunta ("a oração sublinhada nesse trecho", Pf5fd9d0), quando o parágrafo de cima é o próprio trecho citado
+  const acima = tr.enun[tr.enun.length - 2].t.trim(), citado = limpa(acima).trim();
+  // linha da fonte (o título em negrito ou itálico nela não é trecho citado nem palavra marcada)
+  const ehFonte = /^\(|^[\p{Lu}’'-]{3,}[\p{Lu}’' .;-]*,/u.test(citado) || /https?:|dispon[ií]vel em|adaptad[oa]|fragmento|grifos? noss|\bp\.\s?\d|\d{1,2}\/\d{1,2}\/\d{2,4}/i.test(citado);
+  const ehCitacao = !ehFonte && citado.length <= 400 && (/^(?:[“"‘«]|\.{3}|…)/.test(citado) || /[“"][^”"]{8,}[”"][.,;)]?$/.test(citado) || /^~~[^~]+~~[.]?$/.test(acima));
+  if (ehCitacao && /(?:^|[^\p{L}])(?:[nd]?ess[ea]s?|[nd]?est[ea]s?)\s+(?:segmentos?|trechos?|passage(?:m|ns)|falas?|fragmentos?|excertos?|frases?|per[ií]odos?|ora[cç](?:[aã]o|[oõ]es)|versos?|estrofes?|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)(?!\p{L})/iu.test(t)) return null;
+  // "os termos sublinhados referem-se a": a marca está no parágrafo de cima, curto, e não na pergunta nem nas alternativas (Pb717f68c)
+  const MARCA = /\*\*[^*]+\*\*|(?<!_)__[^_\s][^_]*__/, falaDaMarca = /\b(?:sublinhad|destacad|grifad|realçad|negritad)[oa]s?\b|\bem (?:destaque|negrito)\b|\bunderlined\b|\bin bold\b/i;
+  const naPergunta = MARCA.test(u.t.replace(/\*\*[\p{Lu}\s]+\*\*/gu, '')); // "**CORRETO**" é ênfase do comando, não a palavra de que se fala
+  if (!ehFonte && citado.length <= 400 && (ehCitacao || MARCA.test(acima)) && falaDaMarca.test(t) && !naPergunta && !Object.values(tr.alts || {}).some((x) => MARCA.test(x))) return null;
   const aberta = !/[.!”"’»]\s*$/.test(t) || /(?:\.{3}|…)[”"’»]?\s*$/.test(t);                        // frase a completar, ou que termina em ":" ou "?"
   if (!aberta && !COMANDO.test(t) && !/\b(?:qual|quais|correta?s?|verdadeir[ao]s?|fals[ao]s?)\b/i.test(t)) return null;
   // a abertura "Leia o texto para responder às questões 1 a 5" não é comando desta questão
@@ -103,4 +113,17 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   // "Mark the only correct alternative." sozinho não diz nada: se a pergunta de verdade é o parágrafo de cima, os dois ficam no texto
   const curto = t.length < 75 && /^(?:assinale|marque|indique|escolha|mark|choose|select)\b/i.test(t);
   return curto && /(?:\?|:)\s*$|\b(?:which|what|qual|quais)\b/i.test(antes[antes.length - 1] || '') ? null : u.t;
+}
+
+/** Há negrito no meio do texto, e não só texto todo em negrito: a tela tira o peso do resto para a palavra destacada pela
+ *  prova aparecer ("a palavra destacada é", P784699b; 01/01/2027). */
+export function negritoNoMeio(textos: string[]): boolean {
+  // dentro de "**" = pedaços de ordem ímpar
+  const tem = (dentro: number) => textos.some((t) => t.split('**').some((p, i) => i % 2 === dentro && /[\p{L}\p{N}]/u.test(p)));
+  return tem(1) && tem(0);
+}
+
+/** O texto sem as marcas de negrito, itálico e sublinhado (para o leitor de tela). Linha de lacuna ("_____") fica. */
+export function semMarcas(t: string): string {
+  return t.replace(/\*\*|~~|(?<!_)__(?=[^_\s])|(?<=[^_\s])__(?!_)/g, '');
 }

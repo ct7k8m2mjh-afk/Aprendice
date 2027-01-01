@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, semMarcas } from '../logica/transcricao';
 import { TextoBanca } from '../ui/QuestaoCartao';
 
 // Revisão do site de 19/11/2026 (questao-correcao.md itens 4 e 5): transcrição organizada como a banca organizou
@@ -77,5 +77,24 @@ describe('texto da prova na tela', () => {
     const h = tela('___**I**___ ~~challenges, adolescents~~');
     expect(h).not.toContain('<u>');
     expect(h.replace(/<[^>]+>/g, '')).toBe('___I___ challenges, adolescents');
+  });
+});
+
+// 01/01/2027: "a palavra destacada é" com o destaque quase igual ao resto (500 contra 700)
+describe('negrito no meio da pergunta ou das alternativas', () => {
+  it('só quando há texto com e sem negrito', () => {
+    expect(negritoNoMeio(['Em "saiu **a** pé", a palavra destacada é'])).toBe(true);
+    expect(negritoNoMeio(['O trem parou **e** logo começaram a entrar.', 'Vi que não tinha tempo.'])).toBe(true);
+    expect(negritoNoMeio(['**Assinale a alternativa correta.**'])).toBe(false);
+    expect(negritoNoMeio(['**Assinale a alternativa correta**.'])).toBe(false);
+    expect(negritoNoMeio(['Assinale a alternativa correta.', '~~Vidas Secas~~'])).toBe(false);
+  });
+  it('a tela usa a marca na pergunta e nas alternativas, e o estilo tira o peso do resto', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/ui/QuestaoCartao.tsx', 'utf8').match(/negritoNoMeio\([^)]*\)+ \? ' com-negrito'/g)).toHaveLength(2);
+    expect(readFileSync('src/estilo/telas.css', 'utf8')).toMatch(/\.alts\.com-texto\.com-negrito \.alt, \.q-resp\.no-painel \.q-pergunta\.com-negrito \{ font-weight: 400; \}/);
+  });
+  it('o leitor de tela não lê as marcas', () => {
+    expect(semMarcas('Ele **trai** ~~Vidas Secas~~ __sempre__ e _____.')).toBe('Ele trai Vidas Secas sempre e _____.');
   });
 });

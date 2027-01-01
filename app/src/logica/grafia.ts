@@ -363,6 +363,10 @@ function singulares(w: string): string[] {
   }
   return out;
 }
+/** o que sobra de um plural em -es sem as duas últimas letras e não é palavra nenhuma ("reagent", de "reagentes"): palavra
+ *  do português não termina assim. Sem isso, "reagent limitante" dava errado em "Reagente limitante" (01/01/2027) */
+function restoDePlural(plural: string, s: string): boolean { return plural.length - s.length === 2 && /[bcdfgkpqtv]$/.test(s); }
+
 /** plural "especial" da mesma palavra: íon/íons é -s; rim/rins, sal/sais, fenol/fenóis, ião/iões */
 function pluralEspecial(x: string, y: string): boolean {
   return (x.endsWith('m') && y === x.slice(0, -1) + 'ns') || (x.endsWith('l') && y === x.slice(0, -1) + 'is')
@@ -768,18 +772,23 @@ export function criaVocab(termos: string[], materia?: string, soExatos: string[]
   const poe = (k: string, w: string) => { const l = indice.get(k); if (l) l.push(w); else indice.set(k, [w]); };
   const palavrasDe = (t: string) => tipografia(String(t || '').normalize('NFC')).split(/[^\p{L}']+/u)
     .map((w) => semAcento(w).replace(/^'+|'+$/g, '')).filter((b) => b.length >= 3 && !FUNCIONAIS.has(b));
-  for (const t of [...termos, ...irmasDe(materia)]) {
+  // palavra comum ("entre", "tipo") que só aparece no meio de um nome de várias palavras ("contato entre reagentes") também só
+  // barra quando digitada igual (01/01/2027): com ela por perto, "estre" por "éster" e "tmpo" por "tempo" davam errado
+  const todos = [...termos, ...irmasDe(materia)], comuns = new Set(PALAVRAS_COMUNS);
+  todos.forEach((t) => { const ws = palavrasDe(t); if (ws.length === 1) comuns.delete(ws[0]); });
+  for (const t of todos) {
     for (const b of palavrasDe(t)) {
       if (palavras.has(b)) continue;
+      if (comuns.has(b)) { formas.add(b); reais.add(b); continue; }
       palavras.add(b);
       formas.add(b);
       reais.add(b);
-      if (b.length >= 5) singulares(b).forEach((s) => formas.add(s));
+      if (b.length >= 5) singulares(b).filter((s) => !restoDePlural(b, s)).forEach((s) => formas.add(s));
       poe(b.length + '|' + b[0], b);
       if (b[0] === 'h' && b[1]) poe(b.length + '|' + b[1], b);
     }
   }
-  soExatos.forEach((t) => palavrasDe(t).forEach((b) => { formas.add(b); reais.add(b); if (b.length >= 5) singulares(b).forEach((s) => formas.add(s)); }));
+  soExatos.forEach((t) => palavrasDe(t).forEach((b) => { formas.add(b); reais.add(b); if (b.length >= 5) singulares(b).filter((s) => !restoDePlural(b, s)).forEach((s) => formas.add(s)); }));
   // as palavras comuns do português só barram quando digitadas iguais (trava a): não entram no índice da trava b, senão
   // "estre" (erro de digitação de "éster") ficaria tão perto de "este" quanto da certa
   if (materia) PALAVRAS_COMUNS.forEach((w) => { if (!palavras.has(w)) formas.add(w); reais.add(w); });
