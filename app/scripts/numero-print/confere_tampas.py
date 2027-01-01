@@ -6,6 +6,8 @@
 - PALAVRA: a tampa do número tem um pedaço de tinta a mais que as tampas das outras questões da mesma prova: costuma ser a primeira
   palavra do enunciado. O leitor de texto não acusa palavra curta ("No", "A", "O"), e 18 enunciados foram ao ar sem ela (22/12/2026).
 - TINTA: a tampa extra (`x`) esconde tinta que não é risco reto: letra, rótulo de eixo, desenho.
+- LADO: a beira da tampa do lado (`e`, `d`) passa no meio de uma letra (desde 01/01/2027: uma comeu o fim de três linhas do enunciado
+  da URCA 2024-2 nº 86, outra o "D)" e o "E)" da Unitins 2022-1 nº 9, e a ferramenta não avisava). Só vê letra: figura cortada no lado, só olhando.
 Completa o confere_escondido.py, que lê o que some; não substitui olhar as folhas: linha de tabela, de fração e de figura é
 risco reto, e só se vê olhando.
 """
@@ -17,6 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 from emendas import corridas
 
@@ -41,6 +44,18 @@ def um(arg):
                 r['m'] = sum(t[:, x:y + 1].any(1).sum() > .5 * alt for x, y in gs)
     y0, y1 = int(v.get('cw', 0) * w), h - int(v.get('pw', 0) * w)
     t = im < min(200, int(np.median(im)) - 30)
+    for lado in 'ed':
+        if lado in v:
+            l, a, b = v[lado] if isinstance(v[lado], list) else (v[lado], 0, 1)
+            beira = int(np.ceil(l * w)) if lado == 'e' else w - int(np.ceil(l * w))
+            z = im[max(y0, int(a * h)):min(y1, int(np.ceil(b * h)))] < 165
+            if not z.size:
+                continue
+            # letra com um pedaço de cada lado da beira da tampa (o lado de fora é a coluna vizinha: palavra inteira lá é sobra mesmo)
+            n = sum(5 <= s[0].stop - s[0].start <= 45 and s[1].stop - s[1].start <= 60 and s[1].start < beira - 1 and s[1].stop > beira + 1
+                    for s in ndimage.find_objects(ndimage.label(z, np.ones((3, 3)))[0]))
+            if n:
+                r[lado] = n
     for j, (a, b, c, d) in enumerate(v.get('x', [])):
         z = t[max(y0, int(b * h)):min(y1, int(np.ceil(d * h))), max(0, int(a * w)):int(np.ceil(c * w))].copy()
         if not z.size:
@@ -60,7 +75,10 @@ def main():
     base = os.path.join(sys.argv[1], 'conteudo-fonte')
     with open(os.path.join(base, 'provas', 'numero-print.json'), encoding='utf-8') as f:
         mapa = json.load(f)
-    ks = [(k, v, base) for k, v in mapa.items() if ('m' in v or 'x' in v) and os.path.exists(os.path.join(base, k))]
+    # os prints do protótipo só existem no site convertido (app/public/conteudo)
+    site = os.path.join(sys.argv[1], 'public', 'conteudo')
+    ks = [(k, v, b) for k, v in mapa.items() if set(v) & set('mxed') for b in (base, site) if os.path.exists(os.path.join(b, k))]
+    ks = list({k: (k, v, b) for k, v, b in reversed(ks)}.values())
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
         r = dict(ex.map(um, ks, chunksize=100))
     comum = collections.defaultdict(collections.Counter)
@@ -74,7 +92,10 @@ def main():
             n['palavra'] += 1
             print('PALAVRA', k, x['m'], 'pedaços; o comum na prova é', normal)
         for c in x:
-            if c != 'm':
+            if c in 'ed':
+                n['lado'] += 1
+                print('LADO', k, c, x[c], 'letras partidas')
+            elif c != 'm':
                 n['tinta'] += 1
                 print('TINTA', k, c, x[c], 'pontos')
     print(len(r), 'prints medidos;', dict(n))
