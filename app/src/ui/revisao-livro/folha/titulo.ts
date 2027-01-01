@@ -32,7 +32,7 @@ const UMA: Record<Mistura, Degrau[]> = {
 export const MISTURA = (/[?&]tit=([ABC])/.exec(typeof location === 'undefined' ? '' : location.href)?.[1] || 'B').toLowerCase() as Mistura;
 
 /** o menor respiro entre as duas linhas, e entre o título e a borda de cima da folha (ele começa 32 abaixo dela) */
-const RESPIRO = 3, BORDA = 5, ALTO = 32;
+const RESPIRO = 4, BORDA = 8, ALTO = 32;
 const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
 interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean }
 /** a tinta de cada letra de uma linha: onde começa, onde acaba, o alto e o baixo, na medida da folha e a partir do canto do título */
@@ -54,7 +54,7 @@ function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number, /** só
   return o;
 }
 /** quanto falta de respiro entre a linha de cima e a de baixo (0 ou menos: não se tocam) */
-const aperto = (em: Tinta[], de: Tinta[]) => { let v = 99; for (const x of em) for (const y of de) if (x.a - 2 < y.b && y.a < x.b + 2) v = Math.min(v, y.cima - x.baixo); return RESPIRO - v; };
+const aperto = (em: Tinta[], de: Tinta[]) => { let v = 99; for (const x of em) for (const y of de) if (x.a - 5 < y.b && y.a < x.b + 5) v = Math.min(v, y.cima - x.baixo); return RESPIRO - v; };
 
 /** põe o título neste degrau; falso quando a perna da cursiva encostaria no texto de baixo, mesmo um pouco menor */
 function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
@@ -100,7 +100,7 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
       for (let dx = 0; dx <= 30; dx += 3) {
         const v = t.map((x) => ({ ...x, a: x.a + dx, b: x.b + dx }));
         if (dx && Math.max(...v.map((x) => x.b)) > larg) return false;
-        if (aperto(v, linha) <= RESPIRO - 1.5 && aperto(em, v) <= 0.01) { baixa.e.style.left = x0 + dx + 'px'; return true; }
+        if (aperto(v, linha) <= RESPIRO - 2.5 && aperto(em, v) <= 0.01) { baixa.e.style.left = x0 + dx + 'px'; return true; }
       }
       return false;
     };
