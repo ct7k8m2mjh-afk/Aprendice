@@ -17,9 +17,12 @@ describe('título do caderno em duas linhas', () => {
   it('número e sinal não ficam sozinhos', () => {
     for (const t of ['Os ângulos / de 30°, 45° e 60°', 'Matriz / inversa 2 × 2', 'Determinante / 2 × 2', 'Equação / do 1.º grau']) expect(junta(t.replace(' / ', ' '))).toBe(t);
   });
+  it('dois-pontos partem o título, e a frase não muda de sentido no corte', () => {
+    for (const t of ['Parábola: / foco e diretriz', 'Cone: / geratriz e área', 'Distância / de ponto a reta', 'Total menos / os casos ruins', 'Um sólido / dentro do outro']) expect(junta(t.replace(' / ', ' '))).toBe(t);
+  });
   it('título de uma palavra não se parte', () => { expect(parteTitulo('Fatoração')).toEqual(['', 'Fatoração']); });
   it('com a cursiva em cima, o começo comprido passa palavras para a linha de baixo', () => {
-    for (const t of ['Regra de três / simples', 'Par ordenado / e produto cartesiano', 'Seno, cosseno / e tangente da soma', 'Áreas / de figuras semelhantes']) expect(parteTitulo(t.replace(' / ', ' '), true).join(' / ')).toBe(t);
+    for (const t of ['Regra de três / simples', 'Par ordenado / e produto cartesiano', 'Seno, cosseno / e tangente da soma', 'Áreas de figuras / semelhantes', 'Raízes racionais / e Bolzano', 'Equações polinomiais / e Girard']) expect(parteTitulo(t.replace(' / ', ' '), true).join(' / ')).toBe(t);
     for (const t of titulos) { const [a, b] = parteTitulo(t, true); expect((a ? a + ' ' : '') + b).toBe(t); }
   });
   it('em todos os títulos: nenhuma palavra se perde e a primeira linha não acaba em preposição', () => {
