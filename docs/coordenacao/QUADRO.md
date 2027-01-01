@@ -2,9 +2,9 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 00h05.
+Atualizado em 01/01/2027, 00h35.
 
-CONTINUAR DE: pôr na página `ideia-segunda-chance-2` (no revisor do Ateliê) e `titulo-caderno-2` (Designer da revisão), assim que chegarem; conferir cada uma antes. Depois, a próxima publicação.
+CONTINUAR DE: pôr na página `titulo-caderno-2` (Designer da revisão), a última vaga; publicar o que está junto assim que chegar o conserto do teclado e do clique duplo nos slides (Ateliê, no revisor). O ramo do site em `cdd4ce5c1` já passou no confere (2.975 testes), na lista de imagens, na fumaça e no Lighthouse (100).
 
 ## No ar
 
@@ -15,7 +15,7 @@ Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | fotos novas de `ideia-segunda-chance-2` e `slide-sem-olhar-2` |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | teclado e clique duplo dos slides; descrição das fotos dos slides |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
@@ -41,21 +41,21 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 ## Na página, esperando o dono
 
 - `slide-sem-olhar-2` (Ateliê, `8dcd76b88`): completar a frase do slide sem o texto à vista. Na página desde 01/01/2027, 00h.
+- `ideia-segunda-chance-2` (Ateliê, `37f80187c`): errou, ganha uma dica e só mais uma tentativa; conta como errada. Na página desde 01/01/2027, 00h31. Se vier o Aprovo: confere completo, DESIGN.md e a frase dele no CLAUDE.md.
 
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
 1. `titulo-caderno-2` (Designer da revisão): título em duas linhas, com a letra atual e a cursiva, e as linhas do pé usadas. Tarefa: `docs/coordenacao/tarefas/titulo-caderno-2.md`.
-2. `ideia-segunda-chance-2` (Ateliê): errou, ganha uma dica e só mais uma tentativa; depois conta como errada. Pacote pronto. Entra depois da próxima publicação, porque o "antes" tem de ser o site no ar.
-3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno-2`.
-5. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
-6. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-7. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-8. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-9. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-10. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
+2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois de `titulo-caderno-2`.
+4. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
+5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+6. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+7. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+8. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+9. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
@@ -80,10 +80,11 @@ Já no ramo do site:
 - Clicar num botão com o mouse e responder pelo teclado confirma a resposta (`9b8fea70c`).
 - 88 frases dos slides que pediam o que o texto não diz (`b859d3196`); as 2.184 foram varridas.
 - Corretor das frases dos slides (`da046df41`): número, símbolo, sigla e sinônimo valem; em 960 respostas, certas aceitas de 422 para 450 de 480 e erradas aceitas de 11 para 5.
+- Em uma coluna, recarregar ou voltar não muda mais o tamanho da imagem da questão respondida (`9800cefdb`): 17 de 189 antes, 0 agora.
 - Cinco ferramentas que avisam (`97390a0db`), sem efeito no site.
 
 Pedidas, para a próxima:
-- Ateliê, erro sem pressa: na revisão em slides, o Enter não confirma com o foco num botão; no simulado, o anel do mouse passa para a questão seguinte; em uma coluna (1280x720 com o menu aberto), recarregar a questão respondida muda a imagem (17 de 212).
+- Ateliê, erro sem pressa: na revisão em slides, o Enter não confirma com o foco num botão; no simulado, o anel do mouse passa para a questão seguinte. Clique duplo nos slides ("Confirmar" e "Não lembro: mostrar"). Descrição das 203 fotos dos slides, conferida contra a imagem.
 
 ## Da outra conta, sem resposta fechada
 
