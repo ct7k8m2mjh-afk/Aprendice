@@ -2,9 +2,9 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 02h00.
+Atualizado em 01/01/2027, 02h20.
 
-CONTINUAR DE: ler as respostas da página (três propostas, todas as vagas ocupadas) e publicar quando chegar o conserto do corretor da Fábrica. A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
+CONTINUAR DE: pesquisa de cadernos de verdade (linha, título, espaço, cor) → pedido `titulo-caderno-3` à Designer da revisão → última vaga da página. Publicar quando chegar o conserto do corretor da Fábrica. A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
 
 ## No ar
 
@@ -43,20 +43,19 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 - `slide-sem-olhar-2` (Ateliê, `8dcd76b88`): completar a frase do slide sem o texto à vista. Na página desde 01/01/2027, 00h.
 - `ideia-segunda-chance-2` (Ateliê, `37f80187c`): errou, ganha uma dica e só mais uma tentativa; conta como errada. Na página desde 01/01/2027, 00h31. Se vier o Aprovo: confere completo, DESIGN.md e a frase dele no CLAUDE.md.
 
-- `titulo-caderno-2` (Designer da revisão, `783ac8dc1`): título em duas linhas e duas letras, três misturas. Na página desde 01/01/2027, 01h58. Na janela de 1366 x 657, 263 das 283 páginas ficam com as duas letras na mesma linha (está escrito na proposta). O revisor da Designer ainda fecha os casos de borda (recarregar a página).
-
 ## Fila da página (três vagas; nesta ordem)
 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
-1. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
-2. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-2`.
-3. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
-4. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-5. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
-6. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
-7. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
-8. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
+1. `titulo-caderno-3` (Designer da revisão): título e linhas do caderno, refeitos a partir de cadernos de verdade (dono, 01/01/2027). A pesquisa está com a coordenação; o pedido sai com ela pronta. `titulo-caderno-2` saiu da página sem resposta.
+2. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
+3. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
+4. `questoes-marcadas-casa` (Designer da revisão): o aluno marca "Revisar depois" e não tem como achar a lista. Levantamento de 31/12/2026: nenhuma tela leva a ela. Antes sai, como entrega, o resto da ordem de 07/12/2026 ("Questões para revisar", "Próximos dias" e "Domínio" fora da aba Revisão).
+5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
+6. Meta do dia pelos dias de estudo (pedido de 03/12/2026).
+7. `alt-apagada-opcoes` (Ateliê, `af73ad5f2`): alternativas não marcadas a 45% (a escolha dele), 55% ou 65%.
+8. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+9. Ideia da coordenação: não realçar "Não lembrei" quando o site não reconheceu o que o aluno escreveu. Agora com prova: de 100 respostas certas ditas com outras palavras, 28 a 34 recebem "Não lembrei" (duas provas cegas, 01/01/2027). Sinônimo não resolve. Tela do Ateliê.
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
