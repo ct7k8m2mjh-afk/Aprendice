@@ -57,6 +57,7 @@ A tela "Hoje" (aba arquivada pelo dono em 29/11/2026: saiu do menu e do botão d
 O treino imita o formato da prova-alvo (Yang 2021: o efeito cresce quando o treino se parece com a prova).
 
 ### 8. Painel de domínio real
+(O painel saiu do site em 31/12/2026: ficava na aba Revisão, que o dono quer só com teoria e flashcards, ordem de 07/12/2026. O site continua sabendo o que o aluno domina ou esqueceu, `dominioDe` em `app/src/logica/revisao.ts`.)
 Nada de "% assistido" ou "cartões vistos". Por conteúdo: **domínio comprovado** (acertos espaçados em questões diferentes), **nível onde trava** (básico, intermediário ou avançado) e **previsão para o dia da prova**. Mostra também o "básico garantido" do pilar 5.
 
 ### 9. Resolução que esmaece com o domínio

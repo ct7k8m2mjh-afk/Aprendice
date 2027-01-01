@@ -63,11 +63,13 @@ async function percorre(b, largura, tema) {
   assert.strictEqual(t.length, 1); assert.strictEqual(t[0].letra, 'A'); assert.strictEqual(t[0].ok, false);
   passo('progresso persiste depois de recarregar a página');
 
-  // 4. revisão mostra a questão (vence amanhã: força a data para ver a fila)
+  // 4. a questão volta na revisão (vence amanhã: força a data)
   await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('aprendice.v1')); e.materias.bio.q.P0e6c3a7.tent[0].ts -= 2 * 864e5; localStorage.setItem('aprendice.v1', JSON.stringify(e)); });
-  await p.goto(BASE + '#/revisao?aba=questoes'); await p.reload();
-  await p.waitForSelector('.rv-mats a[href*="P0e6c3a7"]');
-  passo('revisão espaçada: a questão errada aparece vencida');
+  await p.goto(BASE + '#/revisao?aba=questoes'); await p.reload(); // endereço antigo: leva ao Início
+  await p.waitForSelector('a[href*="/inicio/revisar?seguir="]');
+  await p.click('a[href*="/inicio/revisar?seguir="]');
+  await p.waitForURL(/\/m\/bio\/q\/P0e6c3a7/);
+  passo('revisão espaçada: a questão errada volta pela Revisão de hoje, no Início');
 
   // 5. flashcard: resposta de uma palavra, correção no aparelho, voto e próximo cartão
   const mat = await (await ctx.request.get(BASE + 'conteudo/bio/materia.json')).json();

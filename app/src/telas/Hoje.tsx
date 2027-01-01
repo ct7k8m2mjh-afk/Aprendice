@@ -11,7 +11,7 @@ import { chaveMisto, resultadoMisto } from '../logica/treinoMisto';
 import { juntaE } from '../logica/regiao';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { nomeProva } from '../ui/revisao/AgendaRevisao';
+import { nomeProva } from '../dados/provas';
 import { FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { RodadaQuestoes } from './TreinoMisto';
 

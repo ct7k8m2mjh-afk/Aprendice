@@ -16,10 +16,10 @@ import type { Estado } from '../../estado/tipos';
 import { diaDaData, diasEntre, iniDia } from '../../logica/revisao';
 import { EscolhaProvas } from '../../telas/EscolhaProvas';
 import { AnosDaProva } from '../AnosDaProva';
-import { salvaDataProva } from '../DataProvaNoLugar';
+import { salvaDataProva } from '../../estado/dataProva';
 import { EscritaSimulado } from '../EscritaSimulado';
 import { Icone } from '../Icone';
-import { nomeProva } from '../revisao/AgendaRevisao';
+import { nomeProva } from '../../dados/provas';
 import { IcFora } from './pecas';
 
 /* ---------- nomes ---------- */

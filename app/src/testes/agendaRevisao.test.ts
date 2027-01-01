@@ -3,15 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   agendaDe, diaDaData, dominioDe, emNDias, filaAntiga, filaDe, fracaoIdeal, intervalo, memoriaDe, proximaProva,
-  retencao, projetaAte, DIA, SAIDA, SEM_AGENDA, type Agenda,
+  retencao, projetaAte, DIA, SAIDA, type Agenda,
 } from '../logica/revisao';
 import { proximaVolta, VOLTA_DIAS } from '../logica/cicloRevisao';
 import { marcaFlash } from '../logica/revisao';
 import { migraEstado, v6paraV7, VERSAO_ATUAL } from '../estado/migracao';
-import { dominioMateria, feitasDe, previsao } from '../logica/dominio';
-import { estadoMateriaVazio, estadoVazio, type Estado, type EstadoQuestao, type Tentativa } from '../estado/tipos';
-import type { MateriaCarregada } from '../dados/conteudo';
-import type { Questao } from '../dados/tipos';
+import { estadoVazio, type Estado, type EstadoQuestao, type Tentativa } from '../estado/tipos';
 
 const t0 = new Date(2026, 10, 1, 10).getTime(); // 1/11/2026 10h
 const dia = (n: number, h = 10) => { const d = new Date(t0); d.setDate(d.getDate() + n); d.setHours(h); return d.getTime(); };
@@ -135,31 +132,6 @@ describe('domínio real (não é contagem de acertos)', () => {
     expect(retencao(m, dia(11))).toBeCloseTo(1);
     expect(retencao(m, dia(40))).toBeLessThan(retencao(m, dia(20)));
     expect(dominioDe(m, dia(400))).toBe('esqueceu');
-  });
-  it('painel por matéria, tema e conteúdo, com previsão para o dia da prova', () => {
-    const q = (id: string, sub: string): Questao => ({ id, sub, modulo: sub.split('.')[0], dif: 3 } as Questao);
-    const banco = [q('a', 'X01.1'), q('b', 'X01.1'), q('c', 'X01.2'), q('d', 'X02.1')];
-    const mc = {
-      id: 'bio', banco, porId: new Map(banco.map((x) => [x.id, x])), porSub: new Map(),
-      conteudo: { modulos: [
-        { id: 'X01', nome: 'tema 1', subs: [{ id: 'X01.1', nome: 'um' }, { id: 'X01.2', nome: 'dois' }] },
-        { id: 'X02', nome: 'tema 2', subs: [{ id: 'X02.1', nome: 'três' }] },
-      ] },
-    } as unknown as MateriaCarregada;
-    const s = { ...estadoMateriaVazio(), q: {
-      a: { tent: [tent(t0, false), tent(dia(1), true), tent(dia(4), true), tent(dia(11), true)] }, // domina
-      b: { tent: [tent(dia(11), false)] }, // aprendendo
-      c: { tent: [tent(t0, true), tent(dia(11), false)] }, // esqueceu
-    } };
-    const d = dominioMateria(mc, s, { prova: emNDias(t0, 30), desde: 0 }, dia(12));
-    expect(d.c).toMatchObject({ domina: 1, aprendendo: 1, esqueceu: 1, nunca: 1, total: 4 });
-    expect(d.temas.map((t) => t.id)).toEqual(['X01', 'X02']);
-    expect(d.temas[0].subs.find((x) => x.id === 'X01.1')!.c).toMatchObject({ domina: 1, aprendendo: 1 });
-    expect(feitasDe(d.temas[1].c)).toBe(0);
-    const p = previsao(d.c)!;
-    expect(p).toBeGreaterThan(0);
-    expect(p).toBeLessThan(100);
-    expect(previsao(dominioMateria(mc, s, SEM_AGENDA, dia(12)).c)).toBeNull();
   });
 });
 
