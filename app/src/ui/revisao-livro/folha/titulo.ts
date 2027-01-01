@@ -75,6 +75,8 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
     const zc = (larg - 6) / cur.offsetWidth, zr = ret ? larg / ret.offsetWidth : 1;
     if (zc < 1) sc = Math.floor(sc * zc * 2) / 2; if (zr < 1) sr = Math.floor(sr * zr * 2) / 2; veste();
   }
+  // acento de maiúscula dentro da folha (antes de olhar se as linhas se tocam: a letra que diminui muda de lugar)
+  for (let i = 0; i < 12 && Math.min(...tinta(h, cur, bc, k).map((x) => x.cima), ...(ret ? tinta(h, ret, br, k).map((x) => x.cima) : [])) + ALTO < BORDA; i++) { if (bc <= br || !ret) sc = Math.floor(sc * 0.97 * 2) / 2; else sr = Math.floor(sr * 0.97 * 2) / 2; veste(); }
   if (lado && ret) { // as duas na linha 1, uma depois da outra
     const [p, s] = mis === 'c' ? [cur, ret] : [ret, cur]; s.style.left = p.offsetWidth + 14 + 'px';
   } else if (ret) for (let i = 0; i < 20; i++) { // a perna de uma não encosta na outra: a pequena entra até passar a perna; se não der, a cursiva cede
@@ -89,8 +91,6 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
     } else sc = Math.floor(sc * 0.97 * 2) / 2;
     veste();
   }
-  // acento de maiúscula dentro da folha
-  for (let i = 0; i < 12 && Math.min(...tinta(h, cur, bc, k).map((x) => x.cima), ...(ret ? tinta(h, ret, br, k).map((x) => x.cima) : [])) + ALTO < BORDA; i++) { if (bc <= br || !ret) sc = Math.floor(sc * 0.97 * 2) / 2; else sr = Math.floor(sr * 0.97 * 2) / 2; veste(); }
   // sem linha vazia embaixo, a perna não pode encostar na primeira linha do texto
   const txt = h.nextElementSibling as HTMLElement | null, baixa = bc > br ? { e: cur, b: bc } : { e: ret!, b: br };
   if (!lado && txt && d.ocupa * PAUTA - baixa.b < PAUTA + 2) {
