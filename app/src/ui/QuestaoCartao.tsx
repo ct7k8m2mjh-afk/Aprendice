@@ -4,7 +4,7 @@ import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, perguntaNoFim, semMarcas } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, perguntaETrecho, semMarcas } from '../logica/transcricao';
 import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
@@ -101,14 +101,14 @@ export function TextoBanca({ t }: { t: string }) {
 }
 
 /** Questão só de texto: transcrição da prova oficial, organizada como a banca organizou, com a fonte entre parênteses. */
-function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo) está no painel, junto das alternativas */ semPergunta?: boolean }) {
+function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo), com o trecho de que ela fala, está no painel, junto das alternativas */ semPergunta?: boolean }) {
   const tr = q.transcricao!;
   // quebras do PDF no meio da frase viram espaço; verso e quebra de propósito ficam (logica/transcricao.ts)
   const mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
   return (
     <div className="q-transcricao">
       {/* o bloco de versos dentro do parágrafo sai como bloco próprio, como na prova (N13) */}
-      {(semPergunta ? tr.enun.slice(0, -1) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
+      {(semPergunta ? tr.enun.slice(0, -1 - (perguntaETrecho(tr)?.trecho?.length || 0)) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
         <p key={`${i}-${j}`} className={'tr-' + p.a}>
           {i === 0 && j === 0 && !ehQuestaoAprendice(q) && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
           <TextoBanca t={b} />
@@ -118,10 +118,18 @@ function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (últim
   );
 }
 
-/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
+/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaETrecho`). Quando ela fala do
+ *  trecho citado logo acima dela na prova, o trecho vem junto, pequeno, e a pergunta continua com a maior letra. */
 export function PerguntaNoPainel({ q }: { q: Questao }) {
-  const t = perguntaNoFim(q.transcricao);
-  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '') + (negritoNoMeio([t]) ? ' com-negrito' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
+  const r = perguntaETrecho(q.transcricao), mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
+  if (!r) return null;
+  const t = r.pergunta;
+  return (
+    <>
+      {r.trecho && <div className="q-trecho">{r.trecho.map((p, i) => <p key={i}><TextoBanca t={juntaQuebrasDoPdf(p.t, mat)} /></p>)}</div>}
+      <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '') + (negritoNoMeio([t]) ? ' com-negrito' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, mat)} /></p>
+    </>
+  );
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:

@@ -25,7 +25,7 @@ import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Quest
 import type { Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
-import { perguntaNoFim } from '../logica/transcricao';
+import { perguntaETrecho } from '../logica/transcricao';
 
 export function registraTentativa(m: MateriaId, id: string, t: Tentativa) {
   atualizaMateria(m, (s) => {
@@ -312,7 +312,7 @@ export function QuestaoTela() {
 
   // texto que não cabe inteiro no cartão (computador): a pergunta vai para o painel, junto das alternativas (30/12/2026)
   const [perguntaAoLado, setPerguntaAoLado] = useState(false);
-  const pergunta = perguntaNoFim(q?.transcricao);
+  const painel = perguntaETrecho(q?.transcricao), pergunta = painel?.pergunta;
   useLayoutEffect(() => {
     if (!dupla || revelado || !pergunta) { setPerguntaAoLado(false); return; }
     let vivo = true;
@@ -360,7 +360,9 @@ export function QuestaoTela() {
   const respNoPainel = dupla && !revelado;
   // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista; depois da resposta elas voltam para
   // baixo do texto, e a coluna dele volta a ser a larga
-  const altsLongas = respNoPainel && altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
+  // o trecho citado que vai com a pergunta também ocupa o painel
+  const trechoNoPainel = perguntaAoLado && painel?.trecho ? painel.trecho.reduce((n, p) => n + p.t.length, painel.pergunta.length) : 0;
+  const altsLongas = respNoPainel && altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) + trechoNoPainel > 380;
   const jaRespondida = anteriores > 0 && (
     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
   );
