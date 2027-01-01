@@ -17,6 +17,11 @@ for (x0,x1),(e0,e1) in zip(CIL,EMB):
         if not x0<=x<x1: continue
         esp=ant[:,E1-1-(x-x0)]; n_=np.zeros_like(a[:,x]); n_[:66]=esp[:66]; n_[362:]=esp[362:]
         fica=bola[:,x]|((np.arange(len(a))>=e0)&(np.arange(len(a))<e1)&~lar[:,x]); n_[fica]=ant[fica,x]; a[:,x]=n_
+# no êmbolo, o brilho apagava o contorno: o contorno também vem espelhado do lado direito do mesmo cilindro
+for (x0,x1),(e0,e1) in zip(CIL,EMB):
+    for x in np.where(colunas)[0]:
+        if not x0<=x<x1: continue
+        e=ant[:,x1-1-(x-x0)]; m=np.zeros(len(a),bool); m[e0-3:e1+3]=True; m&=(e[...,3]>60)&(e[...,:3].astype(int).sum(-1)<345); a[m,x]=e[m]
 col=(a[...,3]>40).any(0); l,n=nd.label(col); fx=[(s[0].start,s[0].stop) for s in nd.find_objects(l)]; print('faixas',fx)
 cil=[f for f in fx if f[1]-f[0]>150]; p=[a[:,x0:x1] for x0,x1 in cil]; vao=92; N=np.zeros((a.shape[0],p[0].shape[1]+vao+p[1].shape[1],4),a.dtype); N[:,:p[0].shape[1]]=p[0]; N[:,-p[1].shape[1]:]=p[1]; salva(N,'novo-fis-d071.webp')
 # octanol: o copo fica só com água; some a camada de cima
@@ -37,7 +42,19 @@ for x in range(553,773):
     for y in range(yt,188):
         x0,x1=parede(y)
         if x0+2.6<x<x1-1.6: N[y,x,:3]=(155,217,242)
-salva(N,'novo-qui-d066.webp')
+# os dois cantos da água: o azul vai até o contorno e somem os toquinhos da linha antiga
+for y in range(128,186):
+    x0,x1=parede(y)
+    for x in list(range(int(x0)+2,int(x0)+14))+list(range(int(x1)-13,int(x1)-1)):
+        v=N[y,x,:3].astype(int); yt=fim.get(x,0)+5
+        if y>yt and ((v[0]>200 and v[2]<235) or (v.sum()<420 and y>=158 and x0+3<x<x1-2)): N[y,x,:3]=(155,217,242)
+# a cadeia tinha 11 carbonos (10 curvas e a ponta); o octan-1-ol tem 8: ficam 7 curvas e a ponta
+X0=124; coluna=np.where(N[:330,X0,3]>120)[0]; coluna=coluna[coluna>250]; yc=(coluna.min()+coluna.max())/2; re=(coluna.max()-coluna.min()+1)/2; E=8
+from PIL import ImageDraw
+P=Image.new('RGBA',(60*E,60*E)); dd=ImageDraw.Draw(P); cz=tuple(int(v) for v in np.median(N[int(yc)-2:int(yc)+3,X0:X0+6,:3].reshape(-1,3),0)); esc_=tuple(int(v) for v in N[coluna.min()+1,X0,:3])
+dd.ellipse([(30-re)*E,(30-re)*E,(30+re)*E,(30+re)*E],fill=esc_+(255,)); ri=re-3.2; dd.ellipse([(30-ri)*E,(30-ri)*E,(30+ri)*E,(30+ri)*E],fill=cz+(255,)); P=P.resize((60,60),Image.LANCZOS)
+mol=N[:,:470].copy(); copo=N[:,470:].copy(); mol[:,:X0]=0; mol[310:,:200]=0; base=Image.new('RGBA',(470,N.shape[0])); base.alpha_composite(P,(X0-30,int(round(yc))-30)); corte=Image.fromarray(mol); base.alpha_composite(corte); mol=np.array(base)
+mol=mol[:,X0-14:]; desce=46; M=np.zeros_like(mol); M[desce:]=mol[:-desce]; salva(np.hstack([M,copo]),'novo-qui-d066.webp')
 # hemácias: sai a terceira, estourada (a resposta "rompimento das hemácias" vale como certa); ficam a água entrando e a célula inchada, com espaços iguais
 h=np.array(Image.open('bio-d001.webp').convert('RGBA')); K=h.shape[1]/1500; z=lambda v:round(v*K); o=h.copy()
 y0,y1=z(232),z(640)
