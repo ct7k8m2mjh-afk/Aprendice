@@ -51,6 +51,8 @@ export function assenta(f: HTMLElement, k: number): void {
     const d = junto !== undefined && junto !== null && !fr ? junto - y : perto(y, fr ? LINHA : CHAO);
     if (par && !chao.has(par) && !fr) chao.set(par, y + d);
     e.style.top = d.toFixed(1) + 'px';
+    // no Confira, a bolinha da letra desce junto com o valor dela
+    const bola = e.parentElement!.matches('.fo-grade>button') ? (e.previousElementSibling as HTMLElement | null) : null; if (bola) bola.style.top = e.style.top;
   });
 }
 
