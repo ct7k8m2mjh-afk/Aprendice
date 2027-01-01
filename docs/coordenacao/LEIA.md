@@ -184,9 +184,9 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 
 - `ferramentas/coordenacao/confere.sh [pasta]`: converte o conteúdo só se a fonte mudou, e roda tipos, testes e
   montagem ao mesmo tempo. Última linha: `CONFERE: OK`. Se falhar, `CONFERE: FALHOU` com a etapa e, abaixo, os primeiros erros.
-- `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela em 1440×900 claro e
-  1280×900 escuro, com a conta de demonstração; acusa erro no console e rolagem lateral. Serve para a prévia local e para o
-  site no ar. Não abre as janelas 1366×657 e 1280×720 do princípio 9: essas se conferem à parte.
+- `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela nas três janelas do
+  princípio 9 (1440×900 claro, 1366×657 claro e 1280×720 escuro), com a conta de demonstração e a barra de rolagem à vista; acusa
+  erro no console e rolagem lateral, e o nome do print traz a largura e a altura. Serve para a prévia local e para o site no ar.
 - Prévia local do site montado: `cd app && npx vite preview --outDir <pasta> --port 4830 --host 127.0.0.1`.
 - O teste do motor da resolução animada em todas as resoluções roda em 4 partes (`motorContaTodas1..4.test.ts`).
 - Ferramentas de conferência: tabela "Para conferir" de `docs/design/ferramentas-por-tarefa.md`.
