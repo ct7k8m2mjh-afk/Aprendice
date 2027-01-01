@@ -97,6 +97,22 @@ describe('1. sem acento conta como certo, com o aviso e a marca, na resposta cer
     // a marca cai no ã de "Depressão" (posição 7)
     expect(corrige('geo-d011', 'Depressao').grafia!.marcas).toEqual([{ i: 7, n: 1, tipo: 'acento' }]);
   });
+  it('artigo e verbo na frente da resposta certa não tiram o acerto, em nenhuma matéria (01/01/2027)', () => {
+    const LIVRE = [
+      k('bio-z91', 'Qual a ruptura da hemácia?', 'Hemólise'), k('bio-z92', 'Como se chamam animais que se aquecem com o ambiente?', 'Ectotérmicos'),
+      k('qui-z91', 'Qual modelo tem órbitas com energia fixa?', 'Modelo de Bohr', ['Bohr']),
+    ], LP = [k('por-z91', 'Que figura compara sem conectivo?', 'Metáfora'), k('por-z2', 'Crase: “Fui ___ escola”.', 'À escola', [], [], ['à'])];
+    const bio = criaCorretor(LIVRE, [], 'bio'), qui = criaCorretor(LIVRE, [], 'qui'), por = criaCorretor(LP, [], 'por');
+    for (const r of ['a hemólise', 'uma hemólise', 'é a hemólise', 'é uma hemólise']) expect(bio(LIVRE[0], r).veredito, r).toBe('certo');
+    for (const r of ['a metáfora', 'uma metáfora', 'é metáfora', 'é uma metáfora']) expect(por(LP[0], r).veredito, r).toBe('certo');
+    // onde o artigo é a gramática, ele continua contando
+    expect(por(LP[1], 'A escola').veredito).toBe('errado');
+    // o oposto a uma letra de distância não é erro de digitação
+    expect(bio(LIVRE[1], 'endotérmicos').veredito).toBe('errado');
+    // só a categoria certa não aproxima
+    expect(qui(LIVRE[2], 'modelo de Thomson').veredito).toBe('errado');
+  });
+
   it('Português: o acento que falta na palavra curta de uma resposta de duas palavras avisa (antes: certo sem aviso)', () => {
     avisa('por-d012', 'Sao vendidas', 'Faltou o acento.', 'São vendidas');
     avisa('por-d032', 'Nos vamos', 'Faltou o acento.', 'Nós vamos');
