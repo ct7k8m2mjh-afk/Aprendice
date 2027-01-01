@@ -354,10 +354,31 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
   const podeArtigo = (c: Flashcard) => !pt || (norm(c.verso).length >= 5 && !formasCurtas(c).some((f) => /^\s*(?:às?|é|são|não)\s/i.test(f)));
   const semAbertura = (c: Flashcard, resp: string) => { const s = resp.replace(FRASE, ''); return podeArtigo(c) ? s.replace(ARTIGO, '') : s; };
   const ORDEM: Record<Veredito, number> = { errado: 0, quase: 1, certo: 2 };
+  // a resposta certa com um complemento tirado da própria pergunta ("parede celular da bactéria", "mecenato no Renascimento"):
+  // forma aceita + preposição + só palavras que estão na pergunta = certo (coordenação, 01/01/2027; antes, 71 de 495 davam
+  // "errado"). Palavra de conteúdo, negação ou número que não está na pergunta não ganha perdão, e o quase do cartão vale antes.
+  const LIGA = /^(?:d[aeo]s?|n[ao]s?|nums?|numas?|em|entre|com|por|pel[ao]s?|para|aos?|às?)$/i;
+  function comComplemento(c: Flashcard, resp: string): Correcao | null {
+    const w = resp.trim().split(/\s+/), alvos = formasCurtas(c);
+    if (w.length < 3 || comparaGrafia(resp, c.quase || [], vocab).casa !== 'nao') return null;
+    const daFrente = toks(c.frente, true);
+    const naPergunta = (x: string) => daFrente.some((k) => x === k || mesmaPalavra(x, k) || estrito(x, k));
+    for (let i = w.length - 2; i >= 1; i--) {
+      if (!LIGA.test(w[i])) continue;
+      const comeco = w.slice(0, i).join(' '), resto = w.slice(i + 1).join(' ');
+      if (temNegacao(resto) || !toks(resto, true).every((x) => STOP[x] || naPergunta(x)) || toks(resto).every((x) => STOP[x])) continue;
+      if (nums(comeco).length && toks(resto, true).some((x) => UNIDADE.test(x))) continue;
+      const g = comparaGrafia(comeco, alvos, vocab, { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso], pergunta: pt ? [c.frente, ...(c.quase || [])].join(' ') : undefined });
+      if (g.casa !== 'nao') return certoGrafia(g.grafia);
+    }
+    return null;
+  }
   return function corrige(c: Flashcard, resp: string): Correcao {
     const r = corrigeUma(c, resp);
     if (r.veredito === 'certo' || !cartaoCurto(c)) return r;
-    const semAbre = semAbertura(c, String(resp || ''));
+    const inteira = String(resp || ''), semAbre = semAbertura(c, inteira);
+    const comp = comComplemento(c, inteira) || (semAbre && semAbre !== inteira ? comComplemento(c, semAbre) : null);
+    if (comp) return comp;
     if (!semAbre || semAbre === resp || semAbre === String(resp).trim()) return r;
     const r2 = corrigeUma(c, semAbre);
     return ORDEM[r2.veredito] > ORDEM[r.veredito] ? r2 : r;
