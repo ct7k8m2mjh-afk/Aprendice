@@ -102,9 +102,16 @@ function risca(h: HTMLElement, todas: Tinta[], bc: number, sc: number): void {
 const MENOS = 0.8;
 export function acertaTitulo(h: HTMLElement, k: number, mede: () => number, /** como a tabela da regra ficou: o título não aperta as linhas dela */ jeito: () => string = () => ''): void {
   const ds = h.querySelector('.fo-tr') ? DUAS : UMA, menor = ds[ds.length - 1], justo = { ...menor, ocupa: menor.ocupa - 1 };
-  poe(h, justo, k); const antes = mede();
-  poe(h, menor, k); const agora = mede(), como = jeito();
-  if (!agora || agora < antes * MENOS) { poe(h, justo, k); mede(); return; }
-  for (const d of ds.slice(0, -1)) if (poe(h, d, k) && mede() >= agora * 0.995 && jeito() === como) return;
-  poe(h, menor, k); mede();
+  // cada tamanho é calculado uma vez; voltar a ele é só vestir de novo
+  const pecas = [h, ...h.querySelectorAll<HTMLElement>('.fo-tr,.fo-tc')], feitos = new Map<Degrau, { css: string[]; lado: boolean; ok: boolean }>();
+  const veste = (d: Degrau) => {
+    const f = feitos.get(d); if (f) { pecas.forEach((e, i) => { e.style.cssText = f.css[i]; }); h.classList.toggle('fo-lado', f.lado); return f.ok; }
+    const ok = poe(h, d, k); feitos.set(d, { css: pecas.map((e) => e.style.cssText), lado: h.classList.contains('fo-lado'), ok }); return ok;
+  };
+  veste(justo); const antes = mede();
+  veste(menor); const agora = mede(), como = jeito();
+  if (!agora || agora < antes * MENOS) { veste(justo); mede(); return; }
+  if (como.includes('fo-justa')) return; // folha cheia: um título maior apertaria a tabela
+  for (const d of ds.slice(0, -1)) if (veste(d) && mede() >= agora * 0.995 && jeito() === como) return;
+  veste(menor); mede();
 }

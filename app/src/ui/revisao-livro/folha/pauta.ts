@@ -35,13 +35,14 @@ export function fechaTabelas(f: HTMLElement, k: number): void {
 export function assenta(f: HTMLElement, k: number): void {
   const es = [...f.querySelectorAll<HTMLElement>(ESCRITO)].filter((e) => e.offsetParent && !e.closest('.fo-justa table,.fo-colado .fo-ex')), y0 = f.getBoundingClientRect().top;
   fechaTabelas(f, k);
-  es.forEach((e) => {
-    e.style.top = '0px';
-    if (e.matches('.fo-q,p')) { // a fração no meio do texto estica a linha 2 ou 3 px
-      e.style.height = ''; const h = e.getBoundingClientRect().height / k, n = Math.round(h / PAUTA) * PAUTA; if (n && Math.abs(h - n) > 0.3 && Math.abs(h - n) < 8) e.style.height = n + 'px'; return;
-    }
-    if (!e.matches('.fo-cel')) return;
-    e.style.height = ''; const h = e.offsetHeight; if (h > PAUTA + 1) e.style.height = Math.max(1, Math.ceil(h / PAUTA - 0.55)) * PAUTA + 'px'; // a raiz e a fração não dão conta certa
+  // primeiro solta todos, depois mede todos, depois acerta: medir entre um acerto e outro refaz o estilo da página inteira a cada texto
+  const texto = es.map((e) => e.matches('.fo-q,p')), cel = es.map((e, i) => !texto[i] && e.matches('.fo-cel'));
+  es.forEach((e, i) => { e.style.top = '0px'; if (texto[i] || cel[i]) e.style.height = ''; });
+  const hs = es.map((e, i) => (texto[i] ? e.getBoundingClientRect().height / k : cel[i] ? e.offsetHeight : 0));
+  es.forEach((e, i) => {
+    const h = hs[i];
+    if (texto[i]) { const n = Math.round(h / PAUTA) * PAUTA; if (n && Math.abs(h - n) > 0.3 && Math.abs(h - n) < 8) e.style.height = n + 'px'; } // a fração no meio do texto estica a linha 2 ou 3 px
+    else if (cel[i] && h > PAUTA + 1) e.style.height = Math.max(1, Math.ceil(h / PAUTA - 0.55)) * PAUTA + 'px'; // a raiz e a fração não dão conta certa
   });
   const bs = bases(es, y0, k), chao = new Map<Element, number>(); // a linha em que assenta a primeira letra de cada passo e de cada linha de tabela
   es.forEach((e, i) => {
@@ -126,12 +127,16 @@ export function tintaDe(e: Element, k: number): { cima: number; baixo: number } 
 /** a fração da tabela da regra: a letra de cima e a de baixo não encostam no traço (a letra grande passa da linha dela). O lugar que ela ocupa não muda */
 const LONGE = 4;
 function soltaFracoes(q: HTMLElement, k: number): void {
-  q.querySelectorAll<HTMLElement>('td .fo-fr').forEach((f) => {
-    const [a, b] = [...f.children].filter((x) => x.tagName === 'I') as HTMLElement[]; if (!b || f.parentElement!.closest('.fo-fr,sup,sub')) return;
-    a.style.top = b.style.paddingTop = b.style.marginBottom = '';
-    const y = b.getBoundingClientRect().top, la = letrasDe(a, true), lb = letrasDe(b), sobe = LONGE - (y - Math.max(...la.map((l) => l.baixo))) / k, desce = LONGE + 1.5 - (Math.min(...lb.map((l) => l.cima)) - y) / k;
-    if (sobe > 0 && sobe < 20) { a.style.position = 'relative'; a.style.top = (parseFloat(getComputedStyle(a).top) || 0) - sobe + 'px'; }
-    if (desce > 0 && desce < 20) { b.style.paddingTop = (parseFloat(getComputedStyle(b).paddingTop) || 0) + desce + 'px'; b.style.marginBottom = -desce + 'px'; }
+  const como = (q.classList.contains('fo-justa') ? 'j' : '') + q.style.getPropertyValue('--rt'); if (q.dataset.solta === como) return; // só muda com o tamanho da letra
+  q.dataset.solta = como;
+  const fs = [...q.querySelectorAll<HTMLElement>('td .fo-fr')].filter((f) => !f.parentElement!.closest('.fo-fr,sup,sub')).map((f) => [...f.children].filter((x) => x.tagName === 'I') as HTMLElement[]).filter((x) => x[1]);
+  fs.forEach(([a, b]) => { a.style.top = b.style.paddingTop = b.style.marginBottom = ''; });
+  // mede todas e só depois mexe: uma medida por página, e não uma por fração
+  const ds = fs.map(([a, b]) => { const y = b.getBoundingClientRect().top, la = letrasDe(a, true), lb = letrasDe(b); return { topo: parseFloat(getComputedStyle(a).top) || 0, pad: parseFloat(getComputedStyle(b).paddingTop) || 0, sobe: LONGE - (y - Math.max(...la.map((l) => l.baixo))) / k, desce: LONGE + 1.5 - (Math.min(...lb.map((l) => l.cima)) - y) / k }; });
+  fs.forEach(([a, b], i) => {
+    const { topo, pad, sobe, desce } = ds[i];
+    if (sobe > 0 && sobe < 20) { a.style.position = 'relative'; a.style.top = topo - sobe + 'px'; }
+    if (desce > 0 && desce < 20) { b.style.paddingTop = pad + desce + 'px'; b.style.marginBottom = -desce + 'px'; }
   });
 }
 /** alguma letra de baixo encosta em alguma de cima? */
@@ -183,12 +188,13 @@ export function tocaNaTabela(t: HTMLElement, k: number): boolean {
  * Folha cheia: a tabela que não cabe pulando linha vira um cartão colado na folha, com as linhas dela, todas da mesma altura (`la`), por cima da
  * pauta. Embaixo dele a folha volta para a pauta. Devolve se a tabela tem linha que encosta na de cima.
  */
-export function cartao(q: HTMLElement, la: number, k: number): boolean {
+export function cartao(q: HTMLElement, la: number, k: number, /** o que já se sabe dela nesta altura */ sabe?: boolean): boolean {
   q.classList.remove('fo-folga', 'fo-cab'); q.classList.add('fo-justa'); q.style.setProperty('--la', la + 'px');
   const t = q.querySelector<HTMLElement>('table')!; t.style.marginBottom = '';
   q.querySelectorAll<HTMLElement>('.fo-cel').forEach((c) => { c.style.top = '0px'; c.style.height = ''; });
   soltaFracoes(q, k);
   t.style.marginBottom = (PAUTA - (t.offsetHeight % PAUTA)) % PAUTA + 'px';
+  if (sabe !== undefined) return sabe;
   const ls = [...t.querySelectorAll('tr')].map((l) => letrasDe(l, true)); return ls.some((l, i) => i > 0 && tocam(ls[i - 1], l, k, 2));
 }
 export function tiraCartao(q: HTMLElement): void { q.classList.remove('fo-justa'); const t = q.querySelector('table'); if (t) t.style.marginBottom = ''; }
