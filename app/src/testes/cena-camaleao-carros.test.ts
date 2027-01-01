@@ -56,7 +56,7 @@ describe('a resposta não chega antes da hora', () => {
   });
   it('a equação fica inteira na tela no fim: 60t + 90t = 300, 150t = 300, t = 300 sobre 150 = 2 horas, e a resposta é a maior letra', () => {
     const N = leQuadro(C.desenho(H0)).nomes.filter((n) => n.op > 0.99), t = N.map((n) => n.s).join(' '); for (const s of ['60', '90', '150', '300', 't', '+', '2', 'horas', '60 · 2 = 120 km', '90 · 2 = 180 km', '2 h']) expect(t).toContain(s);
-    const mao = N.filter((n) => n.c.includes('f-mao')), alto = (n: (typeof N)[0]) => n.y - n.y0; const ig = mao.filter((n) => n.s === '='); expect(ig).toHaveLength(4); expect(new Set(ig.map((n) => Math.round(n.x0))).size, 'os iguais das duas linhas, um embaixo do outro').toBe(3); const dois = mao.find((n) => n.s === '2')!; expect(alto(dois)).toBeGreaterThan(1.4 * Math.max(...mao.filter((n) => /^\d+$/.test(n.s) && n !== dois).map(alto)));
+    const mao = N.filter((n) => n.c.includes('f-mao')), alto = (n: (typeof N)[0]) => n.y - n.y0; const ig = mao.filter((n) => n.s === '='); expect(ig).toHaveLength(4); expect(new Set(ig.map((n) => Math.round(n.x0))).size, 'os iguais das duas linhas, um embaixo do outro').toBe(3); const dois = mao.find((n) => n.s === '2')!; expect(alto(dois)).toBeGreaterThan(1.15 * Math.max(...mao.filter((n) => /^\d+$/.test(n.s) && n !== dois).map(alto)));
   });
   it.each(FOLHAS)('altura %i, escala %f, mais %i px: "150t = 300" e "t = ?" não se leem como uma conta só (vão de 1,5 letra, e o dobro do espaço em volta do igual)', (H, _, extra) => {
     const { C: letra } = C.palco(H, extra) as unknown as { C: number };
@@ -67,6 +67,11 @@ describe('a resposta não chega antes da hora', () => {
     }
     const F = leQuadro(C.desenho(H, C.linha.fim, extra)).nomes, tres = F.filter((n) => n.s === '300' && n.c.includes('f-mao')); expect(tres.length).toBeGreaterThanOrEqual(3); expect(F.some((n) => n.s === 't' && n.x0 > Math.min(...tres.map((q) => q.x1)) + letra)).toBe(true);
   });
+});
+
+/** medido na tela: escala da figura, px a mais de folha e a letra do título novo (58 encolhido pela folha) em 1440×900, 1366×657 e 1280×720 */
+it.each([[0.973, 0, 47], [0.704, 166, 41], [0.823, 41, 41]])('escala %f, mais %i px: "2 horas" não passa de 40 px na tela e fica abaixo do título da página, de %i (dono, 31/12)', (escala, extra, titulo) => {
+  const { TM, C: letra } = C.palco(H0, extra) as unknown as { TM: number; C: number }; expect(TM * escala).toBeLessThanOrEqual(40); expect(TM * escala).toBeLessThan(titulo); expect(TM).toBeGreaterThan(1.2 * letra);
 });
 
 describe('o camaleão', () => {

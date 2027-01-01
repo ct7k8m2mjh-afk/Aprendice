@@ -10,7 +10,7 @@ Quem faz: a Designer das animações (cena, falas, tempos, conta) e a sessão do
 
 - **O corpo é o 3D.** O desenho 2D (`bicho.mjs`, `conversa.mjs`) só marca o lugar e não vai ao dono. O que vale para o 3D está em dados, sem desenho: `figuras/atuacao.mjs` (motor) e `atuacao`, exportada por cada cena (falas, sons, olhar, cabeça, corpo, cor e língua, em milésimos de segundo). Conferência: `CONFERENCIA-3D.md`.
 - **Vida antes da medida.** Se uma regra deste roteiro deixar a cena parada ou séria, faça o que o dono disse e escreva na entrega "mudei <regra> porque ele disse <frase>".
-- **"2 horas" é a maior letra do desenho e nunca é maior que o título da página.** Meça os dois na tela, nas três janelas.
+- **"2 horas" é a maior letra do desenho e nunca é maior que o título da página.** No máximo 40 px. Meça os dois na tela, nas três janelas.
 
 ## De onde veio este roteiro
 
@@ -128,7 +128,7 @@ Os segundos da tabela são os do primeiro roteiro (54 s) e mostram a ordem; os d
 - **Conta:** algarismos de 18 px (hoje 15), apoiados nas linhas do caderno, y 266 e 296.
   - Primeira coluna de x 140 a 329, com os iguais alinhados.
   - Segunda coluna a partir de x 360: "t =", fração com centro em x 424, "=" em x 453.
-  - "2 horas" em letra de 52, de x 475 a 617, com o 2 medindo 29 px: a maior letra do desenho, nunca maior que o título da página.
+  - "2 horas" a partir de x 475, com 40 px na tela no máximo (era 52 no desenho, maior que o título): a maior letra do desenho, nunca maior que o título da página.
 - **Língua, sempre reta e para a frente:**
 
 | Número | Pegar | Entregar |

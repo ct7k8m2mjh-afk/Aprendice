@@ -34,7 +34,7 @@ Para rodar assim que o corpo 3D (remendo da sessão do mascote) entrar no `revis
 - Ele e o cenário parecem do mesmo desenho (luz, contorno, tamanho).
 - Quem pede menos movimento vê o quadro final parado.
 - Borrão (`ferramentas/visual/borrao.cjs`), claro e escuro: no fim, "2 horas" é o que mais aparece dentro do desenho.
-- "2 horas" não é maior que o título da página, nas três janelas. Medido em 31/12/2026: 50,6, 39,7 e 43,7 px, com o título em 35 (hoje) e 58 (proposta `titulo-caderno`). Com 58, passa; se o dono recusar, a resposta tem de diminuir.
+- "2 horas" não é maior que o título da página, nas três janelas, medidos os dois **na tela** (a folha encolhe o título; o tamanho do CSS não serve). Em 01/01/2027: 39,9, 37,4 e 36,2 px em 1440 × 900, 1366 × 657 e 1280 × 720. O título da proposta `titulo-caderno` mede 47, 41 e 41: passa. O de hoje mede 28, 25 e 25, menor até que a conta (32 e 29): se a proposta for recusada, a conta também precisa diminuir.
 
 ## 3. Três pessoas que não viram nada
 

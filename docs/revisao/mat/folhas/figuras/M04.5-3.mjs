@@ -40,7 +40,7 @@ const TERRA = 'light-dark(#F0E4C8,#3B342B)', MURETA = 'light-dark(#D9C7A0,#6B5D4
  */
 export const palco = (H, extra = 0) => {
   const k = Math.min(1.1, extra / 151), E0 = 30 - extra / 2, W1 = 615 + extra / 2, X0 = E0 + 119, KM = (W1 - 70 - X0) / D, [ceu, rua] = H >= 360 ? [86, 28] : H >= 330 ? [76, 28] : [72, 26], R = ceu + rua, BAR = R + 80, C = 33 + 7 * k, [L1, L2] = H >= 360 ? [270, 306] : H >= 330 ? [260, 295] : [244 + 3 * k, 276 + 6 * k];
-  return { k, E0, W1, KM, X: (km) => X0 + km * KM, ceu, R, BAR, PE: BAR + 24, L1, L2, FY: L2 - C * 0.24, T: 16 + 2.5 * k, C, TM: 52 + 4 * k };
+  return { k, E0, W1, KM, X: (km) => X0 + km * KM, ceu, R, BAR, PE: BAR + 24, L1, L2, FY: L2 - C * 0.24, T: 16 + 2.5 * k, C, TM: 41 + 11 * k };
 };
 /** largura dos números da letra de imprensa (Inter Tight 700), por px de letra */
 const LI = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299 }, larg = (s, T) => [...String(s)].reduce((w, q) => w + (LI[q] ?? 0.6) * T, 0);
