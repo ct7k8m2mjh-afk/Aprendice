@@ -5,7 +5,7 @@
  */
 import type { ReactNode } from 'react';
 import { minuscula, type Folha, type RegraFolha, type TabFolha } from '../../../logica/folha';
-import { Exemplo, Figura, IcSeta, kf, T, type Mesa } from './Caderno';
+import { Exemplo, Figura, IcSeta, kf, T, Titulo, type Mesa } from './Caderno';
 
 /** célula que explica com palavras ("base vezes altura") ao lado de uma conta: a letra dela é a do apoio. Na regra, quando a linha não tem conta
  *  ("base · altura", "k vezes"), as palavras são o que se guarda e ficam grandes, à mão */
@@ -40,9 +40,6 @@ export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
   );
 }
 
-/** qual dos quatro riscos de giz vai embaixo do título (folha.css): sai das letras dele, sempre o mesmo na página */
-const gizDaPagina = (t: string) => ([...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 4) + 1;
-
 export interface PropsAula {
   f: Folha; M: Mesa; toks?: string[];
   /** marca-texto do aluno, por parágrafo (na ordem de `paragrafosDaFolha`) */ faixas?: (i: number) => [number, number][] | undefined;
@@ -54,7 +51,7 @@ export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; d
   const par = (t: string, i: number) => <T key={i} tag="p" t={t} toks={toks} faixas={faixas?.(i)} data-i={i} />;
   const esq = (
     <>
-      <h1 className={kf(`gz${gizDaPagina(f.titulo)}`)}><T t={f.titulo} toks={toks} /></h1>
+      <Titulo t={f.titulo} toks={toks} />
       <div className="fo-ideia">{f.ideia.map((x, i) => par(x, i))}</div>
       <Regra r={f.regra} toks={toks} />
       <Figura f={f.fig} M={M} />

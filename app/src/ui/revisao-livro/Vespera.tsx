@@ -3,7 +3,7 @@ import { paragrafosDaFolha, textoFolha, type RegraFolha } from '../../logica/fol
 import { trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
 import { abasDaLicao, useGanchos, useLivro } from './comum';
 import { Tabela } from './folha/Aula';
-import { Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
+import { Titulo, Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
 
 /** a regra de uma parada, em uma ou duas linhas (a tabela para decorar vem inteira) */
 export function RegraCurta({ r }: { r: RegraFolha }) {
@@ -49,7 +49,7 @@ export function Vespera() {
       </li>
     );
   };
-  const esq = <><h1><span>Folha de véspera</span></h1><ol className={kf('vesp', ve > 0 && 'solto')}>{B.slice(0, corte).map(item)}</ol></>;
+  const esq = <><Titulo t="Folha de véspera" /><ol className={kf('vesp', ve > 0 && 'solto')}>{B.slice(0, corte).map(item)}</ol></>;
   const dir = (
     <>
       <ol className={kf('vesp', vd > 0 && 'solto')}>{B.slice(corte).map(item)}</ol>

@@ -1,6 +1,6 @@
 import { textoFolha } from '../../logica/folha';
 import { abasDaLicao, useGanchos, useLivro } from './comum';
-import { Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
+import { Titulo, Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
 
 const LETRAS = 'ABCD';
 /** As quatro alternativas numa linha só, lado a lado (dono, 22/12/2026). A comprida demais para um quarto da folha (fração conta
@@ -57,7 +57,7 @@ export function Confira() {
       </section>
     );
   };
-  const esq = <><h1><span>Confira o que aprendeu</span></h1>{Q.slice(0, meio).map((_, i) => pergunta(i))}</>;
+  const esq = <><Titulo t="Confira o que aprendeu" />{Q.slice(0, meio).map((_, i) => pergunta(i))}</>;
   const dir = (
     <>
       {Q.slice(meio).map((_, i) => pergunta(meio + i))}

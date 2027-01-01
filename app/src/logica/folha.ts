@@ -213,3 +213,29 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
   if (!er.length) camposDaFolha(f as Folha).forEach((t) => confereTexto(t, onde, er));
   return er;
 }
+
+/** palavra que liga: vai junto com a seguinte, nunca sozinha no fim da linha */
+/** palavra que só liga: nunca vai grande no título */
+export const LIGA = /^(a|o|as|os|um|uma|e|ou|é|d[aeo]s?|n[ao]s?|aos?|à|em|com|por|para|pel[ao]s?|entre|sem|dois|duas|três|que|se|próprio)$/i;
+/**
+ * O título do caderno em duas linhas (dono, 31/12/2026: "Ocupar duas linhas misturar a fonte atual com a fonte original do aprendice"):
+ * [começo, o que diferencia o tema]. A segunda linha é a última palavra, a que levava o risco verde, com o que a liga à frase
+ * ("Regra de três / simples", "Teorema / de Pitágoras", "Equação / do 1.º grau"). Título de uma palavra só: ['', palavra].
+ */
+export function parteTitulo(t: string, /** a mistura que põe o começo em cursiva grande */ curta = false): [string, string] {
+  const p = t.trim().split(/[ \u00A0]+/), num = (x: string) => /[\d×°]/.test(x), fraca = (x: string) => !/\p{L}{4}/u.test(x) && !/^[A-Z]{2,}$/.test(x);
+  const nomeFixo = (k: number) => /^regra de três$/i.test(p.slice(k - 3, k).join(' '));
+  let i = p.length - 1;
+  if (!i) return ['', p[0]];
+  // o último nome inteiro: número, sinal e palavra muito curta puxam o de antes ("2 × 2", "1.º grau", "soluções há")
+  while (i > 1 && (fraca(p[i]) || num(p[i - 1])) && !(LIGA.test(p[i]) && !p.slice(0, i).some(num))) i--;
+  if ((!LIGA.test(p[i]) && !LIGA.test(p[i - 1])) || nomeFixo(i)) { // adjetivo depois de "e" vai com o nome dele ("Dispersão / e desvio padrão")
+    const e = p.lastIndexOf('e', i - 1);
+    if (e > 0 && i - e <= 2) i = e;
+  } else while (i > 1 && LIGA.test(p[i - 1]) && !nomeFixo(i)) i--;
+  // artigo não abre o título sozinho ("O que é / uma função")
+  if (i === 1 && p.length > 2 && LIGA.test(p[0]) && LIGA.test(p[1])) while (i < p.length - 1 && LIGA.test(p[i]) && !/^uma?$/.test(p[i])) i++;
+  // a cursiva grande em cima: começo comprido passa o que puder para a linha de baixo ("Par ordenado / e produto cartesiano")
+  if (curta && p.slice(0, i).join(' ').length > 15) { const ate = (k: number) => p.slice(0, k).join(' '); let k = i; while (k > 1 && (ate(k).length > 15 || LIGA.test(p[k - 1]))) k--; if (!LIGA.test(p[k - 1]) && !num(p[k])) i = k; }
+  return [p.slice(0, i).join(' '), p.slice(i).join(' ')];
+}
