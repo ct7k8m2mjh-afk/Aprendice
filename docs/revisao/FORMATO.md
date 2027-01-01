@@ -33,7 +33,7 @@ Um cartão e uma lista de slides para CADA conteúdo do tema. Se as fichas não 
    "descricao": "o que aparece na tela (objetos, eixos, cores: destaque na cor de Física, laranja #F27700)",
    "movimento": ["1. ...", "2. ...", "3. ..."],
    "foto": {"url": "página do Wikimedia Commons", "arquivo": "File:...", "autor": "...", "licenca": "CC BY-SA 4.0 / domínio público", "por_que": "..."},
-   "alt": "descrição para leitor de tela"
+   "alt": "descrição para leitor de tela: só o que se vê na imagem, sem o roteiro da animação e sem a resposta da frase"
  },
  "fonte": "L1-F1-C02 p. 24"
 }
