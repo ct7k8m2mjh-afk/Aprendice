@@ -69,6 +69,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P86b7c108: certa diz Estado de Israel em 1947; é 1948 (D, por eliminação)
 - Pd3f20a6e: URCA 2024.2, "primeiro império da África subsaariana" com ouro seria Gana (B); gabarito D, Mali, conferir
 - P6395d7ee: o enunciado da prova põe Lutero no século XIV; erro da prova, a letra se sustenta (B)
+- P584945ce: Guerra do Vietnã, pede a incorreta; a própria resolução diz que a C também é falsa (duas respostas); a banca ficou com a D, conferir com prioridade
 
 ## Inglês
 
@@ -111,6 +112,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P3778fb5e: chama de permanentes as migrações por conflito ou desastre; a B (temporárias) também é defensável (C), conferir
 - Pc6b81824: a afirmativa 3 (Rússia, maior presença no Ártico) parece defensável; a resolução diz que a banca a julgou falsa, conferir
 - P58e70ca2: Unicamp 2021: o enunciado chama a laranja de cultura temporária (é permanente); falha da banca, a letra não muda
+- P2ec6c1a3: UPE SSA3 2023 q46: a C (commodity e período técnico-científico) também parece defensável ao lado da A
 
 ## Filosofia e Sociologia
 
