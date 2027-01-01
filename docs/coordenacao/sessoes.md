@@ -47,7 +47,7 @@ O estado de cada tarefa (quem faz o quê agora, o que espera o dono, a fila da p
   4. Conserta a sessão dona da tela ou o Ateliê (dono, 05/12/2026), com o desenho que já existe; o Ateliê avisa a dona antes de mexer na tela dela; as outras sessões avisam a coordenação.
 
 ## Designer dos Flashcards
-- **Função:** cuida da aba Flashcards inteira: cartão, baralho, pista, fim da rodada, corretor e desenhos. Ramo `flash-cartao`.
+- **Função:** cuida da aba Flashcards inteira: cartão, baralho, pista, fim da rodada, corretor e desenhos. Ramo `flash-cartao`. Por onde começar: `docs/coordenacao/flashcards.md`.
 - **O que entrega:** a proposta, como pacote à coordenação, e a entrega depois do Aprovo. De 22 a 30/12, 8 entregas publicadas, 5 sem retoque da coordenação.
 - **Nota:** 7,0 (com a Fábrica, 6,7).
 - **Forte:** ideias além do pedido aprovadas 4 em 4 (fim da rodada, letras nos tracinhos, baralho, cartão tirado com "Não" pode voltar); 66% de Aprovo contra 51% do site.
@@ -58,7 +58,7 @@ O estado de cada tarefa (quem faz o quê agora, o que espera o dono, a fila da p
   1. Uma coisa, um lugar. O cartão é desenhado em 4 lugares (aba, Treino geral, botão da matéria, botão do Início) e copiado em 2 peças (baralho e fim da rodada): mudou em um, confira os seis.
   2. Tamanho, cor ou opacidade: teste três medidas lado a lado, escolha a recomendada e mande a prancha no pacote, como prova. Ao dono vão opções só quando ele pediu para escolher ou depois de um "pode melhorar". "Menor" é para o apoio; pergunta, resposta e desenho continuam grandes.
   3. Prova de uso antes da entrega: rodada inteira até o fim, Enter segurado, clique duplo, só teclado, nas janelas do princípio 9, claro e escuro.
-  4. O desenho não entrega a resposta a quem não estudou nem a contradiz: um agente que não viu a resposta olha o desenho ao lado da pergunta. Conserto de erro, já: `geo-d042` e `geo-d044` (o desenho contradiz a resposta) e `bio-d012` (a pergunta traduz a resposta), combinando com a Fábrica quem muda o desenho e quem muda o texto.
+  4. O desenho não entrega a resposta a quem não estudou nem a contradiz: um agente que não viu a resposta olha o desenho ao lado da pergunta. Os que contradiziam (`geo-d042`, `geo-d044`, `fis-d006`, `mat-d053`) foram consertados em 31/12/2026.
 
 ## Fábrica das perguntas dos flashcards
 - **Função:** escreve e conserta o texto dos 559 cartões e das 360 frases de completar, com as lentes. É separada da designer: trabalha no próprio ramo e manda ENTREGA à coordenação geral.

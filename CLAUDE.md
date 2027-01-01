@@ -25,7 +25,7 @@ Fale com o dono do produto em português do Brasil, direto, passo a passo, sem a
 
 **Uma revisão de cada vez (decisão do dono, 26/12/2026):** a revisão de Matemática (as casas do tabuleiro e as páginas do livro) vem primeiro, até ficar perfeita. Nenhuma sessão começa o livro ou o tabuleiro de outra matéria sem a ordem dele.
 
-**A aba Revisão não tem questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"):** ela não pode ter questões. Só pode ter conteúdo teórico (texto, imagem, animação) e a entrada dos flashcards, que leva à aba Flashcards. As questões que voltam ficam no Início ("Revisão de hoje") e no "Revise seus erros" da matéria. O "Confira" do livro de Matemática, aprovado em 13/12/2026, continua. O que é livro, tabuleiro e cena: `docs/revisao/LEIA.md`. Ainda não aplicado no site: ver `QUADRO.md`.
+**A aba Revisão não tem questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"):** ela não pode ter questões. Só pode ter conteúdo teórico (texto, imagem, animação) e a entrada dos flashcards, que leva à aba Flashcards. As questões que voltam ficam no Início ("Revisão de hoje") e no "Revise seus erros" da matéria. O "Confira" do livro de Matemática, aprovado em 13/12/2026, continua. O que é livro, tabuleiro e cena: `docs/revisao/LEIA.md`. Falta só a lista das questões marcadas, que espera um lugar novo: ver `QUADRO.md`.
 
 **Referência antes de fazer, em todas as sessões (decisão do dono, 29/12/2026):** antes de criar ou mudar qualquer coisa que o aluno vê ou usa (botão, componente, tela, animação, ilustração, funcionalidade), a sessão busca referências nos conectores e só depois faz:
 - **21st** (`mcp__21st__find`, grátis): botões, menus, campos, cartões, tocadores de vídeo, telas e o jeito de funcionar. Peça solta com `type: "component"`; seções de sites reais sem `type`.
@@ -114,7 +114,7 @@ Trabalho de volume (classificar questões, rascunhar resoluções, flashcards, r
 Hoje não há chave no ambiente e o trabalho de volume sai dos agentes desta conta (dono, 20/11/2026: "ignora API, faça aqui no Claude"); a volta à API espera a resposta dele (ver `QUADRO.md`).
 
 ## Onde está cada coisa
-`app/` o site · `app-atual/` o protótipo (mapa em `docs/prototipo.md`) · `docs/pedidos-do-dono.md` o que o dono decidiu, por data · `docs/coordenacao/LEIA.md` como as sessões trabalham · `docs/coordenacao/QUADRO.md` quem faz o quê e o que está aberto · `DESIGN.md` medidas e letras · `docs/revisao/LEIA.md` a Revisão · `docs/resolucoes/COORDENACAO.md` o conteúdo.
+`app/` o site · `app-atual/` o protótipo (mapa em `docs/prototipo.md`) · `docs/pedidos-do-dono.md` o que o dono decidiu, por data · `docs/coordenacao/LEIA.md` como as sessões trabalham · `docs/coordenacao/QUADRO.md` quem faz o quê e o que está aberto · `DESIGN.md` medidas e letras · `docs/revisao/LEIA.md` a Revisão · `docs/coordenacao/flashcards.md` os flashcards · `docs/resolucoes/COORDENACAO.md` o conteúdo.
 
 ## Direitos de uso (decisões do dono, 05/11/2026)
 - Manter registrada a origem de cada print (prova oficial, PDF de cursinho), para o dono decidir sobre direitos de uso; a decisão de publicar é do dono. Os prints das bancas ficam por enquanto (decisão do dono, 05/11/2026).
