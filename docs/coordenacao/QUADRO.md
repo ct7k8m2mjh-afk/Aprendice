@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 02h20.
+Atualizado em 01/01/2027, 02h05.
 
 CONTINUAR DE: pesquisa de cadernos de verdade (linha, título, espaço, cor) → pedido `titulo-caderno-3` à Designer da revisão → última vaga da página. Publicar quando chegar o conserto do corretor da Fábrica. A página tem 497 dos 512 arquivos: antes da próxima proposta, tirar fotos de propostas já respondidas.
 
