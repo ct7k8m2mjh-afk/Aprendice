@@ -1609,3 +1609,5 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2018) | 14 | a2a7359d | 745x566 | 1841x540 | caderno original (fatec2018_prova): 8: 0,566,595,722 |
 | 2027-01-01 | protótipo (Fatec 2018/2) | 10 | 6e5a1f26 | 745x989 | 1868x785 | caderno original (fatec2018_2_prova): 7: 0,53,595,272 |
 | 2027-01-01 | protótipo (Fatec 2017) | 13 | 74a9f71e | 745x816 | 1841x823 | caderno original (fatec2017_prova): 7: 0,310,595,558 |
+| 2027-01-01 | protótipo (Fuvest 2023) | 57 | Paa70e00 | print do cursinho | 531x768 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 57) |
+| 2027-01-01 | protótipo (Fuvest 2023) | 80 | P3208cd3 | print do cursinho | 539x918 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 80) |

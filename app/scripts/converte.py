@@ -290,6 +290,14 @@ def questao(q):
     }
 
 
+def url_do_caderno(banco):
+    """Questão antiga cujo print saiu do caderno original: a url é a do caderno, não a da resolução do cursinho (01/01/2027)."""
+    d = ler(os.path.join(APP, 'conteudo-fonte', 'cadernos-originais.json'))
+    for q in banco:
+        if q['id'] in d['questoes']:
+            q['url'] = d['cadernos'][d['questoes'][q['id']]]
+
+
 # o PDF perde o º: "3.o parágrafo", "1o verso", "(3.0 parágrafo)" (28 questões de Português, 01/01/2027)
 ORDINAL = re.compile(r'\b(\d{1,2})(?:\.?([oa])|\.0)(?=\s(?:e\s\d{1,2}\.?[oa]\s)?(?:parágrafo|verso|estrofe|quadrinho|quadro|período|linha)s?\b)')
 
@@ -322,6 +330,7 @@ def banco_antigo(m, d=None):
             c = corr_enun.get(q['id'])
             if c:
                 q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao', 'conceito')})
+    url_do_caderno(banco)
     for q in banco:
         q['enun'] = ordinais(q['enun'])
         q['alts'] = {k: ordinais(v) for k, v in q['alts'].items()}
