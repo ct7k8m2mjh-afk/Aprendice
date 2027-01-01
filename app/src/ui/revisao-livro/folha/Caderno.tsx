@@ -141,7 +141,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       medeRisco(h);
     });
     if (raiz.current) acertaRegra(raiz.current);
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => { assenta(d, k); reparte(d, k); });
+    raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => reparte(d, k));
     raiz.current?.querySelectorAll<HTMLElement>('.fo-folha').forEach((f) => { assenta(f, k); fecha(f, k); });
   });
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
@@ -231,7 +231,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px'; corta = Math.max(0, y - cima + Math.ceil(a.H * a.s / 30) * 30 + pe - (fo.clientHeight - resto)); o = { ...a, livre: a.H * a.s }; return true;
     };
     if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela: sempre que elas se tocariam, e nas outras se o desenho continuar grande
-      assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k); regra.classList.add('fo-folga'); o = mede();
+      const cab = regra.classList.contains('fo-cab'); if (cab) { regra.classList.remove('fo-cab'); o = mede(); } // o tamanho de referência é sem linha a mais
+      assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k) || cab; regra.classList.add('fo-folga'); regra.classList.toggle('fo-cab', cab); o = mede();
       if ((o.H * o.s < a.H * a.s - 0.5 || naoCabe(o)) && !encaixa(a) && (naoCabe(o) || o.H * o.s < a.H * a.s * 0.9)) { // folha cheia
         const solta = o, dobro = regra.matches('.fo-dobro,.fo-nome'); let deu = false;
         // a altura de linha que a tabela sempre teve (42 na de destaque grande, 34 na outra), ou mais alta se o desenho continuar grande
@@ -312,7 +313,8 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
   };
   useLayoutEffect(() => {
     { // a folha anterior usa os mesmos elementos: o aperto dela (Caderno, janela baixa) sai antes de medir esta
-      cx.current?.closest('.fo-dir')?.classList.remove('fo-cheia');
+      cx.current?.closest('.fo-dir')?.classList.remove('fo-cheia', 'fo-corrido', 'fo-colado', 'fo-rente', 'fo-junto');
+      cx.current?.querySelectorAll<HTMLElement>('.fo-q,.fo-conta,li>span').forEach((x) => { x.style.top = ''; });
       // a resposta é a maior letra, mas cabe na caixa
       const fim = (cx.current?.clientWidth || 0) - 12;
       ref.current?.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => {
