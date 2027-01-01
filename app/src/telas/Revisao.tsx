@@ -3,24 +3,21 @@ import { useTodasMaterias } from '../dados/conteudo';
 import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
 import type { MateriaId } from '../dados/tipos';
 import { useEstado } from '../estado/loja';
-import { feita } from '../logica/respostas';
-import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
-import { fonteDaQuestao } from '../logica/numeroProva';
-import { conceitoMarcada } from '../logica/escada';
+import { rotaMarcadas } from '../logica/marcadas';
 import '../estilo/revisao.css';
 
-type Aba = 'conteudos' | 'marcadas';
-const TITULOS: Record<Aba, string> = { conteudos: 'Conteúdos para rever', marcadas: 'Questões marcadas' };
+type Aba = 'conteudos';
+const TITULOS: Record<Aba, string> = { conteudos: 'Conteúdos para rever' };
 const APOIO: Partial<Record<Aba, string>> = {
   conteudos: 'Cada conteúdo revisado em slides volta na data marcada ao fim da revisão.',
 };
 /** Partes que saíram: a Revisão tem só teoria e a entrada dos flashcards (dono, 07/12/2026). O endereço antigo leva ao
- *  lugar novo: as questões que voltam e os próximos dias ficam no Início. */
+ *  lugar novo: as questões que voltam e os próximos dias ficam no Início; as marcadas, na página de cada matéria. */
 const SAIU: Record<string, string> = { questoes: '/', agenda: '/', dominio: '/', flash: '/flashcards' };
 const abaDe = (q: string | null): Aba | null => (q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null);
 
@@ -71,9 +68,18 @@ export function Revisao() {
   // ~4,2 MB e 380 ms travados no celular); os bancos só vêm quando o aluno abre uma parte que precisa deles
   // endereço antigo da sessão do dia (/revisao?seguir=): as questões abrem pelo Início (dono, 07/12/2026)
   if (qs.get('seguir') != null) return <Navigate replace to={`/inicio/revisar?${qs.toString()}`} />;
+  if (q === 'marcadas') return <MarcadasNaMateria />;
   if (q && Object.prototype.hasOwnProperty.call(SAIU, q)) return <Navigate replace to={SAIU[q]} />;
   if (!aba) return <CartazesRevisao />;
   return <RevisaoComDados aba={aba} />;
+}
+
+/** ?aba=marcadas, o endereço antigo: a matéria com mais questões marcadas; sem nenhuma, as matérias. */
+function MarcadasNaMateria() {
+  const e = useEstado();
+  const n = (m: MateriaId) => Object.values(e.materias[m]?.q || {}).filter((x) => x.rev).length;
+  const m = MATERIAS_ATIVAS.map((x) => x.id).sort((a, b) => n(b) - n(a))[0];
+  return <Navigate replace to={n(m) ? rotaMarcadas(m) : '/materias'} />;
 }
 
 function CartazesRevisao() {
@@ -99,18 +105,15 @@ function RevisaoComDados({ aba }: { aba: Aba }) {
   const e = useEstado();
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   const agora = Date.now();
-  const ag = agendaDe(e, agora);
 
   const porMat = todas.map((mc) => {
     const s = e.materias[mc.id] || estadoMateriaVazio();
-    const marcadas = mc.banco.filter((q) => s.q[q.id]?.rev);
     // revisão em slides (ciclo de 5 tempos): conteúdos que voltam hoje e os que ficaram no meio
     const nomeSub = (sub: string) => mc.conteudo.modulos.flatMap((x) => x.subs).find((x) => x.id === sub)?.nome || sub;
     const conteudos = [...new Set([...revisoesVencidas(s, agora), ...Object.entries(s.revs || {}).filter(([, r]) => r.and).map(([sub]) => sub)])]
       .map((sub) => ({ sub, nome: nomeSub(sub), andamento: !!s.revs?.[sub]?.and }));
-    return { mc, s, marcadas, conteudos };
+    return { mc, conteudos };
   });
-  const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);
 
   return (
@@ -129,23 +132,6 @@ function RevisaoComDados({ aba }: { aba: Aba }) {
               <Icone nome="direita" />
             </Link>
           )))}
-        </div>
-      ))}
-
-      {aba === 'marcadas' && (totMarc === 0 ? (
-        <div className="vazio"><h3>Nenhuma questão marcada</h3><p>Use o marcador na tela da questão para guardar as que quiser rever.</p></div>
-      ) : (
-        <div className="bloco">
-          {porMat.flatMap(({ mc, marcadas, s }) => marcadas.map((q) => {
-            const f = filaDe(s.q[q.id], ag);
-            return (
-              <Link key={q.id} to={`/m/${mc.id}/q/${q.id}?ctx=escada`} className={`linha-lista m-${mc.id}`}>
-                <span className="mini"><Icone nome="marcador" /></span>
-                <span><span className="tit" style={{ fontSize: 15 }}>{fonteDaQuestao(q)}</span><br /><span className="det">{[nomeMateria(mc.id), conceitoMarcada(q, feita(s.q[q.id]), !!f), f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ')}</span></span>
-                <Icone nome="direita" />
-              </Link>
-            );
-          }))}
         </div>
       ))}
     </div>

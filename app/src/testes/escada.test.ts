@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { conceitoMarcada, textoDegrau } from '../logica/escada';
+import { textoDegrau } from '../logica/escada';
 
 const q = { escola: 'Fuvest', ano: 2024, n: '12', conceito: 'A incorreta é a E: o transporte ativo gasta ATP' } as const;
 
@@ -18,15 +18,5 @@ describe('degrau da escada: o conceito só depois de responder', () => {
   });
   it('sem número da questão e sem conceito, a fonte basta', () => {
     expect(textoDegrau({ escola: 'ENEM', ano: 2023, n: '', conceito: '' } as never, true)).toEqual({ titulo: 'ENEM 2023', apoio: '' });
-  });
-});
-
-describe('Revisão > Marcadas: a mesma regra do degrau (revisão 20/11, dados 4)', () => {
-  it('marcada sem responder não mostra o conceito', () => {
-    expect(conceitoMarcada({ escola: 'ENEM', ano: '2023', n: '', conceito: 'Só II e IV estão corretas: depois da fase S' }, false)).toBe('');
-  });
-  it('respondida mostra o conceito, cortado em 80 letras', () => {
-    const c = 'x'.repeat(100);
-    expect(conceitoMarcada({ escola: 'ENEM', ano: '2023', n: '', conceito: c }, true)).toBe('x'.repeat(80));
   });
 });

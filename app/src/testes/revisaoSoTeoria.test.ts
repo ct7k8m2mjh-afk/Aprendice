@@ -19,10 +19,17 @@ function abre(endereco: string): { onde: string; el: HTMLElement } {
 }
 
 describe('a aba Revisão é só teoria e a entrada dos flashcards', () => {
-  beforeEach(() => { localStorage.clear(); });
+  beforeEach(() => { localStorage.clear(); substituiSemMarcar(estadoVazio()); });
   it('os endereços antigos levam ao lugar novo', () => {
     expect(['questoes', 'agenda', 'dominio', 'flash'].map((a) => abre('/revisao?aba=' + a).onde)).toEqual(['/', '/', '/', '/flashcards']);
     expect(abre('/revisao?seguir=').onde).toBe('/inicio/revisar?seguir=');
+  });
+  it('as marcadas: a matéria que tem mais; sem nenhuma, as matérias', () => {
+    expect(abre('/revisao?aba=marcadas').onde).toBe('/materias');
+    const q = (rev: boolean) => ({ rev, tent: [] }), e = estadoVazio();
+    e.materias = { bio: { q: { P1: q(true) } }, his: { q: { H1: q(true), H2: q(true), H3: q(false) } } } as unknown as typeof e.materias;
+    substituiSemMarcar(e);
+    expect(abre('/revisao?aba=marcadas').onde).toBe('/m/his/marcadas');
   });
   it('a aba, ou um endereço que não existe, abre os nove cartazes, sem link de questão', () => {
     for (const a of ['/revisao', '/revisao?aba=', '/revisao?aba=xyz', '/revisao?aba=constructor']) {
