@@ -36,17 +36,18 @@ const RESPIRO = 3, BORDA = 5, ALTO = 32;
 const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
 interface Tinta { a: number; b: number; cima: number; baixo: number; desce: boolean }
 /** a tinta de cada letra de uma linha: onde começa, onde acaba, o alto e o baixo, na medida da folha e a partir do canto do título */
-function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number): Tinta[] {
+function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number, /** só a primeira linha do texto */ primeira = 0): Tinta[] {
   const o: Tinta[] = [], r = document.createRange(), x0 = h.getBoundingClientRect().left;
   if (!TELA) return o;
-  const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+  const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT); let y0 = NaN;
   for (let n: Node | null; (n = w.nextNode());) {
     const e = getComputedStyle(n.parentElement!), fs = parseFloat(e.fontSize);
     TELA.font = `${e.fontWeight} 100px ${e.fontFamily}`;
     for (let i = 0; i < n.nodeValue!.length; i++) {
       const c = n.nodeValue![i]; if (!c.trim()) continue;
       r.setStart(n, i); r.setEnd(n, i + 1);
-      const b = r.getBoundingClientRect(), m = TELA.measureText(c), x = (b.left - x0) / k, d = m.actualBoundingBoxDescent * fs / 100;
+      const b = r.getBoundingClientRect(); if (primeira) { if (Number.isNaN(y0)) y0 = b.bottom; else if (b.top > y0 - 4 * k) return o; }
+      const m = TELA.measureText(c), x = (b.left - x0) / k, d = m.actualBoundingBoxDescent * fs / 100;
       o.push({ a: x - m.actualBoundingBoxLeft * fs / 100, b: x + m.actualBoundingBoxRight * fs / 100, cima: apoio - m.actualBoundingBoxAscent * fs / 100, baixo: apoio + d, desce: d > 0.1 * fs });
     }
   }
@@ -55,7 +56,8 @@ function tinta(h: HTMLElement, l: HTMLElement, apoio: number, k: number): Tinta[
 /** quanto falta de respiro entre a linha de cima e a de baixo (0 ou menos: não se tocam) */
 const aperto = (em: Tinta[], de: Tinta[]) => { let v = 99; for (const x of em) for (const y of de) if (x.a - 2 < y.b && y.a < x.b + 2) v = Math.min(v, y.cima - x.baixo); return RESPIRO - v; };
 
-function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): void {
+/** põe o título neste degrau; falso quando a perna da cursiva encostaria no texto de baixo, mesmo um pouco menor */
+function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): boolean {
   const q = (s: string) => h.querySelector<HTMLElement>(s), cur = q('.fo-tc')!, ret = q('.fo-tr'), lado = d.ocupa === 2, P = h.style;
   const larg = h.clientWidth;
   h.classList.toggle('fo-lado', lado);
@@ -89,7 +91,26 @@ function poe(h: HTMLElement, d: Degrau, mis: Mistura, k: number): void {
   }
   // acento de maiúscula dentro da folha
   for (let i = 0; i < 12 && Math.min(...tinta(h, cur, bc, k).map((x) => x.cima), ...(ret ? tinta(h, ret, br, k).map((x) => x.cima) : [])) + ALTO < BORDA; i++) { if (bc <= br || !ret) sc = Math.floor(sc * 0.97 * 2) / 2; else sr = Math.floor(sr * 0.97 * 2) / 2; veste(); }
+  // sem linha vazia embaixo, a perna não pode encostar na primeira linha do texto
+  const txt = h.nextElementSibling as HTMLElement | null, baixa = bc > br ? { e: cur, b: bc } : { e: ret!, b: br };
+  if (!lado && txt && d.ocupa * PAUTA - baixa.b < PAUTA + 2) {
+    const apoio = baseDaLinha(d.ocupa + 1) - 2, linha = tinta(h, txt.querySelector('p') || txt, apoio, k, 1);
+    const serve = () => { // a letra de baixo entra até três letras (o recuo de um caderno), para a perna cair entre as hastes do texto
+      const t = tinta(h, baixa.e, baixa.b, k), x0 = parseFloat(baixa.e.style.left) || 0, em = baixa.e === cur ? (ret ? tinta(h, ret, br, k) : []) : tinta(h, cur, bc, k);
+      for (let dx = 0; dx <= 30; dx += 3) {
+        const v = t.map((x) => ({ ...x, a: x.a + dx, b: x.b + dx }));
+        if (dx && Math.max(...v.map((x) => x.b)) > larg) return false;
+        if (aperto(v, linha) <= RESPIRO - 1.5 && aperto(em, v) <= 0.01) { baixa.e.style.left = x0 + dx + 'px'; return true; }
+      }
+      return false;
+    };
+    while (!serve()) {
+      if (baixa.e !== cur || sc <= cursiva(1.4)) return false;
+      sc = Math.max(cursiva(1.4), Math.floor(sc * 0.96 * 2) / 2); veste();
+    }
+  }
   enfeita(h, mis, tinta(h, cur, bc, k), ret ? tinta(h, ret, br, k) : [], { bc, sc, lado, larg });
+  return true;
 }
 
 /** um enfeite só: a faixa de marcador ao lado da cursiva (A) ou o risco curto embaixo do fim dela, fora do caminho das pernas (B). A sombra de C é do CSS */
@@ -116,6 +137,6 @@ function enfeita(h: HTMLElement, mis: Mistura, cur: Tinta[], ret: Tinta[], { bc,
 export function acertaTitulo(h: HTMLElement, k: number, cabe: () => boolean): void {
   const mis = (/\bfo-m([abc])\b/.exec(h.className)?.[1] || 'b') as Mistura, ds = (h.querySelector('.fo-tr') ? DUAS : UMA)[mis], menor = ds[ds.length - 1];
   poe(h, menor, mis, k); cabe();
-  for (const d of ds.slice(0, -1)) { poe(h, d, mis, k); if (cabe()) return; }
+  for (const d of ds.slice(0, -1)) if (poe(h, d, mis, k) && cabe()) return;
   poe(h, menor, mis, k); cabe();
 }

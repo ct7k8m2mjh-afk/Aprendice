@@ -158,12 +158,12 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   );
 }
 
-/** o vazio que o desenho tem em cima e embaixo, na medida da folha */
+/** o vazio que o desenho tem em cima e embaixo, na medida da folha (negativo: passa da própria altura) */
 function vazioDaFigura(fe: HTMLElement, f: FigFolha, H: number, s: number) {
   const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), W = fe.clientWidth / s;
   v.setAttribute('style', `position:absolute;visibility:hidden;width:${W}px;height:${H}px`); v.innerHTML = `<g>${svgDaFigura(f, W, H)}</g>`; fe.append(v);
   const b = (v.firstElementChild as SVGGElement).getBBox(); v.remove();
-  return { cima: Math.max(0, b.y * s), baixo: Math.max(0, (H - b.y - b.height) * s) };
+  return { cima: b.y * s, baixo: (H - b.y - b.height) * s };
 }
 
 /* ---------- a figura ---------- */
@@ -210,12 +210,14 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       acertaTitulo(h1, M.k, () => {
         o = mede(); if (!antes) { antes = o; return true; }
         if (o.H === antes.H && Math.abs(o.s - antes.s) < 0.001 && (Math.ceil(o.H * o.s / 30) * 30 <= o.livre || o.livre === antes.livre)) return true;
-        // faltou espaço: o desenho é o mesmo e sobe para dentro do vazio que ele próprio tem em cima, sem encostar no que vem antes
-        if (pe || fe.classList.contains('fo-topo0')) return false;
+        // faltou espaço: o desenho é o mesmo e usa o vazio que já existe em volta dele, entre a regra e ele e no pé da folha
+        if (fe.classList.contains('fo-topo0')) return false;
         vazio ??= vazioDaFigura(fe, f, antes.H, antes.s);
-        const falta = Math.ceil(Math.max(0, Math.ceil(antes.H * antes.s / 30) * 30 - o.livre) / 30 - 0.02) * 30, baixo = Math.min(falta, Math.floor(vazio.baixo / 30) * 30), cima = falta - baixo;
-        if (cima > vazio.cima - 4) return false;
-        fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px'; fe.style.marginBottom = -baixo + 'px';
+        const ant = fe.previousElementSibling as HTMLElement | null, y = fe.offsetTop, vao = y - (ant ? ant.offsetTop + ant.offsetHeight : 0) + vazio.cima - (pe ? 14 : 0); // na cena, um quadro sobe até 13 acima do último
+        const sobra = fo.clientHeight - resto - y - antes.H * antes.s - pe + (pe ? 0 : vazio.baixo), cima = [0, 30, 15, 45, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
+        if (cima === undefined) return false;
+        fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px';
+        fe.style.marginBottom = -Math.max(0, y - cima + Math.ceil(antes.H * antes.s / 30) * 30 + pe - (fo.clientHeight - resto)) + 'px';
         o = { ...antes, livre: o.livre }; return true;
       });
     }
