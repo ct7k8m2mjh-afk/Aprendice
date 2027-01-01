@@ -24,7 +24,7 @@ describe('Ver em texto sem sobras da página', () => {
 });
 
 /** As alternativas também aparecem em "Ver em texto": expoente e índice que desceram para a linha ("1,0 × 104", "3,0 m3",
- *  "C21H30O5") mudam o valor ou a fórmula (01/01/2027: 12 questões antigas; a conferência só olhava o enunciado). */
+ *  "C21H30O5") mudam o valor ou a fórmula (01/01/2027: 13 questões antigas; a conferência só olhava o enunciado). */
 describe('alternativas em "Ver em texto"', () => {
   it('nenhuma perdeu expoente ou índice', async () => {
     const { existsSync, readFileSync } = await import('node:fs');

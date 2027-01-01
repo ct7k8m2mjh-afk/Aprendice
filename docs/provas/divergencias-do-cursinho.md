@@ -1,7 +1,8 @@
 # Onde o print do cursinho não era igual à prova
 
-Até 01/01/2027, 501 questões antigas mostravam um print tirado da resolução de um cursinho. Quase todas passaram a
-mostrar o recorte do caderno original ou o texto escrito; faltam 5 (fim deste arquivo). Esta lista guarda o que era diferente, para ninguém confiar de novo na cópia.
+Até 01/01/2027, 501 questões antigas mostravam um print tirado da resolução de um cursinho; delas, só 5 continuam assim. Outras
+70, da Unesp e da São Camilo, também vinham de cópia: 27 foram trocadas e 43 ficam (a conta está no fim deste arquivo).
+Esta lista guarda o que era diferente, para ninguém confiar de novo na cópia.
 Como foi achado: o texto de cada questão comparado por programa com o do caderno e cada par de imagens visto lado a lado.
 
 ## Mudava número, sinal ou alternativa (resolução reconferida por professor)
@@ -62,12 +63,20 @@ O gabarito não mudou em nenhuma.
 | P121e03d | revelerá; sêmem; edas | revelará; sêmen; e das |
 | Pf55e071 | lipidios | lipídios |
 | Pa72bd13 | as dos dois companheiros; adaptados a ventilação | as dos seus dois companheiros; adaptados à ventilação |
-| d6e49c70 | Leia o gráfico ao referente ao | Leia o gráfico referente ao |
-| 484d2f30 | colocada | colocado |
+| d6e49c70 | Leia o gráfico ao referente ao; mais objetivo, | Leia o gráfico referente ao; mais objetivo. |
+| Pa6cb65b | no processo 5, apenas: | no processo 5, apenas. |
+| 484d2f30 | que acenderá | que se acenderá |
+| Ped0dfb0 | o cortisol, O cortisol | o cortisol. O cortisol |
+| 63634aa7 | sem o quadro "Adote: π = 3,1" (a resolução usava 3,14) | com o quadro; a resolução passou a usar 3,1 |
+| 8cc4b715 | um gráfico em cima do outro | lado a lado; a resolução diz "da esquerda" e "da direita" |
+| P50c8490 | o 3º parágrafo partido em dois | três parágrafos, como a pergunta diz |
 
-Três resoluções (`P5612164`, `a83fc151`, `Pa927e11`) avisavam "erro de digitação da própria prova". O erro era da cópia: o aviso
-saiu. As resoluções de todas as matérias foram lidas por programa atrás do mesmo aviso; nas outras questões antigas ele está
-certo (o erro está no caderno) ou a questão só existe na cópia.
+Cinco resoluções (`P5612164`, `a83fc151`, `Pa927e11`, `d6e49c70` e `P50c8490`) avisavam que o erro era "da própria prova". Era
+da cópia: o aviso saiu. As resoluções de todas as matérias foram lidas por programa atrás do mesmo aviso, e os 42 avisos das
+questões que hoje usam o caderno, um a um: nos outros o erro está mesmo no caderno.
+
+O contrário também acontece: a prova tem o erro e o texto do site traz a grafia certa (a imagem mostra como a prova imprimiu):
+"Antonie Lavoisier" (`P4f729f4`), "difosfóro" (`P365f38b`), "obedecendo a ordem" e "da 7ª célula a 13ª" (`b5e37061`).
 
 ## Marca-d'água do cursinho por cima do texto (01/01/2027)
 
