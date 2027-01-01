@@ -57,7 +57,8 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
      (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020 q86): a prova vai para a resolução.
 
   A super revisão da matéria anula e registra o motivo em `app/conteudo-fonte/anuladas-aprendice.json`: cada linha diz a letra
-  oficial, a de cada professor e quem julgou. A letra não se troca e nada se apaga.
+  oficial (`oficial`), a de cada professor (`professores`), o caso (`caso`), a fonte (`fonte`) e quem julgou (`decisao`); o teste
+  `anuladasAprendice` recusa linha nova sem isso. A letra não se troca e nada se apaga.
 
 - **Erro achado se procura em todas** (dono, 30/12/2026: "Precisa verificar as questoes que ja foram publicadas, isso deve ser regra. Se
   for achado algum erro que pode ter sido cometido anteriormente tem que ser revisado todas novamente para corrigilo"): quem acha um erro
@@ -94,7 +95,7 @@ Regras da entrega:
    `ferramentas/coordenacao/confere.sh`. A junção fica direta e o teste já vale para o que vai ao ar. Antes de mandar proposta
    ou entrega, traga o ramo do site e leia o fim de `docs/pedidos-do-dono.md`.
    **Prova do borrão** (dono, 30/12/2026; `CLAUDE.md`, princípio 8): toda proposta ou entrega visual leva a imagem de
-   `node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` e uma linha com as informações da tela em ordem de prioridade. Se
+   `PRIMEIRO="<a primeira da lista>" node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` ("BORRÃO: PASSOU") e uma linha com as informações da tela em ordem de prioridade. Se
    no borrão o que se destaca não é o primeiro da lista, refaz antes de mandar. A coordenação devolve sem olhar o resto.
 3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
    dele citada ("pode fazer", "resolva" e recado de outra sessão não contam). Sem isso, a entrega volta. **Exceção, correção de erro** (dono, 30/12/2026:
@@ -182,11 +183,14 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 
 ## 4. Ferramentas (as mesmas para todas as sessões)
 
-- `ferramentas/coordenacao/confere.sh [pasta]`: converte o conteúdo só se a fonte mudou, e roda tipos, testes e
+- `ferramentas/coordenacao/confere.sh [pasta]`: começa avisando, sem reprovar, quantos commits do ramo do site faltam, que arquivos
+  o ramo muda e o que está fora do commit; depois converte o conteúdo só se a fonte mudou, e roda tipos, testes e
   montagem ao mesmo tempo. Última linha: `CONFERE: OK`. Se falhar, `CONFERE: FALHOU` com a etapa e, abaixo, os primeiros erros.
-- `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela em 1440×900 claro e
-  1280×900 escuro, com a conta de demonstração; acusa erro no console e rolagem lateral. Serve para a prévia local e para o
-  site no ar. Não abre as janelas 1366×657 e 1280×720 do princípio 9: essas se conferem à parte.
+- `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela nas três janelas do
+  princípio 9 (1440×900 claro, 1366×657 claro e 1280×720 escuro), com a conta de demonstração e a barra de rolagem à vista; acusa
+  erro no console e rolagem lateral, e o nome do print traz a largura e a altura. Serve para a prévia local e para o site no ar.
+- `ferramentas/coordenacao/ja-decidiu.sh <palavra> [outra…]`: o que o dono já disse sobre a peça, em `CLAUDE.md`, `DESIGN.md` e
+  `docs/pedidos-do-dono.md`. Rode antes de mexer em tamanho, cor, opacidade, espaço, texto ou posição.
 - Prévia local do site montado: `cd app && npx vite preview --outDir <pasta> --port 4830 --host 127.0.0.1`.
 - O teste do motor da resolução animada em todas as resoluções roda em 4 partes (`motorContaTodas1..4.test.ts`).
 - Ferramentas de conferência: tabela "Para conferir" de `docs/design/ferramentas-por-tarefa.md`.
