@@ -15,7 +15,7 @@ Commit `141423ce2` (01/01/2027, 06h24 de Brasília). O ramo do site está à fre
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `atelie-marca-no-print`: contar e trocar as imagens de prova com a marca d'água de um cursinho por cima do texto (ex.: `d463edb8`); depois, proposta do trecho citado no painel, junto da pergunta |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | `trecho-no-painel`: proposta do trecho citado junto da pergunta, no painel |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `titulo-caderno-3`: falta só o respiro entre o título e o texto na janela de notebook; `folha-caderno`: sete consertos do revisor; `questoes-marcadas-casa` entregue e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | os 56 desenhos do lote estão prontos, aprovados e no ramo do site (82,5 de 90 créditos). Agora: leitura às cegas dos 532 desenhos antigos ("o que você vê em dois segundos?"), para achar leitura maliciosa, objeto trocado ou fato errado; conserto por programa, e lista com custo do que só sai gerando de novo |
@@ -70,16 +70,17 @@ Na fila, uma de cada vez:
 - Gasto da sessão do mascote com imagens: cerca de 190 créditos; restam 108,5 de 300.
 - Chave da API: criar uma nova ou continuar tudo aqui no Claude (dono, 20/11/2026: "ignora API, faça aqui no Claude").
 - 165 questões em que a própria prova cita Brasil Escola e parecidos: ficam?
-- Print da Unesp 2022 com a marca de um cursinho: fica?
+- 41 imagens com a marca d'água de um cursinho (Famema 2023 e São Camilo): baixar à mão, na página da Vunesp, os cadernos FMMA2201 (Prova II), CUSC2301, o de 2021/1 e os de 2014 e 2015, e pôr no Drive?
 - Teoria de S01.7 (12 questões sem teoria).
 
 ## Entregas esperando publicação
 
 Já no ramo do site:
+- Imagens de prova sem a marca d'água do cursinho: 73 trocadas pelo caderno original e 5 escritas (`1df4fccd2`); 13 alternativas recuperam o expoente ou o índice em "Ver em texto".
 - Dicas de História, Inglês e Geografia: 4.264 refeitas pela Fábrica, mais 216 na releitura (com Português), e 112 trocadas nas amostras cegas da coordenação.
 
 Pedidas ao Ateliê, sem pressa:
-- 56 questões que continuam com o print do cursinho, todas com figura ou de prova que não deixa baixar: 46 da Fatec e 10 da Famema 2023, com o texto já conferido com o caderno.
+- 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
 - Cadernos que os sites recusam: UEMA 2020 e 2026, UFRR 2022 (cinco questões com print incompleto; dá para responder em todas).
 
 ## Da outra conta, sem resposta fechada
