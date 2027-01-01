@@ -8,7 +8,7 @@ CONTINUAR DE: `questoes-marcadas-casa` e `titulo-caderno-3` esperam a resposta d
 
 ## No ar
 
-Commit `505515f1e` (01/01/2027, 08h37 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
+Commit `c9179ecd5` (01/01/2027, 09h34 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -19,7 +19,7 @@ Commit `505515f1e` (01/01/2027, 08h37 de Brasília). O ramo do site está à fre
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno-3`, `folha-caderno` | `folha-caderno`: falta só a letra que escorrega da linha de medida quando o desenho cresce; `titulo-caderno-3` e `questoes-marcadas-casa` entregues e na página; depois `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
-| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática juntas, só as suspeitas; o resto depois de 07/01. Livre até lá. O segundo lote de flashcards vem depois |
+| Fábrica das perguntas | perguntas dos flashcards e, agora, as dicas das questões | `dicas-sem-resposta` | lê todas as dicas e refaz as que entregam a resposta ou dizem algo falso (`tarefas/dicas-que-entregam.md`), uma entrega por matéria. Português, História, Inglês, Geografia, Filosofia e Sociologia e Biologia no ar; Física, Química e Matemática no ar, só as suspeitas; o resto depois de 07/01. **Parada até lá; quem chama é a coordenação.** O segundo lote de flashcards vem depois |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
 | Coordenação de design (outra conta) | Início e Simulados | `claude/brave-lovelace-ri1go2` | recados em `docs/coordenacao-design/para-design.md` e `para-geral.md` |
@@ -50,7 +50,7 @@ Uma vaga livre. Respondidas em 01/01/2027: `ideia-segunda-chance-2`, **Aprovo** 
 Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não viu, ou o que destrava trabalho parado; 3º proposta de sessão, por ordem de chegada; 4º ideia da coordenação.
 
 1. `folha-caderno` (Designer da revisão): as linhas da folha organizadas como num caderno de verdade. Tarefa: `tarefas/folha-caderno.md`.
-2. `trecho-no-painel` (Ateliê, `830af39d6`): pronta e conferida; entra na vaga livre se `folha-caderno` demorar.
+2. `trecho-no-painel` (Ateliê, `0fdcf3966`): pronta, com PASSA do revisor, e conferida; entra na vaga livre se `folha-caderno` demorar.
 3. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
 4. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da resposta de `titulo-caderno-3`.
 5. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
@@ -76,8 +76,7 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site:
-- Dicas de Física (677 refeitas), Química (520), Matemática (162, mais 326 novas), Inglês (54), Português (139), Filosofia e Sociologia (144), Geografia (60) e História (14); 12 trocadas nas leituras cegas da coordenação.
+Nenhuma.
 
 Pedidas ao Ateliê, sem pressa:
 - 41 imagens ainda com a marca d'água de um cursinho (5 da Famema 2023 com figura e 36 da São Camilo 2014, 2015, 2021/1 e 2024/1): o caderno original só sai baixando à mão na página da Vunesp. Lista em `app/conteudo-fonte/copias-de-cursinho.json`.
