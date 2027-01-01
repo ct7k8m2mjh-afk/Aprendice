@@ -86,24 +86,33 @@ const COMANDO = /\b(assinal\w+|marque|marcar|indique|aponte|identifique|escolha|
  * INCORRETA" seguido da frase a completar): a pergunta nunca aparece pela metade.
  */
 export function perguntaNoFim(tr: Transcricao | undefined): string | null {
-  if (!tr || tr.enun.length < 2) return null;
+  const r = perguntaETrecho(tr);
+  return r && !r.trecho ? r.pergunta : null;
+}
+
+/** O mesmo, com o caso em que a pergunta fala do trecho citado no parágrafo de cima ("Em relação à oração que o sucede, o trecho
+ *  sublinhado expressa…", P5f1d0cf): sozinha no painel ela não se entende, então o trecho vai junto com ela. */
+export function perguntaETrecho(tr: Transcricao | undefined): { pergunta: string; trecho?: Transcricao['enun'] } | null {
+  // a pergunta fala do sublinhado que o texto perdeu: a questão abre na imagem da prova, e no painel ela não se entenderia
+  if (!tr || tr.enun.length < 2 || perdeDestaque(tr)) return null;
   const u = tr.enun[tr.enun.length - 1], t = limpa(u.t).trim();
   if (u.a !== 'e' || !t || t.length > 420) return null;
   if (/^(?:[IVX]{1,5}(?:\s?[.)–—-]|\s+[A-ZÀ-Ú“"])|\d{1,2}\s?[.)–-]|[a-z]\)|\(\s*[VF]?\s*\)|[•–—-]\s)/.test(t)) return null; // item de uma lista
   if (/^\(|https?:|dispon[ií]vel em|available (?:in|at|from)|acess(?:o|ado) em|adaptad[oa]/i.test(t) || /^(?:dados?|considere|use|adote|note e adote)\b[^?]*:?\s*$/i.test(t) && !COMANDO.test(t.replace(/^considere\b/i, ''))) return null; // fonte do texto e dados da conta
   if (/^dados?\s*:/i.test(t)) return null;
   // "Essa passagem inicia…" fala do parágrafo de cima: longe dele não se entende
-  if (/^(?:(?:sobre|com base|a partir|a respeito|segundo|conforme|quanto a|em rela[cç][aã]o a|de acordo com|considerando|ao ler|ap[oó]s ler|por meio)\s+)?(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t)) return null;
+  const daPassagem = /^(?:(?:sobre|com base|a partir|a respeito|segundo|conforme|quanto a|em rela[cç][aã]o a|de acordo com|considerando|ao ler|ap[oó]s ler|por meio)\s+)?(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t);
   // o mesmo no meio da pergunta ("a oração sublinhada nesse trecho", Pf5fd9d0), quando o parágrafo de cima é o próprio trecho citado
   const acima = tr.enun[tr.enun.length - 2].t.trim(), citado = limpa(acima).trim();
   // linha da fonte (o título em negrito ou itálico nela não é trecho citado nem palavra marcada)
   const ehFonte = /^\(|^[\p{Lu}’'-]{3,}[\p{Lu}’' .;-]*,/u.test(citado) || /https?:|dispon[ií]vel em|adaptad[oa]|fragmento|grifos? noss|\bp\.\s?\d|\d{1,2}\/\d{1,2}\/\d{2,4}/i.test(citado);
   const ehCitacao = !ehFonte && citado.length <= 400 && (/^(?:[“"‘«]|\.{3}|…)/.test(citado) || /[“"][^”"]{8,}[”"][.,;)]?$/.test(citado) || /^~~[^~]+~~[.]?$/.test(acima));
-  if (ehCitacao && /(?:^|[^\p{L}])(?:[nd]?ess[ea]s?|[nd]?est[ea]s?)\s+(?:segmentos?|trechos?|passage(?:m|ns)|falas?|fragmentos?|excertos?|frases?|per[ií]odos?|ora[cç](?:[aã]o|[oõ]es)|versos?|estrofes?|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)(?!\p{L})/iu.test(t)) return null;
+  const doTrecho = ehCitacao && /(?:^|[^\p{L}])(?:[nd]?ess[ea]s?|[nd]?est[ea]s?)\s+(?:segmentos?|trechos?|passage(?:m|ns)|falas?|fragmentos?|excertos?|frases?|per[ií]odos?|ora[cç](?:[aã]o|[oõ]es)|versos?|estrofes?|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)(?!\p{L})/iu.test(t);
   // "os termos sublinhados referem-se a": a marca está no parágrafo de cima, curto, e não na pergunta nem nas alternativas (Pb717f68c)
   const MARCA = /\*\*[^*]+\*\*|(?<!_)__[^_\s][^_]*__/, falaDaMarca = /\b(?:sublinhad|destacad|grifad|realçad|negritad)[oa]s?\b|\bem (?:destaque|negrito)\b|\bunderlined\b|\bin bold\b/i;
   const naPergunta = MARCA.test(u.t.replace(/\*\*[\p{Lu}\s]+\*\*/gu, '')); // "**CORRETO**" é ênfase do comando, não a palavra de que se fala
-  if (!ehFonte && citado.length <= 400 && (ehCitacao || MARCA.test(acima)) && falaDaMarca.test(t) && !naPergunta && !Object.values(tr.alts || {}).some((x) => MARCA.test(x))) return null;
+  const daPalavra = !ehFonte && citado.length <= 400 && (ehCitacao || MARCA.test(acima)) && falaDaMarca.test(t) && !naPergunta && !Object.values(tr.alts || {}).some((x) => MARCA.test(x));
+  if (daPassagem && !ehCitacao) return null;
   const aberta = !/[.!”"’»]\s*$/.test(t) || /(?:\.{3}|…)[”"’»]?\s*$/.test(t);                        // frase a completar, ou que termina em ":" ou "?"
   if (!aberta && !COMANDO.test(t) && !/\b(?:qual|quais|correta?s?|verdadeir[ao]s?|fals[ao]s?)\b/i.test(t)) return null;
   // a abertura "Leia o texto para responder às questões 1 a 5" não é comando desta questão
@@ -112,7 +121,19 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   if (antes.some(comandoAntes)) return null;
   // "Mark the only correct alternative." sozinho não diz nada: se a pergunta de verdade é o parágrafo de cima, os dois ficam no texto
   const curto = t.length < 75 && /^(?:assinale|marque|indique|escolha|mark|choose|select)\b/i.test(t);
-  return curto && /(?:\?|:)\s*$|\b(?:which|what|qual|quais)\b/i.test(antes[antes.length - 1] || '') ? null : u.t;
+  if (curto && /(?:\?|:)\s*$|\b(?:which|what|qual|quais)\b/i.test(antes[antes.length - 1] || '')) return null;
+  if (!daPassagem && !doTrecho && !daPalavra) return { pergunta: u.t };
+  // dois trechos citados, um embaixo do outro ("os termos sublinhados referem-se, respectivamente, a"): vão os dois
+  let de = tr.enun.length - 2;
+  while (de > 1 && /^(?:[•–—-]\s*)?[“"‘«]/.test(limpa(tr.enun[de - 1].t).trim()) && tr.enun[de - 1].t.length <= 400) de--;
+  // a frase que apresenta o trecho ("O primeiro período do texto diz o seguinte:") vai com ele; comprida, segura tudo no texto
+  const apresenta = de > 0 && /:\s*$|\babaixo\b|\ba seguir\b/i.test(limpa(tr.enun[de - 1].t).trim());
+  if (apresenta && (tr.enun[de - 1].t.length > 220 || de === 1)) return null;
+  if (apresenta) de--;
+  const trecho = tr.enun.slice(de, -1), marcas = trecho.reduce((n, p) => n + (p.t.match(new RegExp(MARCA.source, 'g')) || []).length, 0);
+  // fala de mais de um, e em cima só há um: o outro está longe, no texto. Na dúvida, tudo fica no texto
+  if (/\b(?:trechos|termos|palavras|express[oõ]es|segmentos|frases|estrofes|ora[cç][oõ]es|respectivamente|respectiv[oa]s)\b/i.test(t) && trecho.length < 2 && marcas < 2) return null;
+  return trecho.reduce((n, p) => n + p.t.length, 0) > 600 ? null : { pergunta: u.t, trecho };
 }
 
 /** Há negrito no meio do texto, e não só texto todo em negrito: a tela tira o peso do resto para a palavra destacada pela

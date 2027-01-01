@@ -23,10 +23,11 @@ export function mesclaQ(a: Record<string, EstadoQuestao>, b: Record<string, Esta
   for (const id of Object.keys(b)) {
     const x = a[id], y = b[id];
     if (!y || !Array.isArray(y.tent)) continue;
-    if (!x) { out[id] = { tent: [...y.tent], rev: !!y.rev }; continue; }
+    if (!x) { out[id] = { tent: [...y.tent], rev: !!y.rev, ...(y.revEm ? { revEm: y.revEm } : {}) }; continue; }
     const porTs = new Map<number, EstadoQuestao['tent'][number]>();
     [...x.tent, ...y.tent].forEach((t) => porTs.set(t.ts, t));
-    out[id] = { tent: [...porTs.values()].sort((p, q) => p.ts - q.ts), rev: !!(x.rev || y.rev) };
+    const revEm = Math.max(x.revEm || 0, y.revEm || 0);
+    out[id] = { tent: [...porTs.values()].sort((p, q) => p.ts - q.ts), rev: !!(x.rev || y.rev), ...(revEm ? { revEm } : {}) };
   }
   return out;
 }

@@ -4,7 +4,7 @@ import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, perguntaNoFim, semMarcas } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, negritoNoMeio, perdeDestaque, perguntaETrecho, semMarcas } from '../logica/transcricao';
 import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
@@ -101,14 +101,14 @@ export function TextoBanca({ t }: { t: string }) {
 }
 
 /** Questão só de texto: transcrição da prova oficial, organizada como a banca organizou, com a fonte entre parênteses. */
-function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo) está no painel, junto das alternativas */ semPergunta?: boolean }) {
+function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo), com o trecho de que ela fala, está no painel, junto das alternativas */ semPergunta?: boolean }) {
   const tr = q.transcricao!;
   // quebras do PDF no meio da frase viram espaço; verso e quebra de propósito ficam (logica/transcricao.ts)
   const mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
   return (
     <div className="q-transcricao">
       {/* o bloco de versos dentro do parágrafo sai como bloco próprio, como na prova (N13) */}
-      {(semPergunta ? tr.enun.slice(0, -1) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
+      {(semPergunta ? tr.enun.slice(0, -1 - (perguntaETrecho(tr)?.trecho?.length || 0)) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
         <p key={`${i}-${j}`} className={'tr-' + p.a}>
           {i === 0 && j === 0 && !ehQuestaoAprendice(q) && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
           <TextoBanca t={b} />
@@ -118,10 +118,18 @@ function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (últim
   );
 }
 
-/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
+/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaETrecho`). Quando ela fala do
+ *  trecho citado logo acima dela na prova, o trecho vem junto, pequeno, e a pergunta continua com a maior letra. */
 export function PerguntaNoPainel({ q }: { q: Questao }) {
-  const t = perguntaNoFim(q.transcricao);
-  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '') + (negritoNoMeio([t]) ? ' com-negrito' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
+  const r = perguntaETrecho(q.transcricao), mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
+  if (!r) return null;
+  const t = r.pergunta;
+  return (
+    <>
+      {r.trecho && <div className="q-trecho">{r.trecho.map((p, i) => <p key={i}><TextoBanca t={juntaQuebrasDoPdf(p.t, mat)} /></p>)}</div>}
+      <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '') + (negritoNoMeio([t]) ? ' com-negrito' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, mat)} /></p>
+    </>
+  );
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
@@ -446,6 +454,9 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   );
 }
 
+/** O tamanho das alternativas no painel, antes de abrir a dica: quem vai à Teoria e volta com ela aberta as encontra iguais. */
+let JUNTAS: { qual: string; como: string[] } = { qual: '', como: [] };
+
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
@@ -468,11 +479,23 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     if (!p.noPainel || !el) return;
     const passa = () => el.scrollHeight > el.clientHeight + 1;
     // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
-    const sinal = () => el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    const sinal = () => {
+      const alts = el.querySelectorAll('.alt'), ultima = alts[alts.length - 1];   // só o respiro do pé de fora não é "há mais"
+      el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6 && (!ultima || ultima.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom + 1));
+      el.classList.toggle('tem-antes', el.scrollTop > 6);
+    };
     const mede = () => {
-      if (el.parentElement?.querySelector('.q-dica-aberta, .sc')) { sinal(); return; }
-      el.classList.remove('juntas');
-      if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
+      const nesta = `${p.q.id}|${innerWidth}x${innerHeight}`;
+      // com a dica ou o aviso abertos nada muda de tamanho; só a janela que mudou, com o trecho citado em cima, mede de novo
+      const igual = JUNTAS.qual === nesta;
+      if (el.parentElement?.querySelector('.q-dica-aberta, .sc') && (igual || !el.querySelector('.q-trecho'))) { if (igual) el.classList.add(...JUNTAS.como); sinal(); return; }
+      el.classList.remove('juntas', 'bem-juntas');
+      if (passa()) {
+        el.classList.add('juntas');
+        // com o trecho citado em cima da pergunta há mais um passo, e elas ficam nele mesmo quando não cabem todas: cada letra a mais à vista conta
+        if (passa()) { if (el.querySelector('.q-trecho')) el.classList.add('bem-juntas'); else el.classList.remove('juntas'); }
+      }
+      JUNTAS = { qual: nesta, como: ['juntas', 'bem-juntas'].filter((c) => el.classList.contains(c)) };
       sinal();
     };
     el.addEventListener('scroll', sinal, { passive: true });
@@ -485,6 +508,23 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     mo.observe(el, { childList: true });
     return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', sinal); };
   }, [p.noPainel, p.q.id]);
+  // dica aberta em janela baixa, com o trecho citado em cima: se sobra menos da metade das letras à vista, a lista desce até a pergunta; o trecho
+  // fica logo acima, com a sombra de que há mais
+  useLayoutEffect(() => {
+    const el = lista.current;
+    if (!comDica || !el) return;
+    let vivo = true;
+    const desce = () => {
+      const t = el.querySelector('.q-trecho'), q = el.querySelector('.q-pergunta');
+      if (!vivo || !t || !q || el.scrollTop > 6) return;
+      const c = el.getBoundingClientRect(), a = [...el.querySelectorAll('.alt')], vistas = a.filter((x) => x.getBoundingClientRect().bottom <= c.bottom + 1).length;
+      if (vistas < a.length / 2) el.scrollTop += q.getBoundingClientRect().top - c.top - 10;
+    };
+    desce(); document.fonts?.ready.then(desce);
+    const depois = () => requestAnimationFrame(desce);   // a janela encolheu com a dica aberta
+    addEventListener('resize', depois);
+    return () => { vivo = false; removeEventListener('resize', depois); };
+  }, [comDica, p.q.id]);
   // última tentativa em janela baixa: o aviso ocupa o alto do painel, e às vezes só sobrava à vista a letra que o aluno acabou de errar. Se
   // nenhuma das abertas aparece inteira, a lista desce até a primeira delas (01/01/2027)
   const aviso = !!p.noPainel && !!p.topo;
@@ -494,7 +534,11 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     let vivo = true;
     const mostra = () => {
       if (!vivo) return;
-      const c = el.getBoundingClientRect(), a = [...el.querySelectorAll('.alt:not([disabled])')].map((x) => x.getBoundingClientRect());
+      const c = el.getBoundingClientRect(), livres = [...el.querySelectorAll('.alt:not([disabled])')], onde = () => livres.map((x) => x.getBoundingClientRect());
+      // com o trecho citado em cima, primeiro desce só até a pergunta, como com a dica
+      const q = el.querySelector('.q-trecho') && el.querySelector('.q-pergunta');
+      if (q && el.scrollTop < 6 && onde().filter((r) => r.bottom <= c.bottom + 1).length < livres.length / 2) el.scrollTop += q.getBoundingClientRect().top - c.top - 10;
+      const a = onde();
       if (a.length && !a.some((r) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1)) el.scrollTop += a[0].top - c.top - 8;
     };
     mostra(); document.fonts?.ready.then(mostra);

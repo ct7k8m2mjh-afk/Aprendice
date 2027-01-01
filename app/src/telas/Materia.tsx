@@ -9,6 +9,7 @@ import { useEstado, useMateriaEstado } from '../estado/loja';
 import { cartoesAtivos, progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { feita, ultimaResposta } from '../logica/respostas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
+import { conteudoMarcada, esqueceSessao, marcadasDe, rotaMarcadas } from '../logica/marcadas';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
@@ -240,10 +241,36 @@ export function Materia() {
           </Link>
           )}
           <BotaoErros key={mc.id} mc={mc} s={s} ag={agendaDe(e)} />
+          <BlocoMarcadas mc={mc} s={s} />
         </nav>
       </div>
       )}
     </div>
+  );
+}
+
+/** Questões marcadas em "Revisar depois" (dono, 07/12/2026: fora da aba Revisão). Referência: as fitas adesivas que o estudante cola na borda do
+ *  livro, com a ponta colorida para fora e o assunto escrito na parte clara. Cada fita é uma questão e abre nela; o título e a seta abrem a lista.
+ *  Sem nenhuma marcada, o bloco não existe. */
+const FITAS = 3;
+function BlocoMarcadas({ mc, s }: { mc: MateriaCarregada; s: EstadoMateria }) {
+  const l = useMemo(() => marcadasDe(mc, s), [mc, s]);
+  useEffect(esqueceSessao, []);
+  const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
+  if (!l.length) return null;
+  return (
+    <section className="grande-item mc-bloco" aria-labelledby="mc-tit">
+      <Link to={rotaMarcadas(mc.id)} className="mc-lista">
+        <b className="grande-tit" id="mc-tit">Questões marcadas</b>
+        <span className="grande-pe"><span className="grande-seta" aria-hidden><Icone nome="direita" /></span><span className="grande-num">{l.length === 1 ? '1 para rever' : `${l.length} para rever`}</span></span>
+      </Link>
+      <ul className="mc-folha">
+        {l.slice(0, FITAS).map((q) => {
+          const eq = s.q[q.id], sub = conteudoMarcada(q, eq, nomeSub.get(q.sub));
+          return <li key={q.id}><Link to={`/m/${mc.id}/q/${q.id}?ctx=marcadas`} className="mc-fita" title={sub || undefined}><b>{fonteDaQuestao(q)}</b>{sub && <span>{sub}</span>}</Link></li>;
+        })}
+      </ul>
+    </section>
   );
 }
 

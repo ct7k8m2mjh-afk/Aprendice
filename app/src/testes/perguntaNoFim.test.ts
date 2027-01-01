@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { perguntaNoFim } from '../logica/transcricao';
+import { perguntaETrecho, perguntaNoFim } from '../logica/transcricao';
 
 const tr = (...ts: string[]) => ({ enun: ts.map((t) => ({ a: 'e' as const, t })), alts: {} });
 
@@ -41,5 +41,29 @@ describe('pergunta no painel, junto das alternativas (30/12/2026)', () => {
     // o destaque está na própria pergunta
     const q2 = 'Em “saiu **a** pé”, a palavra destacada é';
     expect(perguntaNoFim(tr('Texto.', 'Leia: “**corria**”.', q2))).toBe(q2);
+  });
+});
+
+describe('o trecho citado vai com a pergunta para o painel (aprovado pelo dono em 01/01/2027, `trecho-no-painel`)', () => {
+  const trecho = (...ts: string[]) => perguntaETrecho(tr(...ts))?.trecho?.map((p) => p.t);
+  const q = 'Em relação à oração que o sucede, o trecho sublinhado expressa ideia de', c = '“__apesar de todos os esforços__, só conseguiram pescar um baú” (6º parágrafo)';
+  it('o trecho logo acima e a pergunta que fala dele (P5f1d0cf)', () => {
+    expect(perguntaETrecho(tr('Texto comprido.', '(~~Melhores poemas~~, 2005.)', c, q))).toEqual({ pergunta: q, trecho: [{ a: 'e', t: c }] });
+  });
+  it('a pergunta que não fala do trecho vai sozinha', () => {
+    expect(perguntaETrecho(tr('Texto comprido.', c, 'O narrador do conto é'))).toEqual({ pergunta: 'O narrador do conto é' });
+  });
+  it('dois trechos, um embaixo do outro, vão juntos (Pb717f68c); se a pergunta fala de dois e só há um, tudo fica no texto', () => {
+    const d = ['• “um só __que__ contém o resumo de tudo.”', '• “a sombra de __que__ se desfaz.”'], p = 'Os termos sublinhados referem-se, respectivamente, a';
+    expect(trecho('Texto comprido.', '(Pelé, 2014.)', ...d, p)).toEqual(d);
+    expect(perguntaETrecho(tr('Texto comprido.', '(Pelé, 2014.)', d[0], p))).toBeNull();
+  });
+  it('a frase que apresenta o trecho vai com ele (Pbb4fc961)', () => {
+    const d = ['O primeiro período do Texto II diz o seguinte:', '“A pandemia trouxe um novo problema de saúde pública.”'];
+    expect(trecho('Texto comprido.', ...d, 'Sobre esse segmento pode-se afirmar corretamente que')).toEqual(d);
+  });
+  it('fala do sublinhado que o texto perdeu: a questão abre na imagem da prova, e nada vai para o painel (P84ac7ddc)', () => {
+    expect(perguntaETrecho(tr('Texto.', '“Embora a forma da mudança difira, creio que descobri.”', 'No contexto em que se insere, o trecho sublinhado expressa ideia de'))).toBeNull();
+    expect(perguntaETrecho(tr('Texto.', '“__Embora a forma da mudança difira__, creio que descobri.”', 'No contexto em que se insere, o trecho sublinhado expressa ideia de'))?.trecho).toHaveLength(1);
   });
 });
