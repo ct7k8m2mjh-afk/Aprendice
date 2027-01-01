@@ -36,3 +36,9 @@ Resposta certa que hoje recebe "Não lembrei" (ou só "Quase"), achada por cinco
 - número e palavra: "4 vezes maior" e "quadruplica" para "quatro vezes maior"; "zero" para "nenhum";
 - sinônimo simples: "aumentam" para "sobem"; "diminui" para "cai"; "unidirecional" para "sentido único".
 Cuidado de sempre: a resposta invertida ("com solo na primária, sem solo na secundária") não pode passar a "Lembrei".
+
+Da leitura das frases que o slide não dizia (01/01/2027), conferido no corretor desse dia. Entre parênteses, a resposta que recebe a nota:
+- **"Quase" e devia ser "Lembrei":** S06.4#3 ("Stonewall"); G07.1#9:0 ("56%", "56 por cento"); F10.5#3 ("0,1 s"); H02.4#3 ("Oceano Índico" para "o Índico"); G09.4#2 ("plantas soterradas" para "vegetais soterrados"); F07.2#5 ("a pressão do ar").
+- **"Não lembrei" e devia ser "Lembrei":** H02.9#4 ("pelo ocidente" para "o oeste"); I01.4#2 ("pelo menos" para "no mínimo"); G10.8#2 ("ZEEs" para "Zonas Econômicas Especiais"); I01.9#3 ("metaphor" para "metáfora"); F07.2#5 ("pressão atmosférica"); I02.3#1 ("parecer com" para "puxar a (parecer com)").
+- **"Não lembrei" e devia ser "Quase":** G10.5#5 ("exército e paramilitares").
+- **"Quase" e devia ser "Não lembrei" (diz o contrário):** F01.5#7 ("não tem onda"); F01.5#5 ("absorve um fóton" para "emite um fóton"); I04.6#4 ("verbo com -ing" para "verbo puro").

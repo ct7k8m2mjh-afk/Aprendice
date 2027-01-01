@@ -24,12 +24,12 @@ B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2 e B11.3#2. Tudo em `bio.jso
 
 | matéria | frases | cai | cai de outro jeito | não cai | trocadas | slide inteiro não cai (# conta do 0) |
 |---|---|---|---|---|---|---|
-| Biologia | 191 | 121 | 45 | 25 | 92 | B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2, B11.3#2 |
-| Inglês | 186 | 82 | 65 | 39 | 102 | I01.4#2, I01.9#2, I02.1#4, I03.5#4, I04.1#3, I04.4#3, I04.5#3, I04.6#4 |
-| História | 408 | 243 | 119 | 46 | 159 | H01.4#5, H01.6#2, H01.8#4, H02.9#4, H03.3#4, H03.4#1, H03.5#2, H03.7#3, H03.9#3, H04.1#4, H04.4#1, H04.5#3, H05.4#5, H05.5#1, H05.7#3, H05.7#5, H06.1#2, H06.9#5, H07.7#1, H07.7#2, H07.7#4, H07.7#5 |
-| Geografia | 410 | 221 | 122 | 67 | 173 | G03.4#5, G03.4#9:2, G05.2#3, G05.2#4, G05.4#2, G06.4#3, G06.5#4, G06.6#3, G07.2#5, G07.3#4, G07.3#5, G08.2#3, G08.5#3, G08.5#5, G08.6#5, G09.1#2, G09.6#5, G10.5#5, G10.6#5, G10.7#4, G10.8#1, G10.8#5, G11.5#1, G11.5#4, G11.5#9:1, G11.5#9:2, G11.7#1, G11.7#2, G12.3#1, G12.6#3, G12.6#5 |
-| Física | 383 | 296 | 56 | 31 | 96 | F01.1#1, F01.1#3, F01.2#6, F03.3#4, F06.1#1, F08.1#2, F09.7#6, F10.5#3, F10.7#3 |
-| Filosofia e Sociologia | 606 | 356 | 159 | 91 | 214 | L01.2#3, L01.2#4, L01.4#2, L01.4#4, L01.5#4, L02.2#3, L03.1#3, L03.4#3, L04.4#1, L05.3#2, L05.5#4, L05.6#2, L05.7#4, L06.1#2, L06.6#1, L06.6#2, L06.6#3, L06.6#4, L06.6#5, L06.6#9:0, L06.6#9:1, L06.6#9:2, L07.1#3, L07.1#9:2, L07.3#1, L07.3#9:2, L07.4#4, L08.1#4, L08.1#8:2, L08.4#1, L08.4#2, L08.4#4, L08.4#5, L08.4#9:0, L08.4#9:1, L08.4#9:2, S01.3#3, S01.3#4, S01.4#3, S01.4#8:2, S02.3#3, S02.3#4, S02.3#8:2, S03.6#1, S03.6#2, S04.1#3, S04.2#9:2, S05.1#4, S06.1#4, S06.2#4, S06.2#9:1, S06.3#1, S06.4#3, S06.6#4, S07.1#4, S07.3#2, S07.5#3, S08.4#2 |
+| Biologia | 191 | 121 | 45 | 25 | 103 | B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2, B11.3#2 |
+| Inglês | 186 | 82 | 65 | 39 | 103 | I01.4#2, I01.9#2, I02.1#4, I03.5#4, I04.1#3, I04.4#3, I04.5#3, I04.6#4 |
+| História | 408 | 243 | 119 | 46 | 170 | H01.4#5, H01.6#2, H01.8#4, H02.9#4, H03.3#4, H03.4#1, H03.5#2, H03.7#3, H03.9#3, H04.1#4, H04.4#1, H04.5#3, H05.4#5, H05.5#1, H05.7#3, H05.7#5, H06.1#2, H06.9#5, H07.7#1, H07.7#2, H07.7#4, H07.7#5 |
+| Geografia | 410 | 220 | 122 | 68 | 184 | G03.4#5, G03.4#9:2, G05.2#3, G05.2#4, G05.4#2, G05.4#5, G06.4#3, G06.5#4, G06.6#3, G07.2#5, G07.3#4, G07.3#5, G08.2#3, G08.5#3, G08.5#5, G08.6#5, G09.1#2, G09.6#5, G10.5#5, G10.6#5, G10.7#4, G10.8#1, G10.8#5, G11.5#1, G11.5#4, G11.5#9:1, G11.5#9:2, G11.7#1, G11.7#2, G12.3#1, G12.6#3, G12.6#5 |
+| Física | 383 | 296 | 56 | 31 | 103 | F01.1#1, F01.1#3, F01.2#6, F03.3#4, F06.1#1, F08.1#2, F09.7#6, F10.5#3, F10.7#3 |
+| Filosofia e Sociologia | 606 | 355 | 159 | 92 | 222 | L01.2#3, L01.2#4, L01.4#2, L01.4#4, L01.5#4, L02.2#3, L03.1#3, L03.4#3, L04.4#1, L05.3#2, L05.5#4, L05.6#2, L05.7#4, L06.1#2, L06.3#2, L06.6#1, L06.6#2, L06.6#3, L06.6#4, L06.6#5, L06.6#9:0, L06.6#9:1, L06.6#9:2, L07.1#3, L07.1#9:2, L07.3#9:2, L07.4#4, L08.1#4, L08.1#8:2, L08.4#1, L08.4#2, L08.4#4, L08.4#5, L08.4#9:0, L08.4#9:1, L08.4#9:2, S01.3#3, S01.3#4, S01.4#3, S01.4#8:2, S02.3#3, S02.3#4, S02.3#8:2, S03.6#1, S03.6#2, S04.1#3, S04.2#9:2, S05.1#4, S06.1#4, S06.2#4, S06.2#9:1, S06.3#1, S06.4#3, S06.6#4, S07.1#4, S07.3#2, S07.5#3, S08.4#2 |
 
 Cada matéria tem o seu `<m>.json` (antes, nova, questões, porquê, fonte) e as lentes em `<m>/`.
 <!-- /lidas -->
@@ -44,7 +44,10 @@ Na segunda leitura, 22 das 73 mudaram de novo (`segunda_leitura` em `pistas-aber
 ## Resposta que o slide não diz (01/01/2027)
 Busca por programa nas 2.184 frases: em 110, nenhuma palavra importante da resposta está no texto do slide (nem nos do conteúdo, no "Para
 levar"). As 110 foram lidas: 75 dizem o mesmo com outras palavras e ficam; 35 pediam o que o aluno não lê e ganharam frase tirada do texto,
-conferida por outro professor, que devolveu 18 (todas refeitas). Não lidas: as 464 com menos da metade das palavras no texto.
+conferida por outro professor, que devolveu 18 (todas refeitas). Depois, as 464 com menos
+da metade das palavras no texto: 110 já tinham sido lidas ou refeitas (as sem nenhuma palavra) e as outras 354 foram lidas uma a uma; 53 pediam o
+que o aluno não lê e ganharam frase nova. Dois professores que não escreveram leram a versão final das 53 e das 18 refeitas antes, e devolveram 20
+(8 pela frase, 12 só pelo motivo); tudo o que mudou foi relido pelo outro. Nas 18, três mudaram de novo: B02.1#9:2, H02.5#5 e L07.4#4.
 
 ## A primeira medida (31/12/2026, antes da leitura)
 Química, Matemática e Português não têm slides, e por isso nenhuma frase pedida.
