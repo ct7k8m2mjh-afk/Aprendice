@@ -1156,6 +1156,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 15 | P9563ac2 | 786x1593 | 958x1843 | caderno original (siriolibanes2027_prova): 7: 299,23,595,813 |
 | 2027-01-01 | protótipo (Unesp 2018) | 17 | P360a4da | 700x2384 | 959x2710 | caderno original (unesp2018_2_1fase_prova): 6: 0,18,297,811; 7: 0,200,297,363 |
 | 2027-01-01 | protótipo (Sírio-Libanês 2025) | 10 | Peff416d | 700x1482 | 959x1637 | caderno original (siriolibanes2025_2_prova): 4: 0,407,297,813; 5: 0,203,297,813 |
 | 2027-01-01 | protótipo (Fuvest 2019) | 30 | Pbfd00a7 | 785x1414 | 952x1399 | caderno original (fuvest2019_1fase_prova): 9: 299,39,595,442 |

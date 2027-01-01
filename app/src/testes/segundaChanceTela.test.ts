@@ -5,7 +5,8 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QuestaoTela } from '../telas/Questao';
-import { pegaEstado, substituiSemMarcar } from '../estado/loja';
+import { pegaEstado, substituiSemMarcar, zera } from '../estado/loja';
+import { esqueceVisita } from '../logica/historico';
 import { estadoVazio } from '../estado/tipos';
 import { resumoErros } from '../logica/resumoErros';
 import type { MateriaCarregada, MateriaRevisao } from '../dados/conteudo';
@@ -95,10 +96,24 @@ describe('uma tentativa a mais, só uma', () => {
     expect(document.activeElement).toBe(t.el.querySelector('.sc'));
     expect(t.el.querySelector('.sc')!.getAttribute('tabindex')).toBe('-1');
   });
+  it('confirmou com o foco na letra, que se apaga: o foco também vai para o aviso, e o Tab não cai em "Ver a resposta" (01/01/2027)', async () => {
+    const t = await abre();
+    act(() => t.el.querySelector<HTMLElement>('.alts .alt')!.focus()); t.tecla('A'); t.tecla('Enter'); await espera(30);
+    expect(t.el.querySelector('.sc-tit')).not.toBeNull();
+    expect(document.activeElement).toBe(t.el.querySelector('.sc'));
+  });
+  it('zerar o progresso esquece a visita: a questão abre em branco, e não como guardada nos erros (01/01/2027)', async () => {
+    let t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    act(() => { zera(); esqueceVisita(); guardaSessao([]); raiz?.unmount(); }); document.body.innerHTML = '';
+    t = await abre();
+    expect([vivas(t.el).length, t.el.querySelector('#res-tit')]).toEqual([5, null]);
+  });
   it('dica longa que rola: o Tab para no aviso, para as setas rolarem', async () => {
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(300); vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
     const t = await abre(); t.tecla('A'); t.tecla('Enter'); await espera();
     expect(t.el.querySelector('.sc')!.getAttribute('tabindex')).toBe('0');
+    expect(t.el.querySelector('.sc')!.classList.contains('tem-mais')).toBe(true); // a sombra diz que há mais embaixo
   });
   it.each([['C', 'Você marcou A e depois C.'], ['B', 'Agora sim: é a B.']])('na segunda (%s) a correção abre, sem terceira, e a questão fica nos erros', async (letra, diz) => {
     const t = await abre();
