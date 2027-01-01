@@ -8,7 +8,7 @@ import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
-import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, letraDaTecla } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, ESPERA_DO_CLIQUE_DUPLO, focoDaLetra, letraDaTecla } from '../logica/teclas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -229,6 +229,7 @@ export function QuestaoTela() {
           alt?.scrollIntoView({ block: 'nearest' });
           if (voltou) alt?.focus({ preventScroll: true });
         });
+        if (!voltou && !e.shiftKey) focoDaLetra(l, alvo);
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
       } else if (e.key === 'Enter') {

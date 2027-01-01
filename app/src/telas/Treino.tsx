@@ -19,7 +19,7 @@ import { estadoMateriaVazio, type SessaoTreino } from '../estado/tipos';
 import { FiltroRegiaoChips, regiaoDoEstado, useRegiao } from '../ui/FiltroRegiao';
 import { CabMateria, CapaTreinoGeral} from './Materia';
 import { questoesTreinoGeral } from '../logica/regiao';
-import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, focoDaLetra, letraDaTecla } from '../logica/teclas';
 
 function embaralha<T>(l: T[]): T[] { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -84,7 +84,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
       const l = letraDaTecla(e.key);
       // Enter num botão ou link aciona esse botão (não confirma); só vale letra que a questão tem (sem E nas de 4)
       if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('button:not([role="radio"]), a, summary, [role="button"]')) return;
-      if (!revelado && l) { if (q.alts[l] !== undefined || !Object.keys(q.alts).length) { if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else setEscolha(l); } }
+      if (!revelado && l) { if (q.alts[l] !== undefined || !Object.keys(q.alts).length) { if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; }); else { setEscolha(l); focoDaLetra(l, e.target); } } }
       // um Enter logo depois de confirmar não pula a correção (mesma espera de 900 ms da tela da questão)
       else if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) termina(); }
     };
