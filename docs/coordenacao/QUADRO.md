@@ -77,7 +77,7 @@ Na fila, uma de cada vez:
 ## Entregas esperando publicação
 
 Já no ramo do site:
-- Dicas de História e de Inglês: 3.023 refeitas pela Fábrica (`289ebba0d`) e 63 trocadas na amostra cega da coordenação.
+- Dicas de História, Inglês e Geografia: 4.264 refeitas pela Fábrica, mais 216 na releitura (com Português), e 112 trocadas nas amostras cegas da coordenação.
 
 Pedidas ao Ateliê, sem pressa:
 - 56 questões que continuam com o print do cursinho, todas com figura ou de prova que não deixa baixar: 46 da Fatec e 10 da Famema 2023, com o texto já conferido com o caderno.

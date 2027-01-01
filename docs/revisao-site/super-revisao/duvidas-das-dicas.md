@@ -29,6 +29,14 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pae752153: E também aceitável? concordância com posposto (C), conferir
 - P0d7c1401: função expressiva discutível (D)
 - P288bc128 P17e9e576 P4ea82adc ing: discutíveis, a letra se sustenta por eliminação (P17e9e576: 'certeza' também defensável)
+- P669e7c8b: ITA 2024 q17, O avesso da pele: Pedro narra em 1ª pessoa; gabarito B diz onisciente, C parece defensável, conferir
+- P473df78f: URCA 2024.2 q33: certa é aliteração, mas as vogais se repetem tanto quanto (assonância), conferir
+- P750336e1: URCA 2025.2 q34: a E (sufixo -ção) também parece defensável ao lado da A, conferir
+- Pfcac26c6: a 3a afirmativa (Humanitismo) é falsa só por "manipulados"
+- Pb36032ab: Unimontes 2024 q5: a resolução fala em 'incorreta', mas o comando pede a classificação dos dois gêneros; A frágil, conferir letra e texto da resolução
+- P2b85f30e: a certa chama "investimento" de sujeito; é só o núcleo; a resolução não avisa, conferir
+- P9d3a323a P92561b2b P5c5bec96: discutíveis ("enquanto" proporção; "democracia" aglutinação; "posto que" causa); a resolução já avisa
+- P9968c26b: Unespar 2026: 'paralelo irônico' com Huxley dado como falso é discutível
 
 ## História
 
@@ -59,6 +67,8 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - P0b8f78ef: III (Constituição de 1824) parece verdadeira e nenhuma alternativa traz I, III, IV e V (D), conferir gabarito
 - P5a87d16d: V põe cacau e café nas capitanias em 1534 (C, por eliminação)
 - P86b7c108: certa diz Estado de Israel em 1947; é 1948 (D, por eliminação)
+- Pd3f20a6e: URCA 2024.2, "primeiro império da África subsaariana" com ouro seria Gana (B); gabarito D, Mali, conferir
+- P6395d7ee: o enunciado da prova põe Lutero no século XIV; erro da prova, a letra se sustenta (B)
 
 ## Inglês
 
@@ -91,3 +101,18 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pd4c8ba61: área além das 200 milhas é plataforma estendida, não ZEE (C); B traz Margem Equatorial com recurso errado, conferir
 - P035f3269: III (inseticida seleciona insetos resistentes) é aceita em geral; D (I, II e III) seria defensável (A), conferir
 - Pe9cc7515: o Texto I fala de queda dos preços agrícolas, não de sistema financeiro internacional (C), conferir
+- P4c568fb0: a prova (Unesp 2020) diz mesmo "Canal de Suez" na certa; o usual é Panamá. Cópia fiel, estranheza da banca (A)
+- Pe9d2c81a: II e III dadas como falsas é discutível (A), conferir
+- P16abe17c: Filipinas ficam em zona de subducção; gabarito D diz limite transformante, E fala em subducção (cai por 'dobramentos modernos'), conferir
+- P00e04bae: a certa diz que o Talibã lutou contra a ocupação soviética; o grupo é de 1994 (D); imprecisão da banca
+- P700c3c23: a certa fala em sensores ópticos "que não operam com ondas eletromagnéticas" (E); imprecisão da banca
+- P6cbbac45 P2ec6c1a3: discutíveis (na 1ª a C também define cidade global; na 2ª a C também se sustenta); a resolução já avisa
+- Pb8514046: III (degelo e nível do mar) dada como falsa só por "as duas principais consequências" (B), conferir
+- P3778fb5e: chama de permanentes as migrações por conflito ou desastre; a B (temporárias) também é defensável (C), conferir
+- Pc6b81824: a afirmativa 3 (Rússia, maior presença no Ártico) parece defensável; a resolução diz que a banca a julgou falsa, conferir
+- P58e70ca2: Unicamp 2021: o enunciado chama a laranja de cultura temporária (é permanente); falha da banca, a letra não muda
+
+## Filosofia e Sociologia
+
+- P016bbe3a: Gramsci, letra C diz que a hegemonia é representada pela sociedade política/Estado, o que contraria o trecho, conferir o gabarito publicado
+- P99321ba3: a afirmativa II põe a transfobia como crime no Código Civil; a punição vem da decisão do STF (Lei do Racismo), conferir
