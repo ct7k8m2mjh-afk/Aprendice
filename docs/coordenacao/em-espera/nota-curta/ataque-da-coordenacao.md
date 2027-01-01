@@ -28,3 +28,11 @@ O padrão: quase todas são troca por uma palavra que está na **pista** ou na p
 ## Certas que ainda recebem "Não lembrei" (2)
 - `B02.2/2/0` Monômero dos carboidratos: **monossacarídeo, como a glicose.** O aluno escreveu: "Monômero dos carboidratos: monosacarídeos" (pista repetida, um s a menos, plural)
 - `F06.2/10/1` Na superfície, g = **GM dividido por R²; acima, use d = R + h.** O aluno escreveu: "GM/R²" (barra no lugar de 'dividido por')
+
+## Mais casos, da leitura das 73 pistas (01/01/2027)
+
+Resposta certa que hoje recebe "Não lembrei" (ou só "Quase"), achada por cinco professores. Sem pressa; entra na próxima rodada da nota sugerida.
+- nome e símbolo: "oxigênio" para O₂; "q2" para q²; "+/- e 0/-", digitado no teclado, para "+/− e 0/−";
+- número e palavra: "4 vezes maior" e "quadruplica" para "quatro vezes maior"; "zero" para "nenhum";
+- sinônimo simples: "aumentam" para "sobem"; "diminui" para "cai"; "unidirecional" para "sentido único".
+Cuidado de sempre: a resposta invertida ("com solo na primária, sem solo na secundária") não pode passar a "Lembrei".
