@@ -11,12 +11,12 @@ const q = (id: string, dif: number, dim: [number, number], enun = '') => ({ id, 
   modulo: 'M14', sub: 'M14.1', dif, degrau: 0, conceito: '', pista: '', url: '', origem: 'prova', figura: true, rg: 'nac' });
 const res = { antes: [], passos: [{ faz: 'Some.', conta: '1 + 1 = 2', porque: '' }], resposta: 'Alternativa B: 2.', erradas: { A: 'Esqueceu uma parcela.' }, armadilha: '' };
 const ARQ: [RegExp, unknown][] = [
-  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?')]],
+  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?'), q('PQ4', 4, [700, 640])]],
   [/mat\/materia\.json/, { id: 'mat', modulos: [{ id: 'M14', nome: 'Estatística', subs: [{ id: 'M14.1', nome: 'Médias' }], cartoes: [] }], areas: [], glossario: [], dic: [], flash: [], flashImg: [], essencial: { abc: [], completar: [] }, nome: 'Matemática' }],
-  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res }],
+  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res, PQ4: res }],
 ];
 const COL = 580, TOPO = 180, FIM = 640, PE = 43, RESP = 80, VER = 44;
-let raiz: Root | null = null, onde = '', chegou = true, letraGrande = false;
+let raiz: Root | null = null, onde = '', chegou = true, linha = 0;
 function Onde() { onde = useLocation().pathname; return null; }
 const espera = (ms = 0) => act(() => new Promise<void>((r) => { setTimeout(r, ms); }));
 const largura = (pr: Element) => parseFloat(pr.closest<HTMLElement>('.q-cartao')!.style.getPropertyValue('--q-pw')) || COL;
@@ -48,13 +48,13 @@ beforeEach(() => {
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => chegou);
   vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(function (this: HTMLImageElement) { return chegou ? Number(this.getAttribute('width')) || 700 : 0; });
   vi.spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get').mockImplementation(function (this: HTMLImageElement) { return chegou ? Number(this.getAttribute('height')) || 700 : 0; });
-  // letra grande no print (40 px por linha): enquanto a imagem não chega, a escala dela não se sabe
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() => (!letraGrande ? null : { drawImage() {}, getImageData: (_x: number, _y: number, W: number, H: number) => {
+  // `linha`: a distância entre as linhas do print (0: não dá para medir); enquanto a imagem não chega, a escala da letra não se sabe
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() => (!linha ? null : { drawImage() {}, getImageData: (_x: number, _y: number, W: number, H: number) => {
     const data = new Uint8ClampedArray(W * H * 4).fill(255);
-    for (let y = 0; y < H; y++) if (y % 40 < 20) data.fill(0, y * W * 4, (y + 1) * W * 4);
+    for (let y = 0; y < H; y++) if (y % linha < linha / 2) data.fill(0, y * W * 4, (y + 1) * W * 4);
     return { data };
   } })) as never);
-  sessionStorage.clear(); chegou = true; letraGrande = false;
+  sessionStorage.clear(); chegou = true; linha = 0;
 });
 afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -92,7 +92,7 @@ describe('tamanho da imagem da questão', () => {
     expect(ver()).toBeGreaterThan(FIM - RESP);
   });
   it('recarregar a questão respondida mostra a imagem do mesmo tamanho, mesmo antes de ela chegar', async () => {
-    letraGrande = true;
+    linha = 40;
     const t = await abre('PQ2', true); t.tecla('a'); t.tecla('Enter'); await espera(400);
     const w = largura(t.pr());
     chegou = false;
@@ -102,6 +102,14 @@ describe('tamanho da imagem da questão', () => {
     chegou = true; act(() => { f5.pr().querySelector('img')!.dispatchEvent(new Event('load')); });
     expect(largura(f5.pr())).toBe(w);
     expect(f5.el.querySelector('.q-cartao')!.classList.contains('cede')).toBe(false); // sem movimento
+  });
+  it('a questão abre do mesmo tamanho em toda carga, com a imagem na memória do navegador ou ainda a caminho', async () => {
+    linha = 20;   // pelo palpite ela caberia inteira; pela medida, falta pouco: a imagem que chegava depois ficava presa ao palpite
+    const w = largura((await abre('PQ4', true)).pr());
+    sessionStorage.clear(); chegou = false;
+    const t = await abre('PQ4', true);
+    chegou = true; act(() => { t.pr().querySelector('img')!.dispatchEvent(new Event('load')); });
+    expect(largura(t.pr())).toBe(w);
   });
   it('ir e voltar: cada questão com o tamanho dela, e a nova não herda o respiro tirado da anterior', async () => {
     const t = await abre(); t.tecla('a'); t.tecla('Enter'); await espera(400);

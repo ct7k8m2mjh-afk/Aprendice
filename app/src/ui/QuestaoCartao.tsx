@@ -213,6 +213,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     if (!pr || !cartao || !img) return;
     let respMax = 0, atual = 0, voltas = 0, medida = '', inteiro = false, mediuSem = false, wAntes = 0;
     let vista = 0, chave = '', certa = false, cede = 0;   // `certa`: a largura desta janela e deste momento já está decidida
+    let refazer = -1;   // -1: a imagem ainda não chegou
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const poe = (w: number) => { if (w) { atual = w; cartao.style.setProperty('--q-pw', w + 'px'); } else tira(); };
     // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
@@ -251,6 +252,10 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // tamanho natural: o dos dados (prova completa, atributos da imagem), que vale antes de ela chegar; senão, o da imagem
       const natW = Number(img.getAttribute('width')) || img.naturalWidth, natH = Number(img.getAttribute('height')) || img.naturalHeight;
       if (!natW || !natH) { tira(); return; }
+      // com a imagem a caminho a escala da letra é um palpite: serve para desenhar, não para guardar nem para decidir. Quando ela chega, a conta recomeça
+      // do zero, com as mesmas voltas sempre: senão a mesma questão abria ora inteira, ora maior e rolando (01/01/2027)
+      const medida1 = img.complete && !!img.naturalWidth;
+      if (medida1 && refazer < 0) { refazer = 2; inteiro = false; mediuSem = false; voltas = 0; tira(); }
       // a altura da resposta depende da largura do print e vice-versa: usar a maior já vista nesta questão evita oscilar
       respMax = Math.max(respMax, resp ? resp.offsetHeight : 0);
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
@@ -269,7 +274,6 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // Com as letras no painel (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`) sobra a altura delas: o que já cabia fica maior, e o que não cabia só
       // aparece inteiro se der para ler (60%). Ao responder, a linha de "Próxima questão" entra embaixo: o print inteiro cede só essa
       // altura e continua inteiro, e o que rola não muda de tamanho
-      const medida1 = img.complete && !!img.naturalWidth;   // com a imagem a caminho a escala da letra é um palpite: serve para desenhar, não para guardar
       const pisoSem = Math.max(320, Math.min(alvo, 0.6 * nw)), piso = semLetras ? pisoSem : Math.max(320, Math.min(alvo, (lado ? 0.3 : 0.55) * nw));
       // Se nem no menor tamanho a questão aparece inteira em cima da linha A–E (o pé do print e o "Ver em texto" podem ficar para rolar),
       // encolher não adianta (30/12/2026): ela fica com a letra perto do tamanho do texto do site e rola, com A–E e "Confirmar" presos no
@@ -338,6 +342,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
         vista = !aVista(pe) ? 0 : aVista(pr.parentElement?.lastElementChild) ? 2 : 1;
         if (medida1) lembraLargura(chave, { w: atual, inteiro, vista });
       }
+      if (refazer > 0) { refazer--; ajusta(); }
     };
     ajusta();
     img.addEventListener('load', ajusta);
