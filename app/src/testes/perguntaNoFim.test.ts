@@ -25,4 +25,11 @@ describe('pergunta no painel, junto das alternativas (30/12/2026)', () => {
     expect(perguntaNoFim({ enun: [{ a: 'e', t: 'x' }, { a: 'd', t: 'Clarice Lispector' }], alts: {} })).toBeNull();
     expect(perguntaNoFim(tr('Texto.', 'a'.repeat(421)))).toBeNull();
   });
+  it('fala do trecho citado logo acima, no meio da frase: fica no texto, junto dele (Pf5fd9d0, 01/01/2027)', () => {
+    const q = 'Ao passar a oração sublinhada nesse trecho para a voz passiva analítica, teremos:';
+    expect(perguntaNoFim(tr('Texto comprido.', 'Observe o trecho do texto: “e assim **__recebi o livro__** na mão(...)”', q))).toBeNull();
+    expect(perguntaNoFim(tr('Texto comprido.', '“Ei-la: a evolução produziu o animal homem.”', 'Ao se transpor esse trecho para a voz passiva, a forma verbal resultante será:'))).toBeNull();
+    // o trecho é o texto inteiro, e o parágrafo de cima é a fonte: a pergunta pode mudar de lado
+    expect(perguntaNoFim(tr('Texto comprido.', '(~~Dois irmãos~~, 2000.)', 'Os acontecimentos descritos neste trecho'))).toBe('Os acontecimentos descritos neste trecho');
+  });
 });

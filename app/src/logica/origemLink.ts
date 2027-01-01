@@ -25,7 +25,7 @@ const TERCEIROS: [RegExp, string][] = [
 const HOSPEDAGEM = /(^|\.)(storage\.googleapis\.com|blob\.core\.windows\.net|drive\.google\.com|dropbox\.com|amazonaws\.com)$/;
 
 // menos o do Centro Paula Souza, onde a página oficial do vestibular da Fatec guarda os cadernos
-const DA_BANCA = /^multisitescps\.blob\.core\.windows\.net$/;
+const DA_BANCA = /^(?:multisitescps|bkpsitecpsnew)\.blob\.core\.windows\.net$/;
 const CADERNO = 'Caderno da prova, em arquivo hospedado na internet';
 const CADERNO_COPIA = /_prova(_I+|_\d)?\.pdf$/i;
 

@@ -94,6 +94,10 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   if (/^dados?\s*:/i.test(t)) return null;
   // "Essa passagem inicia…" fala do parágrafo de cima: longe dele não se entende
   if (/^(?:(?:sobre|com base|a partir|a respeito|segundo|conforme|quanto a|em rela[cç][aã]o a|de acordo com|considerando|ao ler|ap[oó]s ler|por meio)\s+)?(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t)) return null;
+  // o mesmo no meio da pergunta ("a oração sublinhada nesse trecho", Pf5fd9d0), quando o parágrafo de cima é o próprio trecho citado
+  const acima = tr.enun[tr.enun.length - 2].t.trim(), citado = limpa(acima).trim();
+  const ehCitacao = citado.length <= 400 && (/^(?:[“"‘«]|\.{3}|…)/.test(citado) || /[“"][^”"]{8,}[”"][.,;)]?$/.test(citado) || /^~~[^~]+~~[.]?$/.test(acima));
+  if (ehCitacao && /(?:^|[^\p{L}])(?:[nd]?ess[ea]s?|[nd]?est[ea]s?)\s+(?:segmentos?|trechos?|passage(?:m|ns)|falas?|fragmentos?|excertos?|frases?|per[ií]odos?|ora[cç](?:[aã]o|[oõ]es)|versos?|estrofes?|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)(?!\p{L})/iu.test(t)) return null;
   const aberta = !/[.!”"’»]\s*$/.test(t) || /(?:\.{3}|…)[”"’»]?\s*$/.test(t);                        // frase a completar, ou que termina em ":" ou "?"
   if (!aberta && !COMANDO.test(t) && !/\b(?:qual|quais|correta?s?|verdadeir[ao]s?|fals[ao]s?)\b/i.test(t)) return null;
   // a abertura "Leia o texto para responder às questões 1 a 5" não é comando desta questão

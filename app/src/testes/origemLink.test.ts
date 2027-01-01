@@ -25,6 +25,7 @@ describe('origem do link da questão', () => {
     expect(origemDoLink(p + 'unesp/2019/1fase/unesp2019_1fase.pdf').rotulo).toBe('PDF de resolução publicada, com a prova');
     // página oficial do vestibular da Fatec (Centro Paula Souza)
     expect(origemDoLink('https://multisitescps.blob.core.windows.net/blobmultisites/wp-content/uploads/2018/07/ProvaVestibular.pdf')).toEqual({ tipo: 'oficial', rotulo: 'Caderno da prova oficial' });
+    expect(origemDoLink('https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2025/07/prova.pdf').tipo).toBe('oficial');
   });
   it('questão antiga com o print do caderno original tem a url do caderno, não a da resolução', async () => {
     const { existsSync, readFileSync } = await import('node:fs');
