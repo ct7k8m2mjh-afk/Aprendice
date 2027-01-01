@@ -39,10 +39,8 @@ function traduzida(resp: string, texto: string): boolean {
   const t = sem(texto);
   return sem(resp).split(/[^a-z]+/).some((p) => { const r = RAIZES.filter(([x]) => x.test(p)); return r.length > 1 && r.every(([, v]) => v.test(t)); });
 }
-/** Já estavam no ar; a tarefa de 31/12/2026 não deixa mudar outros cartões. Pergunta sugerida em
- *  fabrica_saida/conteudo/flash-perguntas/leitura-traducao.json. Ao trocar, a linha sai daqui. */
-const TRADUZ_OK: Record<string, string> = Object.fromEntries(
-  ['bio-d001', 'bio-d036', 'qui-d066', 'mat-d062', 'fis-d071', 'fs-k006'].map((id) => [id, 'espera a coordenação']));
+/** Pergunta que pode dizer as raízes da palavra, com o porquê. */
+const TRADUZ_OK: Record<string, string> = {};
 
 describe('critério dos flashcards: R6, R8 e R10 em todos', () => {
   it('são os 559 cartões e as 360 frases', () => { expect([cartoes.length >= 559, frases.length >= 360]).toEqual([true, true]); });
