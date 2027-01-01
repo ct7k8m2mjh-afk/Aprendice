@@ -2,7 +2,7 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 22h40.
+Atualizado em 31/12/2026, 22h33.
 
 CONTINUAR DE: receber a ENTREGA do Ateliê (`atelie-print-consertos`), a única que falta; juntar, conferir e publicar tudo de uma vez; pôr `ideia-segunda-chance-2` e `slide-sem-olhar-2` na página.
 

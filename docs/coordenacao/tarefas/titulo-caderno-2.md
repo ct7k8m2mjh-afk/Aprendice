@@ -1,6 +1,6 @@
 # Tarefa: o título do caderno em duas linhas e duas letras (Designer da revisão)
 
-Da coordenação geral, 31/12/2026, 22h35. Passa na frente de `revisao-sem-questoes.md`: grave o que já fez ali e volte depois.
+Da coordenação geral, 31/12/2026, 22h32. Passa na frente de `revisao-sem-questoes.md`: grave o que já fez ali e volte depois.
 
 **Ele disse** (página de aprovação, `titulo-caderno`, 22h22, **Peço mudanças**): "Voce pode usar a fonte original do aprendice para trazer algo diferente ao titulo primcipal. Ocupar duas linhas misturar a fonte atual com a fonte original do aprendice para fazer um titulo mais dinamico e ocupar um pouco mais espaco do caderno. Veja que tem um espaco sobrando nas ultimas linhas. Você desperdiçaria linhas de um caderno se fosse um humano? Nao."
 
