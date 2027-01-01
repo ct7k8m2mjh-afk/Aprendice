@@ -6,7 +6,7 @@ Leia antes de mexer em qualquer coisa da Revisão. Os caminhos sem pasta partem 
 - **Só Matemática tem livro, tabuleiro e cenas.** O **livro** é o caderno de páginas duplas. O **tabuleiro** é a tela "A matéria inteira", com uma casa e uma animação curta por capítulo. A **cena** é a figura da página do livro em que a matemática acontece.
 - **As outras matérias têm os formatos de novembro:** a revisão em slides (Biologia, Física, Geografia, História, Inglês, Filosofia e Sociologia), a revisão essencial (Química, 3 temas) e a revisão geral em tópicos (todas; em Português, só ela).
 - **Uma revisão de cada vez (dono, 26/12/2026):** "primeiro eu quero que voce trabalhe na revisao de matematica. Quanto estiver PERFEITO E COM MINHA ORDEM voce podera começar outras revisoes." Livro ou tabuleiro de outra matéria, só com a ordem dele.
-- **Os formatos de novembro só recebem conserto de erro.** Uma ordem do dono vale para os slides (31/12/2026): a frase que o aluno completa de memória tem de ser o que a prova cobra (`FORMATO.md`, "Convenções").
+- **Os formatos de novembro só recebem conserto de erro.** O dono recusou a mudança de função nos slides em 01/01/2027: "A revisao entra diretamente na aba de revisao na materia biologia. Não é criada uma nova. A revisao de biologia ainda nao foi iniciada e não sera ate minha ordem". A revisão de cada matéria nasce na aba Revisão, na vez dela. Uma ordem do dono vale para os slides (31/12/2026): a frase que o aluno completa de memória tem de ser o que a prova cobra (`FORMATO.md`, "Convenções").
 - Quem é dona de cada tela e o que está aberto: `docs/coordenacao/QUADRO.md`.
 
 ## A aba Revisão não pode ter questões (dono, 07/12/2026)
