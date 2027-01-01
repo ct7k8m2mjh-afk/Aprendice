@@ -8,7 +8,7 @@ def salva(im, nome):
     if t.height>420: t=t.resize((round(t.width*420/t.height),420),Image.LANCZOS)
     t.save(nome,quality=86,method=6,exact=False); print(nome,t.size)
 # fis-d006: as 5 bolas com o mesmo passo na horizontal e a trajetória virando parábola de verdade
-a=Image.open('fis-d006.webp').convert('RGBA'); cx,cy=527,173.5; K=4; P=155; H=78
+a=Image.open('fis-d006.webp').convert('RGBA'); cx,cy=527.5,174; K=4; P=155; H=78
 g=a.crop((480,120,660,230)); W,Hh=g.size; m=Image.new('L',(W*K,Hh*K),0); d=ImageDraw.Draw(m); X,Y=(cx-480)*K,(cy-120)*K
 d.ellipse((X-39.5*K,Y-39.5*K,X+39.5*K,Y+39.5*K),fill=255); d.rectangle((X,Y-13*K,X+(W*K),Y+13*K),fill=255)
 pc=np.array(g); pc[...,3]=np.minimum(pc[...,3],np.array(m.resize((W,Hh),Image.LANCZOS))); g=Image.fromarray(pc)
@@ -25,8 +25,8 @@ for i in range(4):
     t=[p for p in pts if bolas[i][0]<=p[0]<=bolas[i+1][0] and all(math.dist(p,b)>46 for b in bolas)]
     ac=[0]
     for u,v in zip(t,t[1:]): ac.append(ac[-1]+math.dist(u,v))
-    n=round((ac[-1]+9)/(13+9)); e=(ac[-1]+9)/n
-    for k in range(n): traco([p for p,c in zip(t,ac) if k*e<=c<=k*e+e-9])
+    n=round((ac[-1]+14)/(12+14)); e=(ac[-1]+14)/n
+    for k in range(n): traco([p for p,c in zip(t,ac) if k*e<=c<=k*e+e-14])
 arco=arco.resize((L,A),Image.LANCZOS)
 for x,y in bolas: arco.alpha_composite(g,(round(x-(cx-480)),round(y-(cy-120))))
 salva(arco,'novo-fis-d006.webp')
