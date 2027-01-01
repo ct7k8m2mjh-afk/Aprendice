@@ -6,7 +6,7 @@ Pedido do dono (página, `titulo-caderno`, 31/12/2026, 22h22): "Ocupar duas linh
 Linha para o fim de `const P` (fotos `t3<opção>-<tela>.jpg` desta pasta, em `img/`):
 
 ```json
-{"id": "titulo-caderno-3", "grupo": "Revisão de Matemática: caderno", "titulo": "Título tirado de cadernos de verdade", "texto": "Três jeitos de misturar a letra atual com a cursiva do Aprendice, cada um copiado do gesto de um caderno real. Escolha um.", "opcoes": [["t3Z", "No ar hoje"], ["t3A", "Palavra forte e faixa"], ["t3B", "Cursiva grande"], ["t3C", "Cursiva em cima"]], "telas": [["pc", "Caderno"], ["duas", "Duas palavras"], ["longo", "Título comprido"], ["uma", "Uma palavra"], ["note", "Janela de notebook"], ["escuro", "Escuro"]]}
+{"id": "titulo-caderno-3", "grupo": "Revisão de Matemática: caderno", "titulo": "Título tirado de cadernos de verdade", "texto": "Três jeitos de misturar a letra atual com a cursiva do Aprendice, cada um com o jeito de um caderno real. Escolha um.", "opcoes": [["t3Z", "No ar hoje"], ["t3A", "Palavra forte e faixa"], ["t3B", "Cursiva grande"], ["t3C", "Cursiva em cima"]], "telas": [["pc", "Caderno"], ["duas", "Duas palavras"], ["longo", "Título comprido"], ["uma", "Uma palavra"], ["note", "Janela de notebook"], ["escuro", "Escuro"]]}
 ```
 
 Recomendo a B: é a que mais ocupa a folha e a que tem mais movimento. A A é a mais discreta.
