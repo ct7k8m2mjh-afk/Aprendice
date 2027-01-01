@@ -36,3 +36,6 @@ Referência: como se faz o título de uma página num caderno bonito? · a pesqu
 - **Onde o título se parte:** nos dois-pontos ("Matriz: / linhas e colunas"), sem separar o nome do adjetivo e sem mudar o sentido ("Distância / de ponto a reta", "Total menos / os casos ruins").
 - **C em "O que é logaritmo":** o começo fraco fica pequeno em cima, e a cursiva leva o assunto. Nos outros, a cursiva vem em cima, e a segunda linha tem uma pauta inteira.
 - **M06.3-1, só na A:** o "2" gigante do desenho continua 2 a 5% maior que o título, que já usa toda a altura até a borda da folha. Nas outras 285 páginas da A, e em todas da B e da C, o título é a maior letra.
+- **Risco da B por trás da perna:** em "função", "trapézio" e "bissetrizes" o risco passa por trás da perna da letra. A tarefa pedia sem cruzar; cortado, ele marcava a palavra errada ou virava um tracinho.
+
+Revisor independente: A, B e C passam (01/01/2027, terceira volta).
