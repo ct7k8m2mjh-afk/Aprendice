@@ -12,7 +12,7 @@ import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
-import { alinhaIguais, assenta, reparte } from './pauta';
+import { alinhaIguais, assenta, fecha, reparte, tocaNaTabela } from './pauta';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -140,10 +140,10 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
       medeRisco(h);
     });
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach(reparte);
     if (raiz.current) acertaRegra(raiz.current);
     raiz.current?.querySelectorAll<HTMLElement>('.fo-ex ol').forEach((o) => alinhaIguais(o, k));
-    raiz.current?.querySelectorAll<HTMLElement>('.fo-folha').forEach((f) => assenta(f, k));
+    raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => { assenta(d, k); reparte(d, k); });
+    raiz.current?.querySelectorAll<HTMLElement>('.fo-folha').forEach((f) => { assenta(f, k); fecha(f, k); });
   });
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
   return (
@@ -174,6 +174,14 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   );
 }
 
+/** o vazio que o desenho tem em cima e embaixo, na medida da folha (negativo: passa da própria altura) */
+function vazioDaFigura(fe: HTMLElement, f: FigFolha, H: number, s: number) {
+  const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), W = fe.clientWidth / s;
+  v.setAttribute('style', `position:absolute;visibility:hidden;width:${W}px;height:${H}px`); v.innerHTML = `<g>${svgDaFigura(f, W, H)}</g>`; fe.append(v);
+  const b = (v.firstElementChild as SVGGElement).getBBox(); v.remove();
+  return { cima: b.y * s, baixo: (H - b.y - b.height) * s };
+}
+
 /* ---------- a figura ---------- */
 /**
  * A figura ocupa um número inteiro de pautas, no espaço que o resto da folha deixa. No ciclo com `gira`, o ponto P chega
@@ -182,7 +190,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number } | null>(null);
+  const [t, setT] = useState<{ W: number; H: number; s: number; /** quanto cresceu além do tamanho de sempre */ g: number; /** beirada vazia que não cabe na folha */ corta: number } | null>(null);
   const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
@@ -207,14 +215,19 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       return { H, s, livre };
     };
     regra?.classList.remove('fo-folga');
-    let o = mede();
-    if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela, se o desenho continuar grande (ele cresce com o que sobra)
-      const a = o; regra.classList.add('fo-folga'); o = mede();
-      if (o.H * o.s < a.H * a.s * 0.8 || (o.livre < o.H * o.s && o.livre < a.livre)) { regra.classList.remove('fo-folga'); o = mede(); }
+    let o = mede(), corta = 0; // corta: a beirada vazia do desenho que passaria do pé da folha
+    if (regra?.classList.contains('fo-quadro')) { // uma linha vazia entre as linhas da tabela: sempre que elas se tocariam, e nas outras se o desenho continuar grande
+      assenta(fo, M.k); const a = o, toca = tocaNaTabela(regra, M.k); regra.classList.add('fo-folga'); o = mede();
+      if (o.H * o.s < a.H * a.s - 0.5 || o.livre < o.H * o.s) { // o desenho continua do mesmo tamanho e usa o vazio que já existe em volta dele
+        const v = vazioDaFigura(fe, f, a.H, a.s), ant = fe.previousElementSibling as HTMLElement | null, y = fe.offsetTop, vao = y - (ant ? ant.offsetTop + ant.offsetHeight : 0) + v.cima - (pe ? 14 : 0); // na cena, um quadro sobe até 13 acima do último
+        const sobra = fo.clientHeight - resto - y - a.H * a.s - pe + (pe ? 0 : v.baixo), cima = fe.classList.contains('fo-topo0') ? undefined : [0, 30, 60].find((c) => (!c || vao - c >= 22) && sobra + c >= (pe ? 4 : 12));
+        if (cima !== undefined) { fe.style.marginTop = (parseFloat(getComputedStyle(fe).marginTop) || 0) - cima + 'px'; corta = Math.max(0, y - cima + Math.ceil(a.H * a.s / 30) * 30 + pe - (fo.clientHeight - resto)); o = { ...a, livre: a.H * a.s }; }
+      }
+      if (!toca && (o.H * o.s < a.H * a.s * 0.8 || (o.livre < o.H * o.s && o.livre < a.livre))) { regra.classList.remove('fo-folga'); corta = 0; o = mede(); }
     }
     // o desenho usa as linhas que sobraram no pé; a letra de dentro continua do mesmo tamanho na tela (--ff). A cena fica como está
     const s0 = o.s;
-    if (!pe && f.tipo === 'svg' && !fe.classList.contains('fo-topo0') && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
+    if (!pe && !corta && f.tipo === 'svg' && !fe.classList.contains('fo-topo0') && !(f as FigPronta).svgs.some((x) => x.svg.includes('t-raiz'))) { // a raiz é desenhada em volta do número: separada dele, não cresce
       const cabe = Math.floor(o.livre / 30) * 30; fe.style.setProperty('--ff', String(1 / (s0 * M.k)));
       const n0 = nomes(f, o.H), de = beirada(fe, f as FigPronta, o.H, o.s); let area = de.w * de.h * o.s * o.s * 1.01;
       if (!de.colado) for (const { alt } of (f as FigPronta).svgs) {
@@ -224,7 +237,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       }
     }
     const { H, s } = o;
-    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g ? a : { W, H, s, g }));
+    const W = larga / s, g = s / s0; setT((a) => (a && a.W === W && a.H === H && a.s === s && a.g === g && a.corta === corta ? a : { W, H, s, g, corta }));
   }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
@@ -243,11 +256,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     setAng((nota ?? g) % 360);
   };
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
+  const sai = t ? Math.max(0, t.corta - (M.m < 1 || t.s > 1 ? Math.ceil(t.H * t.s / 30) * 30 - t.H * t.s : 0)) : 0; // da beirada que não cabe, o que é do próprio desenho
   return (
-    <div className={kf('figura', c)} ref={ref} style={t ? { height: (M.m < 1 || t.s > 1 ? Math.ceil(t.H * t.s / 30) * 30 : t.H) + pe, ['--ff' as string]: t.g / (t.s * M.k) } : { height: 90 }}>
+    <div className={kf('figura', c)} ref={ref} style={t ? { height: (M.m < 1 || t.s > 1 ? Math.ceil(t.H * t.s / 30) * 30 : t.H) + pe - t.corta, ['--ff' as string]: t.g / (t.s * M.k) } : { height: 90 }}>
       {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} s={t.s} />}
       {t && !pe && (
-        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
+        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s - sai} viewBox={`0 0 ${t.W} ${t.H - sai / t.s}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: letraIgual(svgDaFigura(f, t.W, t.H, gira ? ang : undefined), t.g) }} />
           {P && <circle className="f-alvo" cx={P.x} cy={P.y} r="16" tabIndex={0} role="slider" aria-label="Ponto P" aria-valuemin={0} aria-valuemax={360} aria-valuenow={Math.round(ang)} aria-valuetext={`${Math.round(ang)} graus`}

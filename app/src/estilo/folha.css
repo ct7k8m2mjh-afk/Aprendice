@@ -584,16 +584,21 @@
    todo texto, passo, conta e tabela ocupa linhas inteiras, a fração ocupa duas com o traço em cima da pauta, e pauta.ts assenta a base de cada um.
    As caixas são pintadas por cima da pauta, com cor que deixa a linha aparecer, como marcador no papel. Nenhuma letra muda de tamanho. ---------- */
 .lv .fo-prio :is(.fo-q,.fo-conta,.fo-g,.fo-t,.fo-n,.fo-cel,.fo-cuid,h2,p),.lv .fo-prio .fo-ex li>span{position:relative}
-.lv .fo-prio .fo-regra::before,.lv .fo-prio .fo-regra.fo-quadro:not(.fo-txt){background:color-mix(in srgb,var(--lv-p) 10%,transparent)}
-.lv .fo-prio .fo-tab{background:none;box-shadow:none;position:relative}
-.lv .fo-prio .fo-tab::before{content:"";position:absolute;inset:-1px 0 -8px;border:1.5px solid var(--borda2);border-radius:12px;pointer-events:none}
-.lv .fo-prio .fo-cuid::before{background:color-mix(in srgb,var(--errado) 9%,transparent)}
-/* o exemplo: a borda fecha em volta das linhas escritas */
-.lv .fo-prio .fo-ex{margin:0 -14px;background:none;box-shadow:none;position:relative}
-.lv .fo-prio .fo-ex::before{content:"";position:absolute;inset:-3px 0 -13px;border:1.5px solid color-mix(in srgb,var(--lv-p) 26%,transparent);border-radius:12px;pointer-events:none}
-.lv .fo-prio .fo-ex.fo-folga::before{top:15px}
-.lv .fo-prio .fo-ex .fo-q{padding:0;min-height:0;line-height:30px}
-.lv .fo-prio .fo-ex.fo-folga .fo-q{padding-top:30px}
+/* as caixas fecham em volta da tinta (--cima e --baixo, pauta.ts), com o mesmo respiro em cima e embaixo */
+.lv .fo-prio :is(.fo-regra,.fo-regra.fo-quadro,.fo-tab,.fo-ex,.fo-cuid){background:none;box-shadow:none;position:relative}
+.lv .fo-prio.fo-prio :is(.fo-regra,.fo-regra.fo-mao:has(.fo-n),.fo-regra.fo-quadro,.fo-tab,.fo-ex,.fo-cuid)::before{content:"";position:absolute;inset:var(--cima,-8px) 0 var(--baixo,-8px);border-radius:12px;pointer-events:none}
+.lv .fo-prio.fo-prio .fo-regra.fo-regra::before{background:color-mix(in srgb,var(--lv-p) 10%,transparent)}
+.lv .fo-prio.fo-prio .fo-cuid::before{background:color-mix(in srgb,var(--errado) 9%,transparent)}
+.lv .fo-prio.fo-prio .fo-tab::before{border:1.5px solid var(--borda2)}
+.lv .fo-prio.fo-prio .fo-ex::before{border:1.5px solid color-mix(in srgb,var(--lv-p) 26%,transparent)}
+/* o exemplo: uma linha vazia antes da caixa, uma depois do enunciado e uma entre os passos; folha cheia se aperta (pauta.ts, reparte) */
+.lv .fo-prio .fo-ex{margin:30px -14px 0}
+.lv .fo-prio .fo-ex .fo-q{padding:0;min-height:0;line-height:30px;margin-bottom:30px}
+.lv .fo-prio .fo-ex ol{row-gap:30px}
+.lv .fo-prio .fo-sem-enun .fo-ex .fo-q{margin-bottom:0}
+.lv .fo-prio .fo-sem-tab .fo-sec>h2+.fo-tab{margin-top:-5px}
+.lv .fo-prio .fo-junto .fo-ex ol{row-gap:0}
+.lv .fo-prio .fo-junto .fo-ex li+li{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lv-p) 30%,transparent)}
 .lv .fo-prio .fo-ex li{height:auto;align-items:start;box-shadow:none}
 .lv .fo-prio .fo-ex li>i,.lv .fo-prio .fo-ex li>.fo-num{margin-top:2px}
 .lv .fo-prio .fo-ex li>span,.lv .fo-prio .fo-conta,.lv .fo-prio .fo-dir.fo-cheia .fo-conta,.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r),.lv .fo-prio .fo-dir.fo-cheia .fo-ex .fo-conta:has(br):has(u.fo-r){line-height:30px}
@@ -617,7 +622,7 @@
 .lv .fo-prio .fo-folha :is(th,td){height:30px;line-height:30px;vertical-align:top}
 .lv .fo-prio .fo-folha tr.fo-alta>*{height:60px}
 .lv .fo-prio .fo-cel{display:inline-block;line-height:30px}
-.lv .fo-prio .fo-regra.fo-quadro.fo-folga tbody tr:nth-child(n)>*{padding-top:30px}
+.lv .fo-prio .fo-regra.fo-quadro.fo-folga tbody tr+tr>*{padding-top:30px}
 .lv .fo-prio .fo-regra .fo-t{line-height:30px}
 .lv .fo-prio .fo-regra.fo-mao.fo-alta .fo-g{top:0;line-height:30px}
 /* o nome do desenho: só um fio de papel em volta, para a pauta passar por trás dele */

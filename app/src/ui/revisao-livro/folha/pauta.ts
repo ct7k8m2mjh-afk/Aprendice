@@ -40,51 +40,95 @@ export function assenta(f: HTMLElement, k: number): void {
   });
 }
 
-/** o primeiro sinal de igual de cada linha da conta, na medida da folha */
-function iguais(c: HTMLElement, k: number) {
-  const o: { x: number; fim: number; br: Node | null }[] = [], r = document.createRange(), x0 = c.getBoundingClientRect().left; let br: Node | null = null, x = NaN, fim = 0;
-  const fecha = () => { o.push({ x, fim, br }); x = NaN; fim = 0; };
+/** cada linha da conta: onde começa, o primeiro igual e o nó de quebra antes dela */
+function linhasDaConta(c: HTMLElement, k: number) {
+  const o: { ini: number; x: number; br: Node | null }[] = [], r = document.createRange(), x0 = c.getBoundingClientRect().left; let br: Node | null = null, x = NaN, ini = NaN;
+  const fecha = () => { o.push({ ini, x, br }); x = ini = NaN; };
+  const marca = (e: number) => { if (Number.isNaN(ini)) ini = (e - x0) / k; };
   const anda = (n: Node, dentro: boolean) => {
-    if (n.nodeType === 3) { const t = n.nodeValue!; r.selectNodeContents(n); fim = Math.max(fim, (r.getBoundingClientRect().right - x0) / k); const i = dentro ? -1 : t.indexOf('='); if (i >= 0 && Number.isNaN(x)) { r.setStart(n, i); r.setEnd(n, i + 1); x = (r.getBoundingClientRect().left - x0) / k; } return; }
+    if (n.nodeType === 3) {
+      const t = n.nodeValue!, p = t.search(/\S/); if (p < 0) return;
+      r.setStart(n, p); r.setEnd(n, p + 1); marca(r.getBoundingClientRect().left);
+      const i = dentro ? -1 : t.indexOf('='); if (i >= 0 && Number.isNaN(x)) { r.setStart(n, i); r.setEnd(n, i + 1); x = (r.getBoundingClientRect().left - x0) / k; }
+      return;
+    }
     if (!(n instanceof Element) || n.classList.contains('sr')) return;
     if (n.tagName === 'BR') { fecha(); br = n; return; }
-    if (n.tagName === 'svg') { fim = Math.max(fim, (n.getBoundingClientRect().right - x0) / k); return; }
+    if (n.tagName === 'svg') { marca(n.getBoundingClientRect().left); return; }
     n.childNodes.forEach((m) => anda(m, dentro || n.matches('.fo-fr,sup,sub,.fo-mz')));
   };
   c.childNodes.forEach((n) => anda(n, false)); fecha();
   return o;
 }
-/** igual embaixo de igual: as linhas da conta andam para a direita até os iguais ficarem na mesma coluna, sem sair da caixa */
+/** o mais longe da margem que uma linha de conta começa */
+const RECUO = 48;
+/** igual embaixo de igual, dentro do passo: a linha de baixo entra até o igual dela cair no da de cima; sem igual em cima, ou longe demais, fica na margem */
 export function alinhaIguais(ol: HTMLElement, k: number): void {
-  const cs = [...ol.querySelectorAll<HTMLElement>('.fo-conta')];
-  cs.forEach((c) => { c.style.left = ''; c.querySelectorAll('.fo-rec').forEach((x) => x.remove()); });
-  const dir = (c: HTMLElement) => (ol.getBoundingClientRect().right - c.getBoundingClientRect().left) / k - 6;
-  const ls = cs.flatMap((c) => iguais(c, k).map((l, i) => ({ ...l, c, i, cabe: dir(c) - l.fim }))).filter((l) => !Number.isNaN(l.x));
-  // a coluna mais à direita que ainda serve ao maior número de linhas
-  let X = 0, n = 0; for (const { x } of ls) { const q = ls.filter((l) => l.x <= x + 0.5 && x - l.x <= l.cabe).length; if (q > n || (q === n && x < X)) { n = q; X = x; } }
-  if (n < 2) return;
-  const anda = (l: (typeof ls)[number]) => (l.x <= X + 0.5 && X - l.x <= l.cabe ? X - l.x : 0);
-  for (const c of cs) {
-    const v = ls.filter((l) => l.c === c), p = v.find((l) => !l.i), d0 = p ? anda(p) : 0;
-    c.style.left = d0 ? d0.toFixed(1) + 'px' : '';
-    for (const l of v) if (l.br) { const e = anda(l) - d0; if (Math.abs(e) > 0.5) { const s = document.createElement('span'); s.className = 'fo-rec'; s.style.cssText = `display:inline-block;width:0;margin-left:${e.toFixed(1)}px`; l.br.parentNode!.insertBefore(s, l.br.nextSibling); } }
+  for (const c of ol.querySelectorAll<HTMLElement>('.fo-conta')) {
+    c.querySelectorAll('.fo-rec').forEach((x) => x.remove());
+    let cima = NaN;
+    for (const l of linhasDaConta(c, k)) {
+      const d = l.br && !Number.isNaN(cima) && !Number.isNaN(l.x) ? cima - l.x : 0, anda = d > 0.5 && l.ini + d <= RECUO ? d : 0;
+      if (anda) { const s = document.createElement('span'); s.className = 'fo-rec'; s.style.cssText = `display:inline-block;width:${anda.toFixed(1)}px`; l.br!.parentNode!.insertBefore(s, l.br!.nextSibling); }
+      cima = l.x + anda;
+    }
   }
 }
 
+/* ---------- a tinta: o que está escrito de verdade, letra a letra (a caixa da letra é maior que ela) ---------- */
+const TELA = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+const METRICA = new Map<string, { fa: number; fd: number; a: number; d: number }>();
+function metrica(c: string, fonte: string) {
+  const ch = fonte + c; let m = METRICA.get(ch);
+  if (!m) { TELA!.font = fonte; const t = TELA!.measureText(c); m = { fa: t.fontBoundingBoxAscent, fd: t.fontBoundingBoxDescent, a: t.actualBoundingBoxAscent, d: t.actualBoundingBoxDescent }; if (document.fonts.status === 'loaded') METRICA.set(ch, m); }
+  return m;
+}
+/** o alto e o baixo da tinta de um bloco, em px da tela; com `risco`, conta o risco verde da resposta */
+export function tintaDe(e: Element, k: number, risco = true): { cima: number; baixo: number } {
+  let cima = Infinity, baixo = -Infinity; const r = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+  const soma = (a: number, b: number) => { cima = Math.min(cima, a); baixo = Math.max(baixo, b); };
+  if (TELA) for (let n: Node | null; (n = w.nextNode());) {
+    const p = n.parentElement!; if (p.closest('.sr,.fo-toc')) continue;
+    const s = getComputedStyle(p), fonte = `${s.fontStyle} ${s.fontWeight} 100px ${s.fontFamily}`, t = n.nodeValue!;
+    for (let i = 0; i < t.length; i++) { if (!t[i].trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(), m = metrica(t[i], fonte), z = b.height / (m.fa + m.fd); if (b.height) soma(b.top + (m.fa - m.a) * z, b.top + (m.fa + m.d) * z); }
+  }
+  e.querySelectorAll('svg,.fo-mz').forEach((x) => { const b = x.getBoundingClientRect(); if (b.height && !x.closest('.fo-toc,button')) soma(b.top, b.bottom); });
+  if (risco) e.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => { const s = getComputedStyle(u, '::after'), b = u.getBoundingClientRect(); soma(b.bottom, b.bottom - (parseFloat(s.bottom) || 0) * k); });
+  return { cima, baixo };
+}
+/** respiro da tinta até a borda das caixas */
+const BORDA = 10;
+/** a caixa fecha em volta da tinta: o mesmo respiro em cima e embaixo, sem mexer no texto */
+export function fecha(f: HTMLElement, k: number): void {
+  for (const c of f.querySelectorAll<HTMLElement>('.fo-regra,.fo-ex,.fo-tab,.fo-cuid')) {
+    const t = tintaDe(c, k), b = c.getBoundingClientRect(); if (!Number.isFinite(t.cima)) continue;
+    c.style.setProperty('--cima', ((t.cima - b.top) / k - BORDA).toFixed(1) + 'px'); c.style.setProperty('--baixo', ((b.bottom - t.baixo) / k - BORDA).toFixed(1) + 'px');
+  }
+}
+/** as linhas da tabela se tocam? (o destaque grande passa da linha dele) */
+export function tocaNaTabela(t: HTMLElement, k: number): boolean {
+  const ls = [...t.querySelectorAll('tbody tr')].map((l) => tintaDe(l, k)); return ls.some((l, i) => i > 0 && l.cima - ls[i - 1].baixo < 5 * k);
+}
+
 /**
- * Quantas linhas vazias: entre os passos, uma; entre blocos, uma, ou duas quando sobra folha, nunca três. Folha cheia escreve os passos em linhas
- * seguidas, como no caderno apertado, e a conta desce um ponto (fo-cheia).
+ * Quantas linhas vazias: entre os passos, uma; entre blocos, uma, ou duas quando sobra folha, nunca três; e uma entre "Exemplo" e a caixa dele. Folha
+ * cheia se aperta nesta ordem, só até caber: a linha do subtítulo para a tabela, a do enunciado para o primeiro passo, a do pé e, por último, a dos
+ * passos, e aí um risco fino separa um do outro. A conta não diminui; só se nem assim couber (fo-cheia).
  */
-export function reparte(d: HTMLElement): void {
-  const ex = d.querySelector<HTMLElement>('.fo-ex'), ol = d.querySelector<HTMLElement>('.fo-ex ol'), q = d.querySelector<HTMLElement>('.fo-ex .fo-q'), pe = d.querySelector<HTMLElement>('.fo-pe');
-  const blocos = [...d.querySelectorAll<HTMLElement>('.fo-sec~.fo-sec,.fo-cuid')], ult = blocos[blocos.length - 1];
+export function reparte(d: HTMLElement, k: number): void {
+  const ol = d.querySelector<HTMLElement>('.fo-ex ol'), pe = d.querySelector<HTMLElement>('.fo-pe'), blocos = [...d.querySelectorAll<HTMLElement>('.fo-sec~.fo-sec,.fo-cuid')], ult = blocos[blocos.length - 1];
   blocos.forEach((b) => { b.style.marginTop = ''; });
-  if (!ex || !ol || !q || !pe || !ult) return;
-  ol.style.rowGap = q.style.marginBottom = '0px'; d.classList.remove('fo-cheia'); ex.classList.remove('fo-folga');
-  const passos = ol.children.length - 1;
-  let n = Math.floor((pe.offsetTop - ult.offsetTop - ult.offsetHeight) / PAUTA + 0.02) - 1;
-  if (passos && n >= passos) { ol.style.rowGap = PAUTA + 'px'; n -= passos; } else if (passos) d.classList.add('fo-cheia');
-  if (n > 0) { q.style.marginBottom = PAUTA + 'px'; n--; }
-  if (n > 0) { ex.classList.add('fo-folga'); n--; }
-  if (n >= blocos.length) blocos.forEach((b) => { b.style.marginTop = 2 * PAUTA + 'px'; });
+  d.classList.remove('fo-cheia', 'fo-sem-tab', 'fo-sem-enun', 'fo-junto');
+  if (!ol || !pe || !ult) return;
+  const lis = [...ol.children] as HTMLElement[]; lis.forEach((l) => { l.style.marginTop = ''; });
+  const sobra = () => Math.floor((pe.offsetTop - ult.offsetTop - ult.offsetHeight) / PAUTA + 0.02), cabe = (pe2: number) => sobra() >= pe2 && d.scrollHeight <= d.clientHeight + 1;
+  if (!cabe(1) && d.querySelector('.fo-sec>h2+.fo-tab')) d.classList.add('fo-sem-tab');
+  if (!cabe(1)) d.classList.add('fo-sem-enun');
+  if (!cabe(0)) {
+    d.classList.add('fo-junto');
+    // o passo que encostaria no de cima continua com a linha dele: motivo com motivo, conta com conta
+    const perto = (i: number) => [1, 2].some((c) => tintaDe(lis[i].children[c], k).cima - tintaDe(lis[i - 1].children[c], k).baixo < 2 * k);
+    const solta = () => { for (let i = 1; i < lis.length; i++) { lis[i].style.marginTop = ''; if (perto(i)) lis[i].style.marginTop = PAUTA + 'px'; } };
+    solta(); if (!cabe(0)) { d.classList.add('fo-cheia'); solta(); }
+  } else if (sobra() - 1 >= blocos.length) blocos.forEach((b) => { b.style.marginTop = 2 * PAUTA + 'px'; });
 }
