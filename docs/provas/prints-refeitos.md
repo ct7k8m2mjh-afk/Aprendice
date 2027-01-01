@@ -1156,3 +1156,4 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | protótipo (Sírio-Libanês 2027) | 15 | P9563ac2 | 786x1593 | 958x1843 | caderno original (siriolibanes2027_prova): 7: 299,23,595,813 |
