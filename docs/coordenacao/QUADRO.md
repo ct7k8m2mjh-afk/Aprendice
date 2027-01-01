@@ -2,9 +2,9 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 01/01/2027, 18h19.
+Atualizado em 01/01/2027, 19h25.
 
-CONTINUAR DE: a conta nova do caderno (ordem do dono, 01/01/2027, pouco depois das 18h): prompt e lugar do camaleão em preparo pela coordenação geral; o pacote do camaleão 3D está só na máquina da sessão do mascote, parada por limite de uso. `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
+CONTINUAR DE: a conta nova do caderno (ordem do dono, 01/01/2027, pouco depois das 18h): prompt testado e lugar do camaleão no repositório (`docs/mascote/VER.md`), entregues ao dono para ele completar. Quando ela escrever `COMECEI` em `docs/revisao/caderno/para-coordenacao.md`, ligar a leitura de hora em hora e avisar a Designer da revisão, a das animações e a sessão do mascote para pararem no caderno. O pacote do camaleão 3D está só na máquina da sessão do mascote, parada por limite de uso. `letras-fixas-3` com a Designer da revisão. Tudo o que o dono aprovou ou pediu em 01/01/2027 está no ar.
 
 ## No ar
 

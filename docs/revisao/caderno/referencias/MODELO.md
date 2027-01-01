@@ -20,6 +20,9 @@ Não abriu, ou não serviu: <link e por quê, em uma linha>.
 
 ## O que elas fazem e nós não fazemos
 
+## Onde elas contradizem uma regra nossa
+<a regra e o arquivo> · <nº e o que ela mostra>. Siga a regra e mande `DÚVIDA` à coordenação.
+
 ## O plano (até 10 linhas)
 
 ## Comparação no fim

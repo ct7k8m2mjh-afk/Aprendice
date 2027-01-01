@@ -31,7 +31,7 @@ Para rodar assim que o corpo 3D (remendo da sessão do mascote) entrar no `revis
 - `olhar.png`: no aluno nas falas; no número na hora da língua.
 - Ele não cobre número, conta nem balão; os pés ficam na mureta; a sombra e o contorno são os mesmos no claro e no escuro.
 - É o camaleão original do dono: comparar lado a lado com a folha do laboratório do mascote. Sem dente, sem branco do olho, sem dedo de gente, sem objeto na mão, sem garganta inflada; a cor nunca passa pelo cinza.
-- Ele e o cenário parecem do mesmo desenho (luz, contorno, tamanho).
+- Ele e o cenário combinam na luz, na sombra e no tamanho. Ele continua 3D, sem contorno de desenho; o cenário continua 2D.
 - Quem pede menos movimento vê o quadro final parado.
 - Borrão (`ferramentas/visual/borrao.cjs`), claro e escuro: no fim, "2 horas" é o que mais aparece dentro do desenho.
 - "2 horas" não é maior que o título da página, nas três janelas. A resposta está presa em no máximo 40 px na tela (ramo `revisao-cenas`). Meça de novo com o título "Cursiva grande", no ar desde 01/01/2027: `ferramentas/visual/titulo_maior.cjs`.

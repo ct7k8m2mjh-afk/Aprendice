@@ -18,7 +18,7 @@ palavras = [lisa(p) for p in sys.argv[1:]]
 def tem(p, t): return re.search(r'(?<![a-z0-9])' + re.escape(p), lisa(t))
 def linhas(n): return f'{n} linha' + ('s' if n != 1 else '')
 achou = 0
-for arq in ('CLAUDE.md', 'DESIGN.md', 'docs/pedidos-do-dono.md'):
+for arq in ('CLAUDE.md', 'DESIGN.md', 'docs/pedidos-do-dono.md', 'docs/mascote/README.md'):
     r = subprocess.run(['git', 'show', f"origin/{os.environ['SITE']}:{arq}"], capture_output=True, text=True)
     texto = r.stdout if r.returncode == 0 else open(arq, encoding='utf-8').read()
     saidas = []

@@ -249,7 +249,7 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   escreve). A coordenação de design manda `PROPOSTA` em `para-geral.md`, como qualquer sessão. ENTREGA de lá com "permissão:
   falta" ganha resposta no mesmo dia e entra na fila da página; pergunta que não muda a tela, a coordenação responde ali mesmo. O
   que falta responder fica no `docs/coordenacao/QUADRO.md`.
-- **Caderno da Revisão de Matemática (outra conta, dono, 01/01/2027):** páginas, animações e o camaleão dentro delas. Prompt de início: `docs/revisao/caderno/PROMPT-INICIAL.md`. Recados em `docs/revisao/caderno/para-coordenacao.md` (ela escreve) e `da-coordenacao.md` (a geral escreve).
+- **Caderno da Revisão de Matemática (outra conta, dono, 01/01/2027):** páginas, animações e o camaleão dentro delas. Prompt de início: `docs/revisao/caderno/PROMPT-INICIAL.md`. Recados em `docs/revisao/caderno/para-coordenacao.md` (ela escreve; é a única coisa que ela grava direto no ramo do site) e `da-coordenacao.md` (a geral escreve).
 - **Super revisões (outra conta):** recados na tabela do alto de `docs/resolucoes/COORDENACAO.md`, com situação (aberto, feito
   com o commit, não dá com o motivo).
 
