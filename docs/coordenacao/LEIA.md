@@ -182,7 +182,8 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 
 ## 4. Ferramentas (as mesmas para todas as sessões)
 
-- `ferramentas/coordenacao/confere.sh [pasta]`: converte o conteúdo só se a fonte mudou, e roda tipos, testes e
+- `ferramentas/coordenacao/confere.sh [pasta]`: começa avisando, sem reprovar, quantos commits do ramo do site faltam, que arquivos
+  o ramo muda e o que está fora do commit; depois converte o conteúdo só se a fonte mudou, e roda tipos, testes e
   montagem ao mesmo tempo. Última linha: `CONFERE: OK`. Se falhar, `CONFERE: FALHOU` com a etapa e, abaixo, os primeiros erros.
 - `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela nas três janelas do
   princípio 9 (1440×900 claro, 1366×657 claro e 1280×720 escuro), com a conta de demonstração e a barra de rolagem à vista; acusa

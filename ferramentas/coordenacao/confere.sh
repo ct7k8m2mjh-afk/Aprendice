@@ -2,11 +2,12 @@
 # Conferência antes de juntar ou publicar, num comando só.
 #   ferramentas/coordenacao/confere.sh [pasta de saída do site montado]
 # O que faz, nesta ordem:
+#   0. avisa, sem reprovar: quantos commits do ramo do site faltam aqui, o que este ramo muda e o que está fora do commit;
 #   1. converte o conteúdo (app/scripts/converte.py), só se alguma fonte do conteúdo mudou desde a última conversão;
 #   2. ao mesmo tempo: confere os tipos (tsc), roda todos os testes (vitest) e monta o site (vite build).
 # Sai com 0 só se tudo passou; a última linha diz "CONFERE: OK" ou "CONFERE: FALHOU" com a etapa.
 # Registros de cada etapa: pasta $LOGS (padrão: app/.confere/, fora do git).
-# FORCA_CONVERTE=1 converte sempre.
+# FORCA_CONVERTE=1 converte sempre. SITE=<ramo> compara com outro ramo (padrão: app-prototipo-completo).
 set -u
 RAIZ="$(git rev-parse --show-toplevel)"
 APP="$RAIZ/app"
@@ -24,6 +25,21 @@ if [ ! -e node_modules ]; then
   npm ci >"$LOGS/npm.log" 2>&1 || { echo "CONFERE: FALHOU (npm ci, veja $LOGS/npm.log)"; exit 1; }
 fi
 python3 -c "import PIL, numpy, scipy" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow numpy scipy >"$LOGS/pip.log" 2>&1
+
+# 0. Avisos: o teste vale para o que está nesta pasta; o que vai ao ar é o commit, junto com o ramo do site de agora.
+SITE="${SITE:-app-prototipo-completo}"
+lista() { head -"$1" | sed 's/^/    /'; }
+timeout 60 git fetch -q origin "$SITE" 2>/dev/null || echo "AVISO: não deu para buscar o ramo do site ($SITE); a comparação usa a última cópia"
+if git rev-parse -q --verify "origin/$SITE" >/dev/null; then
+  faltam="$(git rev-list --count "HEAD..origin/$SITE")"
+  if [ "$faltam" = "0" ]; then echo "ramo do site: em dia ($SITE, $(git rev-parse --short=9 "origin/$SITE"))"
+  else echo "AVISO: faltam $faltam commits do ramo do site (git merge origin/$SITE). Os últimos:"; git log --no-merges --format='%h %s' "HEAD..origin/$SITE" | cut -c1-110 | lista 5; fi
+  muda="$(git diff --name-status "origin/$SITE...HEAD")"
+  if [ -n "$muda" ]; then echo "este ramo muda $(grep -c . <<<"$muda") arquivos:"; lista 40 <<<"$muda"; [ "$(grep -c . <<<"$muda")" -gt 40 ] && echo "    … e mais $(( $(grep -c . <<<"$muda") - 40 )) (git diff --name-status origin/$SITE...HEAD)"
+  else echo "este ramo não muda nada em relação ao ramo do site"; fi
+else echo "AVISO: o ramo do site (origin/$SITE) não existe aqui"; fi
+fora="$(git status --porcelain | grep -v ' app/node_modules$')"
+if [ -n "$fora" ]; then echo "AVISO: $(grep -c . <<<"$fora") arquivos fora do commit (o teste conta com eles; a entrega, não):"; lista 20 <<<"$fora"; else echo "tudo está no commit"; fi
 
 # 1. Conversão do conteúdo: só quando mudou o que o converte.py lê.
 #    Fontes: app-atual/, app/conteudo-fonte/, app/scripts/ e as pastas de docs/ que os scripts leem (nada de .md): capas, ícones,
