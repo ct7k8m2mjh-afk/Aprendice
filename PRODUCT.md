@@ -37,7 +37,7 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 - Vocabulário fixo (CLAUDE.md): nível (básico, intermediário, avançado), Treine sua evolução, treino geral, simulado (prova inteira ou por conteúdo), flashcard, faixa de temas.
 - Ids de questão e de cartão nunca mudam; mudança de formato exige migração.
 - Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; com questões de prova da ingestão das instituições, flashcards, frases para completar e treino geral). Redação não é matéria do site.
-- A aba Revisão não pode ter questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"). A regra inteira, com o que continua na aba, está no `CLAUDE.md`. Ainda não aplicado no site: ver `docs/coordenacao/QUADRO.md`.
+- A aba Revisão não pode ter questões (dono, 07/12/2026: "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"). A regra inteira, com o que continua na aba, está no `CLAUDE.md`. Falta só "Questões marcadas", que espera um lugar novo: ver `docs/coordenacao/QUADRO.md`.
 
 ## Brand Commitments
 

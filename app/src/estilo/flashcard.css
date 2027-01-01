@@ -6,12 +6,13 @@
    seletor de matérias); onde as duas falam da mesma peça, vale a do fim. Medidas e decisões no DESIGN.md.
    Escala (decisão do dono, depois do Sim): a coluna é a largura útil da página, como as outras abas, e tudo o que está no
    cartão e na linha de baixo cresce na mesma proporção, --fk × as medidas do cartão aprovado
-   (1,2 em 1440; 1,06 em 1280).
+   (1,2 em 1440; 1,06 em 1280 e em janela baixa, até 720 de altura: a 1,2, em 1366×657, os botões da caixa de resposta ficavam
+   44 px abaixo da janela; correção de erro, 01/01/2027).
    Escada tipográfica: pergunta 42 (Inter Tight 750) > campo 20 > botões 16; correção: palavra certa 100/82/68 (Inter
    Tight 800, o maior texto) > resultado 36 > aviso 30 (Caveat) > "Revise" 15 > "Curtiu" 14 (tudo × --fk).
    ============================================================================================================ */
 .fcard-area, .fcard-tela { --fk: 1.2; --fcard-ease: cubic-bezier(.2, .7, .2, 1); }
-@media (max-width: 1360px) { .fcard-area, .fcard-tela { --fk: 1.06; } }
+@media (max-width: 1360px), (max-height: 720px) { .fcard-area, .fcard-tela { --fk: 1.06; } }
 .fcard-area { position: relative; width: 100%; }
 .fcard-area *, .fcard-area *::before, .fcard-area *::after, .fcard-tela *, .fcard-tela *::before, .fcard-tela *::after { box-sizing: border-box; }
 .fcard-area kbd, .fcard-tela kbd { font-family: var(--fonte); }
@@ -602,6 +603,8 @@ a.ffim-mini:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px
    ============================================================================================================ */
 .fv-cena.fcard-area { position: absolute; left: 50%; top: 50%; width: 1132px; display: grid; pointer-events: none; transform: translate(-50%, -50%) scale(var(--fv-s, .33)); }
 @media (max-width: 1360px) { .fv-cena.fcard-area { width: 972px; } }
+/* o cartão dos botões já é reduzido por escala: a janela baixa não muda nada nele */
+@media (min-width: 1361px) { .fv-cena.fcard-area { --fk: 1.2; } }
 /* na aba o papel é o creme do site, e não o véu da matéria (base.css): a caixa de resposta fica da mesma cor */
 .fv-cena { --papel: #F5F0E6; --folha: #FCFAF5; }
 [data-theme='dark'] .fv-cena { --papel: #1A1712; --folha: #24201A; }

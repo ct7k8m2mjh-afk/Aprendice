@@ -12,8 +12,9 @@
 /* a capa */
 /* começa onde o cartão da sessão começa */
 .bar { padding: calc(34px * var(--fk)) 0 calc(24px * var(--fk)); }
-/* em janela baixa e larga a capa encolhe, mas começa onde o cartão começa (o cartão só muda de medida pela largura) */
+/* em janela baixa e larga a capa encolhe antes do cartão (ela até 820 de altura, ele até 720), mas começa onde ele começa */
 @media (min-width: 1361px) and (max-height: 820px) { .bar { padding-top: 40.8px; } }
+@media (max-height: 720px) { .bar { padding-top: calc(34px * var(--fk)); } }
 .bar .bar-comecar:focus-visible { outline-color: var(--kt); }
 .bar-mesa { position: relative; margin: 0 0 calc(44px * var(--fk)); }
 .bar-lq { position: absolute; inset: 0; border-radius: calc(28px * var(--fk)); background: var(--k); transform: var(--pose);
@@ -102,7 +103,7 @@
 .bar-vai::view-transition-new(baralho) { animation: bar-entra 120ms ease-out both; mix-blend-mode: normal; }
 .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { height: 100%; width: 100%; overflow: clip; object-fit: cover; border-radius: 33.6px; }
 [data-theme='dark'].bar-vai::view-transition-group(baralho) { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85); }
-@media (max-width: 1360px) { .bar-vai::view-transition-group(baralho), .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { border-radius: 29.7px; } }
+@media (max-width: 1360px), (max-height: 720px) { .bar-vai::view-transition-group(baralho), .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { border-radius: 29.7px; } }
 @keyframes bar-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bar-lq, .bar-carta, .bar-tras { transition: none; } }
 

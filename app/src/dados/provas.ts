@@ -52,6 +52,14 @@ const ESCOLA_PARA_ID: Record<string, string> = {
 export function idDaEscola(escola: string): string | null { return ESCOLA_PARA_ID[escola] || null; }
 
 export function provaPorId(id: string): ProvaCatalogo | undefined { return CATALOGO.find((p) => p.id === id); }
+/** Nome curto da prova, para título e frase: "ENEM", "Fuvest". */
+export function nomeProva(id: string | null | undefined): string {
+  if (id === 'enem') return 'ENEM';
+  const p = CATALOGO.find((x) => x.id === id);
+  if (!p) return id || '';
+  const curto = p.prova.replace(/^Vestibular /, '');
+  return curto.length <= 30 || !p.sigla ? curto : p.sigla;
+}
 
 /** Escolas que são listas públicas de exercícios (não são provas). */
 export const LISTAS = new Set(['Brasil Escola', 'Mundo Educação']);
