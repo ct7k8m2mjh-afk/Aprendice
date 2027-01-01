@@ -5,7 +5,7 @@
  */
 import type { ReactNode } from 'react';
 import { minuscula, type Folha, type RegraFolha, type TabFolha } from '../../../logica/folha';
-import { Exemplo, Figura, IcSeta, kf, T, type Mesa } from './Caderno';
+import { Exemplo, Figura, IcSeta, kf, T, Titulo, type Mesa } from './Caderno';
 
 /** célula que explica com palavras ("base vezes altura") ao lado de uma conta: a letra dela é a do apoio. Na regra, quando a linha não tem conta
  *  ("base · altura", "k vezes"), as palavras são o que se guarda e ficam grandes, à mão */
@@ -40,28 +40,18 @@ export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
   );
 }
 
-/** qual dos quatro riscos de giz vai embaixo do título (folha.css): sai das letras dele, sempre o mesmo na página */
-const gizDaPagina = (t: string) => ([...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 4) + 1;
-
 export interface PropsAula {
   f: Folha; M: Mesa; toks?: string[];
   /** marca-texto do aluno, por parágrafo (na ordem de `paragrafosDaFolha`) */ faixas?: (i: number) => [number, number][] | undefined;
   /** botões do pé */ pe: ReactNode;
 }
-/** título em duas linhas: nem palavra sozinha embaixo ("Contas com / números complexos") nem preposição no fim da de cima ("Reflexão em reta / e em ponto") */
-const LIGA = "[a-zà]|d[aeo]s?|aos?|em|com|por|pel[ao]s?|entre|dois|duas|três";
-const cortaBem = (t: string) => {
-  const par = new RegExp(`[ \\u00A0](?!(?:${LIGA})[ \\u00A0])([^ \\u00A0]+) ([^ \\u00A0]+)$`).exec(t), fim = par ? par.index : t.length;
-  const antes = t.slice(0, fim).replace(new RegExp(`(^|[ \\u00A0])(d[aeo]s?|em|com|por|pel[ao]s?) (?=\\S)`, 'g'), '$1$2\u00A0');
-  return antes + (par ? t[fim] + par[1] + '\u00A0' + par[2] : '');
-};
 /** as duas folhas de uma aula */
 export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; dir: ReactNode } {
   const nPq = f.porque?.txt.length || 0, i0 = f.ideia.length, iMais = i0 + nPq, iCuid = iMais + (f.mais?.length || 0);
   const par = (t: string, i: number) => <T key={i} tag="p" t={t} toks={toks} faixas={faixas?.(i)} data-i={i} />;
   const esq = (
     <>
-      <h1 className={kf(`gz${gizDaPagina(f.titulo)}`)}><T t={cortaBem(f.titulo)} toks={toks} /></h1>
+      <Titulo t={f.titulo} toks={toks} />
       <div className="fo-ideia">{f.ideia.map((x, i) => par(x, i))}</div>
       <Regra r={f.regra} toks={toks} />
       <Figura f={f.fig} M={M} />

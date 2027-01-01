@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { textoFolha } from '../../logica/folha';
 import { proximaParada, temProgresso } from '../../logica/revisaoLivro';
 import { abasDaLicao, useGanchos, useLivro } from './comum';
-import { Caderno, Figura, IcSeta, kf, useMesa } from './folha/Caderno';
+import { Titulo, Caderno, Figura, IcSeta, kf, useMesa } from './folha/Caderno';
 
 const FIG = { tipo: 'mapa', ang: 60, proj: true, tri: true, rotAng: 'θ', um: true, gira: true };
 
@@ -19,7 +19,7 @@ export function Mapa() {
   const rotulo = prox >= N ? (feito ? 'Ver o resultado do Confira' : 'Confira o que aprendeu') : temProgresso(vista) ? `Continuar na parada ${prox + 1}` : 'Começar pela parada 1';
   const esq = (
     <>
-      <h1><span>{licao.titulo}</span></h1>
+      <Titulo t={licao.titulo} />
       <p>{licao.resumo}</p>
       {licao.grupos.map((g) => (
         <div className="fo-grupo" key={g.titulo}><h2>{g.titulo}</h2>

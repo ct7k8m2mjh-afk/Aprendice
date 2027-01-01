@@ -3,7 +3,7 @@ import { chaveFicha } from '../../logica/revisaoLivro';
 import type { TopicoGeral } from '../../logica/revisaoGeral';
 import { useGanchos, type Ferr, type Ganchos } from './comum';
 import { aula, PeAula } from './folha/Aula';
-import { Caderno, useMesa, type Aba } from './folha/Caderno';
+import { Titulo, Caderno, useMesa, type Aba } from './folha/Caderno';
 
 /** letras que cabem no botão, ao lado de "Levar para a véspera" */
 const CABE = 26;
@@ -48,7 +48,7 @@ export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, ir
 /** A folha ainda está vindo: o caderno continua na tela, só com o nome do tópico (sem isso, o menu do site aparece por um instante). */
 export function FolhaAbrindo({ t, cap, area, lidos }: { t: TopicoGeral; cap: TopicoGeral[]; area: number; lidos?: (id: string) => boolean }) {
   const M = useMesa();
-  return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abasDoCapitulo(cap, t.id, lidos)} troca="abrindo" dir={null} esq={<h1><span>{t.titulo}</span></h1>} />;
+  return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abasDoCapitulo(cap, t.id, lidos)} troca="abrindo" dir={null} esq={<Titulo t={t.titulo} />} />;
 }
 
 /** as abas da direita: os tópicos do capítulo (capítulo de um tópico só não tem aba) */
@@ -59,5 +59,5 @@ const abasDoCapitulo = (cap: TopicoGeral[], atual: string, lidos?: (id: string) 
 export function TopicoFalhou({ titulo, area }: { titulo: string; area: number }) {
   const M = useMesa();
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={[]} troca="falhou" dir={null}
-    esq={<><h1><span>{titulo}</span></h1><p>Esta página não abriu agora. Veja se a internet está funcionando e tente de novo.</p><p><button className="fo-lk" type="button" onClick={() => location.reload()}>Tentar de novo</button></p></>} />;
+    esq={<><Titulo t={titulo} /><p>Esta página não abriu agora. Veja se a internet está funcionando e tente de novo.</p><p><button className="fo-lk" type="button" onClick={() => location.reload()}>Tentar de novo</button></p></>} />;
 }
