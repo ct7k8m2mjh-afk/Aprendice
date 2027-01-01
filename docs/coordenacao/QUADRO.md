@@ -99,6 +99,7 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 
 ## Abertos sem data
 
+- **Limite de uso da semana no aviso** (visto em 01/01/2027, 08h20; renova em 07/01, 01h de Brasília). Até lá a Revisão de Matemática vem na frente; leitura em volume, só do mais suspeito (`tarefas/dicas-que-entregam.md`).
 - Gabarito definitivo da UFRR 2026 (72 questões; o site deles não abre daqui) e da Emescam 2022/1 (60 questões; o resultado dos recursos não está no site da Emescam nem no da Fundep). As outras sete provas já têm o oficial (01/01/2027).
 - 744 Questões Aprendice (piloto de 20 de Matemática depois de Português).
 - Logo da Unesp; mais visuais em Matemática e Português.
