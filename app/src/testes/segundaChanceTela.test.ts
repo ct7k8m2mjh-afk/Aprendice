@@ -93,6 +93,12 @@ describe('uma tentativa a mais, só uma', () => {
     const t = await abre();
     t.tecla('A'); act(() => t.el.querySelector<HTMLElement>('.btn-conf')!.focus()); t.tecla('Enter'); await espera(30);
     expect(document.activeElement).toBe(t.el.querySelector('.sc'));
+    expect(t.el.querySelector('.sc')!.getAttribute('tabindex')).toBe('-1');
+  });
+  it('dica longa que rola: o Tab para no aviso, para as setas rolarem', async () => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(300); vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+    const t = await abre(); t.tecla('A'); t.tecla('Enter'); await espera();
+    expect(t.el.querySelector('.sc')!.getAttribute('tabindex')).toBe('0');
   });
   it.each([['C', 'Você marcou A e depois C.'], ['B', 'Agora sim: é a B.']])('na segunda (%s) a correção abre, sem terceira, e a questão fica nos erros', async (letra, diz) => {
     const t = await abre();

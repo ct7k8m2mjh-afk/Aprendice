@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { Letra } from '../dados/tipos';
 import { folhaDoErro, type FolhaDoErro } from '../logica/segundaChance';
 import { Icone } from './Icone';
@@ -26,8 +27,18 @@ function Folha({ f }: { f: FolhaDoErro }) {
 /** Entre o primeiro erro e a correção: o que aconteceu, onde costuma estar o engano (quando há folha) e a dica. Nunca a resposta. */
 export function SegundaChance({ id, letra, dica }: { id: string; letra: Letra; dica: string }) {
   const f = folhaDoErro(id, letra);
+  // dica muito longa em janela baixa: o aviso rola, e aí o Tab para nele, para as setas do teclado rolarem também
+  const ref = useRef<HTMLElement>(null), [rola, setRola] = useState(false);
+  useLayoutEffect(() => {
+    const e = ref.current; if (!e) return;
+    let vivo = true;
+    const mede = () => { if (vivo) setRola(e.scrollHeight > e.clientHeight + 1); };
+    mede(); document.fonts?.ready.then(mede);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mede) : null; ro?.observe(e);
+    return () => { vivo = false; ro?.disconnect(); };
+  }, [dica]);
   return (
-    <section className={'sc' + (f ? ' com-folha' : '')} role="status" tabIndex={-1}>
+    <section ref={ref} className={'sc' + (f ? ' com-folha' : '') + (rola ? ' rola' : '')} role="status" tabIndex={rola ? 0 : -1}>
       <h2 className="sc-tit">Não é a {letra}. Última tentativa.</h2>
       {f && <><p className="sc-rot">Quem marca {letra} costuma fazer assim</p><Folha f={f} /></>}
       <p className="sc-dica"><Icone nome="lampada" tam={20} /><span>{dica}</span></p>
