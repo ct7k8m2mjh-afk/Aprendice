@@ -7,7 +7,7 @@ import { abreContaNova, voltaAConta } from '../estado/conta';
 import { sair, useConta } from '../estado/sessao';
 import { EscolhaProvas } from './EscolhaProvas';
 import { porDia, SEMANA_TODA } from '../logica/perfil';
-import { DiasEstudo } from '../ui/DiasEstudo';
+import { DiasEstudo, ULTIMO_DIA } from '../ui/DiasEstudo';
 import { MATERIAS_PRINCIPAIS } from '../dados/materias';
 import { IluMateria, temIlu } from '../ui/IconeMateria';
 import { Login } from './Login';
@@ -30,6 +30,7 @@ export function BoasVindas() {
   const [provas, setProvas] = useState<string[]>(['enem']);
   const [meta, setMeta] = useState(150);
   const [dias, setDias] = useState<number[]>([...SEMANA_TODA]);
+  const [recusou, setRecusou] = useState(false);   // tentou desligar o último dia
 
   // cada etapa abre no topo (revisão de 19/11/2026, casca 9)
   useEffect(() => { window.scrollTo(0, 0); }, [passo]);
@@ -95,8 +96,8 @@ export function BoasVindas() {
               ))}
             </div>
             <div className="bv-dias">
-              <h2 id="bv-dias-t">Em quais dias você estuda?</h2>
-              <DiasEstudo dias={dias} aoMudar={setDias} rotulo="bv-dias-t" />
+              <div className="bv-dias-top"><h2 id="bv-dias-t">Em quais dias você estuda?</h2><span role="status">{recusou ? ULTIMO_DIA : ''}</span></div>
+              <DiasEstudo dias={dias} aoMudar={(d) => { setDias(d); setRecusou(false); }} aoRecusar={() => setRecusou(true)} rotulo="bv-dias-t" />
             </div>
             <div className="bv-acoes">
               <button className="btn fantasma" onClick={() => setPasso(1)}><Icone nome="esquerda" /> Voltar</button>

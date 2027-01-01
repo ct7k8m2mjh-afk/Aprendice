@@ -6,7 +6,7 @@ import { atualiza, useEstado } from '../estado/loja';
 import { pegaConta, sair, useConta, type Sincronia } from '../estado/sessao';
 import { semana } from '../logica/estatisticas';
 import { andamentoMeta, diasDeEstudo, estadoDaConta, limpaNome, pedeConfirmacaoAoSair, textoRitmo } from '../logica/perfil';
-import { DiasEstudo } from './DiasEstudo';
+import { DiasEstudo, ULTIMO_DIA } from './DiasEstudo';
 import { Icone } from './Icone';
 
 /**
@@ -132,6 +132,7 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
   const [copiado, avisaCopia] = useAviso();
   const [metaOk, avisaMeta] = useAviso();
   const [viva, setViva] = useState('');
+  const [recusou, setRecusou] = useState(false);   // tentou desligar o último dia: a frase do ritmo dá lugar ao aviso
   const [confirma, setConfirma] = useState(false);
   const [saindo, setSaindo] = useState(false);
 
@@ -185,13 +186,15 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
   };
 
   const mudaMeta = (n: number) => {
+    setRecusou(false);
     if (n === meta) return;
     atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, meta: n } } : x));
     avisaMeta();
     setViva(`Meta salva: ${n} questões por semana`);
   };
   const mudaDias = (d: number[]) => {
-    atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, dias: { d, em: Date.now() } } } : x));
+    atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, dias: { d, em: Math.max(Date.now(), (x.perfil.dias?.em || 0) + 1) } } } : x));   // sempre depois da escolha anterior, mesmo com o relógio de outro aparelho adiantado
+    setRecusou(false);
     avisaMeta();
     setViva(`Dias salvos. ${textoRitmo(meta, d.length)}`);
   };
@@ -290,8 +293,8 @@ function Painel({ aoFechar, rascunho, setRascunho }: { aoFechar: () => void; ras
             ))}
           </div>
           <span id="mpf-dias-tit" className="mpf-rot mpf-dias-rot">Dias de estudo</span>
-          <DiasEstudo dias={dias} aoMudar={mudaDias} rotulo="mpf-dias-tit" />
-          <p id="mpf-meta-ritmo" className="mpf-ritmo">{textoRitmo(meta, dias.length)}</p>
+          <DiasEstudo dias={dias} aoMudar={mudaDias} aoRecusar={() => { setRecusou(true); setViva(ULTIMO_DIA); }} rotulo="mpf-dias-tit" />
+          <p id="mpf-meta-ritmo" className={'mpf-ritmo' + (recusou ? ' aviso' : '')}>{recusou ? ULTIMO_DIA : textoRitmo(meta, dias.length)}</p>
         </section>
 
         <section className="mpf-acoes">
