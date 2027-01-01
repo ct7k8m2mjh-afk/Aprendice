@@ -490,10 +490,16 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     if (!p.noPainel || !el) return;
     const passa = () => el.scrollHeight > el.clientHeight + 1;
     // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
-    const sinal = () => { el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6); el.classList.toggle('tem-antes', el.scrollTop > 6); };
+    const sinal = () => {
+      const alts = el.querySelectorAll('.alt'), ultima = alts[alts.length - 1];   // só o respiro do pé de fora não é "há mais"
+      el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6 && (!ultima || ultima.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom + 1));
+      el.classList.toggle('tem-antes', el.scrollTop > 6);
+    };
     const mede = () => {
       const nesta = `${p.q.id}|${innerWidth}x${innerHeight}`;
-      if (el.parentElement?.querySelector('.q-dica-aberta, .sc')) { if (JUNTAS.qual === nesta) el.classList.add(...JUNTAS.como); sinal(); return; }
+      // com a dica ou o aviso abertos nada muda de tamanho; só a janela que mudou, com o trecho citado em cima, mede de novo
+      const igual = JUNTAS.qual === nesta;
+      if (el.parentElement?.querySelector('.q-dica-aberta, .sc') && (igual || !el.querySelector('.q-trecho'))) { if (igual) el.classList.add(...JUNTAS.como); sinal(); return; }
       el.classList.remove('juntas', 'bem-juntas');
       if (passa()) {
         el.classList.add('juntas');
@@ -526,7 +532,9 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
       if (vistas < a.length / 2) el.scrollTop += q.getBoundingClientRect().top - c.top - 10;
     };
     desce(); document.fonts?.ready.then(desce);
-    return () => { vivo = false; };
+    const depois = () => requestAnimationFrame(desce);   // a janela encolheu com a dica aberta
+    addEventListener('resize', depois);
+    return () => { vivo = false; removeEventListener('resize', depois); };
   }, [comDica, p.q.id]);
   // última tentativa em janela baixa: o aviso ocupa o alto do painel, e às vezes só sobrava à vista a letra que o aluno acabou de errar. Se
   // nenhuma das abertas aparece inteira, a lista desce até a primeira delas (01/01/2027)
@@ -537,7 +545,11 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     let vivo = true;
     const mostra = () => {
       if (!vivo) return;
-      const c = el.getBoundingClientRect(), a = [...el.querySelectorAll('.alt:not([disabled])')].map((x) => x.getBoundingClientRect());
+      const c = el.getBoundingClientRect(), livres = [...el.querySelectorAll('.alt:not([disabled])')], onde = () => livres.map((x) => x.getBoundingClientRect());
+      // com o trecho citado em cima, primeiro desce só até a pergunta, como com a dica
+      const q = el.querySelector('.q-trecho') && el.querySelector('.q-pergunta');
+      if (q && el.scrollTop < 6 && onde().filter((r) => r.bottom <= c.bottom + 1).length < livres.length / 2) el.scrollTop += q.getBoundingClientRect().top - c.top - 10;
+      const a = onde();
       if (a.length && !a.some((r) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1)) el.scrollTop += a[0].top - c.top - 8;
     };
     mostra(); document.fonts?.ready.then(mostra);
