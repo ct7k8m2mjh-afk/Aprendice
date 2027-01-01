@@ -33,7 +33,11 @@ export function assenta(f: HTMLElement, k: number): void {
     const h = t.getBoundingClientRect().height / k; t.style.marginBottom = (Math.round(h / PAUTA) * PAUTA - h).toFixed(2) + 'px';
   });
   es.forEach((e) => {
-    e.style.top = '0px'; if (!e.matches('.fo-cel')) return;
+    e.style.top = '0px';
+    if (e.matches('.fo-q,p')) { // a fração no meio do texto estica a linha 2 ou 3 px
+      e.style.height = ''; const h = e.getBoundingClientRect().height / k, n = Math.round(h / PAUTA) * PAUTA; if (n && Math.abs(h - n) > 0.3 && Math.abs(h - n) < 8) e.style.height = n + 'px'; return;
+    }
+    if (!e.matches('.fo-cel')) return;
     e.style.height = ''; const h = e.offsetHeight; if (h > PAUTA + 1) e.style.height = Math.max(1, Math.ceil(h / PAUTA - 0.55)) * PAUTA + 'px'; // a raiz e a fração não dão conta certa
   });
   const bs = bases(es, y0, k), chao = new Map<Element, number>(); // a linha em que assenta a primeira letra de cada passo e de cada linha de tabela

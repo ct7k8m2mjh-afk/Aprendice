@@ -61,7 +61,7 @@ function mede() {
         await pg.goto(`${URL0}/#/m/mat/geral/${id}${p ? '?p=' + p : ''}`);
         if (tema === 'escuro') await pg.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
         await pg.waitForSelector('.fo-fich', { timeout: 20000 }).catch(() => {});
-        await pg.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; await new Promise((r) => setTimeout(r, 120)); });
+        await pg.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; await new Promise((r) => setTimeout(r, 260)); });
         const r = await pg.evaluate(mede).catch((e) => ({ P: ['não abriu: ' + String(e).slice(0, 200)] }));
         if (r.P.length) ruins++;
         console.log(`${r.P.length ? 'RUIM' : 'ok  '} ${id}${p ? ' ' + p : ''} ${w}x${h} figura ${r.fig}px, sobra ${r.livre}px na esquerda${r.P.map((x) => '\n     - ' + x).join('')}`);
