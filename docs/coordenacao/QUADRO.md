@@ -15,7 +15,7 @@ Commit `61f510611` (01/01/2027, 14h22 de Brasília): a pergunta e o trecho citad
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` no ar. Agora: a proposta `meta-dias-de-estudo`. Só ela |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | tudo entregue; `trecho-no-painel` no ar. `meta-dias-de-estudo` na página. **Parado até a coordenação chamar.** |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `folha-caderno` | a folha com duas linhas de espaço, em entrega para o site (o título aprovado já está no ar); depois a proposta `letras-fixas-3` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | leitura às cegas dos 532 desenhos antigos entregue e junta (167 corrigidos). Os dois que faltavam foram gerados de novo (85,5 de 90 créditos). Livre para a próxima tarefa |
@@ -40,9 +40,9 @@ A função de cada sessão, o que ela entrega bem e o que precisa mudar: `docs/c
 
 ## Na página, esperando o dono
 
-- Nenhuma. A leitura de hora em hora está desligada desde 01/01/2027, 14h25: ligar de novo ao pôr proposta (`trig_01NeFum7uV39ngsTVwDjFYpu`).
+- `meta-dias-de-estudo` (Ateliê, `afc8a224c`, posta em 01/01/2027, 14h55; versão da página 1798826110-1310): o aluno escolhe os dias em que estuda e a meta do dia se divide por eles. Com o Aprovo: juntar o ramo, registrar os dias no `DESIGN.md` e no `PRODUCT.md` e testar com Lighthouse. Avisar a coordenação de design, porque o número do Início muda.
 
-Três vagas livres. Respondidas em 01/01/2027: `trecho-no-painel`, **Aprovo** (13h31), no ar às 14h22; `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), no ar às 13h41; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
+Duas vagas livres. Respondidas em 01/01/2027: `trecho-no-painel`, **Aprovo** (13h31), no ar às 14h22; `ideia-segunda-chance-2`, **Aprovo** (03h47), no ar; `slide-sem-olhar-2`, **Recuso** (03h49); `questoes-marcadas-casa`, **Aprovo** (12h43), no ar às 13h05; `titulo-caderno-3`, **Aprovo** na B, "Cursiva grande" (12h44), no ar às 13h41; `folha-caderno`, **Peço mudanças** (12h46): duas linhas vazias entre o título e o texto.
 
 ## Fila da página (três vagas; nesta ordem)
 
@@ -51,8 +51,7 @@ Ordem das vagas: 1º o que ele mandou refazer; 2º o que ele pediu e ainda não 
 1. `rev-camaleao-carros-3` (mascote e Designer das animações): camaleão em 3D, mais vivo, na cena dos carros. Espera o 3D.
 2. `letras-fixas-3` (Designer da revisão): opções de letra do site, sem mexer em tamanho. Depois da entrega da folha.
 3. Aba Simulados da outra conta (`86d4acbbf`, rodadas 30 e 39): duas propostas.
-4. `meta-dias-de-estudo` (Ateliê, pedida em 01/01/2027, 14h11): o aluno escolhe os dias em que estuda e a meta do dia se divide por eles (pedido do dono de 03/12/2026).
-5. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
+4. Inglês dos flashcards (três opções); texto pequeno cinza fora do caderno; caixa "EM CONSTRUÇÃO".
 
 ## O que só o dono decide (perguntas curtas, na conversa)
 
