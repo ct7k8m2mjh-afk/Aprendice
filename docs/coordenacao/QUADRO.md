@@ -76,7 +76,9 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Já no ramo do site: nada que o aluno veja.
+Já no ramo do site:
+- Caderno da Revisão: a pauta vai até a última linha do pé e a dobra aparece em toda janela (`c86677a75`).
+- Três flashcards antigos com a lista de respostas acertada (`21093e309`).
 
 Pedidas ao Ateliê, sem pressa:
 - Os 520 prints antigos do mesmo cursinho, comparados linha a linha com o PDF (texto cortado); caixa da instrução partida da CMMG; print com meia folha em branco (Unioeste 2021).

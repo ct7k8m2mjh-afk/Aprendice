@@ -127,6 +127,7 @@ regra do `CLAUDE.md`, do `DESIGN.md` ou do `docs/coordenacao/LEIA.md`, teste ou 
 - No computador, cada papel (título, conta, texto, rótulo) tem um tamanho que se distingue do vizinho; antes de propor uma tela, liste os tamanhos medidos. Porque: a página da Revisão tinha sete papéis entre 18 e 22 px, e tudo parecia igual. Dono: "continua com o ERRO de TAMANHOS DE TEXTOS MUITO GRANDES E IGUAIS" (rev-desenho-mover-2, 30/12/2026) · erro-repetido
 - Texto pequeno que explica nunca é cinza nem em letra de aplicativo (sem serifa, fina): fica menos importante pelo tamanho, com a mesma tinta do texto principal; e letra à mão em parágrafo inteiro parece fonte pronta (prova cega em `docs/revisao/mat/cenas/referencias/letra/LEIA.md`). Porque: é a marca mais comum de tela feita por IA, e estragou uma página que já estava com a ordem certa. Dono: "Esta esta com cara de ia e esta estragando tudo. Digo os textos pequenos explicativos cinza. Horriveis" (rev-prioridade-caderno, 30/12/2026) · 1 caso
 - Cor que quer dizer alguma coisa não aparece no meio de uma troca entre outras duas: o camaleão ia de azul a laranja passando pelo verde, que na cena quer dizer "o total". Troque direto. Revisor: commit d1d6389b1 (30/12/2026) · 1 caso
+- Antes de criar uma variável de estilo, procure o nome em todo o CSS. Porque: `--pe` já era o tamanho da fração dentro do expoente, e a variável nova do pé da folha encolheu a fração de 10,5 para 8,4 px. Revisor: "É um choque de nome de variável." (ramo folha-pe-dobra, commit a6f2adbad, 01/01/2027) · 1 caso
 
 ## Simulados
 
