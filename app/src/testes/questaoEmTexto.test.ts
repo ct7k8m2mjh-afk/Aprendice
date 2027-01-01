@@ -1,13 +1,13 @@
 // Questão mostrada em texto leva as alternativas em texto, em todas as telas (defeito de 30/12/2026: no Treino geral da
 // matéria e no de todas as matérias a questão transcrita aparecia só com os botões A a E, sem o que cada letra dizia).
 import { afterEach, describe, expect, it } from 'vitest';
-import { act, createElement } from 'react';
+import { act, createElement, useLayoutEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { QuestaoInline } from '../telas/Treino';
-import { questaoEmTexto } from '../ui/QuestaoCartao';
+import { EnunciadoQuestao, questaoEmTexto } from '../ui/QuestaoCartao';
 import { monta } from '../dados/conteudo';
 import type { Letra, MateriaConteudo, MateriaId, Questao, TextoQuestao } from '../dados/tipos';
 
@@ -39,6 +39,38 @@ describe('questaoEmTexto: a regra única', () => {
     expect(questaoEmTexto(base, null)).toBe(true);
     expect(questaoEmTexto(base, undefined)).toBe(true);
     expect(questaoEmTexto(base, '/x.webp')).toBe(false);
+  });
+});
+
+describe('texto ou imagem se decide no primeiro desenho da questão (01/01/2027)', () => {
+  // a que fala do sublinhado que o texto perdeu abre na imagem. Vindo dela, a de texto comprido nascia por um instante como imagem, o painel
+  // media errado e a pergunta ficava no pé do texto (3 de 18 em 1366 × 657, até recarregar)
+  const semMarca: Questao = { ...emTexto, id: 'PS', transcricao: { enun: [{ t: 'O trecho sublinhado expressa', a: 'e' }], alts: base.alts } };
+  it('de uma para a outra, nos dois sentidos', () => {
+    const el = document.createElement('div'), visto: string[] = [];
+    document.body.appendChild(el);
+    raiz = createRoot(el);
+    function Olho({ q }: { q: Questao }) {
+      useLayoutEffect(() => { visto.push(el.querySelector('.q-print') ? 'imagem' : 'texto'); }, [q.id]);
+      return createElement(EnunciadoQuestao, { q, print: '/x.webp' });
+    }
+    for (const q of [emTexto, semMarca, emTexto]) act(() => raiz!.render(createElement(MemoryRouter, null, createElement(Olho, { q }))));
+    expect(visto).toEqual(['texto', 'imagem', 'texto']);
+  });
+});
+
+describe('o botão que abre a imagem diz o que ela é (São Camilo, 01/01/2027)', () => {
+  it('"print da prova" só quando a imagem é do caderno, nunca a da página de quem publicou a resolução', () => {
+    const rotulo = (url: string) => {
+      const el = document.createElement('div');
+      raiz = createRoot(el);
+      act(() => raiz!.render(createElement(MemoryRouter, null, createElement(EnunciadoQuestao, { q: { ...emTexto, url }, print: '/x.webp' }))));
+      const t = el.querySelector('.q-ver-txt')!.textContent!.trim();
+      act(() => raiz!.unmount()); raiz = null;
+      return t;
+    };
+    expect(rotulo('https://www.vunesp.com.br/')).toBe('Ver a questão original (print da prova)');
+    expect(rotulo('https://vestibulares.estrategia.com/public/questoes/x/')).toBe('Ver a imagem da questão');
   });
 });
 

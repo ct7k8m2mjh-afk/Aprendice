@@ -224,10 +224,28 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       pr.classList.toggle('sem-respiro', rola > 0 && rola <= 6);
     };
     pr.classList.remove('sem-respiro');   // a questão nova não herda o da anterior
+    // "Ampliar" e a fonte sempre à vista, antes da resposta (01/01/2027; `.q-print-pe` no sistema.css): o pé acompanha o fim do cartão enquanto a questão
+    // passa dele. Quando ela cabe inteira e só o pé não, ele não cobre a última alternativa: o respiro em volta aperta (`justo`) ou ele fica para rolar
+    const peDoPrint = pr.querySelector<HTMLElement>('.q-print-pe'), folha = pr.querySelector<HTMLElement>('.q-print-img'), amplia = pr.querySelector<HTMLElement>('.q-amplia');
+    // 3 px de folga: a borda do cartão e a fração de pixel não contam como "passou" (ele apagava a última alternativa de questão inteira à vista)
+    const marcaPreso = () => { peDoPrint?.classList.toggle('preso', pr.getBoundingClientRect().bottom - peDoPrint.getBoundingClientRect().bottom > 3); };
+    const prendePe = () => {
+      pr.classList.remove('justo', 'pe-solto');
+      if (!peDoPrint || !folha || !cartao.closest('.q-fixa .q-grade:not(.respondida)')) { peDoPrint?.classList.remove('preso'); return; }
+      const fim = cartao.getBoundingClientRect().bottom - cartao.scrollTop + 1;
+      if (folha.getBoundingClientRect().bottom <= fim + 2 && pr.getBoundingClientRect().bottom > fim) {
+        // no print estreito a fonte desce para outra linha: o que precisa caber é o "Ampliar"
+        pr.classList.add('pe-solto');
+        const fora = () => !!amplia && amplia.getBoundingClientRect().bottom > fim;
+        if (fora()) { pr.classList.add('justo'); if (fora()) pr.classList.remove('justo'); }
+      }
+      marcaPreso();
+    };
     const ajusta = () => {
       if (cede) return;   // cedendo lugar à linha da resposta: as medidas do meio do movimento não valem
+      pr.classList.remove('justo');   // mede sempre com o respiro inteiro
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
-      if (innerWidth <= 700 || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); return; }
+      if (innerWidth <= 700 || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); prendePe(); return; }
       const cs = getComputedStyle(cartao);
       // resposta ao lado do print (simulado no computador, forma 2): o print usa a altura toda e a largura da sua coluna
       const lado = cartao.classList.contains('q-lado-a-lado') && innerWidth >= 1101;
@@ -251,7 +269,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
         certa = !!l;
         if (l) { poe(l.w); wAntes = l.w || col; inteiro = l.inteiro; vista = l.vista; mediuSem = true; }
       }
-      if (certa) { respiro(); return; }
+      if (certa) { respiro(); prendePe(); return; }
       // tamanho natural: o dos dados (prova completa, atributos da imagem), que vale antes de ela chegar; senão, o da imagem
       const natW = Number(img.getAttribute('width')) || img.naturalWidth, natH = Number(img.getAttribute('height')) || img.naturalHeight;
       if (!natW || !natH) { tira(); return; }
@@ -332,6 +350,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
           cede = window.setTimeout(() => { cede = 0; cartao.classList.remove('cede'); respiro(); ajusta(); }, 320);
         } else respiro();
         if (medida1) { certa = true; lembraLargura(chave, { w: para, inteiro, vista }); }
+        prendePe();
         return;
       }
       if (semLetras) wAntes = atual || col;
@@ -343,21 +362,23 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       if (semLetras) {
         wAntes = atual || col;
         const fim = cartao.getBoundingClientRect().bottom - cartao.scrollTop, aVista = (e?: Element | null) => !e || e.getBoundingClientRect().bottom <= fim;
-        vista = !aVista(pe) ? 0 : aVista(pr.parentElement?.lastElementChild) ? 2 : 1;
+        vista = !aVista(pe && pr) ? 0 : aVista(pr.parentElement?.lastElementChild) ? 2 : 1;
         if (medida1) lembraLargura(chave, { w: atual, inteiro, vista });
       }
+      prendePe();
       if (umaCol && feita && medida1) lembraLargura(chave, { w: atual, inteiro, vista });
       if (refazer > 0) { refazer--; ajusta(); }
     };
     ajusta();
     img.addEventListener('load', ajusta);
     addEventListener('resize', ajusta);
+    cartao.addEventListener('scroll', marcaPreso, { passive: true });
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => ajusta()) : null;
     ro?.observe(cartao);
     // as letras entram e saem de baixo do print (antes e depois da resposta) sem mudar o tamanho do cartão
     const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => { respMax = 0; ajusta(); }) : null;
     mo?.observe(cartao, { childList: true });
-    return () => { clearTimeout(cede); cartao.classList.remove('cede'); img.removeEventListener('load', ajusta); removeEventListener('resize', ajusta); ro?.disconnect(); mo?.disconnect(); tira(); };
+    return () => { clearTimeout(cede); cartao.classList.remove('cede'); img.removeEventListener('load', ajusta); removeEventListener('resize', ajusta); cartao.removeEventListener('scroll', marcaPreso); ro?.disconnect(); mo?.disconnect(); tira(); };
   }, [pr, src]);
 }
 
@@ -394,11 +415,16 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
   // a transcrição que fala do termo sublinhado sem a marcação perderia o destaque da banca: abre no print (item 4)
   const soNoPrint = !!src && perdeDestaque(q.transcricao);
-  const [original, setOriginal] = useState(soNoPrint);
+  // trocou de questão: texto ou imagem se decide já no primeiro desenho. Num efeito, a nova aparecia por um instante como a anterior, e o painel media errado
+  const qual = `${q.id}|${soNoPrint}`;
+  const [visto, setVisto] = useState({ qual, original: soNoPrint });
+  if (visto.qual !== qual) setVisto({ qual, original: soNoPrint });
+  const original = visto.qual === qual ? visto.original : soNoPrint, setOriginal = (v: boolean) => setVisto({ qual, original: v });
   const [prEl, setPrEl] = useState<HTMLDivElement | null>(null);
-  useEffect(() => setOriginal(soNoPrint), [q.id, soNoPrint]);
   useLarguraPrint(prEl, src);
   const aprendice = ehQuestaoAprendice(q);
+  // a imagem é da página de quem publicou a resolução, e não do caderno: não é "print da prova"
+  const deOutroSite = origemDoLink(q.url, q.origem).rotulo === 'Resolução publicada por cursinho';
   // o número da questão dentro do print (e no texto dele) só aparece no simulado da prova inteira (dono, 07/12/2026)
   const comNumero = useNumeroDaProva();
   const alt = useMemo(() => textoAlternativo(q, comNumero), [q, comNumero]);
@@ -422,7 +448,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
         <>
           <EnunciadoTexto q={q} semPergunta={semPergunta} />
           {linhaTexto}
-          {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> Ver a questão original (print da prova)</button>}
+          {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> {deOutroSite ? 'Ver a imagem da questão' : 'Ver a questão original (print da prova)'}</button>}
         </>
       ) : src ? (
         <div className="q-print" ref={setPrEl}>
@@ -484,6 +510,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
       sinal();
     };
     el.addEventListener('scroll', sinal, { passive: true });
+    el.scrollTop = 0;   // a questão nova começa do alto
     mede();
     document.fonts?.ready.then(mede);
     if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', sinal);

@@ -1113,6 +1113,17 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: none; margin: 16px 20px; padding: 0; overflow: visible; scroll-margin-block: 16px; }
 .q-resp.no-painel:not(.com-texto) { overflow-y: auto; scrollbar-width: thin; }   /* dica comprida em janela baixa: o painel rola até ela */
 .questao-tela.q-fixa .q-resp.no-painel:not(.com-texto) .q-acoes { border: 0; padding: 0; }
+/* "Ampliar" e a fonte à vista sem rolar (01/01/2027, correção de erro): enquanto a imagem passa do fim do cartão, o pé dela fica preso ali e a imagem
+   esmaece em cima dele, sinal de que continua; `justo` e `pe-solto`: a questão cabe inteira e só o pé não (useLarguraPrint) */
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print { overflow: clip; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print:not(.pe-solto) .q-print-pe { position: sticky; bottom: 0; z-index: 2; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print-pe.preso { border-top-color: transparent; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print-pe.preso::before { content: ''; position: absolute; inset: auto 0 100%; height: 34px; pointer-events: none; background: linear-gradient(transparent, #FBFAF7); box-shadow: inset 0 -16px 14px -14px color-mix(in srgb, #000 26%, transparent); }
+[data-theme='dark'] .q-fixa .q-grade:not(.respondida) .q-cartao .q-print-pe.preso::before { background: linear-gradient(transparent, var(--folha)); box-shadow: inset 0 -18px 16px -12px #000; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print.justo { margin-top: 2px; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print.justo .q-print-pe { padding-block: 1px; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print.justo .q-amplia { padding-block: 2px; }
+.q-fixa .q-grade:not(.respondida) .q-cartao .q-print.justo .q-amplia:focus-visible { outline-offset: -2px; }
 /* só no momento da resposta (.cede, useLarguraPrint): ao recarregar ou voltar, a imagem já chega do tamanho dela */
 .q-fixa .q-cartao.cede .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); }
 /* depois de responder, o print continua grande: as letras, com a marcada e a certa, dividem uma linha só com "Próxima questão" */

@@ -1581,7 +1581,8 @@ def marca_repetidas():
     cópias ganham 'rep' (o id da que fica) e o site não mostra as duas na mesma lista (semRepetidas, logica/regiao.ts).
     Nada se apaga: cada id continua abrindo, com o que o aluno já respondeu, e a prova inteira mostra a dela.
     É a mesma quando o texto todo (enunciado e alternativas, em qualquer ordem) coincide; perguntas sobre o mesmo texto-base
-    ficam abaixo de 0,95, e as do mesmo caderno nunca se comparam. Limites medidos nas publicadas em 31/12/2026."""
+    ficam abaixo de 0,95, e as do mesmo caderno nunca se comparam. Limites medidos nas publicadas em 31/12/2026. Fica a
+    que tem resolução e, entre elas, a do caderno oficial (a P113600a, de um blog, escondia a da prova; 01/01/2027)."""
     def palavras_de(x):
         x = unicodedata.normalize('NFD', re.sub(r'[~*_]', '', x)).encode('ascii', 'ignore').decode().lower()
         return re.findall(r'[a-z0-9]+', x)
@@ -1644,7 +1645,7 @@ def marca_repetidas():
         n = 0
         for g in grupos.values():
             if len(g) > 1:
-                fica = min(g, key=lambda q: (not q.get('cr'), q['ano'], q['id']))
+                fica = min(g, key=lambda q: (not q.get('cr'), not (q.get('prova') or q.get('provaOficial')), q['ano'], q['id']))
                 for q in g:
                     if q is not fica:
                         q['rep'] = fica['id']
