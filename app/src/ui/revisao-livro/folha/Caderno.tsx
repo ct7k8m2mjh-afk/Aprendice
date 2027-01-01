@@ -229,6 +229,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const larga = fe.clientWidth;
+    let piso = 1; // o menor tamanho do desenho; só desce (até 0,8) quando nem a tabela mais justa abre lugar para ele
     const mede = () => {
       fechaTabelas(fo, M.k);
       // a fórmula alta (fração dentro de fração, matriz) ocupa as linhas de que precisa
@@ -239,8 +240,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
       if (M.m < 1) { // a pauta encolheu, o desenho não: na tela ele fica do tamanho de sempre, ou o maior que couber
         const cabe = Math.floor(livre / 30) * 30, alts = f.tipo === 'svg' ? (f as FigPronta).svgs.map((x) => x.alt) : [H], ate = Math.min(larga / 668, 1.06 / M.m);
-        const servem = alts.filter((a) => a <= cabe), o = (servem.length ? servem : [Math.min(...alts)]).map((alt) => ({ alt, s: Math.max(1, Math.min(ate, cabe / alt)) })).sort((a, b) => b.s * b.alt - a.s * a.alt || b.alt - a.alt)[0]; H = o.alt; s = o.s;
-      }
+        const servem = alts.filter((a) => a * piso <= cabe), o = (servem.length ? servem : [Math.min(...alts)]).map((alt) => ({ alt, s: Math.max(piso, Math.min(ate, cabe / alt)) })).sort((a, b) => b.s * b.alt - a.s * a.alt || b.alt - a.alt)[0]; H = o.alt; s = o.s;
+      } else if (piso < 1) s = Math.max(piso, Math.min(1, Math.floor(livre / 30) * 30 / H));
       return { H, s, livre };
     };
     type Medida = ReturnType<typeof mede>;
@@ -248,7 +249,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     /** arruma a folha com o título do tamanho que ele está, e devolve o tamanho do desenho */
     const arruma = () => {
     regra?.classList.remove('fo-folga', 'fo-cab', 'fo-aberta', 'fo-nota'); if (regra) tiraCartao(regra);
-    fe.style.marginTop = ''; corta = 0; assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
+    piso = 1; let aperta = false; fe.style.marginTop = ''; corta = 0; assenta(fo, M.k); if (regra) abreRegra(regra, M.k);
     o = mede();
     if (regra?.classList.contains('fo-nota')) { // a linha antes da nota não pode encolher o desenho: sem encostar, ela sai
       const com = o; abreRegra(regra, M.k, 0.5); assenta(fo, M.k); o = mede(); if (!regra.classList.contains('fo-nota') && com.H * com.s > o.H * o.s * 0.97) { regra.classList.add('fo-nota'); assenta(fo, M.k); o = mede(); }
@@ -268,18 +269,19 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
       if ((o.H * o.s < a.H * a.s - 0.5 || naoCabe(o)) && !encaixa(a) && (naoCabe(o) || o.H * o.s < a.H * a.s * 0.9)) { // folha cheia
         const solta = o, dobro = regra.matches('.fo-dobro,.fo-nome'); let deu = false;
         // a altura de linha que a tabela sempre teve (42 na de destaque grande, 34 na outra), ou mais alta se o desenho continuar grande
-        for (const [la, min] of dobro ? [[46, 0.9], [42, 0], [38, 0], [34, 0]] : [[46, 0.9], [42, 0.9], [38, 0.9], [34, 0]]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * min) { deu = true; break; } }
-        if (!deu) { // nenhum cartão serve: a folga, se ela couber; senão as linhas juntas
-          tiraCartao(regra); abreRegra(regra, M.k); regra.classList.toggle('fo-folga', toca && !naoCabe(solta)); assenta(fo, M.k); o = mede();
+        for (piso of [1, 0.8]) if (!deu) for (const [la, min] of dobro ? [[46, 0.9], [42, 0], [38, 0], [34, 0]] : [[46, 0.9], [42, 0.9], [38, 0.9], [34, 0]]) { const pega = cartao(regra, la, M.k); assenta(fo, M.k); o = mede(); if (!pega && (!naoCabe(o) || encaixa(o)) && o.H * o.s >= a.H * a.s * min) { deu = true; break; } }
+        if (!deu) { piso = 1; // nenhum cartão serve: a folga, se ela couber; senão as linhas juntas
+          tiraCartao(regra); regra.classList.remove('fo-folga'); assenta(fo, M.k); abreRegra(regra, M.k); const folga = toca && !naoCabe(solta); regra.classList.toggle('fo-folga', folga); assenta(fo, M.k); o = mede(); aperta = toca && !folga;
         }
       }
     }
-    if (naoCabe(o)) encaixa(o);
+    if (naoCabe(o) && !encaixa(o)) { piso = 0.8; o = mede(); }
     // o título cresceu: antes de diminuir, o desenho usa o vazio em volta dele
     if (ref0 && o.H * o.s < ref0.H * ref0.s * 0.995) encaixa(ref0);
+    if (ref0 && o.H * o.s < ref0.H * ref0.s * 0.9) { const p = o; piso = 0.8; o = mede(); if (naoCabe(o) || o.H * o.s <= p.H * p.s) { piso = 1; o = mede(); } }
     ref0 ??= o;
     jeito = regra?.className || '';
-    return naoCabe(o) ? 0 : o.H * o.s;
+    return naoCabe(o) || aperta ? 0 : o.H * o.s;
     };
     const h1 = fo.querySelector<HTMLElement>('h1.fo-tit');
     if (h1) acertaTitulo(h1, M.k, arruma, () => jeito); else arruma();
