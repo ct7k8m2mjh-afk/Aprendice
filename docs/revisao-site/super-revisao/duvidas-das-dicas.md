@@ -63,7 +63,6 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pf5c77c88: UEL 2021, a imagem não parece ser a performance de Burden citada; a letra não muda
 - P6ebde10e: a certa diz que o desemprego "se torna conjuntural" e que as consequências são de longo prazo; redação contraditória da banca
 - P05d3c1cf: a certa fala em desigualdade que se acentua "no decorrer dos anos", mas os quadros só trazem 2017 e 2018
-- P58637efb: o gabarito aceita a III, que diz que o samba nasce da moda de viola; conferir
 
 ## Biologia
 
@@ -88,6 +87,7 @@ Para as super revisões. Quem leu as dicas (Fábrica, 01/01/2027) só anotou: n�
 - Pf0c9dee0: URCA, certa E; "todo o oxigênio da fotossíntese é usado na respiração" só vale no ponto de compensação; a letra se sustenta
 - Pf5d4978f: URCA 2026.1, certa B; a 1ª frase dada como falsa só por "acelomados", discutível
 - Pe1d4e32: no gráfico da prova a respiração começa acima da PPB, mas a PPL é alta no começo; a A só se sustenta pela curva da PPL; ver se a resolução explica
+- P1ba4d126: a certa chama as sudoríparas de apócrinas; as do suor da fibrose cística são écrinas; é a única opção em que nome e explicação combinam
 
 ## Física
 
