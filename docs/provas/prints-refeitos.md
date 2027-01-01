@@ -1156,3 +1156,13 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | ita-2023 | 43 | Pc31f4b5e | 1000x212 | 1000x216 | 16: 38,327,562,440 |
 | 2027-01-01 | unicamp-2021-exh | 45 | Pa8de4820 | 542x930 | 1000x1653 | 13: 24,361,296,811 |
 | 2027-01-01 | protótipo (Einstein 2027) | 7 | P035e3f0 | 700x2391 | 700x2100 | caderno original: o sublinhado do "o" e o fim da alternativa E, que o PDF do cursinho perdeu |
+| 2027-01-01 | protótipo (Unesp 2018) | 17 | P360a4da | 700x2384 | 959x2710 | caderno original (unesp2018_2_1fase_prova): 6: 0,18,297,811; 7: 0,200,297,363 |
+| 2027-01-01 | protótipo (Sírio-Libanês 2025) | 10 | Peff416d | 700x1482 | 959x1637 | caderno original (siriolibanes2025_2_prova): 4: 0,407,297,813; 5: 0,203,297,813 |
+| 2027-01-01 | protótipo (Fuvest 2019) | 30 | Pbfd00a7 | 785x1414 | 952x1399 | caderno original (fuvest2019_1fase_prova): 9: 299,39,595,442 |
+| 2027-01-01 | protótipo (Albert Einstein 2023) | 27 | P726efe3 | 785x1216 | 958x1347 | caderno original (alberteinstein2023_2_prova): 10: 0,24,297,420 |
+| 2027-01-01 | protótipo (Unesp 2021) | 60 | P461b692 | 700x1989 | 959x1893 | caderno original (unesp2021_2fase_prova): 24: 0,23,297,811 |
+| 2027-01-01 | protótipo (Albert Einstein 2027) | 45 | P30923db | 786x2229 | 958x1867 | caderno original (alberteinstein2027_prova): 17: 299,24,595,811 |
+| 2027-01-01 | protótipo (Santa Casa (FCMSCSP) 2019) | 79 | 87dcc32b | 700x1592 | 959x2112 | caderno original (santacasa2019_2dia_prova): 27: 0,24,297,811 |
+| 2027-01-01 | protótipo (Unesp 2016) | 75 | Pedb6b29 | 700x1783 | 907x2350 | caderno original (unesp2016_1fase_prova): 26: 285,19,567,516; 27: 0,331,283,749 |
+| 2027-01-01 | protótipo (Unesp 2015) | 15 | P8d8fa63 | 785x1632 | 958x1704 | caderno original (unesp2015_2_1fase_prova): 5: 0,193,297,540; 5: 299,548,595,811 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 12 | d6c37770 | 745x441 | 897x678 | caderno original (fatec2016_2_prova): 5: 298,469,595,722 |
