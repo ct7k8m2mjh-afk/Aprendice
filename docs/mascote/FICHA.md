@@ -5,7 +5,7 @@
 > - "Devagar sempre", "fica longe" e "imagem parada ao lado de conteúdo" são de antes de 30/12/2026. No caderno ele explica tudo, mexe mais e olha mais para o aluno (`README.md`, tabela das decisões).
 > - Ela diz que ele ainda não está no site. Onde ele já aparece está no `README.md`.
 > - As frases do dono às vezes aparecem aqui com a ortografia corrigida. As exatas estão na tabela do `README.md`.
-> - Cita pastas que não vieram para cá: `originais/`, `estudos/`, `ferramentas/`, `plano/`, as imagens do filhote, as pranchas 1 a 4 e parte dos vídeos. Estão naquele ramo.
+> - Cita pastas que não vieram para cá: `originais/`, `estudos/`, `ferramentas/`, `plano/`, `plano-de-presenca.md`, as imagens do filhote, as pranchas 1 a 4 e parte dos vídeos. Estão naquele ramo.
 
 **Estado: proposta de personagem, com as duas primeiras animações (17/12/2026) e um laboratório de aparições (22/12/2026).** Ainda não está no site e ainda não tem nome.
 
@@ -293,7 +293,7 @@ Pedido do dono (31/12/2026): antes de continuar, planejar e trazer ideias de com
 O plano está em `plano-de-presenca.md` (texto) e em `plano/index.html` (a página para olhar, com as imagens). Resumo:
 
 - **Como está hoje.** O camaleão já aparece em quatro lugares do site, com quatro corpos (vídeo no Início, modelo 3D na pista de resultados, retrato em "Seus simulados", desenho na Revisão de Matemática) e três jeitos de falar. Existe ainda a proposta de passeio guiado em 16 etapas, parada. Em nenhum deles ele explica uma função.
-- **A proposta.** Um personagem só: no site vale o camaleão do laboratório, com balão branco; dentro do caderno da Revisão ele vira desenho e fala com letra à mão.
+- **A proposta.** Um personagem só: no site vale o camaleão do laboratório, com balão branco; dentro do caderno da Revisão ele vira desenho e fala com letra à mão. **[Não vale: o dono decidiu, em 31/12/2026, que no caderno ele é o 3D.]**
 - **Como ele explica uma função.** Só o olho no lugar da função; na primeira vez ele aparece, diz uma frase de até 12 palavras e aponta; volta a ser olho; tocar no olho repete. A fala entra no lugar do texto pequeno que hoje explica a função.
 - **Aba por aba.** Fala, tamanho e lugar para Início, Matéria, Tema, Treino geral, Questão, Flashcards, Simulados, Revisão, Configurações e o cantinho dele no menu.
 - **Na Revisão.** Mais movimento no boneco que já existe (boca por sílaba, olhar no aluno, cabeça), a aula em quatro batidas, ele na margem das páginas sem cena e como peça do tabuleiro. É sugestão para a sessão da Revisão, pela coordenação.

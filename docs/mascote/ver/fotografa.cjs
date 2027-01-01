@@ -3,8 +3,9 @@
 
    node docs/mascote/ver/fotografa.cjs lista                       os nomes dos gestos e das expressões
    node docs/mascote/ver/fotografa.cjs oi                          grava oi.jpg na pasta em que você está
-   node docs/mascote/ver/fotografa.cjs oi /tmp/oi.jpg --quadros 6 --expressao alegre --cor "#4078C0" --perto
-     --quadros 6 a 8 (o padrão é 8)   --perto = só a cabeça e o braço   --expressao = o rosto de base   --cor = a pele */
+   node docs/mascote/ver/fotografa.cjs oi /tmp/oi.jpg --quadros 6 --expressao alegre --cor "#4078C0" --faixa "#2A5594" --perto
+     --quadros 6 a 8 (o padrão é 8)   --perto = só a cabeça e o braço   --expressao = o rosto de base   --cor = a pele
+     --faixa = as listras, junto com --cor (sem ela o motor inventa: no azul saem roxas) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '../../..');
 const TIPO = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.webm': 'video/webm', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
@@ -56,12 +57,12 @@ module.exports = { abre, quadros, servidor, WEBGL, RAIZ, INTEIRO, PERTO };
 
 if (require.main === module) (async () => {
   const a = process.argv.slice(2), op = k => { const i = a.indexOf('--' + k); return i < 0 ? null : a.splice(i, 2)[1]; };
-  const n = +(op('quadros') || 8), cor = op('cor'), expressao = op('expressao'), iPerto = a.indexOf('--perto'), perto = iPerto >= 0 && !!a.splice(iPerto, 1);
+  const n = +(op('quadros') || 8), cor = op('cor'), faixa = op('faixa'), expressao = op('expressao'), iPerto = a.indexOf('--perto'), perto = iPerto >= 0 && !!a.splice(iPerto, 1);
   const [nome, arquivo = nome + '.jpg'] = a, c = await abre();
   try {
     const nomes = await c.p.evaluate(() => ({ gestos: Object.keys(GESTOS), expressoes: Object.keys(EXPRESSOES) }));
     if (!nomes.gestos.includes(nome)) { console.log(`gestos (${nomes.gestos.length}): ${nomes.gestos.join(', ')}\nexpressões (${nomes.expressoes.length}): ${nomes.expressoes.join(', ')}`); if (nome && nome !== 'lista') process.exitCode = 1; return; }
-    await c.p.evaluate(([e, k]) => { if (e) m.expressao(e); if (k) m.visual({ cor: k }, { onda: 'direto', ms: 0 }); }, [expressao, cor]); await c.anda(900);
+    await c.p.evaluate(([e, k, f]) => { if (e) m.expressao(e); if (k) m.visual({ cor: k, tons: f && { faixa: f } }, { onda: 'direto', ms: 0 }); }, [expressao, cor, faixa]); await c.anda(900);
     const r = await quadros(c, nome, { n, corte: perto ? PERTO : INTEIRO }), f = await c.b.newPage({ viewport: { width: 1800, height: 100 } });
     await f.setContent(`<body style="margin:0;padding:28px;background:#F6F1E4;color:#17181C;font:600 30px system-ui,sans-serif;width:1744px"><b style="font-size:42px">${nome}</b> &nbsp;${r.dura} ms
       <div style="display:grid;grid-template-columns:repeat(${Math.ceil(n / 2)},1fr);gap:14px;margin-top:18px">${r.quadros.map(q => `<div style="background:#FCFAF5;border-radius:14px;text-align:center;padding-bottom:8px"><img src="data:image/png;base64,${q.foto}" style="width:100%;display:block;border-radius:14px 14px 0 0">${q.ms} ms</div>`).join('')}</div>`);

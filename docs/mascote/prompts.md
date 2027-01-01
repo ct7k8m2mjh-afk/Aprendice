@@ -1,5 +1,7 @@
 # Textos usados para gerar as imagens
 
+> **Leia antes (01/01/2027).** Isto é registro de origem. Da parte "Herói" até "Pose Alcançando" o texto é do filhote no lápis, que não vale mais. O lápis que aparece nos textos da "Nova cara" também saiu (dono, 17/12/2026). O padrão do rosto está em "Retrato da nova cara" e o do corpo em "Imagem no chão". No caderno, o corpo é o do motor ou o do pacote 3D: não gere outro camaleão. Comece por `VER.md`.
+
 Registro exato do texto (em inglês, a língua em que o gerador responde melhor) que produziu cada imagem final do mascote. Servem para gerar imagens novas do mesmo personagem: o bloco "CHARACTER" é a descrição fixa dele e deve ser repetido sem mudar; o que muda de uma imagem para outra é só a pose, o enquadramento e a expressão.
 
 Gerador: Figma AI (`generate_image`), modelo `gpt-image-2.5-sunburst`, só texto (sem imagem de referência). Data: 12/12/2026 (versão filhote), 13/12/2026 (nova cara) e 17/12/2026 (corpo e movimento). A última parte deste arquivo, "No chão e animado" (17/12/2026), usou outro gerador, o Higgsfield, a partir de uma imagem.

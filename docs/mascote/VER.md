@@ -5,7 +5,7 @@
 >
 > O dono, em 31/12/2026: "O camaleao no caderno precisa ser 3D igual o modelo original. Ele esta em 2D apenas para voce conseguir identificar onde ele entra no caderno e assim você o aprimora. Movimentos, traços, 2D para 3D, falas, posicoes, comportamento etc..."
 
-Antes de mexer nele ou numa cena, **abra e olhe as folhas abaixo, uma a uma**. Todas foram fotografadas do motor de verdade, e não de memória. Depois leia `README.md` (o que o dono decidiu) e `docs/revisao/mat/cenas/RODADA-7-CAMALEAO.md` (como ele atua na cena dos carros).
+Antes de mexer nele ou numa cena, **abra e olhe as folhas abaixo, uma a uma**. Da 02 à 07 são fotos do motor de verdade; a 01 usa as imagens aprovadas, a 08 é outro modelo e a 09 mostra o caderno. Depois leia `README.md` (o que o dono decidiu) e `docs/revisao/mat/cenas/RODADA-7-CAMALEAO.md` (como ele atua na cena dos carros). Na seção 2 daquele roteiro, "redesenhado em 2D chapado" fala do boneco que só marca o lugar: dali valem para ele a atuação, as cores, as medidas e as expressões, nunca o traço.
 
 ## As folhas
 
@@ -18,7 +18,7 @@ São 13 rostos de base. Olhe o que muda de um para o outro: boca, pálpebra de b
 ![Expressões](ver/02-expressoes.webp)
 
 ### 03. Gestos
-São 46, em sete folhas, cada um numa tira de seis quadros. Olhe a ordem: o olho sai primeiro, a cabeça depois, o braço e a cauda por último. Para ver um deles maior, use o `fotografa.cjs` (mais abaixo).
+São 46, em sete folhas, cada um numa tira de seis quadros. No fim ele volta ao rosto de base; só o `aninhar` fica na pose, até outro gesto ou `m.paraGesto()`. Olhe a ordem: o olho sai primeiro, a cabeça depois, o braço e a cauda por último. Para ver um deles maior, use o `fotografa.cjs` (mais abaixo).
 ![Gestos, folha 1](ver/03-gestos-1.webp)
 ![Gestos, folha 2](ver/03-gestos-2.webp)
 ![Gestos, folha 3](ver/03-gestos-3.webp)
@@ -52,10 +52,10 @@ Onde ele entra, o que continua 2D e o que está no site hoje. A imagem com o 3D 
 ![No caderno](ver/09-no-caderno.webp)
 
 ## Abrir o laboratório e mexer
-Na raiz do projeto:
+Na raiz do projeto (o servidor prende o terminal: pare com Ctrl+C; uma sessão o deixa em segundo plano e para no fim):
 
 ```bash
-cd docs/mascote && python3 -m http.server 8000
+python3 -m http.server 8000 -d docs/mascote
 ```
 
 - `http://localhost:8000/laboratorio/` tem 13 cenas. As que mais ajudam aqui: `#gestos`, `#rosto`, `#conversa` e `#bancada`. No alto há câmera lenta.
@@ -64,13 +64,15 @@ cd docs/mascote && python3 -m http.server 8000
 Abrir o arquivo solto, sem servidor, não funciona: o navegador não deixa ler o vídeo.
 
 ## Fotografar um gesto
-Uma sessão lê foto e não vê vídeo. Este programa faz a tira (precisa só do Playwright com o Chromium):
+Uma sessão lê foto e não vê vídeo. Este programa faz a tira (precisa só do Playwright com o Chromium). Rode na raiz do projeto:
 
 ```bash
 node docs/mascote/ver/fotografa.cjs lista                          # os nomes dos gestos e das expressões
 node docs/mascote/ver/fotografa.cjs oi /tmp/oi.jpg                 # 8 quadros, corpo inteiro
-node docs/mascote/ver/fotografa.cjs pensar /tmp/pensar.jpg --quadros 6 --perto --expressao explicando --cor "#4078C0"
+node docs/mascote/ver/fotografa.cjs pensar /tmp/pensar.jpg --quadros 6 --perto --expressao explicando --cor "#4078C0" --faixa "#2A5594"
 ```
+
+Com `--cor` sem `--faixa`, o motor inventa a cor das faixas, e no azul elas saem roxas.
 
 Para fotografar qualquer outra coisa, use o mesmo palco num programa seu, na raiz do projeto:
 
@@ -85,10 +87,10 @@ const { abre } = require('./docs/mascote/ver/fotografa.cjs');
 })();
 ```
 
-Nesse palco a respiração está parada. Para a boca andar, ligue antes `m.piscaSozinho = true`. Mudou o motor? Refaça as folhas: `node docs/mascote/ver/folhas.cjs` (a 09 pede o site servido; o começo do arquivo explica).
+Nesse palco a respiração está parada. Para a boca andar com ele parado, antes da fala faça `m.piscaSozinho = true; m.redesenha();`. Mudou o motor? Refaça as folhas: `node docs/mascote/ver/folhas.cjs` (a 09 pede o site servido; o começo do arquivo explica).
 
 ## Pedir coisas ao motor
-Rodam no console de `ver/palco.html`. Os gestos, a fala e a expressão **se somam**: peça o rosto primeiro, depois o resto.
+Rodam no console de `ver/palco.html`. Os gestos, a fala e a expressão **se somam**: peça o rosto primeiro, depois o resto. Em "Rosto e olhar" e em "Cor", rode uma linha de cada vez: cada uma toma o lugar da anterior.
 
 **Rosto e olhar**
 ```js
@@ -96,7 +98,7 @@ m.expressao('explicando');                                   // fica até você 
 m.expressao({ ...EXPRESSOES.explicando, sobrancelha: 3 });   // o mesmo, com um controle mudado
 m.olhaFrente();                                              // olha para o aluno
 m.olhaPara(700, 90);                                         // olha para um ponto do palco, em px
-m.olhaLado(-0.25, -1);                                       // vira o olho: lados e cima, de -1 a 1
+m.olhaLado(-0.25, -1);                                       // vira o olho: 1º número, -1 para trás e 1 para a frente; 2º, -1 para cima e 1 para baixo
 ```
 
 **Gesto**
@@ -125,13 +127,13 @@ m.cala();
 
 **Língua que traz uma cópia do número**
 ```js
-const palco = document.getElementById('palco'), copia = document.createElement('b');
-copia.textContent = '60'; copia.style.cssText = 'position:absolute;font:700 46px sans-serif;color:#1F3FA6;transform:translate(-50%,-50%);opacity:0';
-palco.appendChild(copia);
+const numero = () => { const n = document.createElement('b'); n.textContent = '60'; n.style.cssText = 'position:absolute;left:734px;top:250px;font:700 46px sans-serif;color:#1F3FA6;transform:translate(-50%,-50%)'; return document.getElementById('palco').appendChild(n); };
+const original = numero(), copia = numero(); copia.style.opacity = 0;                  // o original não sai do lugar
 let grudou = false;
 const segue = () => { if (!grudou) return; copia.style.left = (+m.pontaLingua.getAttribute('cx') + 34) + 'px'; copia.style.top = m.pontaLingua.getAttribute('cy') + 'px'; requestAnimationFrame(segue); };
 await m.lingua(700, 250, { aoTocar: () => { grudou = true; copia.style.opacity = 1; segue(); } });
-grudou = false;
+grudou = false;                                              // a cópia ficou na boca: daqui a cena a leva até a conta
+// para limpar o palco: original.remove(); copia.remove();
 ```
 
 **Cor**

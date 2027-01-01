@@ -1,5 +1,7 @@
 # Direção de movimento e comportamento do mascote
 
+> **Leia antes (01/01/2027).** Cópia do ramo do mascote, escrita em 25/12/2026 para o site inteiro. Servem aqui os tempos, as molas e o porquê de cada gesto. No caderno da Revisão ele é o 3D, explica tudo, mexe mais, olha mais para o aluno e fala cada palavra (dono, 30 e 31/12/2026). Por isso não valem lá o que pede para ele sair de cena, virar imagem parada ao lado de conteúdo ou não falar durante a leitura. Comece por `VER.md`.
+
 Estado: 25/12/2026. Documento de direção. Nada daqui está no site. Ele mostra que o pedido foi entendido e guia quem vai construir.
 
 **Como ler.** Cada regra leva uma marca. **(evidência: fonte)** é estudo, medida no animal, teste de produto ou norma; "adaptada" avisa que o estudo foi feito com rosto humano, robô, outro bicho ou outro produto. **(convenção)** é convenção de ofício: prática de animadores, estúdios e produtos, ou proposta deste documento, sem efeito medido. Tempos em ms (1.000 ms = 1 segundo). Palavras em `código` são controles e gestos do motor (`laboratorio/`). Tempos, tamanhos e lugares são os do laboratório de hoje (13 cenas); o que não tem cena lá é direção. Nada foi testado com alunos: todo número é ponto de partida. As fontes estão no fim; a pesquisa inteira, em `pesquisa/reports/`.
