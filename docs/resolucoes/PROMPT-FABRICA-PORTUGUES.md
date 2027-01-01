@@ -38,8 +38,9 @@ Para um lote de `lote.py`:
    campos no formato da saída do PROMPT-SESSAO-RESOLUCOES.md, em JSON validado por esquema (o que não validar volta uma vez;
    falhou de novo, vira `pendente` com motivo).
 3. Compara a letra com `gabarito_oficial`. Diferente: checar na web errata, anulação e resoluções publicadas
-   (PROMPT-SESSAO-RESOLUCOES, item 1). Sem errata nem anulação, resolver com o gabarito oficial e explicar no `alerta` por
-   que ele prevalece; se o oficial contraria fatos ou contas, `pendente` com motivo "anular: ...". `divergencia` só existe
+   (PROMPT-SESSAO-RESOLUCOES, item 1). Sem errata nem anulação, resolver com o gabarito oficial e explicar, no passo em
+   que a dúvida aparece, por que ele é o certo (o aluno não vê o `alerta`); se o oficial contraria fatos ou contas, `pendente` com
+   motivo "anular: ..." (quem decide é a super revisão da matéria, `docs/coordenacao/LEIA.md`, seção 1). `divergencia` só existe
    para questão sem gabarito publicado.
 4. **Lente de fatos** (Opus, BRIEF_LENTE_FATOS, chamada separada, sem ver o raciocínio do resolvedor): refaz a questão e
    confere cada afirmação e citação contra o print; devolve correções exatas.

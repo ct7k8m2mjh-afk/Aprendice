@@ -115,7 +115,7 @@ O roteiro que os bons professores dos vídeos seguem em comum, já traduzido par
 4. **Responder com as próprias palavras e só então ir às alternativas.** Em gramática, reescreva a frase você mesmo (passo `calcular` ou `comparar`): "Ele replicou que a lei não exigia aquilo". Em leitura, formule a resposta numa frase antes de ler as opções. A `pista` costuma ser exatamente isso: "Antes de olhar as alternativas, escreva a frase no indireto".
 5. **Eliminar pelo motivo, não pelo instinto.** Cada alternativa errada cai por um teste objetivo: extrapola o texto, inverte a relação, generaliza ("sempre", "todos"), é verdadeira mas não responde ao comando, ou pertence a outra escola ou a outra classe gramatical. No app são passos `eliminar`, e cada letra vai para `erradas` com o motivo.
 6. **Testar por substituição.** É a checagem natural de Português: trocar o conectivo por outro de valor conhecido, trocar a oração por "isso", trocar o "que" por "o qual", trocar a lacuna pela escola concorrente e reler. Vai para `checagem` quando a resolução chegou à resposta por outro caminho.
-7. **Concluir ligando a prova à letra.** O último passo é `concluir`: junta as marcas encontradas e diz por que só uma alternativa as reúne.
+7. **Concluir ligando a prova à letra.** O último passo é `concluir`: junta as marcas encontradas e diz por que só uma alternativa as reúne. Nenhuma letra de alternativa aparece antes do último passo (nem "Alternativas A, C e D", nem "Em E", nem em `onde`): o descarte é pelo conteúdo. Detalhes: `docs/revisao-site/super-revisao/briefs-sr3.md`.
 
 Distribuição típica de `tipo` em Português: 2 a 3 `localizar`, 1 `comparar`, 1 a 2 `eliminar`, 1 `concluir`. `calcular` só aparece em reescrita (transposição de discurso, de voz, conjugação), quando há uma transformação para fazer.
 
@@ -366,7 +366,7 @@ O ENEM pergunta Literatura quase sempre como leitura de trecho; os vestibulares 
 - **Nomeiam o distrator mais forte** e dizem por que ele engana: "a sonoridade existe, mas não é o que intensifica o luto" (Plataforma Memorize); "muitos marcam B por confundir dado novo com mudança de assunto" (Curso Enem Gratuito, "aliás"). No app, isso é a `armadilha`.
 - **Leem a premissa do enunciado** como dado da questão: "contextos históricos diversos, mesmo motivo poético" já elimina "ambos ironizam" (Prof. Thiago Charme).
 - **Comparam épocas com um eixo só**: natureza como refúgio (Arcadismo) × natureza como extensão do eu (Romantismo) (Prof. Leo Queiroga).
-- **Apontam problema da prova** quando há: alternativa mal formulada, gabarito discutível (Plataforma Memorize, Décio Terror). No app, isso vai para `alerta`, com a justificativa, nunca no corpo da resolução.
+- **Apontam problema da prova** quando há: alternativa mal formulada, gabarito discutível (Plataforma Memorize, Décio Terror). No app, o registro para quem revisa vai em `alerta`, com a justificativa; o que o aluno precisa saber vai no passo em que a dúvida aparece (ele não vê o `alerta`).
 
 ### O que evitar
 - **Teoria longa antes da questão.** Vários vídeos de Literatura gastam de 2 a 8 minutos revisando a escola inteira antes de ler o trecho (Profa. Graziela Bardelli, Plataforma Memorize na questão do Romantismo, TV Oficina). No app, só entra no `antes` o que a questão usa: duas ou três marcas, não as três gerações românticas.

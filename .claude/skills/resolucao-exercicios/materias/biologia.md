@@ -125,7 +125,7 @@ O que vai em cada campo, específico de Biologia:
 - `antes.simbolos`: todo termo técnico que aparece nos passos (ovócito II, hidrolase, aglutinina, UR, 2pq). Biologia é a matéria do vocabulário; o aluno do 2º ano trava em nome, não em conta. Nos passos, explique o termo entre parênteses na primeira vez, como o app já faz.
 - `pista`: aponte o gatilho ou o primeiro critério ("compare o tamanho dos círculos", "a pergunta é sobre energia, não sobre matéria"), nunca o nome do processo que resolve.
 - `erradas`: em questão conceitual, diga o que a alternativa afirma e qual palavra a derruba, com o fato correto ao lado. Em questão de cálculo, "X sai de…" com a conta.
-- `alerta`: Biologia tem muito enunciado com termo antigo ou impreciso ("fase escura", "DNA descondensado em procariotos", "duas regiões" com três células). Registre aqui, sem mudar o gabarito.
+- `alerta`: Biologia tem muito enunciado com termo antigo ou impreciso ("fase escura", "DNA descondensado em procariotos", "duas regiões" com três células). Registre aqui, sem mudar o gabarito. O aluno não vê este campo: o que ele precisa saber vai no passo em que a dúvida aparece.
 
 ## Roteiros por tipo de questão
 
@@ -287,8 +287,8 @@ O que evitar:
 - **Achar a letra e parar.** Muitos resolvem o cálculo e marcam a alternativa sem dizer de onde vêm as outras (Medicina – Gabriel Santana, O Biologista, Prof. Guilherme Goulart na anemia falciforme). No app, cada errada tem origem real ou teste.
 - **Ficar sem conferência.** A maioria das anotações registra "conferência não observada". Toda resolução do app tem `checagem` por outro caminho.
 - **Regra mnemônica invertida ou solta.** As anotações trazem a regra do heredograma escrita ao contrário em dois vídeos. Escreva a regra completa ("pais NORMAIS com filho AFETADO → recessiva").
-- **Termos datados.** "Fase escura" (use ciclo de Calvin, que também ocorre na luz), "fermentação acética de levedura" (é feita por bactérias), "DNA descondensado em procariotos" (o DNA bacteriano é compactado no nucleoide, só não forma nucleossomos como nos eucariotos). Se a prova usar o termo, explique em `alerta`.
-- **Aceitar afirmativa duvidosa "para efeito de vestibular"** sem avisar (Questões de Vestibular, sobre a origem dos protozoários). Se o gabarito depende disso, registre em `alerta`.
+- **Termos datados.** "Fase escura" (use ciclo de Calvin, que também ocorre na luz), "fermentação acética de levedura" (é feita por bactérias), "DNA descondensado em procariotos" (o DNA bacteriano é compactado no nucleoide, só não forma nucleossomos como nos eucariotos). Se a prova usar o termo, explique no passo em que ele aparece (o aluno não vê o `alerta`).
+- **Aceitar afirmativa duvidosa "para efeito de vestibular"** sem avisar (Questões de Vestibular, sobre a origem dos protozoários). Se o gabarito depende disso, diga no passo em que a afirmativa aparece (o aluno não vê o `alerta`).
 - **Linguagem de vídeo** ("barbada", "corre pro abraço", "não seja idiota"). O tom do app é direto e gentil.
 
 ## Exemplo completo

@@ -1,5 +1,7 @@
 # Revisão em livro (Matemática): estrutura aprovada pelo dono
 
+> **Aviso de 31/12/2026.** Os 113 tópicos de Matemática estão escritos: 112 em folhas (283 páginas, `docs/revisao/mat/folhas/`) e M10.4 em lição (`docs/revisao/mat/licoes/M10.4.json`). As linhas abaixo que falam nos "outros 112 tópicos" são registro de 13/12/2026. O que vale hoje na Revisão: `docs/revisao/LEIA.md`.
+
 Decisão do dono na página de aprovação (13/12/2026): **Sim** para "O livro com mapa e aula em passos" (`rev-estrutura-unificada`).
 Antes disso (12/12): Sim para o livro aberto, a aula em passos e o mapa do capítulo; Não para o laboratório e o caderno ("textos").
 Comentário dele sobre o mapa: os textos estavam parecidos demais e não deixavam claro por onde começar a leitura.

@@ -13,7 +13,7 @@
  */
 import type { Questao } from '../dados/tipos';
 import type { Slide, TemaRevisao } from '../dados/revisao';
-import type { AndamentoRevisao, EstadoMateria, Lembrou, RespRevisao, RevisaoConteudo, SessaoRevisao } from '../estado/tipos';
+import type { AndamentoRevisao, EstadoMateria, RespRevisao, RevisaoConteudo, SessaoRevisao } from '../estado/tipos';
 import { nivelDe, NIVEIS, type Nivel } from './nivel';
 import { ultimaResposta } from './respostas';
 import { emNDias, intervalo, SEM_AGENDA, type Agenda } from './revisao';
@@ -149,7 +149,7 @@ export function linhasFixe(s: Slide | null | undefined): string[] {
   return (s?.texto || '').split('\n').map((x) => x.trim()).filter(Boolean);
 }
 
-const SEM_ACENTO = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
+export const SEM_ACENTO = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
 /** palavras e símbolos que contam na conferência (sem acento, sem pontuação, sem palavras de ligação) */
 export function termos(x: string): string[] {
   const t = SEM_ACENTO(x.toLowerCase())
@@ -159,17 +159,6 @@ export function termos(x: string): string[] {
     .replace(/[^a-z0-9α-ωδθπ=+\-−/ ]/g, ' ')
     .replace(/−/g, '-');
   return t.split(/\s+/).filter((w) => w && !FUNCAO.has(w) && w.length > 0);
-}
-
-/** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
- *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
-export function confereLacuna(falta: string, escrito: string): Lembrou {
-  // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
-  const alvo = [...new Set(termos(falta.replace(/,\s+não\s[^,;:.]*\.?$/, '')))];
-  if (!alvo.length || !escrito.trim()) return 'e';
-  const tem = new Set(termos(escrito));
-  const p = alvo.filter((w) => tem.has(w)).length / alvo.length;
-  return p >= 0.6 ? 'a' : p >= 0.3 ? 'q' : 'e';
 }
 
 /* ============================================================ resultado e volta */
