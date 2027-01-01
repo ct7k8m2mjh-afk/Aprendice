@@ -1,15 +1,15 @@
 GUIA PARA OS AUTORES DAS CENAS
 (Guardado aqui em 30/12/2026. A seção 1 fala das três primeiras cenas; numa cena nova, seus arquivos são o `.mjs` dela, o JSON da página e o teste próprio. V = ferramentas/revisao-cenas. REGRA NOVA, dono, 30/12: todo número de uma conta sai, à vista, do desenho, e aparece primeiro no desenho e depois na conta, ou nos dois ao mesmo tempo, nunca primeiro na conta.)
-ESTILO E FRASE (aprovados pelo dono em 30/12/2026 no vaso, M05.3-2, que é o modelo): o desenho é ilustração 2D, como a dos flashcards ("Nao é realista. É 2D"), e a frase fica à mão ao lado do que muda, com seta, nunca no pé. As regras estão em docs/revisao/FORMATO-LICAO.md, "O desenho e a frase da cena". Onde este guia fala em linha da frase no pé, em 38 letras ou em desenhar objeto com traço e área, vale o que está lá (até 6 palavras). Passo a passo das peças:
+A REGRA DE HOJE está em docs/revisao/FORMATO-LICAO.md (o que a cena ensina, movimento, ritmo, tamanho da cena e das letras, camaleão, desenho, frase e conferência). Este guia é o passo a passo técnico; onde ele fala em linha da frase no pé, em 38 letras, em `mao` com Caveat 28 ou em objeto de traço e área, vale o que está lá. Passo a passo das peças:
   1. Referência por objeto em OBJETOS-2.md. 2. Molde na medida exata (pecas/vaso/molde.py), que vai ao gerador como imagem de referência, com fundo magenta liso. 3. Pedidos em pecas/<cena>/pedidos.md. 4. Recorte e fio claro por programa (pecas/vaso/chave.py e pecas.py). 5. A cena posiciona com ilustra() e exporta `pecas` e `nota`. 6. Testes: cenasLivro (gerais) e cena-<nome> (modelo: cena-vaso.test.ts, com as sete folhas de verdade).
 FIG = docs/revisao/mat/folhas/figuras
 APP = app
 V = ferramentas/revisao-cenas
 
 1. SEUS ARQUIVOS (mexa só neles)
-- Cubo: FIG/M11.1-2.mjs (página 2) e APP/src/testes/cena-M11.1-2.test.ts
+- Cubo: FIG/M11.1-2.mjs (página 2) e APP/src/testes/cena-cubo.test.ts
 - Parábola: FIG/M05.2.mjs (página 1; `cena = 'M05.2'`, SEM -1) e cena-M05.2.test.ts
-- Cone: FIG/M11.3-2.mjs (página 2) e cena-M11.3-2.test.ts
+- Cone: FIG/M11.3-2.mjs (página 2) e cena-cone.test.ts
 O nome da cena é sempre o do arquivo, sem .mjs. NÃO mexa em tempo.mjs, solido.mjs, ferramentas.mjs, FiguraCena.tsx, folha.css, quadro.ts nem cenasLivro.test.ts: são de todos. Se faltar algo neles, avise no relatório. A M11.1 JÁ está em 4 páginas (2 = cubo, 3 = diagonais, 4 = planificação): não divida nem renomeie de novo.
 
 2. MOLDE
@@ -61,8 +61,8 @@ Figura de 668 de largura; miolo de x 44 a 596, meio 320. Nomes: x de 40 a 632 e 
 - `node V/quadros.cjs 'M11.1?p=2' 1366x657 claro`: começo, meio e fim de cada momento, em V/saida/. Com instantes: `… escuro 0.3 4.7 10.5`. TUDO=1 mostra a folha esquerda inteira em cada quadro; COLS=2 aumenta.
 - `node V/foto.cjs 1440x900 claro 'M11.1?p=2'`: a página dupla inteira, figura pronta.
 - Altura do desenho por janela:
-  M05.2 p.1 e M11.1 p.2: 390 em 1280x720, 1366x768 e 1440x789; 360 em 1280x800 e 1440x900; 300 em 1366x657.
-  M11.3 p.2: 270 em 1366x657 e 360 nas outras cinco.
+  M11.1 p.2: 390 em 1280x720, 1366x768 e 1440x789; 360 em 1280x800 e 1440x900; 300 em 1366x657.
+  M11.3 p.2: 270 em 1366x657 e 360 nas outras cinco. Cena nova: a tabela do FORMATO-LICAO.md.
   Olhe claro e escuro, ao menos na maior altura e na de 1366x657.
 
 7. TESTAR
