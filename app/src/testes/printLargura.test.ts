@@ -7,15 +7,15 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-const q = (id: string, dif: number, dim: [number, number]) => ({ id, escola: 'ENEM', ano: '2021', n: '1', banca: 'Inep', fase: '', enun: '', alts: { A: '', B: '', C: '', D: '', E: '' }, gab: 'B', dim,
+const q = (id: string, dif: number, dim: [number, number], enun = '') => ({ id, escola: 'ENEM', ano: '2021', n: '1', banca: 'Inep', fase: '', enun, alts: { A: '', B: '', C: '', D: '', E: '' }, gab: 'B', dim,
   modulo: 'M14', sub: 'M14.1', dif, degrau: 0, conceito: '', pista: '', url: '', origem: 'prova', figura: true, rg: 'nac' });
 const res = { antes: [], passos: [{ faz: 'Some.', conta: '1 + 1 = 2', porque: '' }], resposta: 'Alternativa B: 2.', erradas: { A: 'Esqueceu uma parcela.' }, armadilha: '' };
 const ARQ: [RegExp, unknown][] = [
-  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900])]],
+  [/mat\/banco\.json/, [q('PQ1', 1, [700, 560]), q('PQ2', 2, [700, 900]), q('PQ3', 3, [700, 560], 'Qual é a média das notas do grupo?')]],
   [/mat\/materia\.json/, { id: 'mat', modulos: [{ id: 'M14', nome: 'Estatística', subs: [{ id: 'M14.1', nome: 'Médias' }], cartoes: [] }], areas: [], glossario: [], dic: [], flash: [], flashImg: [], essencial: { abc: [], completar: [] }, nome: 'Matemática' }],
-  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res }],
+  [/mat\/res\/M14\.1\.json/, { PQ1: res, PQ2: res, PQ3: res }],
 ];
-const COL = 580, TOPO = 180, FIM = 640, PE = 43, RESP = 80;
+const COL = 580, TOPO = 180, FIM = 640, PE = 43, RESP = 80, VER = 44;
 let raiz: Root | null = null, onde = '', chegou = true, letraGrande = false;
 function Onde() { onde = useLocation().pathname; return null; }
 const espera = (ms = 0) => act(() => new Promise<void>((r) => { setTimeout(r, ms); }));
@@ -27,6 +27,7 @@ function fundo(e: Element): number {
   if (e.matches('.q-cartao')) return FIM;
   if (e.matches('.q-print-img')) return img;
   if (e.matches('.q-print-pe, .q-print')) return img + PE;
+  if (e.matches('.q-ver-txt')) return img + PE + VER;
   return 0;
 }
 beforeEach(() => {
@@ -42,7 +43,7 @@ beforeEach(() => {
     const v = Reflect.get(t, k); return typeof v === 'function' ? v.bind(t) : v;
   } }));
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-cartao') ? COL + 40 : 0; });
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-print-pe') ? PE : this.classList.contains('q-resp') ? RESP : 0; });
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('q-print-pe') ? PE : this.classList.contains('q-resp') ? RESP : this.classList.contains('q-ver-txt') ? VER : 0; });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) { return { top: this.matches('.q-print') ? TOPO : 0, bottom: document.querySelector('.q-print') ? fundo(this) : 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON() {} } as DOMRect; });
   vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(() => chegou);
   vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(function (this: HTMLImageElement) { return chegou ? Number(this.getAttribute('width')) || 700 : 0; });
@@ -81,6 +82,14 @@ describe('tamanho da imagem da questão', () => {
     expect(t.el.querySelector('.q-cartao .q-resp')).toBeTruthy();
     expect(largura(t.pr())).toBeLessThan(antes);
     expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
+  });
+  it('"Ver em texto" não faz a letra passar de 50% da escala de leitura para baixo: ele fica para rolar, e "Ampliar" e "Fonte" continuam à vista', async () => {
+    const t = await abre('PQ3'), ver = () => fundo(t.el.querySelector('.q-ver-txt')!);
+    expect(ver()).toBeLessThanOrEqual(FIM);
+    t.tecla('a'); t.tecla('Enter'); await espera(400);
+    expect(largura(t.pr())).toBeGreaterThanOrEqual(350);   // a escala de leitura desta imagem é 700 px
+    expect(fundo(t.el.querySelector('.q-print-pe')!)).toBeLessThanOrEqual(FIM - RESP);
+    expect(ver()).toBeGreaterThan(FIM - RESP);
   });
   it('recarregar a questão respondida mostra a imagem do mesmo tamanho, mesmo antes de ela chegar', async () => {
     letraGrande = true;

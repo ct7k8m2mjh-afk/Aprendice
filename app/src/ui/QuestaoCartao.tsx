@@ -295,19 +295,25 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       inteiro = serve && voltas < 2;
       if (semLetras) mediuSem = true;
       if (cedeu) {
-        // o print inteiro cede só a altura da linha da resposta, e o que estava à vista continua à vista: a questão, o pé ("Ampliar" e "Fonte") e "Ver em
-        // texto". O que rola não muda de tamanho. O pé quebra em duas linhas quando o print estreita: mede de novo
+        // o print inteiro cede só a altura da linha da resposta, e o que estava à vista continua à vista: a questão e o pé ("Ampliar" e "Fonte")
+        // sempre; "Ver em texto", enquanto a letra não passa de 50% da escala de leitura para baixo (daí em diante ele fica a uma rolagem curta).
+        // O que rola não muda de tamanho. O pé quebra em duas linhas quando o print estreita: mede de novo
         const de = atual;
         if (inteiro) {
-          const minimo = Math.min(0.5 * nw, 0.7 * wAntes);
-          let alto = pe ? pe.offsetHeight : 0, w = Math.min(wAntes, atual || col), folga = vista === 2 ? cabe : vista === 1 ? cabePe : cabeQuestao - 2;
-          for (let i = 0; i < 4; i++) {
-            const alvoW = Math.round(Math.min(w, Math.max(minimo, folga)));
-            poe(alvoW < col - 1 ? alvoW : 0);
-            const h = pe ? pe.offsetHeight : 0;
-            if (alvoW === w && h === alto) break;
-            if (vista) folga -= (h - alto) * ar;
-            w = alvoW; alto = h;
+          const partida = Math.min(wAntes, atual || col), altoPe = pe ? pe.offsetHeight : 0;
+          for (const v of vista === 2 ? [2, 1] : [vista]) {
+            const minimo = v === 2 ? Math.min(wAntes, 0.5 * nw) : 0.5 * wAntes;
+            let w = partida, alto = altoPe, folga = v === 2 ? cabe : v === 1 ? cabePe : cabeQuestao - 2;
+            poe(w < col - 1 ? w : 0);
+            for (let i = 0; i < 4; i++) {
+              const alvoW = Math.round(Math.min(w, Math.max(minimo, folga)));
+              poe(alvoW < col - 1 ? alvoW : 0);
+              const h = pe ? pe.offsetHeight : 0;
+              if (alvoW === w && h === alto) break;
+              if (v) folga -= (h - alto) * ar;
+              w = alvoW; alto = h;
+            }
+            if (folga >= minimo - 1) break;
           }
         }
         const para = atual;
