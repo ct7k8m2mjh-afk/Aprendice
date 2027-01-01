@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCiclo } from './figura';
-import type { ExemploFolha, FigFolha, FigPronta, FigViva } from '../../../logica/folha';
+import { sobePe, type ExemploFolha, type FigFolha, type FigPronta, type FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
@@ -129,7 +129,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
   return (
     <div className="fo-mesa">
-      <div className={kf('fich', 'prio', Hf < 810 && 'curta', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ['--k' as string]: k, ['--m' as string]: M.m }}>
+      <div className={kf('fich', 'prio', Hf < 810 && 'curta', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ['--k' as string]: k, ['--m' as string]: M.m, ['--pe' as string]: sobePe(Hf, Hf < 725 ? 8 : 14) + 'px' }}>
         <div className="fo-capa" />
         <section className="fo-folha fo-esq">{esq}</section><i className="fo-fio" /><section className="fo-folha fo-dir">{dir}</section>
         <svg className="fo-argolas" viewBox={`0 0 72 ${Hf}`} aria-hidden="true">
