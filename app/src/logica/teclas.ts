@@ -8,10 +8,10 @@ export const letraDaTecla = (key: string): Letra | undefined => {
 export const ESPERA_DEPOIS_DE_CONFIRMAR = 900;
 /** clique duplo em "Próxima questão": até quando o segundo clique, no mesmo lugar, não vale na questão nova */
 export const ESPERA_DO_CLIQUE_DUPLO = 600;
-/** A letra leva o foco à alternativa quando ele estava em outro botão (quem clicou em "Tela cheia", no marcador ou em "Noite" e depois respondeu pelo
- *  teclado): senão o Enter apertava aquele botão de novo, e a resposta nunca era confirmada (01/01/2027) */
-export const focoNaAlternativa = (l: Letra, alvo: EventTarget | null, sempre = false) => {
-  const botao = alvo instanceof Element ? alvo.closest('button, a, summary, [role="button"]') : null;
-  if (!sempre && (!botao || botao.getAttribute('role') === 'radio')) return;
-  requestAnimationFrame(() => document.querySelectorAll<HTMLElement>('.q-resp [role="radio"]')['ABCDE'.indexOf(l)]?.focus({ preventScroll: true }));
+/** A letra solta o botão clicado antes ("Tela cheia", o marcador, "Noite"…): senão o Enter apertava aquele botão de novo, e a resposta de quem usou o mouse
+ *  e depois o teclado nunca era confirmada (01/01/2027). Com o foco já numa alternativa, ele passa para a da letra: o anel nunca fica na errada */
+export const focoDaLetra = (l: Letra, alvo: EventTarget | null) => {
+  const botao = alvo instanceof Element && !document.querySelector('.lupa') ? alvo.closest<HTMLElement>('button, a, summary, [role="button"]') : null;
+  if (botao?.closest('.q-resp [role="radio"]')) requestAnimationFrame(() => document.querySelectorAll<HTMLElement>('.q-resp [role="radio"]')['ABCDE'.indexOf(l)]?.focus({ preventScroll: true }));
+  else botao?.blur();
 };
