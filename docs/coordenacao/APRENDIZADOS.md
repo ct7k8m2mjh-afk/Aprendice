@@ -143,6 +143,9 @@ regra do `CLAUDE.md`, do `DESIGN.md` ou do `docs/coordenacao/LEIA.md`, teste ou 
 - Frase de conhecimento de fora que nega ou generaliza ("não houve", "nunca", "ainda não") se confere na web, uma a uma. Porque: foi o padrão dos erros de fato achados por seis revisores que não tinham participado, em 226 resoluções já auditadas. Revisor: commit 70273ddda (30/12/2026) · erro-repetido
 - Frase para completar: a pista é um rótulo inteiro ou uma pergunta inteira, nunca um pedaço de frase que termina em verbo ou preposição, e a frase tem de poder ser conferida no slide. Porque: em 31/12, depois da leitura dos professores, 17 frases de Biologia foram acertadas, e em outra passada seis pistas cortadas viraram rótulo inteiro. Revisor: commits 6cbb0c454 e 4f51eb83d (31/12/2026) · erro-repetido
 
+- Medida de tela que rola se faz com a barra de rolagem à vista (Playwright: `ignoreDefaultArgs: ['--hide-scrollbars']`). Porque: o navegador de teste esconde a barra, e a imagem da questão tremia sem parar só com ela à vista, como nos computadores comuns. Revisor: `fis P4bd9fa8f`, 6 de 12 recargas, commit d07fd2f33 (01/01/2027) · erro
+- Frase de memória se confere no texto que o aluno lê, nunca no roteiro da animação, que ele não vê. Porque: dez das 73 pistas de 31/12 pediam o que só o roteiro dizia. Revisor: `docs/coordenacao/em-espera/frases-que-caem/leitura-73-pistas.json` · erro
+
 ## Publicação e trabalho entre sessões
 
 - Entregue assim que estiver pronto e conferido (visual, com o Aprovo); não segure para juntar com outra coisa e, se algo impede, diga o que falta. Porque: ele pediu "publique o que voce trem ate agora" e ainda teve de cobrar de novo. Dono: "o que falta pra voce publicar, meu deus!" (conversa da coordenação geral, sem data exata, nov-dez/2026) · erro-repetido
