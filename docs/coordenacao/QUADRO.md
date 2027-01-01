@@ -15,7 +15,7 @@ Commit `dc1445d0d` (31/12/2026). O ramo do site (`app-prototipo-completo`) está
 | sessão | cuida de | ramo | fazendo agora |
 |---|---|---|---|
 | Coordenação geral | juntar, conferir, publicar; página de aprovação; pedidos às sessões | `app-prototipo-completo` (o ramo do site) | revisão geral pedida pelo dono em 31/12 |
-| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | consertou os defeitos de `print-responder-ao-lado` (`atelie-print-consertos`); o revisor dele está relendo |
+| Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | último conserto de `atelie-print-consertos`: depois da resposta a imagem nunca fica abaixo de 55% da escala de leitura |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | tira da aba Revisão o que o dono mandou em 07/12; espera a resposta de `titulo-caderno` |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
 | Designer dos Flashcards | aba Flashcards | `flash-cartao` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
@@ -80,7 +80,7 @@ Já no ramo do site:
 - Nota sugerida mais justa nos slides (`cfd21443a`).
 - Alternativas não marcadas de volta a 45% (`33c0cd1d4`).
 - Nota sugerida que reconhece a resposta curta (`e9426891f`): em 480 respostas erradas escritas de propósito, "Lembrei" caiu de 345 para 11.
-- Gabarito oficial em seis provas (`59479d6c9`): 316 questões perdem o aviso "Gabarito do Aprendice"; três anuladas pela banca saem.
+- Gabarito oficial em sete provas (`59479d6c9` e `8e8a76a0a`): 362 questões perdem o aviso "Gabarito do Aprendice"; três anuladas pela banca saem.
 - Cartão `bio-d012` e testes do critério dos flashcards (`a83596f70`).
 - Letras ao lado da imagem (`c1bbbf06a`), aprovada pelo dono, com seis defeitos achados pelos revisores da coordenação: lista em `docs/coordenacao/em-espera/print-responder-ao-lado/defeitos-dos-revisores.md`. Só publica com o conserto.
 
