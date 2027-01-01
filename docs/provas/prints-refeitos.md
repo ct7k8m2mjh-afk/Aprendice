@@ -1611,3 +1611,76 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2027-01-01 | protótipo (Fatec 2017) | 13 | 74a9f71e | 745x816 | 1841x823 | caderno original (fatec2017_prova): 7: 0,310,595,558 |
 | 2027-01-01 | protótipo (Fuvest 2023) | 57 | Paa70e00 | print do cursinho | 531x768 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 57) |
 | 2027-01-01 | protótipo (Fuvest 2023) | 80 | P3208cd3 | print do cursinho | 539x918 | o mesmo recorte do caderno oficial da prova completa (fuvest-2023, questão 80) |
+| 2027-01-01 | protótipo (Unesp 2022) | 41 | P9326bee | 700x981 | 960x1183 | caderno original (unesp2022_2fase_prova): 14: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 42 | P86c5db3 | 700x1341 | 958x1798 | caderno original (unesp2022_2fase_prova): 15: 0,23,297,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 43 | Pd1d569b | 700x971 | 958x1051 | caderno original (unesp2022_2fase_prova): 15: 299,23,595,325 |
+| 2027-01-01 | protótipo (Unesp 2022) | 44 | P795d91f | 700x1519 | 958x1715 | caderno original (unesp2022_2fase_prova): 15: 299,325,595,811 |
+| 2027-01-01 | protótipo (Unesp 2022) | 45 | P9b6eb37 | 700x1142 | 958x1196 | caderno original (unesp2022_2fase_prova): 16: 0,23,297,368 |
+| 2027-01-01 | protótipo (Unesp 2015) | 61 | Pe5d5b01 | 700x1075 | 907x1340 | caderno original (unesp2015_1fase_prova): 22: 285,22,567,404 |
+| 2027-01-01 | protótipo (Unesp 2015) | 63 | P121e03d | 700x1163 | 907x1518 | caderno original (unesp2015_1fase_prova): 23: 285,22,567,749 |
+| 2027-01-01 | protótipo (Unesp 2015) | 66 | Pf55e071 | 785x1201 | 907x1332 | caderno original (unesp2015_1fase_prova): 25: 0,22,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 62 | P507c646 | 785x1209 | 958x1784 | caderno original (unesp2018_2_1fase_prova): 19: 299,23,595,811 |
+| 2027-01-01 | protótipo (Unesp 2018) | 64 | Pd8fbc8a | 760x971 | 958x1126 | caderno original (unesp2018_2_1fase_prova): 20: 0,344,297,811 |
+| 2027-01-01 | protótipo (Unesp 2014) | 12 | P6332b27 | 700x1919 | 912x2164 | caderno original (unesp2014_2_1fase_prova): 5: 0,376,283,749; 5: 285,18,567,121; 5: 285,276,567,433 |
+| 2027-01-01 | protótipo (Unesp 2014) | 15 | Pb9674f7 | 700x2115 | 912x2398 | caderno original (unesp2014_2_1fase_prova): 5: 0,376,283,749; 5: 285,18,567,121; 6: 0,22,283,242 |
+| 2027-01-01 | protótipo (Unesp 2018) | 10 | P37fa4a0 | 700x2628 | 907x3154 | caderno original (unesp2018_1fase_prova): 5: 285,18,567,749; 6: 0,23,283,185 |
+| 2027-01-01 | protótipo (Unesp 2018) | 13 | P8bdc5c8 | 700x2772 | 907x3327 | caderno original (unesp2018_1fase_prova): 5: 285,18,567,749; 6: 285,23,567,233 |
+| 2027-01-01 | protótipo (Unesp 2014) | 10 | Pa52d2cf | 700x2635 | 911x3096 | caderno original (unesp2014_2_1fase_prova): 4: 0,194,283,749; 4: 285,18,567,225; 5: 0,195,283,376 |
+| 2027-01-01 | protótipo (Unesp 2014) | 11 | Pe75949d | 700x1947 | 912x2159 | caderno original (unesp2014_2_1fase_prova): 5: 0,376,283,749; 5: 285,18,567,121; 5: 285,121,567,276 |
+| 2027-01-01 | protótipo (Unesp 2014) | 19 | P64b3235 | 700x1867 | 913x2282 | caderno original (unesp2014_2_1fase_prova): 6: 0,242,283,749; 7: 0,22,283,191 |
+| 2027-01-01 | protótipo (Unesp 2018) | 3 | Pe6cfd55 | 700x2226 | 908x2950 | caderno original (unesp2018_1fase_prova): 3: 0,349,283,749; 3: 285,18,567,314; 3: 285,477,567,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 5 | Pd694c75 | 700x2530 | 908x3361 | caderno original (unesp2018_1fase_prova): 3: 0,349,283,749; 3: 285,18,567,314; 4: 0,185,283,749 |
+| 2027-01-01 | protótipo (Unesp 2018) | 6 | P97b102d | 700x2668 | 908x3511 | caderno original (unesp2018_1fase_prova): 3: 0,349,283,749; 3: 285,18,567,314; 4: 285,23,567,395 |
+| 2027-01-01 | protótipo (Unesp 2018) | 8 | P119d96f | 700x2156 | 908x2863 | caderno original (unesp2018_1fase_prova): 3: 0,349,283,749; 3: 285,18,567,314; 5: 0,23,283,215 |
+| 2027-01-01 | protótipo (Unesp 2018) | 14 | P2310fcc | 700x2883 | 907x3478 | caderno original (unesp2018_1fase_prova): 5: 285,18,567,749; 6: 285,233,567,486 |
+| 2027-01-01 | protótipo (Unesp 2018) | 15 | P706a1ac | 700x2668 | 907x3198 | caderno original (unesp2018_1fase_prova): 5: 285,18,567,749; 6: 285,486,567,749 |
+| 2027-01-01 | protótipo (Unesp 2014) | 7 | P0782335 | 700x2739 | 911x3179 | caderno original (unesp2014_2_1fase_prova): 4: 0,194,283,749; 4: 285,18,567,225; 4: 285,370,567,570 |
+| 2027-01-01 | protótipo (Unesp 2014) | 20 | P81da2a3 | 700x1867 | 913x2239 | caderno original (unesp2014_2_1fase_prova): 6: 0,242,283,749; 7: 0,191,283,345 |
+| 2027-01-01 | protótipo (Unesp 2014) | 6 | P9f49ab5 | 700x2535 | 911x2987 | caderno original (unesp2014_2_1fase_prova): 4: 0,194,283,749; 4: 285,18,567,225; 4: 285,225,567,370 |
+| 2027-01-01 | protótipo (Unesp 2014) | 9 | P458c424 | 700x2564 | 911x3058 | caderno original (unesp2014_2_1fase_prova): 4: 0,194,283,749; 4: 285,18,567,225; 5: 0,22,283,195 |
+| 2027-01-01 | protótipo (Fatec 2014) | 46 | Pa6cb65b | 700x1160 | 1840x1566 | caderno original (fatec2014_2_prova): 18: 0,28,595,475 |
+| 2027-01-01 | protótipo (Fatec 2014) | 48 | P433b120 | 700x909 | 1856x531 | caderno original (fatec2014_2_prova): 19: 0,39,595,193 |
+| 2027-01-01 | protótipo (Fatec 2015) | 8 | Pa927e11 | 700x1688 | 1866x1946 | caderno original (fatec2015_prova): 5: 0,21,595,228; 5: 0,228,595,585 |
+| 2027-01-01 | protótipo (Fatec 2015) | 47 | P5612164 | 700x2043 | 1840x1728 | caderno original (fatec2015_prova): 18: 0,229,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 45 | P078cbff | 700x1136 | 1841x986 | caderno original (fatec2016_2_prova): 18: 0,437,595,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 46 | Pd6b685b | 700x1253 | 1840x1406 | caderno original (fatec2016_prova): 18: 0,46,595,442 |
+| 2027-01-01 | protótipo (Fatec 2016) | 20 | Pa72bd13 | 700x1417 | 1869x1314 | caderno original (fatec2016_2_prova): 9: 0,49,595,253; 9: 0,256,289,397 |
+| 2027-01-01 | protótipo (Fatec 2016) | 20 | Pc2c2b7b | 700x1828 | 1866x2125 | caderno original (fatec2016_prova): 9: 0,60,595,442; 9: 0,442,289,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 22 | Pcca7821 | 700x1158 | 1866x1183 | caderno original (fatec2016_2_prova): 9: 0,398,595,545; 9: 0,545,289,722 |
+| 2027-01-01 | protótipo (Fatec 2016) | 23 | P83e565d | 700x2028 | 1866x2318 | caderno original (fatec2016_prova): 9: 0,60,595,442; 10: 0,188,294,444 |
+| 2027-01-01 | protótipo (Fatec 2016) | 24 | Pb089f1e | 700x1937 | 1866x2376 | caderno original (fatec2016_prova): 9: 0,60,595,442; 10: 0,444,294,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 6 | P9e72547 | 700x1501 | 1866x1581 | caderno original (fatec2018_prova): 5: 0,271,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 24 | Pbfe1138 | 700x1783 | 1867x1668 | caderno original (fatec2018_2_prova): 11: 0,13,595,327; 11: 0,571,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 4 | Ped0dfb0 | 700x1263 | 1870x1410 | caderno original (fatec2019_prova): 3: 0,29,595,425 |
+| 2027-01-01 | protótipo (Fatec 2019) | 20 | P365f38b | 700x1462 | 1870x1038 | caderno original (fatec2019_prova): 10: 0,42,595,170; 10: 0,170,595,312; sem o pedaço do título da questão 21, que divide a altura com o quadro "Dados" |
+| 2027-01-01 | protótipo (Fatec 2019) | 22 | P1965ba5 | 785x709 | 1840x558 | caderno original (fatec2019_prova): 10: 0,570,595,722 |
+| 2027-01-01 | protótipo (Fatec 2019) | 24 | P4f729f4 | 700x1482 | 1866x1879 | caderno original (fatec2019_2_prova): 10: 0,43,595,406; 10: 0,542,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 33 | ca0b2984 | 700x1813 | 1866x1785 | caderno original (fatec2017_prova): 14: 0,46,595,330; 14: 0,497,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 9 | ac24dc12 | 745x1127 | 1868x881 | caderno original (fatec2018_prova): 6: 0,473,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015/2) | 32 | 7c57323e | 745x816 | 1867x752 | caderno original (fatec2015_2_prova): 12: 0,29,595,245 |
+| 2027-01-01 | protótipo (Fatec 2018) | 12 | 777cc2b1 | 745x1068 | 1841x933 | caderno original (fatec2018_prova): 8: 0,26,595,282 |
+| 2027-01-01 | protótipo (Fatec 2017) | 4 | d6e49c70 | 700x1747 | 1866x2013 | caderno original (fatec2017_prova): 3: 0,18,595,214; 3: 0,354,595,722; sem o pedaço do título da questão 03, ao lado do gráfico |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 5 | e7a3ade5 | 745x566 | 1857x642 | caderno original (fatec2017_2_prova): 3: 0,303,595,518 |
+| 2027-01-01 | protótipo (Fatec 2015/2) | 11 | 96e70b70 | 745x1286 | 1840x884 | caderno original (fatec2015_2_prova): 5: 0,216,595,464 |
+| 2027-01-01 | protótipo (Fatec 2015/2) | 13 | 36a74665 | 745x450 | 1840x390 | caderno original (fatec2015_2_prova): 5: 0,602,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 10 | 064f7ec8 | 745x1253 | 1841x1357 | caderno original (fatec2018_prova): 7: 0,54,595,430 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 33 | a83fc151 | 745x855 | 1840x676 | caderno original (fatec2017_2_prova): 13: 0,181,595,364 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 32 | 865aa9f8 | 700x1796 | 1866x1783 | caderno original (fatec2017_2_prova): 12: 0,57,595,410; 13: 0,30,595,177 |
+| 2027-01-01 | protótipo (Fatec 2015) | 10 | 1223d40d | 731x1303 | 1866x1335 | caderno original (fatec2015_prova): 6: 0,53,595,441 |
+| 2027-01-01 | protótipo (Fatec 2016/2) | 13 | 484d2f30 | 700x1197 | 1872x1052 | caderno original (fatec2016_2_prova): 6: 0,39,595,335 |
+| 2027-01-01 | protótipo (Fatec 2018) | 11 | 231ae43f | 745x963 | 1841x1082 | caderno original (fatec2018_prova): 7: 0,430,595,733; sem o rodapé da folha, na altura da alternativa E |
+| 2027-01-01 | protótipo (Fatec 2014/2) | 3 | 63634aa7 | 745x416 | 1856x557 | caderno original (fatec2014_2_prova): 2: 0,523,595,722 |
+| 2027-01-01 | protótipo (Fatec 2015/2) | 34 | 62cb5f0f | 745x1274 | 1850x945 | caderno original (fatec2015_2_prova): 12: 0,450,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 30 | ddea88c2 | 700x1685 | 1866x1591 | caderno original (fatec2018_2_prova): 13: 0,165,595,489; 13: 0,489,595,603 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 34 | d49f6d0a | 700x2058 | 1856x1075 | caderno original (fatec2017_2_prova): 13: 0,364,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 31 | bb65cd86 | 700x1642 | 1866x1588 | caderno original (fatec2018_2_prova): 13: 0,165,595,489; 13: 0,604,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017/2) | 11 | 030bbe14 | 745x1011 | 1840x983 | caderno original (fatec2017_2_prova): 5: 0,453,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 31 | 278973d0 | 700x1860 | 1866x2159 | caderno original (fatec2017_prova): 13: 0,59,595,444; 13: 302,444,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 13 | 360e4cbb | 745x1111 | 1841x961 | caderno original (fatec2018_prova): 8: 0,282,595,566 |
+| 2027-01-01 | protótipo (Fatec 2019) | 33 | 8aad0be3 | 745x1727 | 1867x1525 | caderno original (fatec2019_prova): 13: 0,285,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018/2) | 9 | 8cc4b715 | 700x2058 | 1870x1829 | caderno original (fatec2018_2_prova): 6: 0,53,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 30 | b4a718ae | 700x2117 | 1866x2356 | caderno original (fatec2017_prova): 13: 0,59,595,444; 13: 0,444,289,722 |
+| 2027-01-01 | protótipo (Fatec 2019/2) | 14 | 94e59d9f | 745x1308 | 1857x894 | caderno original (fatec2019_2_prova): 7: 0,22,595,270 |
+| 2027-01-01 | protótipo (Fatec 2015) | 11 | 7982b007 | 731x1193 | 1840x870 | caderno original (fatec2015_prova): 6: 0,441,595,722 |
+| 2027-01-01 | protótipo (Fatec 2017) | 11 | b5e37061 | 700x2058 | 1841x1350 | caderno original (fatec2017_prova): 6: 0,335,595,722 |
+| 2027-01-01 | protótipo (Fatec 2018) | 52 | P49036c5 | 700x2710 | 1868x2846 | caderno original (fatec2018_2_prova): 20: 0,48,595,392; 21: 0,32,289,484 |

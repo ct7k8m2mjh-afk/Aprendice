@@ -1,7 +1,7 @@
 # Onde o print do cursinho não era igual à prova
 
-Até 01/01/2027, 501 questões antigas mostravam um print tirado da resolução de um cursinho. 402 delas passaram a
-mostrar o recorte do caderno original. Esta lista guarda o que era diferente, para ninguém confiar de novo na cópia.
+Até 01/01/2027, 501 questões antigas mostravam um print tirado da resolução de um cursinho. Quase todas passaram a
+mostrar o recorte do caderno original ou o texto escrito; faltam 5 (fim deste arquivo). Esta lista guarda o que era diferente, para ninguém confiar de novo na cópia.
 Como foi achado: o texto de cada questão comparado por programa com o do caderno e cada par de imagens visto lado a lado.
 
 ## Mudava número, sinal ou alternativa (resolução reconferida por professor)
@@ -56,16 +56,29 @@ O gabarito não mudou em nenhuma.
 | P16af87f | Luis Fernando Verissimo | Luís Fernando Veríssimo |
 | ef109583 | interseção | intersecção |
 | c6944ef3 | quantidade de folhas de respostas | quantidade de folha de respostas |
+| P5612164 | menos predadores (e a resolução dizia que o erro era da prova) | menos predados |
+| a83fc151 | 0,lx, com a letra l (idem) | 0,1 x |
+| Pa927e11 | glicêmia (idem) | glicemia |
+| P121e03d | revelerá; sêmem; edas | revelará; sêmen; e das |
+| Pf55e071 | lipidios | lipídios |
+| Pa72bd13 | as dos dois companheiros; adaptados a ventilação | as dos seus dois companheiros; adaptados à ventilação |
+| d6e49c70 | Leia o gráfico ao referente ao | Leia o gráfico referente ao |
+| 484d2f30 | colocada | colocado |
 
-## Ainda com o print do cursinho
+Três resoluções (`P5612164`, `a83fc151`, `Pa927e11`) avisavam "erro de digitação da própria prova". O erro era da cópia: o aviso
+saiu. As resoluções de todas as matérias foram lidas por programa atrás do mesmo aviso; nas outras questões antigas ele está
+certo (o erro está no caderno) ou a questão só existe na cópia.
 
-Atualizado em 01/01/2027. Das 99 que faltavam:
+## Marca-d'água do cursinho por cima do texto (01/01/2027)
 
-- 39 da Fatec, só de texto, passaram a aparecer escritas, copiadas do caderno.
-- 2 da Fuvest 2023 (`Paa70e00` e `P3208cd3`) passaram a usar o recorte do caderno oficial que o site já tinha.
-- 2 saíram do ar: `P3dc8c4d` (Famema 2022 nº 4, anulada) e `Pa4e310d` (Fuvest 2024 nº 48, duas respostas aceitas).
-- 46 da Fatec, com figura, continuam como estão: o caderno usa a folha inteira e a letra ficaria menor na tela. Duas tinham uma
-  palavra diferente da prova, acertada no texto (o print do cursinho continua com o erro): `Pa927e11` (glicêmia, na prova
-  glicemia) e `484d2f30` (colocada, na prova colocado).
-- 10 da Famema 2023 continuam como estão. O texto de todas foi comparado, palavra por palavra, com o caderno da versão 3 e é igual;
-  só a ordem das alternativas muda, porque o cursinho resolveu outra versão. Trocar o print exigiria trocar também a letra certa.
+Medido por programa nas 28.457 imagens de questão: a marca "OBJETIVO" estava em 83 no ar e a marca "QUÍMICA PARA O VESTIBULAR",
+em 36 das 43 que vêm desse site. Nenhuma prova completa tem marca.
+
+- 73 trocadas pelo recorte do caderno: 46 da Fatec (caderno oficial do Centro Paula Souza) e 27 da Unesp.
+- 5 da Famema 2023, só de texto, passaram a aparecer escritas, conferidas com o caderno da versão 3: `P3e9e057`, `P5f1d0cf`,
+  `P3ea2d5a`, `810f54c4` e `2923ee06`. A ordem das alternativas continua a da versão que o site já usava, e a letra certa também.
+- 41 ficam com a marca (5 da Famema 2023, com figura ou fórmula, e 36 da São Camilo): o caderno não foi achado. A lista, com o
+  motivo de cada prova, está em `app/conteudo-fonte/copias-de-cursinho.json`. A marca não foi apagada por programa.
+
+Das 501 do começo, ainda usam a cópia do cursinho só as 5 da Famema 2023. 2 saíram do ar: `P3dc8c4d` (Famema 2022 nº 4,
+anulada) e `Pa4e310d` (Fuvest 2024 nº 48, duas respostas aceitas).
