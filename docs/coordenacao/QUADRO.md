@@ -2,13 +2,13 @@
 
 Quem faz o quê, o que está na página do dono, o que espera na fila e o que só ele decide. A coordenação geral atualiza este arquivo a cada resposta do dono e a cada publicação. Estado de tarefa mora só aqui: regra fica no `CLAUDE.md` e em `docs/coordenacao/LEIA.md`. As horas deste arquivo são de Brasília.
 
-Atualizado em 31/12/2026, 23h30.
+Atualizado em 31/12/2026, 23h35.
 
 CONTINUAR DE: pôr na página `ideia-segunda-chance-2`, `slide-sem-olhar-2` (fotos novas pedidas ao Ateliê às 23h22) e `titulo-caderno-2` (Designer da revisão), assim que chegarem; conferir cada uma antes.
 
 ## No ar
 
-Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site só está à frente dele em documentos.
+Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site está à frente dele com o que a seção "Entregas esperando publicação" lista.
 
 ## Sessões
 
@@ -18,7 +18,7 @@ Commit `8a8a3b2db` (31/12/2026, 23h25 de Brasília). O ramo do site só está à
 | Ateliê | erro visual e de uso em qualquer tela do computador; problema visual sem sessão responsável; tela da questão, correção e resultado | um ramo `atelie-...` por proposta | fotos novas de `ideia-segunda-chance-2` e `slide-sem-olhar-2` |
 | Designer da revisão | caderno, livro e tabuleiro da Revisão de Matemática | `titulo-caderno`, `letras-fixas` | `titulo-caderno-2`; depois termina a ordem de 07/12 (aba Revisão sem questões) |
 | Designer das animações | cenas da Revisão | `revisao-cenas` | espera o camaleão em 3D para montar `rev-camaleao-carros-3` |
-| Designer dos Flashcards | aba Flashcards | `flash-cartao` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
+| Designer dos Flashcards | aba Flashcards | `flash-cartao` | parada: entregou os desenhos e o guia em 31/12 |
 | Fábrica das perguntas | perguntas dos flashcards e frases de memória dos slides | `frases-que-caem` | `docs/coordenacao/tarefas/documento-dos-flashcards.md`, parte dela |
 | Mascote (conversa do dono) | o camaleão: desenho, 3D, movimentos e falas | `claude/compassionate-galileo-r6foxn` | camaleão em 3D da cena dos carros; plano do mascote nas abas |
 | Super revisões (outra conta) | resoluções e textos dos slides | grava direto no ramo do site | recados em `docs/resolucoes/COORDENACAO.md` |
@@ -76,11 +76,11 @@ Na fila, uma de cada vez:
 
 ## Entregas esperando publicação
 
-Nada junto sem publicar.
+Já no ramo do site:
+- Seis desenhos de flashcard que entregavam a resposta (`0c58c5ca5`, 1,5 crédito).
 
 Pedidas, para a próxima:
-- Designer dos Flashcards: `geo-d038` (o desenho entrega a resposta) e a peneira dos outros 14 cartões trocados em 31/12. Teto de 2 créditos.
-- Fábrica: busca nas 2.184 frases das que pedem o que o texto do slide não diz (o roteiro da animação o aluno não vê).
+- Fábrica: 35 frases prontas (`47410c67c`) e a leitura das 464 que têm pouco do texto do slide; vem tudo numa entrega.
 - Ateliê, erro sem pressa: "Tela cheia" com o mouse e depois letra e Enter sai da tela cheia; em uma coluna (1280x720 com o menu aberto), recarregar a questão respondida muda a imagem (17 de 212).
 
 ## Da outra conta, sem resposta fechada
@@ -108,7 +108,6 @@ Em 07/01/2027 a coordenação conta de novo os cinco números do fim de `docs/co
 - CSS sem uso de telas que saíram.
 - "Volta em…": os slides prometem uma data para rever o conteúdo, e a lista "Conteúdos para rever" não tem link em nenhuma tela. Depois da Matemática.
 - Cubo, cone e gráfico da Revisão ainda sem o camaleão.
-- Cartão para consertar: `geo-d038` (o desenho entrega a resposta: Designer dos Flashcards).
 - Cartão de ficha do mascote (`docs/mascote/README.md`) existe nos dois ramos com o mesmo nome: a do ramo do mascote muda para `docs/mascote/FICHA.md` quando for junta.
 - Prints para refazer: `P5a880439` e `P6388b9ba`. Questão `P4db2bbce`.
 - `docs/resolucoes/o-que-falta.json` desatualizado.
